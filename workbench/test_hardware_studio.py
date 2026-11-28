@@ -679,5 +679,68 @@ class NetlistClosureTests(unittest.TestCase):
         self.assertIsNone(p["version_contract"]["revisions"]["pcb"])
 
 
+class G4AssemblyTests(unittest.TestCase):
+    """G4-0 三维联合装配验证：STEP 实算检查 + receipt 新鲜度绑定。"""
+
+    ASM = ROOT / "source-data/agent-button-deck/pcba-v1/assembly"
+    OUT = ASM / "renders/assembly-g4"
+
+    def test_checks_pass_and_cover_pairs(self):
+        checks = json.loads((self.OUT / "checks.json").read_text(encoding="utf-8"))
+        self.assertTrue(checks["ok"], f"装配检查失败: {checks.get('failed')}")
+        self.assertEqual(checks.get("failed"), [])
+        pairs = checks["measured"]["pair_interference_mm3"]
+        # 除设计内接合外，记录到的非零干涉只允许「主体×底座」托盘嵌合（designed-fit）
+        for k, v in pairs.items():
+            self.assertTrue(k.endswith("(designed-fit)"),
+                            f"出现未分类干涉: {k}={v}")
+        self.assertEqual(len(checks["measured"]["designed_engagement_mm3"]), 4,
+                         "四组键帽-轴体设计接合应全部记录")
+
+    def test_receipt_binds_current_inputs_and_outputs(self):
+        receipt = json.loads((self.OUT / "receipt.json").read_text(encoding="utf-8"))
+        self.assertTrue(receipt["execution_result"]["ok"])
+
+        def sha(p):
+            return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+        self.assertEqual(receipt["inputs"]["model_script_sha256"],
+                         sha(self.ASM / "g4-assembly-r1.py"), "建模脚本已改动但未重跑检查")
+        self.assertEqual(receipt["inputs"]["checker_sha256"],
+                         sha(self.ASM / "check_assembly.py"), "检查器已改动但未重跑")
+        self.assertEqual(receipt["checks_sha256"],
+                         sha(self.OUT / "checks.json"), "checks.json 与回执不一致")
+        for n in ("carrier", "devkitc", "header-j1", "body", "base"):
+            self.assertEqual(receipt["outputs"][f"step_sha256::{n}"],
+                             sha(self.OUT / f"{n}.step"), f"{n}.step 与回执不一致")
+
+    def test_answers_and_viewer_registered(self):
+        draft = json.loads((self.OUT / "assembly-draft.json").read_text(encoding="utf-8"))
+        ans = draft.get("answers", {})
+        self.assertIn("可行", ans.get("q1_stacking", ""))
+        self.assertIn("干涉", ans.get("q2_interference", ""))
+        self.assertIn("DFM", ans.get("q3_manufacturing", ""))
+        pj = json.loads(PROJECT.read_text(encoding="utf-8"))
+        self.assertEqual(pj["domains"]["pcb"]["assembly_g4"]["status"][:9],
+                         "G4-0 三维联合")
+        self.assertEqual(pj["workbench_nine"]["looks_like"], "/g4-assembly-viewer.html")
+        viewer = ROOT / "workbench/web/g4-assembly-viewer.html"
+        data = ROOT / "workbench/web/g4-assembly-viewer-data.js"
+        self.assertTrue(viewer.is_file() and data.is_file())
+        self.assertIn("ASM_DATA", data.read_text(encoding="utf-8"))
+
+    def test_unfrozen_boundaries_kept(self):
+        draft = json.loads((self.OUT / "assembly-draft.json").read_text(encoding="utf-8"))
+        self.assertIn("DRAFT-UNFROZEN", draft["status"])
+        # 不导 Gerber：仓库内不得存在任何 Gerber 文件
+        gerber = [p for p in (ROOT / "hardware").rglob("*") if p.suffix.lower() in
+                  (".gbl", ".gko", ".gtl", ".gbl", ".gbs", ".gts", ".gml", ".gbr")]
+        self.assertEqual(gerber, [], "发现 Gerber 文件")
+        self.assertNotIn("assembly-report.json", json.dumps(draft))
+        pj = json.loads(PROJECT.read_text(encoding="utf-8"))
+        self.assertIsNone(pj["version_contract"]["revisions"]["pcb"])
+        # 本轮壳体高度与 USB 开孔为草案推导，必须登记在未冻结清单
+        self.assertTrue(any("壳体 H=30" in u for u in draft["unfrozen"]))
+
+
 if __name__ == "__main__":
     unittest.main()
