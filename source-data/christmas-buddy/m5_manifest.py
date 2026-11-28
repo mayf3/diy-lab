@@ -33,6 +33,16 @@ v6.1 变更（Batch4.3.2：清单一致性定点修复）：
     not_yet / release_candidate（入哈希、逐字段检查）；非权威说明字段 = date /
     generated_at / hash_basis / rule / note / tuple_state（仅人读，不入哈希、不做内容检查）。
 
+v6.2 变更（Batch4.3.3：CAD 制造工件覆盖完整性）：
+  - ARTIFACT_TABLE 补齐机械实际交付物目录工件：mech/outputs/scheme_a/、
+    mech/outputs/scheme_b/、mech/outputs/print-coupon/（directory_manifest 确定性
+    目录哈希；逐文件 path/bytes/sha256；排除临时文件；符号链接规则不变；version_slot=cad）。
+  - REQUIRED_PRODUCT_ARTIFACTS 覆盖完整性规则（required_artifact_coverage，双端）：
+    build 校验表本身（从表删除必需目录 → 重建仍拒绝）；check 校验清单覆盖
+    （必需交付物必须 BOUND 目录工件且 version_slot=cad）。
+  - REQUIRED_MANUFACTURING_PENDING 分类一致性：PCB 制造文件不存在 ⇔ 必须 NOT_YET
+    （不得误标 BOUND）；已存在 ⇔ 必须升级 BOUND。
+
 v3-v5 既有的（保留）：
   - bom.csv 纳入 BOUND；BOM↔网表一致性；目录确定性哈希 directory_manifest()
     （符号链接按完整相对路径排序——PR#36 Review #4727196824）。
@@ -111,6 +121,10 @@ ARTIFACT_TABLE = [
     ("mech/mech_tests.py",                      "机械负向测试源码",     "python3",        "cad"),
     ("mech/coupon_verify.py",                   "测件验证器源码",       "python3",        "cad"),
     ("mech/coupon_tests.py",                    "测件负向测试源码",     "python3",        "cad"),
+    # —— 机械 CAD 实际交付物（Batch4.3.3 覆盖补齐：不能只登记参数与检查器源码而遗漏产物）——
+    ("mech/outputs/scheme_a/",                  "A 方案 CAD 输出（STEP/STL）", "build_mech.py", "cad", "dir"),
+    ("mech/outputs/scheme_b/",                  "B 方案 CAD 输出（STEP/STL）", "build_mech.py", "cad", "dir"),
+    ("mech/outputs/print-coupon/",              "试打印测件输出（C1-C3）",     "gen_print_coupons.py", "cad", "dir"),
     ("m5_manifest.py",                          "Manifest 检查器源码",  "python3",        "bom"),
     # —— 尚不存在的制造工件：显式 NOT_YET ——
     ("eda/project/PCB1_1.epcb2",                "PCB 源文件",          "嘉立创EDA 4.1.x", "pcb"),
@@ -165,6 +179,66 @@ CANONICAL_EXCLUDE = {"generated_at", "date", "manifest_hash", "hash_basis", "rul
 
 # Manifest 元数据规则（Batch4.3.2）：受支持的 schema 版本（唯一；旧版不再受检支持）。
 SUPPORTED_MANIFEST_SCHEMAS = {"m5-release-manifest/3.0"}
+
+# 工件覆盖完整性（Batch4.3.3）：关键产品交付物**必须**被 ARTIFACT_TABLE 登记且在
+# 生成 Manifest 中为 BOUND 目录工件（机器可检查定义；从表中删除 → build/check 双端 FAIL）。
+REQUIRED_PRODUCT_ARTIFACTS = (
+    "mech/outputs/scheme_a/",
+    "mech/outputs/scheme_b/",
+    "mech/outputs/print-coupon/",
+)
+
+# PCB 制造工件分类一致性（Batch4.3.3）：文件不存在 ⇔ 必须 NOT_YET（不得误标 BOUND）；
+# 文件已存在 ⇔ 必须升级 BOUND（走既有 NOT_YET-appeared/漂移规则）。
+# 真实 EDA 产出后按实际存在状态自然升级——本规则只禁止「无文件却声称 BOUND」的伪造。
+REQUIRED_MANUFACTURING_PENDING = (
+    "eda/project/PCB1_1.epcb2",
+    "manufacturing/gerber/",
+    "manufacturing/bom.xlsx",
+    "manufacturing/cpl.xlsx",
+    "manufacturing/pcb.step",
+    "manufacturing/drc-report.json",
+    "manufacturing/dfm-report.json",
+    "firmware/esp32/main.bin",
+    "firmware/pi/service.tar.gz",
+    "mech/outputs/print-coupon/test-report.json",
+)
+
+def required_artifact_coverage(artifacts: list, not_yet: list, base: Path,
+                               from_table: bool = False) -> list[str]:
+    """覆盖完整性规则（Batch4.3.3；独立函数便于故障注入自检）。
+    from_table=True：校验 ARTIFACT_TABLE 本身包含必需交付物登记（build 端；
+    从表删除 → build 拒绝，重建也不放过）。
+    from_table=False：校验生成 Manifest 的 artifacts/not_yet 覆盖与分类（check 端）。"""
+    errs: list[str] = []
+    paths = {a["path"]: a for a in artifacts}
+    if from_table:
+        for rel in REQUIRED_PRODUCT_ARTIFACTS:
+            a = paths.get(rel)
+            if a is None:
+                errs.append(f"必需 CAD 交付物未登记: {rel}")
+            elif a.get("version_slot") != "cad":
+                errs.append(f"必需 CAD 交付物 {rel} version_slot={a.get('version_slot')!r} ≠ 'cad'")
+        return errs
+    for rel in REQUIRED_PRODUCT_ARTIFACTS:
+        a = paths.get(rel)
+        if a is None:
+            errs.append(f"必需 CAD 交付物未登记: {rel}（REQUIRED_PRODUCT_ARTIFACTS 覆盖缺失）")
+            continue
+        if a.get("kind") != "directory":
+            errs.append(f"必需 CAD 交付物 {rel} 未按目录工件登记")
+        if a.get("status") != "BOUND":
+            errs.append(f"必需 CAD 交付物 {rel} 未 BOUND")
+        if a.get("version_slot") != "cad":
+            errs.append(f"必需 CAD 交付物 {rel} version_slot={a.get('version_slot')!r} ≠ 'cad'")
+    ny_paths = {e.get("path") for e in not_yet}
+    for rel in REQUIRED_MANUFACTURING_PENDING:
+        exists = (base / rel).exists()
+        if not exists and rel in paths:
+            errs.append(f"PCB 制造工件 {rel} 文件不存在却标记 BOUND（不得误标）")
+        elif exists and rel not in paths and rel not in ny_paths:
+            errs.append(f"PCB 制造工件 {rel} 文件已存在却未登记")
+    return errs
 
 # 字段权威性划分（明确，关键制造字段不得处于未定义状态）：
 #   权威字段（参与哈希与逐字段检查）：schema、product（顶层+候选）、artifacts、not_yet、
@@ -352,6 +426,12 @@ def build(base: Path = BASE) -> dict:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     spec = load_release_spec(base)  # 受控版本输入（缺失/结构非法即异常，绝不静默默认）
     git_commit_reachable(base, spec["source_commit"])  # 基准提交必须在仓库历史中可达
+    table_errs = required_artifact_coverage(
+        [{"path": row[0], "version_slot": row[3]} for row in ARTIFACT_TABLE],
+        [], base, from_table=True)
+    if table_errs:
+        raise ValueError("ARTIFACT_TABLE 覆盖完整性拒绝（Batch4.3.3）: " + "; ".join(table_errs)
+                         + "——从表删除必需交付物后，重建也不放过")
     artifacts, not_yet = scan_artifacts(base)
     # —— 双层哈希（先内容后封套，无自引用）；source_commit 由 spec 受控固定 ——
     staged = {"artifacts": artifacts, "not_yet": not_yet,
@@ -718,6 +798,12 @@ def check(base: Path = BASE, manifest_path: Path | None = None) -> None:
         head = "; ".join(inv[:5])
         more = f"（共 {len(inv)} 项差异）" if len(inv) > 5 else ""
         bad.append(f"ARTIFACT_INVENTORY_MISMATCH: {head}{more}")
+    # 工件覆盖完整性（Batch4.3.3）：关键交付物必须 BOUND 登记；PCB 制造文件分类一致
+    cov = required_artifact_coverage(m.get("artifacts", []), m.get("not_yet", []), base)
+    if cov:
+        head = "; ".join(cov[:4])
+        more = f"（共 {len(cov)} 项）" if len(cov) > 4 else ""
+        bad.append(f"工件覆盖完整性 FAIL: {head}{more}")
     live_staged = {"artifacts": live_arts, "not_yet": live_ny,
                    "release_candidate": {"product": rc.get("product"),
                                          "tuple": rc.get("tuple"),
