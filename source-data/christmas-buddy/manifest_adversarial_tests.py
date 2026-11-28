@@ -53,9 +53,16 @@ def fresh_tree() -> Path:
             shutil.copy2(src, tmp / row[0])
         elif src.is_dir():
             shutil.copytree(src, tmp / row[0])  # 目录工件（scheme_a/scheme_b/print-coupon）
-    (tmp / "manufacturing/gerber").mkdir(parents=True, exist_ok=True)
-    (tmp / "manufacturing/gerber/top.gbr").write_bytes(b"G04 top v1\n")
-    (tmp / "manufacturing/gerber/bottom.gbr").write_bytes(b"G04 bottom v1\n")
+    # 测试夹具：完整 Gerber 包（角色文件按嘉立创 EDA 层标识词命名）+ top/bottom.gbr 附加件
+    # （仅临时仓测试夹具，不冒充生产文件；真实仓无 Gerber → NOT_YET）
+    g = tmp / "manufacturing/gerber"
+    g.mkdir(parents=True, exist_ok=True)
+    for name in ("TestBrd-Copper_Top.gbr", "TestBrd-Copper_Bottom.gbr",
+                 "TestBrd-SolderMask_Top.gbr", "TestBrd-SolderMask_Bottom.gbr",
+                 "TestBrd-Outline.gbr", "TestBrd-Drill_PTH_Through.drl"):
+        (g / name).write_bytes(f"G04 {name} fixture\n".encode())
+    (g / "top.gbr").write_bytes(b"G04 top v1\n")
+    (g / "bottom.gbr").write_bytes(b"G04 bottom v1\n")
     shutil.copy2(SRC / "release-spec.json", tmp / "release-spec.json")  # 受控版本输入
     spec = json.loads((tmp / "release-spec.json").read_text(encoding="utf-8"))
     spec["source_commit"] = git_commit_all(tmp)  # 临时仓自身的内容提交基准
@@ -506,6 +513,257 @@ def main() -> int:
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     a34fi()
+
+    # ---- Batch4.3.4 P0-1：REQUIRED_MANUFACTURING_PENDING 双向闭合 ----
+
+    DFM = "manufacturing/dfm-report.json"
+
+    def man_without_ny(tmp: Path, rel: str) -> None:
+        man = load_man(tmp)
+        man["not_yet"] = [e for e in man["not_yet"] if e["path"] != rel]
+        save_man(tmp, man)
+
+    # A36：从 ARTIFACT_TABLE 删除不存在工件（DFM 报告）的登记行 → build 拒绝
+    def a36():
+        tmp = fresh_tree()
+        try:
+            orig = M5.ARTIFACT_TABLE
+            M5.ARTIFACT_TABLE = [row for row in orig if row[0] != DFM]
+            try:
+                M5.build(tmp)
+                results.append(("A36 删 DFM 表登记 → build 拒绝", False))
+            except ValueError as e:
+                results.append((f"A36 删 DFM 表登记 → build 拒绝（{str(e)[:30]}…）",
+                                "未在 ARTIFACT_TABLE 登记" in str(e)))
+            finally:
+                M5.ARTIFACT_TABLE = orig
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a36()
+
+    # A37：删除一个 NOT_YET 条目（Manifest 手改）→ 缺失登记 FAIL
+    def a37():
+        tmp = fresh_tree()
+        try:
+            M5.build(tmp)
+            man_without_ny(tmp, DFM)
+            out = run_check(tmp)
+            results.append(("A37 删 NOT_YET 条目 → 缺失登记 FAIL",
+                            "FAIL" in out and "缺失登记" in out
+                            and f"{DFM} 缺失登记" in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a37()
+
+    # A38：同时删除表行与 NOT_YET 条目 → 两端都必须 FAIL（重建也不放过）
+    def a38():
+        tmp = fresh_tree()
+        try:
+            M5.build(tmp)
+            man_without_ny(tmp, DFM)                      # check 端：缺失登记
+            out = run_check(tmp)
+            check_fail = "FAIL" in out and "缺失登记" in out
+            orig = M5.ARTIFACT_TABLE                      # build 端：拒绝
+            M5.ARTIFACT_TABLE = [row for row in orig if row[0] != DFM]
+            try:
+                M5.build(tmp)
+                build_reject = False
+            except ValueError as e:
+                build_reject = "未在 ARTIFACT_TABLE 登记" in str(e)
+            finally:
+                M5.ARTIFACT_TABLE = orig
+            results.append(("A38 表行+NOT_YET 双删 → check 缺失登记 FAIL + build 拒绝",
+                            check_fail and build_reject))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a38()
+
+    # A39：将不存在的工件伪造为 BOUND → 不得误标 FAIL
+    def a39():
+        tmp = fresh_tree()
+        try:
+            M5.build(tmp)
+            man = load_man(tmp)
+            man["not_yet"] = [e for e in man["not_yet"] if e["path"] != DFM]
+            man["artifacts"].append({"path": DFM, "logical_name": "DFM 报告", "kind": "file",
+                                     "sha256": "0" * 64, "bytes": 1, "version_slot": "pcb",
+                                     "tool": "x", "tool_version": "x", "status": "BOUND"})
+            save_man(tmp, man)
+            out = run_check(tmp)
+            results.append(("A39 不存在工件伪造 BOUND → 不得误标 FAIL",
+                            "FAIL" in out and "文件不存在却标记 BOUND" in out
+                            and f"{DFM} 文件不存在却标记 BOUND" in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a39()
+
+    # A40：已存在的工件错误保留为 NOT_YET → 须升级 BOUND FAIL
+    def a40():
+        tmp = fresh_tree()
+        try:
+            M5.build(tmp)
+            man = load_man(tmp)                            # gerber 目录在临时仓真实存在
+            ger = next(a for a in man["artifacts"] if a["path"] == "manufacturing/gerber/")
+            man["artifacts"] = [a for a in man["artifacts"] if a["path"] != "manufacturing/gerber/"]
+            man["not_yet"].append({"path": "manufacturing/gerber/", "logical_name": ger["logical_name"],
+                                   "version_slot": "pcb", "status": "NOT_YET", "sha256": None})
+            save_man(tmp, man)
+            out = run_check(tmp)
+            results.append(("A40 已存在工件保留 NOT_YET → 须升级 BOUND FAIL",
+                            "FAIL" in out and "文件已存在却分类 NOT_YET" in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a40()
+
+    # A41：同一工件同时进入 BOUND 与 NOT_YET → 重复登记 FAIL
+    def a41():
+        tmp = fresh_tree()
+        try:
+            M5.build(tmp)
+            man = load_man(tmp)
+            man["artifacts"].append({"path": DFM, "logical_name": "DFM 报告", "kind": "file",
+                                     "sha256": "0" * 64, "bytes": 1, "version_slot": "pcb",
+                                     "tool": "x", "tool_version": "x", "status": "BOUND"})
+            save_man(tmp, man)                             # not_yet 中 DFM 条目保留
+            out = run_check(tmp)
+            results.append(("A41 同工件 BOUND+NOT_YET → 重复登记 FAIL",
+                            "FAIL" in out and "同时登记于 BOUND 与 NOT_YET" in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a41()
+
+    # A41-FI 故障注入：禁用覆盖检查器后，A37 的缺失登记诊断必须消失
+    def a41fi():
+        tmp = fresh_tree()
+        try:
+            M5.build(tmp)
+            man_without_ny(tmp, DFM)
+            orig = M5.required_artifact_coverage
+            M5.required_artifact_coverage = lambda *a, **k: []
+            try:
+                out2 = run_check(tmp)
+                disabled_missing = "缺失登记" not in out2
+            finally:
+                M5.required_artifact_coverage = orig
+            results.append(("A41-FI 故障注入自检（禁用覆盖检查器后缺失登记诊断消失）",
+                            disabled_missing))
+            if not disabled_missing:
+                results.append(("A41-META 套件完整性", False))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a41fi()
+
+    # ---- Batch4.3.4 P0-2：Gerber 制造包完整性 ----
+
+    def fresh_tree_gerber(mode: str) -> Path:
+        """gerber 夹具变体：full=完整包 / empty=空目录 / partial=缺 SolderMask×2 /
+        no-outline / no-drill / none=目录不存在。"""
+        tmp = fresh_tree()
+        g = tmp / "manufacturing/gerber"
+        if mode == "none":
+            shutil.rmtree(g)
+        elif mode == "empty":
+            for f in g.iterdir():
+                f.unlink()
+        elif mode in ("partial", "no-outline", "no-drill"):
+            drop = {"partial": ("TestBrd-SolderMask_Top.gbr", "TestBrd-SolderMask_Bottom.gbr"),
+                    "no-outline": ("TestBrd-Outline.gbr",),
+                    "no-drill": ("TestBrd-Drill_PTH_Through.drl",)}[mode]
+            for f in drop:
+                (g / f).unlink()
+        return tmp
+
+    def build_must_reject(tag: str, mode: str, needle: str) -> None:
+        tmp = fresh_tree_gerber(mode)
+        try:
+            try:
+                M5.build(tmp)
+                results.append((f"{tag} → build 拒绝", False))
+            except ValueError as e:
+                results.append((f"{tag} → build 拒绝（{str(e)[:34]}…）", needle in str(e)))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    # A42：目录不存在 → NOT_YET（check PASS，不伪造制造包）
+    def a42():
+        tmp = fresh_tree_gerber("none")
+        try:
+            m = M5.build(tmp)
+            ny_paths = {e["path"] for e in m["not_yet"]}
+            out = run_check(tmp)
+            results.append(("A42 Gerber 目录不存在 → NOT_YET（check PASS）",
+                            "manufacturing/gerber/" in ny_paths
+                            and "m5_manifest check: PASS" in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a42()
+
+    build_must_reject("A43 空目录", "empty", "空目录不得 BOUND")
+    build_must_reject("A44 只有部分 Gerber（缺 SolderMask×2）", "partial", "缺少 TOP_SOLDERMASK")
+    build_must_reject("A45 缺少 Board Outline", "no-outline", "缺少 BOARD_OUTLINE")
+    build_must_reject("A46 缺少 Drill", "no-drill", "缺少 DRILL")
+
+    # A47：完整制造包 → BOUND（check PASS）
+    def a47():
+        tmp = fresh_tree_gerber("full")
+        try:
+            m = M5.build(tmp)
+            ger = next(a for a in m["artifacts"] if a["path"] == "manufacturing/gerber/")
+            out = run_check(tmp)
+            results.append(("A47 完整 Gerber 包（六必需角色）→ BOUND",
+                            ger["status"] == "BOUND" and len(ger.get("files", [])) >= 6
+                            and "m5_manifest check: PASS" in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a47()
+
+    # A48：修改 Gerber 文件 → 目录哈希漂移
+    def a48():
+        tmp = fresh_tree_gerber("full")
+        try:
+            M5.build(tmp)
+            p = tmp / "manufacturing/gerber/TestBrd-Copper_Top.gbr"
+            p.write_bytes(p.read_bytes() + b"\nG04 edited\n")
+            out = run_check(tmp)
+            results.append(("A48 修改 Gerber 文件 → 目录哈希漂移 FAIL",
+                            "FAIL" in out and "目录哈希漂移" in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a48()
+
+    # A49：删除 Gerber 文件 → FAIL（漂移 + 缺少角色）
+    def a49():
+        tmp = fresh_tree_gerber("full")
+        try:
+            M5.build(tmp)
+            (tmp / "manufacturing/gerber/TestBrd-Copper_Top.gbr").unlink()
+            out = run_check(tmp)
+            results.append(("A49 删除 Gerber 文件 → FAIL（目录哈希漂移 + GERBER_PACKAGE_INCOMPLETE）",
+                            "FAIL" in out and "目录哈希漂移" in out
+                            and "GERBER_PACKAGE_INCOMPLETE" in out and "缺少 TOP_COPPER" in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a49()
+
+    # A49-FI 故障注入：禁用 Gerber 验证器后，A44 的拒绝必须消失
+    def a49fi():
+        tmp = fresh_tree_gerber("partial")
+        try:
+            orig = M5.gerber_package_issues
+            M5.gerber_package_issues = lambda files: []
+            try:
+                M5.build(tmp)
+                disabled_ok = True
+            except Exception:
+                disabled_ok = False
+            finally:
+                M5.gerber_package_issues = orig
+            results.append(("A49-FI 故障注入自检（禁用 Gerber 验证器后拒绝消失）", disabled_ok))
+            if not disabled_ok:
+                results.append(("A49-META 套件完整性", False))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a49fi()
 
     for name, r in results:
         print(f"  [{'PASS' if r else 'FAIL'}] {name}")

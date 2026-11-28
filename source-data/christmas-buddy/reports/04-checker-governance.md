@@ -96,3 +96,18 @@ Lean/脚本验证了「现实中的人」的身份。
 | PCB 制造工件分类一致性 | 真实仓 gerber 等保持 NOT_YET（26 BOUND / 10 NOT_YET） | 文件不存在却标 BOUND / 已存在却未升级 → 专用诊断 | — | required_artifact_coverage |
 
 机械交付物登记：scheme_a（32 文件 STEP/STL）、scheme_b（36 文件）、print-coupon（C1-C3 测件 + README + measurement-record.csv），全部走 directory_manifest 确定性目录哈希（临时文件排除、符号链接规则不变）。双层哈希语义、source_commit 生命周期、Lean 定理（52 条）均未改动。
+
+## Batch4.3.4 待办双向闭合与 Gerber 包完整性（M5 冻结批）
+
+| 检查器 | 正向 | 负向 | 故障注入 | 证据 |
+|---|---|---|---|---|
+| REQUIRED_MANUFACTURING_PENDING 双向闭合 | 真实仓：全部待办登记且分类一致（NOT_YET），check PASS | A36 删 DFM 表登记 → build 拒绝；A37 删 NOT_YET 条目 → 缺失登记；A38 双删 → 两端 FAIL（重建不放过）；A39 不存在伪造 BOUND；A40 已存在保留 NOT_YET；A41 同工件 BOUND+NOT_YET → 重复登记 | **A41-FI 禁用覆盖检查器后缺失登记诊断消失** | 对抗矩阵 v4（53 案） |
+| GERBER_PACKAGE_INCOMPLETE | A47 完整六角色包 → BOUND；A42 目录不存在 → NOT_YET（不伪造） | A43 空目录 → build 拒绝（不得 BOUND）；A44 缺 SolderMask×2 / A45 缺 Outline / A46 缺 Drill → build 拒绝；A48 改文件 → 目录哈希漂移；A49 删文件 → 漂移+缺少角色 | **A49-FI 禁用 gerber_package_issues 后拒绝消失** | 同上 |
+
+Gerber 角色映射依据（三分法，不假设固定文件名——角色由文件名**层标识词**判定，大小写/连字符/下划线等价）：
+- 实测观察：本地官方嘉立创EDA专业版客户端资源含 `Drill_PTH_Through.DRL` / `Drill_NPTH_Through.DRL` / `Drill_PTH_Through_Via.DRL`（钻孔 .DRL，角色词 drill）。
+- 官方资料：docs.lceda.cn / prodocs.lceda.cn「制造输出 → Gerber」导出层命名 Copper_Top/Bottom、SolderMask_Top/Bottom、SilkScreen_Top/Bottom、Outline（项目名前缀可变；2026-11-29 检索）。
+- 义务：真实 Gerber 导出后按 OB-1 以实际文件复核角色映射。
+- 六必需角色：TOP_COPPER / BOTTOM_COPPER / TOP_SOLDERMASK / BOTTOM_SOLDERMASK / BOARD_OUTLINE / DRILL；丝印/助焊/内层铜等附加文件放行；空目录不得 BOUND；真实仓无 Gerber → NOT_YET（测试夹具仅在临时仓，不冒充生产文件）。
+
+环境事实：本机制造链依赖 Python 3.14 site-packages（cadquery 2.8 / mistune）——`/opt/homebrew/bin/python3.14`；2026-11-29 起默认 `python3` 变为 Homebrew 3.15（无这些依赖），跑全链需用 3.14 解释器或恢复 PATH。
