@@ -78,6 +78,8 @@ def fresh_tree() -> Path:
         if src.is_file():
             (tmp / row[0]).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, tmp / row[0])
+        elif src.is_dir():
+            shutil.copytree(src, tmp / row[0])  # 目录工件（scheme_a/scheme_b/print-coupon）
     (tmp / "manufacturing/gerber").mkdir(parents=True, exist_ok=True)
     (tmp / "manufacturing/gerber/top.gbr").write_bytes(b"G04 top v1\n")
     (tmp / "manufacturing/gerber/bottom.gbr").write_bytes(b"G04 bottom v1\n")
