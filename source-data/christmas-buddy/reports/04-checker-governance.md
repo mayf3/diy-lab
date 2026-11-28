@@ -76,3 +76,13 @@ Lean/脚本验证了「现实中的人」的身份。
 说明：ReleaseCurrent.lean 自身文件哈希**不**加入任何内容哈希（防循环依赖）；其完整性由
 「同 manifest 重渲染逐字节相等」承担。临时目录测试已全部切换为独立临时 Git 仓
 （不再依赖真实仓库全局 HEAD）。
+
+## Batch4.3.2 Manifest 清单一致性（最后定点修复）
+
+| 检查器 | 正向 | 负向 | 故障注入 | 证据 |
+|---|---|---|---|---|
+| ARTIFACT_INVENTORY_MISMATCH（登记清单 ↔ 实时扫描逐字段） | A17-P 重复 build/check 稳定、双哈希不变、generated_at 已变而零漂移（非权威字段证明） | 修复前反例复现：删除 BOUND 登记条目后 check 仍 PASS；修复后 A17 删条目 / A18 增虚构 / A19 logical_name / A20 version_slot / A21 tool_version / A22 目录 files / A23 新增符号链接（skipped_symlinks）/ A24 删 NOT_YET / A25 增虚构 NOT_YET 全部精确 FAIL | **A26-FI 禁用 artifact_inventory_diffs 后诊断消失** | 对抗矩阵 v4（31 案） |
+| Manifest 元数据 | schema 唯一受支持版本（m5-release-manifest/3.0）；顶层 product = release_candidate.product（= release-spec.product，经 spec 比对） | A26 顶层 product / A27 schema 篡改 → 专用规则 FAIL | — | 同上 |
+| 字段权威性 | 权威字段（schema/product/artifacts/not_yet/release_candidate）参与哈希与逐字段检查；非权威说明字段（date/generated_at/hash_basis/rule/note/tuple_state）仅人读 | — | — | m5_manifest.py NON_AUTHORITATIVE_FIELDS 登记 |
+
+双层哈希语义与 source_commit 生命周期设计未改动；无新增 Lean 定理（52 条保持）。

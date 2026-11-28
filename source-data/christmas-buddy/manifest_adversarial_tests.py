@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""M5 发布合同对抗测试矩阵 v3（Batch4 P0-3 隔离重构 + Batch4.2 增补）。
+"""M5 发布合同对抗测试矩阵 v4（Batch4 P0-3 + Batch4.2/4.3/4.3.1 增补 + Batch4.3.2 清单一致性）。
 
-每个案例：独立干净副本树 + 单一错误注入 + 精确断言目标规则诊断。
+每个案例：独立干净副本树（临时 Git 仓）+ 单一错误注入 + 精确断言目标规则诊断。
 故障注入自检：禁用目标检查器后断言必须失效，否则套件 FAIL（防止其他检查器代偿产生假 PASS）。
 
-Batch4.2 增补：
-  A14 PR #36 Review #4727196824 回归：嵌套目录符号链接 basename 序 ≠ 完整路径序时，
-      build → check 必须 PASS 且两轮哈希稳定（canonical_payload 唯一实现）。
-  A15 批准治理：APPROVED 但注册表无精确记录 → 诊断 + 故障注入自检。
-  A16 批准治理：未 APPROVED 却带批准记录 → 诊断。
+Batch4.2 增补：A14 符号链接排序回归；A15/A16 批准治理（+FI）。
+Batch4.3.2 增补（清单一致性）：
+  A17-P 正向：重复 build/check 稳定、双哈希不变（generated_at 变化不引入版本漂移）；
+  A17 删除 BOUND 登记条目；A18 增加虚构 BOUND 条目；A19 改 logical_name；
+  A20 改 version_slot；A21 改 tool_version；A22 改目录 files；A23 新增符号链接
+  （skipped_symlinks 漂移）；A24 删 NOT_YET 条目；A25 增虚构 NOT_YET；
+  A26 改顶层 product（专用规则）；A27 篡改 schema（专用规则）；
+  A26-FI 故障注入：禁用 artifact_inventory_diffs 后清单诊断必须消失。
+  生成时间（generated_at）为非权威字段：不入哈希、不参与检查——正向案证明。
 
 运行：python3 source-data/christmas-buddy/manifest_adversarial_tests.py
 """
@@ -287,6 +291,131 @@ def main() -> int:
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     a16()
+
+    # ---- Batch4.3.2 清单一致性（登记清单 ↔ 实时扫描逐字段）----
+
+    def load_man(tmp: Path) -> dict:
+        return json.loads((tmp / "m5_manifest.json").read_text(encoding="utf-8"))
+
+    def save_man(tmp: Path, man: dict) -> None:
+        (tmp / "m5_manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n",
+                                              encoding="utf-8")
+
+    # A17-P 正向：重复 build/check 稳定；generated_at 变化不引入版本漂移
+    def a17p():
+        tmp = fresh_tree()
+        try:
+            m1 = M5.build(tmp)
+            r1 = run_check(tmp)
+            import time
+            time.sleep(1.1)                       # 确保 generated_at 至少差 1 秒
+            m2 = M5.build(tmp)
+            r2 = run_check(tmp)
+            rc1, rc2 = m1["release_candidate"], m2["release_candidate"]
+            results.append(("A17-P 重复 build/check 稳定：双哈希不变、check PASS×2、"
+                            "generated_at 确已变化（非权威字段无版本漂移）",
+                            rc1["release_hash"] == rc2["release_hash"]
+                            and rc1["manifest_hash"] == rc2["manifest_hash"]
+                            and m1["generated_at"] != m2["generated_at"]
+                            and "m5_manifest check: PASS" in r1 and "m5_manifest check: PASS" in r2))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a17p()
+
+    # A17–A25 公共骨架：build → 单一登记篡改 → check → 断言目标诊断
+    def inv_case(tag: str, needle: str, mutate) -> None:
+        tmp = fresh_tree()
+        try:
+            M5.build(tmp)
+            man = load_man(tmp)
+            mutate(man)
+            save_man(tmp, man)
+            out = run_check(tmp)
+            results.append((f"{tag} → {'ARTIFACT_INVENTORY_MISMATCH' if needle.startswith('ARTIFACT') else '专用规则'} FAIL",
+                            "FAIL" in out and needle in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def first_bound(man):
+        return next(a for a in man["artifacts"] if a["status"] == "BOUND"
+                    and a["path"] != "manufacturing/gerber/")
+
+    inv_case("A17 删除一个 BOUND 登记条目", "ARTIFACT_INVENTORY_MISMATCH",
+             lambda man: man.__setitem__("artifacts",
+                                         [a for a in man["artifacts"]
+                                          if a["path"] != first_bound(man)["path"]]))
+    inv_case("A18 增加虚构 BOUND 条目", "ARTIFACT_INVENTORY_MISMATCH",
+             lambda man: man["artifacts"].append(
+                 {"path": "eda/ghost.json", "logical_name": "幽灵工件", "sha256": "0" * 64,
+                  "bytes": 1, "version_slot": "pcb", "tool": "x", "tool_version": "x",
+                  "status": "BOUND"}))
+    inv_case("A19 修改 logical_name", "ARTIFACT_INVENTORY_MISMATCH",
+             lambda man: first_bound(man).__setitem__("logical_name", "被篡改的名字"))
+    inv_case("A20 修改 version_slot", "ARTIFACT_INVENTORY_MISMATCH",
+             lambda man: first_bound(man).__setitem__("version_slot", "fw"))
+    inv_case("A21 修改 tool_version", "ARTIFACT_INVENTORY_MISMATCH",
+             lambda man: first_bound(man).__setitem__("tool_version", "evil-1.0"))
+
+    def mut_files(man):
+        d = next(a for a in man["artifacts"] if a.get("kind") == "directory")
+        d["files"] = [f for f in d["files"] if f["path"] != "manufacturing/gerber/top.gbr"]
+    inv_case("A22 修改目录 files 清单（删一行登记）", "ARTIFACT_INVENTORY_MISMATCH", mut_files)
+
+    # A23 新增符号链接（实时 skipped_symlinks 漂移——登记清单必须暴露）
+    def a23():
+        tmp = fresh_tree()
+        try:
+            M5.build(tmp)
+            (tmp / "manufacturing/gerber/extra-link").symlink_to("top.gbr")
+            out = run_check(tmp)
+            results.append(("A23 新增符号链接（未重建）→ skipped_symlinks 清单漂移 FAIL",
+                            "FAIL" in out and "ARTIFACT_INVENTORY_MISMATCH" in out
+                            and "skipped_symlinks" in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a23()
+
+    inv_case("A24 删除一个 NOT_YET 条目", "ARTIFACT_INVENTORY_MISMATCH",
+             lambda man: man.__setitem__(
+                 "not_yet", [e for e in man["not_yet"]
+                             if e["path"] != next(e for e in man["not_yet"]
+                                                  if e["status"] == "NOT_YET")["path"]]))
+    inv_case("A25 增加虚构 NOT_YET 条目", "ARTIFACT_INVENTORY_MISMATCH",
+             lambda man: man["not_yet"].append(
+                 {"path": "firmware/ghost.bin", "logical_name": "幽灵固件",
+                  "version_slot": "fw", "status": "NOT_YET", "sha256": None}))
+
+    # A26 顶层 product 篡改（专用规则）
+    inv_case("A26 修改顶层 product", "顶层 product", lambda man: man.__setitem__("product", "evil-product"))
+    # A27 schema 篡改（专用规则）
+    inv_case("A27 篡改 schema 版本", "schema 不受支持",
+             lambda man: man.__setitem__("schema", "m5-release-manifest/9.9"))
+
+    # A26-FI 故障注入：禁用清单比较后，清单诊断必须消失（否则套件在依赖其他检查器）
+    def a26fi():
+        tmp = fresh_tree()
+        try:
+            M5.build(tmp)
+            man = load_man(tmp)
+            man["artifacts"] = [a for a in man["artifacts"]
+                                if a["path"] != first_bound(man)["path"]]
+            save_man(tmp, man)
+            out1 = run_check(tmp)
+            ok1 = "ARTIFACT_INVENTORY_MISMATCH" in out1
+            orig = M5.artifact_inventory_diffs
+            M5.artifact_inventory_diffs = lambda s, l, sn, ln: []
+            try:
+                out2 = run_check(tmp)
+                disabled_missing = "ARTIFACT_INVENTORY_MISMATCH" not in out2
+            finally:
+                M5.artifact_inventory_diffs = orig
+            results.append(("A26-FI 故障注入自检（禁用清单比较后诊断消失）",
+                            ok1 and disabled_missing))
+            if not (ok1 and disabled_missing):
+                results.append(("A26-META 套件完整性（清单检查失效却 PASS = 套件 FAIL）", False))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a26fi()
 
     for name, r in results:
         print(f"  [{'PASS' if r else 'FAIL'}] {name}")
