@@ -252,7 +252,33 @@
         "螺柱",
         "USB 中心距",
         "排距实测终判"
-      ]
+      ],
+      "assembly_g4": {
+        "status": "G4-0 三维联合装配验证完成（DRAFT-UNFROZEN；不采购不冻结不 Gerber）",
+        "entry": "source-data/agent-button-deck/pcba-v1/assembly/g4-assembly-r1.py",
+        "checker": "source-data/agent-button-deck/pcba-v1/assembly/check_assembly.py",
+        "outputs": [
+          "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/assembly-draft.json",
+          "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/checks.json",
+          "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/receipt.json",
+          "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/carrier.step（14 零件 STEP 齐全）",
+          "workbench/web/g4-assembly-viewer.html（可旋转查看页）"
+        ],
+        "stack_chain_draft": "地板间隙3.0→DevKitC底面3.2→板1.6→引脚0.5→母排8.5→载板1.6→轴11.6→键帽stub4（入轴2.0）→裙1.2→帽6",
+        "answers": {
+          "q1_stacking": "成立：键区与插座区 XY 重叠但 Z 分离（母排顶 19.2 / 轴底 20.8）；代价=壳体 H 26→30（草案）+USB 开孔 8.0→6.9+裙壁避让缺口 13.6",
+          "q2_interference": "STEP 实算 105 对：除设计内接合（键帽stub×轴体 121.5mm³×4）与主体-底座托盘嵌合（圆角 6.1mm³）外全部为 0；DevKitC 底面距地板 3.0；插头尖端距对接面 0.05",
+          "q3_manufacturing": "一块载板+标准母排+轴体手插厂焊+DevKitC 免焊插接结构成立；唯一待确认=母排底面插件焊（嘉立创 DFM，已在 factory-delivery-plan 登记）"
+        },
+        "negative_self_checks": "人为平移轴体压入载板 → 检出 389mm³ 干涉；DevKitC 下坠穿地板 → 检出",
+        "changes_vs_g2": [
+          "壳体 H 26→30（草案）",
+          "USB 开孔 z 8.0→6.9（草案）",
+          "底座裙壁加 USB 避让缺口 13.6×2（两缺口间 1.1 中柱）",
+          "支承柱 4×Ø6 至 z=19.2（=载板底）",
+          "载板 62×73.0×1.6 草案板框"
+        ]
+      }
     }
   },
   "dependency_graph": {
@@ -321,8 +347,8 @@
     "contract": "PCB 板框/安装孔/排母高度/开关高度/USB 连接器位置 × 外壳开孔/螺柱/键帽行程/维修空间，共同机械坐标原点=底座地板上表面"
   },
   "workbench_nine": {
-    "looks_like": "/case-r1-viewer.html",
-    "cad_done": "checks.json 全绿 + 外观冻结",
+    "looks_like": "/g4-assembly-viewer.html",
+    "cad_done": "G4-0 装配检查 checks.json 全绿（14 零件、105 对、STEP 实算）；壳体外观沿用 G2-3 冻结版",
     "factory_can": "待 DFM 答复（话术已备，等轴体 SKU 定档）",
     "blockers": [
       "样轴与 DevKitC 未到货（第一批采购由负责人执行）",
