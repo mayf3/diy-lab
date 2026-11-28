@@ -93,7 +93,7 @@
     {
       "name": "manifest_adversarial",
       "cmd": "python3 source-data/christmas-buddy/manifest_adversarial_tests.py",
-      "note": "v3：含 A14 符号链接排序回归（PR#36 Review #4727196824）与 A15/A16 批准治理"
+      "note": "v4：39 案——清单一致性（A17-A27）、CAD 覆盖完整性（A28-A34+FI）、批准治理、符号链接排序回归"
     },
     {
       "name": "manifest_lean_gen",
