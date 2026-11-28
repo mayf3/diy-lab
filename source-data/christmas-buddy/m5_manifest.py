@@ -21,6 +21,18 @@ v6 变更（PR #37 Review #4727422072：批准记录哈希固定点 + 动态冻�
     批准记录精确匹配 → 注册表与冻结成员资格 → 重算 manifest_hash → spec 一致性 →
     ReleaseCurrent.lean 数据绑定 → PASS/FAIL。
 
+v6.1 变更（Batch4.3.2：清单一致性定点修复）：
+  - **ARTIFACT_INVENTORY_MISMATCH**：Manifest 登记清单必须与实时扫描**逐字段完全一致**
+    （数量/path/logical_name/kind/sha256/bytes/version_slot/tool/tool_version/status/
+    目录 files/skipped_symlinks/not_yet 全字段）——不再只靠 release_hash 间接覆盖。
+    修复缺口：删除/增加/篡改登记条目后 check 曾仍 PASS（release_hash 基于实时扫描，
+    与被篡改的登记清单无关）。
+  - Manifest 元数据规则：schema 必须受支持版本；顶层 product 必须等于
+    release_candidate.product（后者与 release-spec.product 的一致性由 spec 比对承担）。
+  - 字段权威性划分（明确，不留未定义状态）：权威字段 = schema / product / artifacts /
+    not_yet / release_candidate（入哈希、逐字段检查）；非权威说明字段 = date /
+    generated_at / hash_basis / rule / note / tuple_state（仅人读，不入哈希、不做内容检查）。
+
 v3-v5 既有的（保留）：
   - bom.csv 纳入 BOUND；BOM↔网表一致性；目录确定性哈希 directory_manifest()
     （符号链接按完整相对路径排序——PR#36 Review #4727196824）。
@@ -150,6 +162,59 @@ def tool_version(tool: str) -> str:
 CANONICAL_EXCLUDE = {"generated_at", "date", "manifest_hash", "hash_basis", "rule", "note",
                      "tuple_state", "schema", "frozen_registry", "approval_state", "approver",
                      "approval_records", "release_hash"}
+
+# Manifest 元数据规则（Batch4.3.2）：受支持的 schema 版本（唯一；旧版不再受检支持）。
+SUPPORTED_MANIFEST_SCHEMAS = {"m5-release-manifest/3.0"}
+
+# 字段权威性划分（明确，关键制造字段不得处于未定义状态）：
+#   权威字段（参与哈希与逐字段检查）：schema、product（顶层+候选）、artifacts、not_yet、
+#   release_candidate（product/tuple/source_commit/release_hash/manifest_hash/
+#   approval_state/approver/approval_records/frozen_registry）。
+#   非权威说明字段（仅人读：不入哈希、不做内容检查）：date、generated_at、hash_basis、
+#   rule、note、tuple_state。
+NON_AUTHORITATIVE_FIELDS = {"date", "generated_at", "hash_basis", "rule", "note", "tuple_state"}
+
+def artifact_inventory_diffs(stored_arts: list, live_arts: list,
+                             stored_ny: list, live_ny: list) -> list[str]:
+    """登记清单 ↔ 实时扫描的**结构化逐字段比较**（Batch4.3.2；独立函数便于故障注入自检）。
+    覆盖：数量、相对路径、logical_name、kind、sha256、bytes、version_slot、tool、
+    tool_version、status、目录 files、skipped_symlinks、not_yet 全部字段。
+    不得只靠 release_hash 间接覆盖——本函数是清单一致性的唯一权威比较。"""
+    diffs: list[str] = []
+    if len(stored_arts) != len(live_arts):
+        diffs.append(f"artifacts 数量 登记{len(stored_arts)} ≠ 实时{len(live_arts)}")
+    s_map = {a["path"]: a for a in stored_arts}
+    l_map = {a["path"]: a for a in live_arts}
+    for p in sorted(set(s_map) - set(l_map)):
+        diffs.append(f"artifacts 多登记（实时无此工件）: {p}")
+    for p in sorted(set(l_map) - set(s_map)):
+        diffs.append(f"artifacts 漏登记（实时已存在）: {p}")
+    for p in sorted(set(s_map) & set(l_map)):
+        s, l = s_map[p], l_map[p]
+        for f in ("path", "logical_name", "kind", "sha256", "bytes", "version_slot",
+                  "tool", "tool_version", "status"):
+            if s.get(f) != l.get(f):
+                diffs.append(f"artifacts[{p}].{f}: 登记{s.get(f)!r} ≠ 实时{l.get(f)!r}")
+        for f in ("files", "skipped_symlinks"):
+            if f in s or f in l:
+                def key(e):
+                    return json.dumps(e, sort_keys=True, ensure_ascii=False)
+                sv = sorted(s.get(f) or [], key=key)
+                lv = sorted(l.get(f) or [], key=key)
+                if sv != lv:
+                    diffs.append(f"artifacts[{p}].{f} 不一致（登记{len(sv)}项 ≠ 实时{len(lv)}项）")
+    sn_map = {e.get("path"): e for e in stored_ny}
+    ln_map = {e.get("path"): e for e in live_ny}
+    if len(stored_ny) != len(live_ny):
+        diffs.append(f"not_yet 数量 登记{len(stored_ny)} ≠ 实时{len(live_ny)}")
+    for p in sorted(set(sn_map) - set(ln_map)):
+        diffs.append(f"not_yet 多登记（实时无此条目）: {p}")
+    for p in sorted(set(ln_map) - set(sn_map)):
+        diffs.append(f"not_yet 漏登记（实时有此条目）: {p}")
+    for p in sorted(set(sn_map) & set(ln_map)):
+        if sn_map[p] != ln_map[p]:
+            diffs.append(f"not_yet[{p}] 字段不一致")
+    return diffs
 
 def _norm_artifacts(m: dict) -> list:
     """工件数组规范化（release_hash 与旧实现共享的确定性规则）：
@@ -619,6 +684,13 @@ def check(base: Path = BASE, manifest_path: Path | None = None) -> None:
     def fmt12(v) -> str:
         return (v if isinstance(v, str) else "None")[:12]
 
+    # Manifest 元数据规则（Batch4.3.2）：schema 受支持 + 顶层 product 与候选一致
+    if m.get("schema") not in SUPPORTED_MANIFEST_SCHEMAS:
+        bad.append(f"schema 不受支持: {m.get('schema')!r}"
+                   f"（受支持: {sorted(SUPPORTED_MANIFEST_SCHEMAS)}）")
+    if m.get("product") != m.get("release_candidate", {}).get("product"):
+        bad.append(f"顶层 product {m.get('product')!r} ≠ release_candidate.product "
+                   f"{m.get('release_candidate', {}).get('product')!r}")
     # 1/3. 真实工件层：逐工件哈希 + 目录哈希
     for it in m["artifacts"]:
         p = base / it["path"]
@@ -638,6 +710,14 @@ def check(base: Path = BASE, manifest_path: Path | None = None) -> None:
     #    与批准元数据无关——双层解耦的核对点；文件漂移在此聚合暴露。
     rc = m.get("release_candidate", {})
     live_arts, live_ny = scan_artifacts(base)
+    # 1.5 清单一致性（Batch4.3.2）：登记清单必须与实时扫描逐字段完全一致——
+    #     不只靠 release_hash 间接覆盖（删除/增加/篡改登记条目在此精确暴露）。
+    inv = artifact_inventory_diffs(m.get("artifacts", []), live_arts,
+                                   m.get("not_yet", []), live_ny)
+    if inv:
+        head = "; ".join(inv[:5])
+        more = f"（共 {len(inv)} 项差异）" if len(inv) > 5 else ""
+        bad.append(f"ARTIFACT_INVENTORY_MISMATCH: {head}{more}")
     live_staged = {"artifacts": live_arts, "not_yet": live_ny,
                    "release_candidate": {"product": rc.get("product"),
                                          "tuple": rc.get("tuple"),
