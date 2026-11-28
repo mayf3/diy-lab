@@ -80,9 +80,16 @@ def fresh_tree() -> Path:
             shutil.copy2(src, tmp / row[0])
         elif src.is_dir():
             shutil.copytree(src, tmp / row[0])  # 目录工件（scheme_a/scheme_b/print-coupon）
-    (tmp / "manufacturing/gerber").mkdir(parents=True, exist_ok=True)
-    (tmp / "manufacturing/gerber/top.gbr").write_bytes(b"G04 top v1\n")
-    (tmp / "manufacturing/gerber/bottom.gbr").write_bytes(b"G04 bottom v1\n")
+    # 测试夹具：完整 Gerber 包（角色文件按嘉立创 EDA 层标识词命名）+ top/bottom.gbr 附加件
+    # （仅临时仓测试夹具，不冒充生产文件；真实仓无 Gerber → NOT_YET）
+    g = tmp / "manufacturing/gerber"
+    g.mkdir(parents=True, exist_ok=True)
+    for name in ("TestBrd-Copper_Top.gbr", "TestBrd-Copper_Bottom.gbr",
+                 "TestBrd-SolderMask_Top.gbr", "TestBrd-SolderMask_Bottom.gbr",
+                 "TestBrd-Outline.gbr", "TestBrd-Drill_PTH_Through.drl"):
+        (g / name).write_bytes(f"G04 {name} fixture\n".encode())
+    (g / "top.gbr").write_bytes(b"G04 top v1\n")
+    (g / "bottom.gbr").write_bytes(b"G04 bottom v1\n")
     shutil.copy2(SRC / "release-spec.json", tmp / "release-spec.json")
     spec = load_json(tmp / "release-spec.json")
     spec["source_commit"] = git_commit_all(tmp)  # 临时仓自身的内容提交基准
