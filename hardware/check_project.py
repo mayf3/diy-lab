@@ -285,7 +285,7 @@ def validate(project_path: Path, changed: list[str] | None = None) -> dict:
             asm_ok = bool(r.get("execution_result", {}).get("ok"))
             fresh = True
             asm_dir = rpath.parent.parent.parent  # renders/assembly-g4 → assembly
-            for key, rel in (("model_script_sha256", asm_dir / "g4-assembly-r3.py"),
+            for key, rel in (("model_script_sha256", asm_dir / "g4-assembly-r4.py"),
                              ("checker_sha256", asm_dir / "check_assembly.py"),
                              ("dims_sha256", asm_dir / "assembly-dims.json")):
                 if not rel.is_file() or r.get("inputs", {}).get(key) != sha256_file(rel):
@@ -297,7 +297,7 @@ def validate(project_path: Path, changed: list[str] | None = None) -> dict:
                     if not fp.is_file() or sha256_file(fp) != v:
                         fresh = False
             for k, fn in (("checks_sha256", "checks.json"), ("steps_sha256", "steps.json"),
-                           ("fcstd_sha256", "assembly-g4-r3.FCStd")):
+                           ("fcstd_sha256", "assembly-g4-r4.FCStd")):
                 fp = out_dir / fn
                 if not fp.is_file() or r.get(k) != sha256_file(fp):
                     fresh = False

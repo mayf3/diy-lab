@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('FreeCAD Model'),'2;1');
-FILE_NAME('Open CASCADE Shape Model','2026-11-29T09:40:22',('FreeCAD'),(
+FILE_NAME('Open CASCADE Shape Model','2026-11-29T10:09:08',('FreeCAD'),(
     'FreeCAD'),'Open CASCADE STEP processor 7.8','FreeCAD','Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
@@ -93,10 +93,10 @@ DATA;
 #82 = ORIENTED_EDGE('',*,*,#83,.F.);
 #83 = EDGE_CURVE('',#84,#84,#86,.T.);
 #84 = VERTEX_POINT('',#85);
-#85 = CARTESIAN_POINT('',(-22.5,-28.,20.));
+#85 = CARTESIAN_POINT('',(-22.5,-28.,30.));
 #86 = CIRCLE('',#87,1.5);
 #87 = AXIS2_PLACEMENT_3D('',#88,#89,#90);
-#88 = CARTESIAN_POINT('',(-24.,-28.,20.));
+#88 = CARTESIAN_POINT('',(-24.,-28.,30.));
 #89 = DIRECTION('',(0.,0.,1.));
 #90 = DIRECTION('',(1.,0.,-0.));
 #91 = ORIENTED_EDGE('',*,*,#92,.F.);
@@ -118,7 +118,7 @@ DATA;
 #107 = ORIENTED_EDGE('',*,*,#83,.T.);
 #108 = PLANE('',#109);
 #109 = AXIS2_PLACEMENT_3D('',#110,#111,#112);
-#110 = CARTESIAN_POINT('',(-24.,-28.,20.));
+#110 = CARTESIAN_POINT('',(-24.,-28.,30.));
 #111 = DIRECTION('',(0.,0.,1.));
 #112 = DIRECTION('',(1.,0.,-0.));
 #113 = ( GEOMETRIC_REPRESENTATION_CONTEXT(3) 

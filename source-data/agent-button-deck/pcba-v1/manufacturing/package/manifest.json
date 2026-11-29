@@ -1,6 +1,6 @@
 {
  "package": "Space Buddy R1 · G4-1 制造评审包（不含 Gerber——PCB 未冻结）",
- "generated_at": "2026-11-29T09:41:56",
+ "generated_at": "2026-11-29T10:14:59",
  "generated_by": "manufacturing/build_package.py",
  "version": {
   "pcb": null,
@@ -18,223 +18,223 @@
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/assembly-draft.json",
    "kind": "装配高度链/步骤元数据",
-   "sha256": "9be8fda63e111926ea7505d5c2fd0dd6a7de0f6aa89c9608910b0e0fbb681dde",
-   "bytes": 12703
+   "sha256": "1eb0d8dc2f592f91a56d5e13ccf7a3a3b673a36e507435f16976fb851adc08a3",
+   "bytes": 13318
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/checks.json",
    "kind": "虚拟装机检查（STEP 实算）",
-   "sha256": "35948ff8511a7dd255a88989635cab9d5996a7101fd8d0dd369a99ab7820a539",
-   "bytes": 16124
+   "sha256": "9b2166d5335a55f2e258398f6ec12734878c59507e7d58cf5508368642c005de",
+   "bytes": 22090
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/steps.json",
    "kind": "逐步装配路径验证结果",
-   "sha256": "ca25941f46cbbafa22d391ddc3f0e2eab0e88acf59a794d8fc61699d2acb111a",
-   "bytes": 8651
+   "sha256": "ff9ac1f2e917c4da87be6b7f919bca015e5abce054a3818f105e849b9401743b",
+   "bytes": 10247
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/receipt.json",
    "kind": "装配回执（输入/输出哈希绑定）",
-   "sha256": "1aa69f587d72ff96d7c48b1dd7a3bf621e2663d28cfaef89d2fb1d7bd5a9ec65",
+   "sha256": "4cd62369da27345fdf807b44fae4f3f081c50378a67a0dd8cb36babbf19528ac",
    "bytes": 3863
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/base.step",
    "kind": "零件 STEP",
-   "sha256": "75c65af7d9bde5fe3ff84f18130ae436bf1435fe451a43a14398339006ecd5a7",
-   "bytes": 124462
+   "sha256": "8a4248291ede3f10e2c0338f7be236df8976dd383d841707feec97d8a6703068",
+   "bytes": 116398
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/body.step",
    "kind": "零件 STEP",
-   "sha256": "ce646d4eb729cbd413e5d50eb8d736137098431ab25b3990be3fd4400c858da2",
-   "bytes": 190462
+   "sha256": "a65c786cecd98b3b2f2f320e32cb20fa8984288672070d6e31a10bccd0333e36",
+   "bytes": 190539
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/cable-env-tool.step",
    "kind": "零件 STEP",
-   "sha256": "4ff33be99585104956208494cd96a06e3ea768de73fa0ba937a6a5e8febff0ad",
+   "sha256": "382a0485a92ec1a9319710583af2013b8d444c49da878b7305d09a56cc9bf886",
    "bytes": 23079
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/cap-a.step",
    "kind": "零件 STEP",
-   "sha256": "c58fae82a4d663ea659d0ae88afeeb9a07653f64c09a940f5e3d83f5f851ddef",
+   "sha256": "781bfa9298806401a801d215c2a17aeb034c00c617abeb220bb140922640ef16",
    "bytes": 54115
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/cap-b.step",
    "kind": "零件 STEP",
-   "sha256": "73e8af4da36704e017b3f84078b4e8f07f7cc16fe751b39d009d7b19ef710ab2",
+   "sha256": "e231f5106acc41ec7539b4efef840dde6aab121562cebe39fb33f8205c32f2de",
    "bytes": 53859
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/cap-c.step",
    "kind": "零件 STEP",
-   "sha256": "676ccb1565c3bed2ed902ead047e269350cebb42106920e7986c68fc09e0c3d2",
+   "sha256": "dfa072077197c6c92c6d3def609b14c6a07dfa9241bf031d20d19c99d1048569",
    "bytes": 53846
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/cap-d.step",
    "kind": "零件 STEP",
-   "sha256": "09d44e3a08eacbf2558ee499c6b46a6d3eaf9218118cc7a61c559add6cb01ecc",
+   "sha256": "63f8c39ae9be0d2b8ac1c45090d4d28ec42475575aa41aca9f4bab148697bcea",
    "bytes": 53590
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/carrier.step",
    "kind": "零件 STEP",
-   "sha256": "d2eef6c2e9c031571626aba2d3b5dda82fd20d5cf29b58dfe386a67bea184387",
+   "sha256": "eef7cb3043d4e3d1c0efa3383aae014f7ff21ba08bfb9671221d7f65a3348c6c",
    "bytes": 117485
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/devkitc.step",
    "kind": "零件 STEP",
-   "sha256": "3615ac15c6e5f976e62df4fe8d379894add4d82e7b30431098d07033bb0ee5f2",
+   "sha256": "f691a6849e1f716e2a6214ab205a72a617fa055fd81289d0047d060f7830f9b0",
    "bytes": 124201
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/exploded.step",
    "kind": "零件 STEP",
-   "sha256": "11cb2cbd5e247b56f7ef894c5f1c66d183bb5c14954f8c4ce5d71f49949eb83d",
-   "bytes": 1526780
+   "sha256": "fa22577eaff530734d595afffabf1e08fee081e35e0dcdce0daea9356a05b83b",
+   "bytes": 1518310
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/header-j1.step",
    "kind": "零件 STEP",
-   "sha256": "4217266e49db5e01310a3e134d233ba502d863faf4b2fff2a863da0614a4dd11",
+   "sha256": "dc55dfa6f028581a8f898b805ea43c09abc81ee84a2c39f50c23c986c1fc6e92",
    "bytes": 145130
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/header-j3.step",
    "kind": "零件 STEP",
-   "sha256": "92fda275263058569a3696ff14f165c7b8d431b7986c4f2c8aed935119fe7fbe",
+   "sha256": "a8e747953d0c9ffa9b884844a545d77f8a759e70d2977bf81acd6588a8700d6e",
    "bytes": 144568
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/insert-1.step",
    "kind": "零件 STEP",
-   "sha256": "36c341723ddbe273ec5aeb1b8aabf882bcc017e071625af63f596cf8502fbfb6",
-   "bytes": 4949
+   "sha256": "c81229f018a00137d0217d4e2c8ef07789ab9016ef4a34db75ff6443f92e4739",
+   "bytes": 4937
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/insert-2.step",
    "kind": "零件 STEP",
-   "sha256": "8b1413ab64c17ac25fed08b7cf52c0b362c8d75fdcc22bbddf717cd29e6d1191",
-   "bytes": 4935
+   "sha256": "35f88753b3b6e12dd3d33a1adf7b316016b9736f854c87a55a31b04b7da4df94",
+   "bytes": 4923
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/insert-3.step",
    "kind": "零件 STEP",
-   "sha256": "ac03f7117d65fab811d3699f65ccfb89e6967e40a351a5b998fa937d35772114",
-   "bytes": 4935
+   "sha256": "7b1d607bd391cf3aa4d156a3d5e341f5906664730b871c22dfe607d4d2d9144f",
+   "bytes": 4923
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/insert-4.step",
    "kind": "零件 STEP",
-   "sha256": "34071aad83a0d6f7849be5b811af113b50ac993c0025c12eefc78e2a7474dcc5",
-   "bytes": 4921
+   "sha256": "c08890f31417321b0cb8c2be67925c247a2a6b9e43ee4f770599231bbfc1b8a5",
+   "bytes": 4909
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/plate.step",
    "kind": "零件 STEP",
-   "sha256": "7f08376ea856a26f05c7b655f42dde93e87c1a65f73fbb306d5116e5c9ab0835",
+   "sha256": "7bb7980719407309cd422d5085d85eed8fff1d7b08f838b12c0c8e2ca5d4cad9",
    "bytes": 110059
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/plug-env-tool.step",
    "kind": "零件 STEP",
-   "sha256": "61c8f05744edf43e198a3e588050cda2e301e05ef083b7605f96a85b04eea998",
+   "sha256": "a2afaab28945ce534e1e204bb0b4bb16df657425f156230977efd9f11eff4262",
    "bytes": 12632
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/screw-1.step",
    "kind": "零件 STEP",
-   "sha256": "260756416dd8d875bac690180c07a08808502cb466134986628c211504fc8ed8",
+   "sha256": "74499bc30569b0698feb4ef0aaf508e598845c77df51af906c70639ed3ee930b",
    "bytes": 5143
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/screw-2.step",
    "kind": "零件 STEP",
-   "sha256": "3d4d909c2e2c959e210fa4821beb6aefd60f7def90b574555977fe51f4a2f34a",
+   "sha256": "2c5568b382f76c7e204e2b7178ed0dee2ce96017fdfaff85693cd2941f92a610",
    "bytes": 5128
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/screw-3.step",
    "kind": "零件 STEP",
-   "sha256": "dbe7e87d5e9167a1d64b690e358d830273e2217ccac92117a96e923011312c41",
+   "sha256": "e88441223988bb8dd4bbc5533f50a2582d7058fd004de2c496ccc725fc74d338",
    "bytes": 5128
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/screw-4.step",
    "kind": "零件 STEP",
-   "sha256": "303b8358c101a4777cf083449755b38d56656c2378583929a2a7bdf586199a4b",
+   "sha256": "71ab1ba9bae5e79e63f4c1a82d1c39db0044c2114f44d66031f517f6548537a1",
    "bytes": 5113
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/section.step",
    "kind": "零件 STEP",
-   "sha256": "04d9e9f8d04ab3d383b0e23d79e6158bfe7c3c079efbfa5f856927429309f28f",
-   "bytes": 476217
+   "sha256": "934ddae2a28c58de554da0f7043d593dcf9d79466e985e8d93e7b643a1988a2d",
+   "bytes": 466067
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/stem-a.step",
    "kind": "零件 STEP",
-   "sha256": "63fdd6d02d09dba379183031764e9e4a74bfd371cc04340565771ec3831d928c",
+   "sha256": "147c608e94a0a9dc1d1ab8b9c2d421cc042488aecb1df78ecba9db6afa3453d8",
    "bytes": 7120
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/stem-b.step",
    "kind": "零件 STEP",
-   "sha256": "aaf1685f58621ea86d6b057ea0aea98e48bdaec25ba5d072b15e176bfeac13af",
+   "sha256": "d5b06b08c45db2f5bef3786b4de38e144f9b5bb0915456ee6750175d6cfae685",
    "bytes": 7094
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/stem-c.step",
    "kind": "零件 STEP",
-   "sha256": "9f40d7e1bc72a54e3af37635f5ae63c0e4100e7f0738ac249872ceff7af1c448",
+   "sha256": "7507a7e866b86c5cbb1fc5984ce4d68d879dce948221e66d12e302b7e42f98bc",
    "bytes": 7094
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/stem-d.step",
    "kind": "零件 STEP",
-   "sha256": "ec1ffd5c4d1a11d631fbd38ac7a18999eb67a04859a6f4c2da849864123e049e",
+   "sha256": "5e1fe075265c477662fd521fde8a65647961ade01c3c7681cd27f5fb7c347f7b",
    "bytes": 7068
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/switch-k1.step",
    "kind": "零件 STEP",
-   "sha256": "d61ab8f951af7b5bda090e43f5184f0e999ec8db0b27662bf8c140616d66ea10",
+   "sha256": "cf9736fde16254504d7dc61e4c3a5236deeab4b4eae200a4d5f744567dd3b687",
    "bytes": 53542
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/switch-k2.step",
    "kind": "零件 STEP",
-   "sha256": "3d922c455b5a68f2b32f5f6ea15314a4034876e79e2d44d2487bacc97b66eca3",
+   "sha256": "a9d7738ad7d654e950da7d790c327d20427d7742dedeb161958f9bd6f52dcb4b",
    "bytes": 53294
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/switch-k3.step",
    "kind": "零件 STEP",
-   "sha256": "c0d41e9c7bb9dca4ed98fe5f34babef6585c283fb2b6018ca266b667835a3e18",
+   "sha256": "a5dafca5f10a1e8eb05885752ad4037d39ca8e653b220a74c379e7839730b31f",
    "bytes": 53286
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/switch-k4.step",
    "kind": "零件 STEP",
-   "sha256": "589fca8f063ce127cbef0302b4c131c388f5ba55160e6e01770311d617fdbc7d",
+   "sha256": "6441b94aba4080a458af9be2c75fc80043a66dc08775656159b79b4ee04ef2c3",
    "bytes": 53066
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/base.stl",
    "kind": "零件 STL（3D 打印分件）",
-   "sha256": "af23e269a85f930213208d0bffe2a4337d63134fa49c02d5fe460b25630aa9c2",
-   "bytes": 137484
+   "sha256": "429f527172e57fae2eaba55eb9579416348b90cfe92e394c996a4e12af2696a7",
+   "bytes": 120684
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/body.stl",
    "kind": "零件 STL（3D 打印分件）",
-   "sha256": "c72e87752629462889ec85373d4a11a951be770949e6dd0cfad0dce9a5e616bd",
+   "sha256": "df8186070ce2446d22772c9010637f6c7621197483da6bf5566d86d0e3afd140",
    "bytes": 74784
   },
   {
@@ -282,8 +282,8 @@
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/exploded.stl",
    "kind": "零件 STL（3D 打印分件）",
-   "sha256": "fabb82774539116955e7de5dd537fda014b22c480fe102d3686d08d8586d5fbe",
-   "bytes": 1909584
+   "sha256": "7ca6b1550a895e7895109bf73ef7ea8d33843b3e33e2ce0b028c2b36cf81a7a8",
+   "bytes": 1892784
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/header-j1.stl",
@@ -300,25 +300,25 @@
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/insert-1.stl",
    "kind": "零件 STL（3D 打印分件）",
-   "sha256": "b75e491a0b385fc435497a8878d2455edb7b14bb5bcb6e999986ac40d8b93215",
+   "sha256": "5be7f7beb95d46fefed687acfdf77de66bfcb4879cae05ee5a4375d831ca0b7d",
    "bytes": 8484
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/insert-2.stl",
    "kind": "零件 STL（3D 打印分件）",
-   "sha256": "bbb0486034c7c541eaab5ebfb597b1dd3692fc3555a3cc540623761bd54cb24b",
+   "sha256": "0b3240ec70e9d753eca27bb962534bd7b3546298455445f68361ebfa6037236d",
    "bytes": 8484
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/insert-3.stl",
    "kind": "零件 STL（3D 打印分件）",
-   "sha256": "f7b50b1922f48babe810e82f69d2ccb5d45b0f4feca65309776dc9829965e8c5",
+   "sha256": "acf26bb0d785f44180becc29e0b4aca838a803bb72ea9fd33b4f6eb36ef13d7f",
    "bytes": 8484
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/insert-4.stl",
    "kind": "零件 STL（3D 打印分件）",
-   "sha256": "baa34d1bcb707b911d41d1ac8e4a93623c83d55b00c4b0a1ce8f13cbfb037af2",
+   "sha256": "e1a6f2f8ac000ebed2e37785e67639f03d02aaa5ca5087b9ea5767a2a7251c4b",
    "bytes": 8484
   },
   {
@@ -336,32 +336,32 @@
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/screw-1.stl",
    "kind": "零件 STL（3D 打印分件）",
-   "sha256": "00b41d63fdd2263c51f112b163f7abdcebe445b537eb927d56e2f7121c05fc1a",
+   "sha256": "7558c37a0fb187b1b7537f7fd77a94d9b861b4d4a05e620d18fe39c010a51efb",
    "bytes": 8284
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/screw-2.stl",
    "kind": "零件 STL（3D 打印分件）",
-   "sha256": "ede341fcda0bb48be4f3b67411dc7db836506f6429cd7de504420f91276e41b7",
+   "sha256": "4a79829165e046d7f3f3fef1595db0713570aa107762f10bbcf17bf650c7cd70",
    "bytes": 8284
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/screw-3.stl",
    "kind": "零件 STL（3D 打印分件）",
-   "sha256": "5456882a3c60423d1344869482f09e0c11d334ccdf0937c1d525a212116152e5",
+   "sha256": "b376a682d448fc37b03adacdff4d384c96ae7698dd598c7e2f4a7e88f57645ad",
    "bytes": 8284
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/screw-4.stl",
    "kind": "零件 STL（3D 打印分件）",
-   "sha256": "67cac34e5813c7ee3e69ae909bf9a4f1c3a33d45f532fbf7b67ccc4269318ab7",
+   "sha256": "08d889a30c9dbc94711bd6ab02b85872b9e0fe6c26d1dd799bc5c897a3d74a95",
    "bytes": 8284
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/section.stl",
    "kind": "零件 STL（3D 打印分件）",
-   "sha256": "4f2e816078d9ca68fa95f90f5317467d77da67abaf8cae55c121b8d9e1329a9e",
-   "bytes": 759984
+   "sha256": "19a4fbdcf9b3f900a6d246f89c86bdecc76e6de57e8ff0ebf87bb7461dbc9b05",
+   "bytes": 750584
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/stem-a.stl",
@@ -443,7 +443,7 @@
   }
  ],
  "file_count": 71,
- "total_bytes": 8145443,
+ "total_bytes": 8083965,
  "missing": "见 missing-items.md（Gerber/钻孔/CPL/PCB STEP 因 PCB 未冻结缺件）",
  "order_authorized": false
 }

@@ -651,7 +651,7 @@
       },
       {
         "id": "S4",
-        "name": "M3×20 螺丝 ×4（自底向上入镶件）",
+        "name": "M3×30 螺丝 ×4（自底向上入上壳镶件）",
         "status": "pass",
         "max_interference": 0.0
       },
@@ -663,7 +663,7 @@
       },
       {
         "id": "S6",
-        "name": "键帽 ×4 压装（穿过键孔压入十字轴）",
+        "name": "键帽+十字轴 ×4 压装（轴芯随帽下行入滑槽）",
         "status": "pass",
         "max_interference": 0.0
       },
@@ -675,30 +675,36 @@
       },
       {
         "id": "S8",
-        "name": "拆卸1：拔键帽 ×4",
+        "name": "拆卸0：断电并拔除 USB",
         "status": "pass",
         "max_interference": 0.0
       },
       {
         "id": "S9",
-        "name": "拆卸2：取上壳",
+        "name": "拆卸1：拔键帽 ×4",
         "status": "pass",
         "max_interference": 0.0
       },
       {
         "id": "S10",
-        "name": "拆卸3：拆螺丝 ×4",
+        "name": "拆卸2：取上壳",
         "status": "pass",
         "max_interference": 0.0
       },
       {
         "id": "S11",
-        "name": "拆卸4：电子组件抬出",
+        "name": "拆卸3：拆螺丝 ×4",
         "status": "pass",
         "max_interference": 0.0
       },
       {
         "id": "S12",
+        "name": "拆卸4：电子组件抬出",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S13",
         "name": "拆卸5：DevKitC 脱出母排",
         "status": "pass",
         "max_interference": 0.0
@@ -709,28 +715,30 @@
       "carrier_to_case": {
         "nominal_per_side": 0.6,
         "worst_per_side": 0.3,
-        "verdict": "正间隙（打印 ±0.2 + 加工 ±0.1）"
-      },
-      "usb_plug_alignment": {
-        "nominal_margin_mm": 0.25,
-        "tol_sum_contributors_mm": 1.12,
-        "note": "公差和 > 名义裕量 → 开孔 +1 或竖向可调（待实测定案）"
+        "verdict": "PASS（正间隙）"
       },
       "cap_hole": {
         "nominal_per_side": 0.2,
         "worst_per_side": -0.2,
-        "verdict": "最坏过盈 → 键孔 24.6 或键帽 23.8（待打印实测校准）"
+        "verdict": "FAIL（最坏过盈 −0.1）→ 打印小样校准键孔 24.6 或键帽 23.8",
+        "status": "UNKNOWN"
       },
-      "header_height": {
-        "nominal": 8.5,
-        "tol": 0.2,
-        "note": "塑高待 datasheet 确认"
+      "usb_plug_alignment": {
+        "nominal_margin_mm": 0.25,
+        "tol_sum_contributors_mm": 1.12,
+        "verdict": "UNKNOWN（公差和 1.12 > 裕量 0.25 → 开孔 +1 或竖向可调，待实测定案）",
+        "status": "UNKNOWN"
       },
-      "boss": {
-        "nominal_d": 10.0,
-        "wall": 3.2,
-        "worst_wall": 2.92,
-        "verdict": "壁厚最坏 2.92，JLC 要求 ≥3.0 → 打样实测或柱径 10.2"
+      "boss_wall": {
+        "nominal": 3.2,
+        "worst": 2.92,
+        "verdict": "UNKNOWN（< JLC 3.0 → 柱径 10.2 或打样实测）",
+        "status": "UNKNOWN"
+      },
+      "switch_solder_tail": {
+        "computed": 0.4,
+        "verdict": "UNKNOWN（针长 3.5 假设；0.4mm 焊接长度待轴 datasheet+工艺确认）",
+        "status": "UNKNOWN"
       }
     },
     "monte_carlo": {
@@ -745,7 +753,7 @@
     "viewer": "/g4-assembly-viewer.html",
     "package": {
       "file_count": 71,
-      "bytes": 8145443,
+      "bytes": 8083965,
       "missing": "Gerber/钻孔/CPL/PCB STEP（PCB 未冻结）"
     },
     "manufacturing_blockers": [
@@ -764,6 +772,7 @@
       "cap.w:placeholder/awaiting",
       "cap.h:placeholder/awaiting",
       "cap.cavity:assumed/awaiting",
+      "screw.spec:standard/pending-factory",
       "insert.spec:official/pending-factory",
       "print.tol_xy:assumed/pending-factory",
       "print.tol_z:assumed/pending-factory"
