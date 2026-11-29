@@ -73,6 +73,43 @@ def _eda_lease_status(workspace: dict | None):
         return {"state": "error", "detail": f"{type(exc).__name__}: {exc}"[:160]}
 
 
+def _json_or_none(path: Path):
+    try:
+        return read_json(path)
+    except (OSError, ValueError):
+        return None
+
+
+def _product_evidence_records(root: Path) -> dict:
+    """P0 产品证据（选型表/焊盘映射/正式替换/双路径/切片/语音）——只读摘要。"""
+    eda = root / "source-data/christmas-buddy/eda"
+    table = _json_or_none(eda / "selection-table-v2.json") or {}
+    padmap = _json_or_none(eda / "pad-map-v2.json") or {}
+    formal = _json_or_none(eda / "formal-candidate/receipt.json") or {}
+    dual = _json_or_none(eda / "dual-path-receipt.json") or {}
+    slicing = _json_or_none(root / "source-data/christmas-buddy/mech/outputs/print-coupon/sliced/slicing-receipt.json") or {}
+    voice = _json_or_none(root / "source-data/christmas-buddy/ai/demo-output/receipt.json") or {}
+    counts = table.get("counts") or {}
+    ready = sum(v for k, v in counts.items() if k in {"ready", "ready_stock_unverified"})
+    pads = padmap.get("counts") or {}
+    return {
+        "selection": derived(len(table.get("designators") or []), None, evidence="TESTED",
+                             detail=(f"就绪 {ready}；阻塞 {counts}" if table else "选型表缺失")),
+        "pad_map": derived(pads.get("verified", 0), None, evidence="TESTED",
+                           detail=f"verified {pads.get('verified', 0)}/{pads.get('devices', 0)} 位号"),
+        "formal_candidate": derived(len(formal.get("replaced") or []), None, evidence="TESTED",
+                                    detail=(f"库替换 {len(formal.get('replaced') or [])} 位号，"
+                                            f"pin-net 差异 {len(formal.get('pin_net_mismatches') or [])}；"
+                                            f"跳过 {len(formal.get('skipped') or [])}（模块/无 C）")),
+        "dual_path": derived(dual.get("result"), None, evidence="TESTED",
+                             detail="快照恢复与从网表重建双路径真实导出"),
+        "slicing": derived(len((slicing.get("parts") or {})), None, evidence="RUNTIME",
+                           detail=(slicing.get("tool") or "无切片回执")[:60]),
+        "voice": derived(bool(voice), None, evidence="RUNTIME",
+                         detail="本地 ASR+TTS 链路回执（GPT 未接入，模拟回复不得称为真实对话）"),
+    }
+
+
 def _product_records(root: Path, src: ProjectSources) -> dict:
     """PR #44 带入的产品侧记录：EDA 工程登记 / AI 语音 / 打印入口（作者记录=DECLARED）。"""
     register = src.get("register") or {}
@@ -106,6 +143,7 @@ def _product_records(root: Path, src: ProjectSources) -> dict:
                                src.fact("register", None, evidence="DECLARED"),
                                detail=(phase5.get("print_entry") or {}).get("status")
                                or "打印入口未登记"),
+        **(_product_evidence_records(root)),
         "eda_lease": (lambda st: derived(
             st, None, evidence="TESTED",
             detail=(f"持锁者 {st.get('holder')}（scope={st.get('scope')}, "

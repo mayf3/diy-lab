@@ -2,7 +2,7 @@
   "schema": "m5-release-manifest/3.0",
   "product": "christmas-buddy-v1",
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T04:34:40Z",
+  "generated_at": "2026-11-29T04:55:41Z",
   "release_candidate": {
     "product": "christmas-buddy-v1",
     "tuple": {
@@ -13,8 +13,8 @@
     },
     "tuple_state": "preresearch（版本由 release-spec.json 控制；冻结须 GATE 门禁人工批准）",
     "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
-    "release_hash": "34b8ec43d934f974545a253c37fec33c25c505d417a3373eda754630cd6a8f56",
-    "manifest_hash": "03b21148ad64c3e788de4f9382fafe3f0916d13c47151a1d237a8c0ca1475dfe",
+    "release_hash": "64ac3a729f16d300ae9db7b7cb06e1df5126985ad98e760ccfc01c18a92a2483",
+    "manifest_hash": "e847f016a111fb12c64bff8c7a976fe256608f525c81015ac3c943925579860c",
     "approval_state": "UNAPPROVED",
     "approver": null,
     "approval_records": [],
@@ -187,8 +187,8 @@
       "path": "mech/outputs/print-coupon/",
       "logical_name": "试打印测件输出（C1-C3）",
       "kind": "directory",
-      "sha256": "04f9fb47b09364abf3ddaaa2cb8383dd162d8110c04c780050366c991d49ae63",
-      "bytes": 191857,
+      "sha256": "b086300ec4a72692a64146088e225061bcd5af59e15f21f609df066ddee25a8e",
+      "bytes": 1092725,
       "files": [
         {
           "path": "mech/outputs/print-coupon/C1-pcb-slot.step",
@@ -231,9 +231,44 @@
           "sha256": "fbb5558096974bf60453fc9b10dee8b806d9f72592f7a1ca485cee9fea8f5c9b"
         },
         {
+          "path": "mech/outputs/print-coupon/sliced/C1-pcb-slot.gcode",
+          "bytes": 502398,
+          "sha256": "69a622a5799c7394014eb8b14650780976f48986d0b304fb859079e721b404b1"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/C1-pcb-slot.result.json",
+          "bytes": 2083,
+          "sha256": "4da7815df39711276437bf36acccd9c5e3999a011fea9cf0bfbbf943ac57307a"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/C2-hole-gauge.gcode",
+          "bytes": 216930,
+          "sha256": "1ea178f69859c4e5aaf6d5d8d4f929d8ae80660b2a469a31e8c068a4d56552f5"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/C2-hole-gauge.result.json",
+          "bytes": 2093,
+          "sha256": "f97c3ee309619945cfc673a01edf60e6ea3671d27299d2ede20ef2bbac0e83f3"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/C3-usb-opening.gcode",
+          "bytes": 172031,
+          "sha256": "572fada19b5e583a11e928542fa981e61aa8c286060a6fe5fe19d9abef162cf0"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/C3-usb-opening.result.json",
+          "bytes": 2165,
+          "sha256": "59496846ab17ac31eb7f70e81bebf04a187a3f58f0b6135ae1676e1de21dbd30"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/slicing-receipt.json",
+          "bytes": 2281,
+          "sha256": "ab927ab85ff5d3944c92028dc4c82290e38ebe280c476652b92a20088a891694"
+        },
+        {
           "path": "mech/outputs/print-coupon/slicing-settings.md",
-          "bytes": 1649,
-          "sha256": "4698265f685c71020d96efd0b36d3bc25a4ff394d7d32546f29f76c5f09d75db"
+          "bytes": 2536,
+          "sha256": "5e7a4291357acdea65ba966cbb0bcd2e9b761c4080f9cd488c7932e4e85036ae"
         }
       ],
       "skipped_symlinks": [],

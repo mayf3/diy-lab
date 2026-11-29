@@ -14,17 +14,17 @@
   "inputs": [
     "m5_dynamic"
   ],
-  "input_files": 116,
-  "input_digest": "717c55ffe7f26c5448d6d6cffd6f7a2f34bfe4133600a9f956e9f15818486355",
-  "post_input_digest": "717c55ffe7f26c5448d6d6cffd6f7a2f34bfe4133600a9f956e9f15818486355",
+  "input_files": 123,
+  "input_digest": "47d2080202ed2a099bf3b7e78f71114d221315795e749225d0b934f52194c3b3",
+  "post_input_digest": "47d2080202ed2a099bf3b7e78f71114d221315795e749225d0b934f52194c3b3",
   "outputs_declared": [],
   "external": [],
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-11-29T04:34:40+00:00",
-  "duration_s": 0.1,
+  "started_at": "2026-11-29T04:55:42+00:00",
+  "duration_s": 0.08,
   "counts": null,
-  "output_sha256": "df68cc2725e3f252aba13102198ee6e01c66f55ed234924e1058e352a309afd8",
-  "output_tail": "m5_manifest check: PASS — 26 BOUND / 10 NOT_YET，release_hash=34b8ec43d934… manifest_hash=03b21148ad64… UNAPPROVED"
+  "output_sha256": "6944a4de6881606e1f78a84008ac3ebbbba998e335476cc3807fd72cd2220d72",
+  "output_tail": "m5_manifest check: PASS — 26 BOUND / 10 NOT_YET，release_hash=64ac3a729f16… manifest_hash=e847f016a111… UNAPPROVED"
 }

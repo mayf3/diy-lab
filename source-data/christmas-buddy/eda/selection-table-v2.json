@@ -1,0 +1,1020 @@
+{
+  "schema": "cbu-selection-table/2.0",
+  "generated_on": "2026-11-29",
+  "rule": "每行必须能回答：位号/型号/C 号/库存/封装/焊盘映射/阻塞原因；云库存在与真实库存分开记录；不得编造 C 号。",
+  "counts": {
+    "blocked_mapping": 1,
+    "blocked_stock": 3,
+    "custom_jumper": 3,
+    "ready": 18,
+    "blocked_value": 3,
+    "blocked_c": 3,
+    "ready_stock_unverified": 7
+  },
+  "designators": [
+    {
+      "ref": "U1",
+      "part": "Raspberry Pi Zero 2 W",
+      "class": "module_external",
+      "bom_id": "B03",
+      "mpn": "Raspberry Pi Zero 2 W",
+      "manufacturer": null,
+      "c_number": null,
+      "stock": null,
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": null,
+      "pad_status": "HOLD",
+      "source": [],
+      "blockers": [
+        "BCM 名称不是物理焊盘号；需拆为 B16 排母或建 40P 官方映射表"
+      ],
+      "status": "blocked_mapping"
+    },
+    {
+      "ref": "U2",
+      "part": "MAX98357A",
+      "class": "onboard_smt",
+      "bom_id": "B04",
+      "mpn": "MAX98357AETE",
+      "manufacturer": null,
+      "c_number": "C20745475",
+      "stock": null,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C20745475",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "仅云库存在，库存未核",
+          "stock": null
+        }
+      ],
+      "symbol": "MAX98357AETE+T_C20745475",
+      "footprint": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1",
+      "pad_status": "verified",
+      "source": [
+        "#45 云库检索"
+      ],
+      "blockers": [
+        "#47 SMT 库存=0：MAX98357AETE：检索到同型号但库存 0/无 C 链接 → HOLD（需替代来源或改版核对）"
+      ],
+      "status": "blocked_stock"
+    },
+    {
+      "ref": "U7",
+      "part": "GAIN 脚接地带",
+      "class": "custom_jumper",
+      "bom_id": null,
+      "mpn": "GAIN 脚接地带",
+      "manufacturer": null,
+      "c_number": null,
+      "stock": null,
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": null,
+      "pad_status": "HOLD",
+      "source": [],
+      "blockers": [
+        "自绘桥接/接地带：由 PCB 焊盘与走线实现，不采购"
+      ],
+      "status": "custom_jumper"
+    },
+    {
+      "ref": "U5",
+      "part": "INMP441",
+      "class": "onboard_smt",
+      "bom_id": "B08",
+      "mpn": "INMP441",
+      "manufacturer": null,
+      "c_number": "C5438445",
+      "stock": null,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C5438445",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "仅云库存在，库存未核",
+          "stock": null
+        }
+      ],
+      "symbol": "INMP441",
+      "footprint": "MIC-SMD_INMP441",
+      "pad_status": "verified",
+      "source": [
+        "#45 云库检索"
+      ],
+      "blockers": [
+        "#47 SMT 库存=0：INMP441：库存 0 → HOLD（考虑 ICS-43434 替代评估）"
+      ],
+      "status": "blocked_stock"
+    },
+    {
+      "ref": "U3",
+      "part": "ESP32-S3-WROOM-1-N8R2",
+      "class": "onboard_smt",
+      "bom_id": "B05",
+      "mpn": "ESP32-S3-WROOM-1-N8R2",
+      "manufacturer": "Espressif Systems Esp32 S3 Wroom 1",
+      "c_number": "C2913204",
+      "stock": 8282,
+      "library": "expand",
+      "alternates": [],
+      "symbol": "ESP32-S3-WROOM-1(N8R2)",
+      "footprint": "WIRELM-SMD_ESP32-S3-WROOM-1",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "U6",
+      "part": "SN74LVC1T45",
+      "class": "onboard_smt",
+      "bom_id": "B09",
+      "mpn": "SN74LVC1T45DBVR",
+      "manufacturer": "Texas Instruments",
+      "c_number": "C7843",
+      "stock": 248643,
+      "library": "expand",
+      "alternates": [],
+      "symbol": "SN74LVC1T45DBVR",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "U4",
+      "part": "TPS563201（候选主选）",
+      "class": "onboard_smt",
+      "bom_id": "B06",
+      "mpn": "TPS563201DDCR",
+      "manufacturer": "Texas Instruments",
+      "c_number": "C116592",
+      "stock": 116970,
+      "library": "expand",
+      "alternates": [
+        {
+          "c_number": "C9900089303",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "TPS563201DDCR_C9900089303",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "L1",
+      "part": "功率电感 4.7µH/2A",
+      "class": "onboard_smt",
+      "bom_id": "B19",
+      "mpn": "4.7µH/2A 功率电感",
+      "manufacturer": null,
+      "c_number": null,
+      "stock": null,
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": null,
+      "pad_status": "HOLD",
+      "source": [],
+      "blockers": [
+        "电感值/饱和电流待 datasheet 公式核定"
+      ],
+      "status": "blocked_value"
+    },
+    {
+      "ref": "F1",
+      "part": "PTC 3A hold",
+      "class": "onboard_smt",
+      "bom_id": "B12",
+      "mpn": "PTC 3A hold",
+      "manufacturer": null,
+      "c_number": null,
+      "stock": null,
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": null,
+      "pad_status": "HOLD",
+      "source": [],
+      "blockers": [
+        "无已验证 C 号（不得编造）"
+      ],
+      "status": "blocked_c"
+    },
+    {
+      "ref": "F2",
+      "part": "PTC 1.6A hold",
+      "class": "onboard_smt",
+      "bom_id": "B12",
+      "mpn": "PTC 1.6A hold",
+      "manufacturer": null,
+      "c_number": null,
+      "stock": null,
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": null,
+      "pad_status": "HOLD",
+      "source": [],
+      "blockers": [
+        "无已验证 C 号（不得编造）"
+      ],
+      "status": "blocked_c"
+    },
+    {
+      "ref": "F3",
+      "part": "PTC 0.75A hold",
+      "class": "onboard_smt",
+      "bom_id": "B12",
+      "mpn": "PTC 0.75A hold",
+      "manufacturer": null,
+      "c_number": null,
+      "stock": null,
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": null,
+      "pad_status": "HOLD",
+      "source": [],
+      "blockers": [
+        "无已验证 C 号（不得编造）"
+      ],
+      "status": "blocked_c"
+    },
+    {
+      "ref": "D1",
+      "part": "TVS SMAJ5.0A",
+      "class": "onboard_smt",
+      "bom_id": "B11",
+      "mpn": "SMAJ5.0A",
+      "manufacturer": "Ruilon Shenzhen Ruilongyuan Elec Smaj5",
+      "c_number": "C10758",
+      "stock": 10844,
+      "library": "expand",
+      "alternates": [
+        {
+          "c_number": "C143135",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "SMAJ5.0A_C143135",
+      "footprint": "SMA_L4.4-W2.6-LS5.0-RD",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "SW5",
+      "part": "电源侧键",
+      "class": "onboard_tht",
+      "bom_id": "B13",
+      "mpn": "SS-12D00-G3",
+      "manufacturer": "Sofng Ss 12d00",
+      "c_number": "C22355741",
+      "stock": 21345,
+      "library": "expand",
+      "alternates": [
+        {
+          "c_number": "C50377146",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "SS12D00G2",
+      "footprint": "SW-TH_SS12D00G2",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "R_MODE",
+      "part": "620kΩ ±1% ((L+R)/2 模式电阻)",
+      "class": "onboard_smt",
+      "bom_id": "B20-R620K",
+      "mpn": "620kΩ ±1% 0402",
+      "manufacturer": null,
+      "c_number": "C137952",
+      "stock": 206650,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C325521",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "RMC04025.1K1%N",
+      "footprint": "R0402",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "R_G",
+      "part": "100kΩ 下拉",
+      "class": "onboard_smt",
+      "bom_id": "B20-R100K",
+      "mpn": "100kΩ 0402",
+      "manufacturer": "Uni Royal Uniroyal Elec",
+      "c_number": "C25741",
+      "stock": 10787559,
+      "library": "base",
+      "alternates": [
+        {
+          "c_number": "C325521",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "RMC04025.1K1%N",
+      "footprint": "R0402",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "Q1",
+      "part": "2N7002",
+      "class": "onboard_smt",
+      "bom_id": "B10",
+      "mpn": "2N7002",
+      "manufacturer": "Jiangsu Changjing Electronics Technology Co Ltd",
+      "c_number": "C8545",
+      "stock": 5598173,
+      "library": "base",
+      "alternates": [
+        {
+          "c_number": "C727149",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "2N7002_C727149",
+      "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "R_EN",
+      "part": "10kΩ 上拉",
+      "class": "onboard_smt",
+      "bom_id": "B20-R10K",
+      "mpn": "10kΩ 0402",
+      "manufacturer": null,
+      "c_number": "C25744",
+      "stock": 30734561,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C325521",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "RMC04025.1K1%N",
+      "footprint": "R0402",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "C_EN",
+      "part": "1µF",
+      "class": "onboard_smt",
+      "bom_id": "B20-C1U",
+      "mpn": "1µF 0402",
+      "manufacturer": "Samsung Electro Mechanics",
+      "c_number": "C14445",
+      "stock": 7758854,
+      "library": "expand",
+      "alternates": [
+        {
+          "c_number": "C325521",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "RMC04025.1K1%N",
+      "footprint": "R0402",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "R_EN2",
+      "part": "100kΩ",
+      "class": "onboard_smt",
+      "bom_id": "B20-R100K",
+      "mpn": "100kΩ 0402",
+      "manufacturer": "Uni Royal Uniroyal Elec",
+      "c_number": "C25741",
+      "stock": 10787559,
+      "library": "base",
+      "alternates": [
+        {
+          "c_number": "C325521",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "RMC04025.1K1%N",
+      "footprint": "R0402",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "R_CC1",
+      "part": "5.1kΩ Rd",
+      "class": "onboard_smt",
+      "bom_id": "B20-R5K1",
+      "mpn": "5.1kΩ 0402",
+      "manufacturer": "Uni Royal Uniroyal Elec",
+      "c_number": "C25905",
+      "stock": 5130239,
+      "library": "base",
+      "alternates": [
+        {
+          "c_number": "C325521",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "RMC04025.1K1%N",
+      "footprint": "R0402",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "R_CC2",
+      "part": "5.1kΩ Rd",
+      "class": "onboard_smt",
+      "bom_id": "B20-R5K1",
+      "mpn": "5.1kΩ 0402",
+      "manufacturer": "Uni Royal Uniroyal Elec",
+      "c_number": "C25905",
+      "stock": 5130239,
+      "library": "base",
+      "alternates": [
+        {
+          "c_number": "C325521",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "RMC04025.1K1%N",
+      "footprint": "R0402",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "J1",
+      "part": "USB-C 16pin 母座",
+      "class": "onboard_smd_conn",
+      "bom_id": "B15",
+      "mpn": "USB-C 16P 卧贴",
+      "manufacturer": null,
+      "c_number": "C165948",
+      "stock": null,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C165948",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "仅云库存在，库存未核",
+          "stock": null
+        }
+      ],
+      "symbol": "TYPE-C-31-M-12",
+      "footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
+      "pad_status": "verified",
+      "source": [
+        "#45 云库检索"
+      ],
+      "blockers": [
+        "#47 SMT 库存=0：USB-C 16P 母座：检索项库存 0 → HOLD（选型轮锁定）"
+      ],
+      "status": "blocked_stock"
+    },
+    {
+      "ref": "R_FBH",
+      "part": "分压上臂（CALC）",
+      "class": "onboard_smt",
+      "bom_id": "B20-RFB",
+      "mpn": "TPS563201 反馈分压上臂（值待计算）",
+      "manufacturer": null,
+      "c_number": "C325521",
+      "stock": null,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C325521",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "仅云库存在，库存未核",
+          "stock": null
+        }
+      ],
+      "symbol": "RMC04025.1K1%N",
+      "footprint": "R0402",
+      "pad_status": "verified",
+      "source": [
+        "#45 云库检索"
+      ],
+      "blockers": [
+        "反馈分压值待计算，封装可先占位"
+      ],
+      "status": "blocked_value"
+    },
+    {
+      "ref": "R_FBL",
+      "part": "分压下臂（CALC）",
+      "class": "onboard_smt",
+      "bom_id": "B20-RFB",
+      "mpn": "TPS563201 反馈分压下臂（值待计算）",
+      "manufacturer": null,
+      "c_number": "C325521",
+      "stock": null,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C325521",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "仅云库存在，库存未核",
+          "stock": null
+        }
+      ],
+      "symbol": "RMC04025.1K1%N",
+      "footprint": "R0402",
+      "pad_status": "verified",
+      "source": [
+        "#45 云库检索"
+      ],
+      "blockers": [
+        "反馈分压值待计算，封装可先占位"
+      ],
+      "status": "blocked_value"
+    },
+    {
+      "ref": "S1",
+      "part": "焊桥（方案A：ESP32 驱动 LED）",
+      "class": "custom_jumper",
+      "bom_id": null,
+      "mpn": "焊桥 方案A",
+      "manufacturer": null,
+      "c_number": null,
+      "stock": null,
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": null,
+      "pad_status": "HOLD",
+      "source": [],
+      "blockers": [
+        "自绘桥接/接地带：由 PCB 焊盘与走线实现，不采购"
+      ],
+      "status": "custom_jumper"
+    },
+    {
+      "ref": "S2",
+      "part": "焊桥（方案B：Pi 驱动 LED）",
+      "class": "custom_jumper",
+      "bom_id": null,
+      "mpn": "焊桥 方案B",
+      "manufacturer": null,
+      "c_number": null,
+      "stock": null,
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": null,
+      "pad_status": "HOLD",
+      "source": [],
+      "blockers": [
+        "自绘桥接/接地带：由 PCB 焊盘与走线实现，不采购"
+      ],
+      "status": "custom_jumper"
+    },
+    {
+      "ref": "SW1",
+      "part": "轻触开关 K1 说话",
+      "class": "onboard_smt",
+      "bom_id": "B14",
+      "mpn": "TS-1187A-B-E-B",
+      "manufacturer": null,
+      "c_number": "C2885180",
+      "stock": null,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C2885180",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "仅云库存在，库存未核",
+          "stock": null
+        }
+      ],
+      "symbol": "TS-1187A-B-E-B",
+      "footprint": "SW-SMD_TS-1187A-B-E-B",
+      "pad_status": "verified",
+      "source": [
+        "#45 云库检索"
+      ],
+      "blockers": [
+        "C 号来自云库；真实库存/价格未核"
+      ],
+      "status": "ready_stock_unverified"
+    },
+    {
+      "ref": "SW2",
+      "part": "轻触开关 K2 重复",
+      "class": "onboard_smt",
+      "bom_id": "B14",
+      "mpn": "TS-1187A-B-E-B",
+      "manufacturer": null,
+      "c_number": "C2885180",
+      "stock": null,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C2885180",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "仅云库存在，库存未核",
+          "stock": null
+        }
+      ],
+      "symbol": "TS-1187A-B-E-B",
+      "footprint": "SW-SMD_TS-1187A-B-E-B",
+      "pad_status": "verified",
+      "source": [
+        "#45 云库检索"
+      ],
+      "blockers": [
+        "C 号来自云库；真实库存/价格未核"
+      ],
+      "status": "ready_stock_unverified"
+    },
+    {
+      "ref": "SW3",
+      "part": "轻触开关 K3 魔法灯效",
+      "class": "onboard_smt",
+      "bom_id": "B14",
+      "mpn": "TS-1187A-B-E-B",
+      "manufacturer": null,
+      "c_number": "C2885180",
+      "stock": null,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C2885180",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "仅云库存在，库存未核",
+          "stock": null
+        }
+      ],
+      "symbol": "TS-1187A-B-E-B",
+      "footprint": "SW-SMD_TS-1187A-B-E-B",
+      "pad_status": "verified",
+      "source": [
+        "#45 云库检索"
+      ],
+      "blockers": [
+        "C 号来自云库；真实库存/价格未核"
+      ],
+      "status": "ready_stock_unverified"
+    },
+    {
+      "ref": "SW4",
+      "part": "轻触开关 K4 晚安",
+      "class": "onboard_smt",
+      "bom_id": "B14",
+      "mpn": "TS-1187A-B-E-B",
+      "manufacturer": null,
+      "c_number": "C2885180",
+      "stock": null,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C2885180",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "仅云库存在，库存未核",
+          "stock": null
+        }
+      ],
+      "symbol": "TS-1187A-B-E-B",
+      "footprint": "SW-SMD_TS-1187A-B-E-B",
+      "pad_status": "verified",
+      "source": [
+        "#45 云库检索"
+      ],
+      "blockers": [
+        "C 号来自云库；真实库存/价格未核"
+      ],
+      "status": "ready_stock_unverified"
+    },
+    {
+      "ref": "SW6",
+      "part": "BOOT 轻触",
+      "class": "onboard_smt",
+      "bom_id": "B14",
+      "mpn": "TS-1187A-B-E-B",
+      "manufacturer": null,
+      "c_number": "C2885180",
+      "stock": null,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C2885180",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "仅云库存在，库存未核",
+          "stock": null
+        }
+      ],
+      "symbol": "TS-1187A-B-E-B",
+      "footprint": "SW-SMD_TS-1187A-B-E-B",
+      "pad_status": "verified",
+      "source": [
+        "#45 云库检索"
+      ],
+      "blockers": [
+        "C 号来自云库；真实库存/价格未核"
+      ],
+      "status": "ready_stock_unverified"
+    },
+    {
+      "ref": "J4",
+      "part": "PH2.0-2P 扬声器座",
+      "class": "onboard_smd_conn",
+      "bom_id": "B17-2P",
+      "mpn": "PH2.0-2P 卧贴",
+      "manufacturer": null,
+      "c_number": "C3029431",
+      "stock": 20718,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C9900095162",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "PH2.0-2P_C9900095162",
+      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "J5",
+      "part": "PH2.0-4P 左眼模组（链级1）",
+      "class": "onboard_smd_conn",
+      "bom_id": "B17-4P",
+      "mpn": "PH2.0-4P 卧贴",
+      "manufacturer": "Cax Ph2 0",
+      "c_number": "C722763",
+      "stock": 58000,
+      "library": "expand",
+      "alternates": [
+        {
+          "c_number": "C9900095162",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "PH2.0-2P_C9900095162",
+      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "J6",
+      "part": "PH2.0-4P 右眼模组（链级2）",
+      "class": "onboard_smd_conn",
+      "bom_id": "B17-4P",
+      "mpn": "PH2.0-4P 卧贴",
+      "manufacturer": "Cax Ph2 0",
+      "c_number": "C722763",
+      "stock": 58000,
+      "library": "expand",
+      "alternates": [
+        {
+          "c_number": "C9900095162",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "PH2.0-2P_C9900095162",
+      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "J7",
+      "part": "PH2.0-4P 星星灯（链级3）",
+      "class": "onboard_smd_conn",
+      "bom_id": "B17-4P",
+      "mpn": "PH2.0-4P 卧贴",
+      "manufacturer": "Cax Ph2 0",
+      "c_number": "C722763",
+      "stock": 58000,
+      "library": "expand",
+      "alternates": [
+        {
+          "c_number": "C9900095162",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "PH2.0-2P_C9900095162",
+      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "J8",
+      "part": "PH2.0-4P 树灯扩展（链级4，V1 不装配）",
+      "class": "onboard_smd_conn_dnp",
+      "bom_id": "B17-4P",
+      "mpn": "PH2.0-4P 卧贴（V1 不装配）",
+      "manufacturer": "Cax Ph2 0",
+      "c_number": "C722763",
+      "stock": 58000,
+      "library": "expand",
+      "alternates": [
+        {
+          "c_number": "C9900095162",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "PH2.0-2P_C9900095162",
+      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
+    },
+    {
+      "ref": "J9",
+      "part": "SH1.0-4P 调试座",
+      "class": "onboard_smd_conn",
+      "bom_id": "B18",
+      "mpn": "SH1.0-4P 卧贴",
+      "manufacturer": null,
+      "c_number": "C22448318",
+      "stock": null,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C22448318",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "仅云库存在，库存未核",
+          "stock": null
+        }
+      ],
+      "symbol": "WAFER-SH1.0-4PLT-W1-P_C22448318",
+      "footprint": "CONN-SMD_4P-P1.00_WAFER-SH1.0-4PLT-W1-P",
+      "pad_status": "verified",
+      "source": [
+        "#45 云库检索"
+      ],
+      "blockers": [
+        "C 号来自云库；真实库存/价格未核"
+      ],
+      "status": "ready_stock_unverified"
+    },
+    {
+      "ref": "J10",
+      "part": "PH2.0-6P 按键卫星板座",
+      "class": "onboard_smd_conn",
+      "bom_id": "B17-6P",
+      "mpn": "PH2.0-6P 卧贴",
+      "manufacturer": null,
+      "c_number": "C9900095162",
+      "stock": null,
+      "library": null,
+      "alternates": [
+        {
+          "c_number": "C9900095162",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "仅云库存在，库存未核",
+          "stock": null
+        }
+      ],
+      "symbol": "PH2.0-2P_C9900095162",
+      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "pad_status": "verified",
+      "source": [
+        "#45 云库检索"
+      ],
+      "blockers": [
+        "C 号来自云库；真实库存/价格未核"
+      ],
+      "status": "ready_stock_unverified"
+    }
+  ],
+  "bom_coverage": {
+    "schema": "cbu-bom-coverage/1.0",
+    "checked_on": "2026-11-29",
+    "bom_without_designator": [],
+    "designator_without_bom": []
+  }
+}

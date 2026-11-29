@@ -125,6 +125,18 @@ CHECKS: dict[str, dict[str, dict]] = {
             "external": ["eda_probe_project"],
             "toolchain": ["python"],
         },
+        "product_evidence": {
+            "cmd": ["{py}", "scripts/check_product_evidence.py"],
+            "timeout": 120,
+            "description": "选型表/焊盘映射/正式替换/双路径/切片/语音证据一致性",
+            "inputs": ["scripts/check_product_evidence.py", f"{B}/eda/selection-table-v2.json",
+                       f"{B}/eda/pad-map-v2.json", f"{B}/eda/formal-candidate/",
+                       f"{B}/eda/dual-path-receipt.json", f"{B}/eda/netlist.json",
+                       f"{B}/mech/outputs/print-coupon/sliced/",
+                       f"{B}/ai/demo-output/"],
+            "outputs": [],
+            "toolchain": ["python"],
+        },
         "netlist_erc": {
             "cmd": ["{py}", f"{B}/eda/netlist.py"],
             "timeout": 300,

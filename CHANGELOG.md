@@ -1,5 +1,19 @@
 # 版本记录
 
+## Christmas Buddy Phase 5 B4：统一产品工程 + 正式元件/焊盘 + PCB 前置（2026-11-29 第四轮）
+
+- **唯一集成基座**：PR #45 `4591333`（内核/回执 2.0/测试隔离/租约全部保留）。PR #47 的基线是更早的 72ddd85，**未整分支合并**，只移植产品增量；PR #46 只取产物不取其 V1 工作台。8136 保留为历史隔离入口。
+- **逐位号选型表 v2**（`eda/selection-table-v2.json`，生成器 `scripts/build_selection_table.py`）：38 位号全覆盖、BOM 缺口 0；B17 拆 2P/4P/6P，B20 按 5.1k/100k/10k/620k/1µF 拆行；同一 C 号不再跨不同值；云库存在 vs 真实库存分离（C990…/C116592 等互记 alternates）。状态：ready 18、ready_stock_unverified 7、blocked_stock 3（MAX98357A/INMP441/USB-C）、blocked_c 3（PTC）、blocked_value 3（电感/分压）、blocked_mapping 1（U1）、custom_jumper 3。
+- **物理焊盘映射 v2**（`eda/pad-map-v2.json`，生成器 `scripts/build_pad_map.py`）：云库 symbol/footprint geometry 逐引脚编号对齐焊盘；30/38 verified（ESP32 41 pins/49 pads、USB-C 16/16），8 HOLD 均带原因。
+- **正式库替换**（`scripts/formal_replace.py`）：在仓库外独立候选 `CB-Formal-Candidate`（快照恢复、租约保护）替换 30 个位号为真实库器件，关闭重开后再导出：**pin-net 差异 0**；候选快照与真实 .enet 入仓。
+- **双路径可复现**：快照恢复→导出 150/150；从 netlist 重建→导出 150/150，回执绑定模型/快照 SHA256。
+- **真实切片**：BambuStudio 02.08.02.61 命令行切片 C1/C2/C3，gcode/result/receipt 入仓（材料估计、测量指引沿用）。
+- **语音 v0.3**：voice_loop/voice_tests/新 demo 音频入仓，25 项测试 OK；GPT 仍未接入，模拟回复不得称为真实对话。
+- **决策候选失效**：设计候选门禁的回执绑定 release_hash；候选变化后旧回执自动失效（新增测试）。
+- **单一产品证据检查器**（`scripts/check_product_evidence.py`）替代碎片检查：选型/焊盘/替换/双路径/切片/语音一致性 0 error。
+
+仍阻塞：U1 接口建模选择（拆排母/保留模块）、L1 与 PTC 定值、U2/U5/J1 供应、ERC 与 PCB 板框需一次人工 GUI 操作、B21 470µF 缺位号。
+
 ## 工作台收口 + EDA 真实连接突破（2026-11-29 第三轮）
 
 - **A1 独立复核**：`reports/10-pr45-review-audit.md` 逐条对码验证四项 Finding（不看 outdated 状态）；四项均 RESOLVED，制造批准 UI disabled + 服务端 403 保持。

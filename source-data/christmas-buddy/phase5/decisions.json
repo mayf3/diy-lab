@@ -1,0 +1,52 @@
+{
+  "schema": "cbu-decisions/1.0",
+  "scope_note": "决策回执只确认**设计候选**；不构成制造授权（M5 保持 UNAPPROVED，下单/通电另行走 GATE）。",
+  "decisions": {
+    "architecture_a_b": {
+      "question": "电子架构：A（Pi Zero 2 W + ESP32-S3）还是 B（Pi 单板）",
+      "candidates": [
+        "A",
+        "B"
+      ],
+      "candidate_evidence": {
+        "A": 4.15,
+        "B": 3.43,
+        "source": "architecture.json 加权比较"
+      },
+      "decision": null,
+      "decided_at": null,
+      "decided_by": null,
+      "authorization_scope": "设计候选冻结；不影响 UNAPPROVED"
+    },
+    "eda_route": {
+      "question": "EDA 路线：本地 .eprj3 工程还是云端团队工程",
+      "candidates": [
+        "local_eprj3",
+        "cloud_team"
+      ],
+      "candidate_evidence": {
+        "local_eprj3": "Phase5 T11 已实测打通（快照/恢复/网表导出全链）",
+        "cloud_team": "需 teamUuid 与账号授权"
+      },
+      "decision": null,
+      "decided_at": null,
+      "decided_by": null,
+      "authorization_scope": "工具路线选择；不影响 UNAPPROVED"
+    },
+    "appearance_v1_v2": {
+      "question": "外观方案：V1 还是 V2（盲评答案在 blind-key.md）",
+      "candidates": [
+        "V1",
+        "V2"
+      ],
+      "candidate_evidence": {
+        "V1": "盲评待打分",
+        "V2": "盲评待打分"
+      },
+      "decision": null,
+      "decided_at": null,
+      "decided_by": null,
+      "authorization_scope": "外观基准选择；不影响 UNAPPROVED"
+    }
+  }
+}

@@ -126,6 +126,17 @@ class GateTests(unittest.TestCase):
         self.assertFalse(stale["fabrication"]["closed"])
         self.assertIn("不一致", stale["fabrication"]["reason"])
 
+    def test_design_decision_invalidated_when_candidate_changes(self):
+        old_state = self._state()
+        receipt = gates.make_receipt("christmas-buddy", "architecture", "A", state=old_state)
+        closed = gates.evaluate_gates("christmas-buddy", [receipt], old_state)
+        self.assertTrue(closed["architecture"]["closed"])
+        new_state = json.loads(json.dumps(old_state))
+        new_state["release"]["release_hash"] = "c" * 64
+        stale = gates.evaluate_gates("christmas-buddy", [receipt], new_state)
+        self.assertFalse(stale["architecture"]["closed"])
+        self.assertIn("候选已变化", stale["architecture"]["reason"])
+
     def test_first_power_stays_gated_before_manufacturing(self):
         result = gates.evaluate_gates("christmas-buddy", [], self._state())
         self.assertFalse(result["first_power"]["closed"])

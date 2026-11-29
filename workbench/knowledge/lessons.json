@@ -505,6 +505,68 @@
       "primitive_candidate": true,
       "primitive_rationale": "外部资源租约可抽象为通用原语（当前先做 EDA 领域最小实现）。",
       "prevention_rule": "写外部工程前必须持有可验证租约；不同工作树不构成隔离。"
+    },
+    {
+      "id": "LES-EDA-04",
+      "topic": "正式库替换按引脚名保持网络连通",
+      "original_problem": "自绘符号 150/150 逻辑网表一致，但符号引脚是自定名（BCM/GND1），不能当物理焊盘。",
+      "root_cause": "逻辑连通 ≠ 可制造：需要库符号引脚号 ↔ 封装焊盘号 ↔ 数据手册。",
+      "counterexample": "U1 BCM18 是 GPIO 名，封装上不存在编号 18。",
+      "fix": "lib_Symbol/lib_Footprint getGeometry 逐引脚号对齐焊盘；sch_SourcePrimitiveComponent.replace 在候选工程替换 30 个位号，关闭重开导出后 pin-net 差异 0；替换前后网名保持（按引脚名连通）。",
+      "fix_refs": [
+        {
+          "commit": "4591333",
+          "files": [
+            "scripts/build_pad_map.py",
+            "scripts/formal_replace.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "scripts/check_product_evidence.py"
+        ],
+        "negative_cases": 2,
+        "assertion": "替换位号 ⊆ 焊盘 verified；pin-net 差异必须 0"
+      },
+      "applies_to": [
+        "EDA 正式化",
+        "封装映射"
+      ],
+      "primitive_candidate": false,
+      "primitive_rationale": "EDA 领域适配。",
+      "prevention_rule": "进入 PCB 前必须有焊盘级映射；逻辑名不得当焊盘号。"
+    },
+    {
+      "id": "LES-SUP-01",
+      "topic": "云库存在 ≠ 有库存：C 号唯一化与语义分离",
+      "original_problem": "同一 MPN 出现两个 C 号（云库贴片库 C990… 与商城 C116592），BOM 用同一个 C 覆盖不同阻值/容值。",
+      "root_cause": "把“库里有器件”当成“可采购”，且 BOM 行是组合项。",
+      "counterexample": "B20 一行含 5.1k/100k/1µF/100nF，却共用一个 C；J10 6P 连接器被 4P 的 C 覆盖。",
+      "fix": "selection-table-v2：逐位号拆行、每值唯一 C；c_number 选库存证据优先者，其余进 alternates 并标来源；stock=0/无 C 单独状态；B17 按 2P/4P/6P 拆分。",
+      "fix_refs": [
+        {
+          "commit": "4591333",
+          "files": [
+            "scripts/build_selection_table.py",
+            "source-data/christmas-buddy/eda/designator-map.json"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "scripts/check_product_evidence.py"
+        ],
+        "negative_cases": 3,
+        "assertion": "同 C 不同值/无库存冒充 ready/BOM 缺口 全部 FAIL"
+      },
+      "applies_to": [
+        "采购",
+        "BOM"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "证据语义分离可抽象。",
+      "prevention_rule": "库存、价格、库存在三个不同证据，不得混写一个 'available'。"
     }
   ]
 }

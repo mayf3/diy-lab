@@ -1,0 +1,36 @@
+{
+  "schema": "check-receipt/2.0",
+  "project": "christmas-buddy",
+  "check": "product_evidence",
+  "description": "选型表/焊盘映射/正式替换/双路径/切片/语音证据一致性",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/check_product_evidence.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "input_changed": false,
+  "inputs": [
+    "scripts/check_product_evidence.py",
+    "source-data/christmas-buddy/eda/selection-table-v2.json",
+    "source-data/christmas-buddy/eda/pad-map-v2.json",
+    "source-data/christmas-buddy/eda/formal-candidate/",
+    "source-data/christmas-buddy/eda/dual-path-receipt.json",
+    "source-data/christmas-buddy/eda/netlist.json",
+    "source-data/christmas-buddy/mech/outputs/print-coupon/sliced/",
+    "source-data/christmas-buddy/ai/demo-output/"
+  ],
+  "input_files": 26,
+  "input_digest": "22087f23c2ef3cf02324e2a68f70c2234fb7097762511430f01f43c3f80e9a1f",
+  "post_input_digest": "22087f23c2ef3cf02324e2a68f70c2234fb7097762511430f01f43c3f80e9a1f",
+  "outputs_declared": [],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-11-29T04:55:25+00:00",
+  "duration_s": 0.04,
+  "counts": null,
+  "output_sha256": "89738ceb70e403fef122678140447c01ceb48ca8fe3672ab15300a5b2a65784d",
+  "output_tail": "{\n \"ok\": true,\n \"checks\": {\n  \"selection\": {\n   \"refs\": 38,\n   \"bom_gaps\": 0,\n   \"c_conflicts\": 0,\n   \"ready\": {\n    \"blocked_mapping\": 1,\n    \"blocked_stock\": 3,\n    \"custom_jumper\": 3,\n    \"ready\": 18,\n    \"blocked_value\": 3,\n    \"blocked_c\": 3,\n    \"ready_stock_unverified\": 7\n   }\n  },\n  \"padmap\": {\n   \"verified\": 30,\n   \"hold\": 8\n  },\n  \"formal\": {\n   \"replaced\": 30,\n   \"skipped\": 8\n  },\n  \"dual_path\": {\n   \"result\": \"PASS\"\n  },\n  \"slicing\": {\n   \"parts\": 3,\n   \"tool\": \"BambuStudio 02.08.02.61（macOS，命令行切片）\"\n  },\n  \"voice\": {\n   \"audio_files\": 4\n  }\n },\n \"errors\": []\n}"
+}

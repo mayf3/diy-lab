@@ -20,16 +20,16 @@
     "workbench/kernel/gates.py",
     "source-data/christmas-buddy/receipts/"
   ],
-  "input_files": 20,
-  "input_digest": "dd86c2e9a7b19c030f923a3cd3e801a897c5bfa7efcd85ae29c37adc83aef105",
-  "post_input_digest": "dd86c2e9a7b19c030f923a3cd3e801a897c5bfa7efcd85ae29c37adc83aef105",
+  "input_files": 21,
+  "input_digest": "d194b91b4118bf8e76f58fcc96f375213e3432fe72d3a4705cc91372bb6f834d",
+  "post_input_digest": "d194b91b4118bf8e76f58fcc96f375213e3432fe72d3a4705cc91372bb6f834d",
   "outputs_declared": [],
   "external": [],
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-11-29T04:34:41+00:00",
-  "duration_s": 0.06,
+  "started_at": "2026-11-29T04:58:55+00:00",
+  "duration_s": 0.05,
   "counts": null,
   "output_sha256": "34a69ee1ef5203600b96e72d564db4cf6fc793559fb2fffdf4590c5f77268b38",
   "output_tail": "scope: 引用存在性 + 证据现势性（不声称全部代码被数学模型证明）\ntraceability: 0 error(s), 0 warning(s)\n结果: PASS"
