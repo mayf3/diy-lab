@@ -1,5 +1,5 @@
 {
-  "schema": "cbu-pad-map/1.0",
+  "schema": "cbu-pad-map/1.1",
   "date": "2026-11-29",
   "derived_from": "eda/selection-matrix.json（唯一权威）",
   "method": "逻辑引脚↔物理焊盘；未核对者 HOLD；禁止把 BCM18 等逻辑名当焊盘号。",
@@ -14,28 +14,24 @@
       "status": "HOLD",
       "note": "库存 19761（SMT 检索 2026-11-29）；焊盘 1..16 映射待 datasheet 封装表落图；焊盘映射待数据手册封装表核对"
     },
-    "U3": {
-      "package": "18×25.5×3.1 module 44 pad",
-      "status": "HOLD",
-      "note": "天线净空：模块天线端下方/前方禁铜禁器件（datasheet 布局要求）；焊盘号映射待 datasheet 引脚表落图；焊盘映射待数据手册封装表核对"
-    },
-    "U4": {
-      "package": "SOT-23-6 (DDC)",
+    "U7": {
+      "package": "0402",
       "status": "verified",
-      "source": "TI TPS563201 datasheet（pin6 数据手册名 VBST；本表逻辑名 BOOT→焊盘 6）",
+      "source": "0402 无极性",
       "pins": {
-        "VIN": "3",
-        "EN": "5",
-        "GND": "1",
-        "SW": "2",
-        "FB": "4",
-        "BOOT": "6"
+        "1": "1",
+        "2": "2"
       }
     },
     "U5": {
       "package": "LGA-9（底端口）",
       "status": "HOLD",
       "note": "INMP441 SMT 库存 0；ICS-43434 为 datasheet 级替代候选（引脚功能对应 WS/SCK/SD/VDD/GND/LR，落图前须以替代手册复核焊盘与方向）；声孔朝外壳 Ø2.2 孔；焊盘映射待数据手册封装表核对"
+    },
+    "U3": {
+      "package": "18×25.5×3.1 module 44 pad",
+      "status": "HOLD",
+      "note": "天线净空：模块天线端下方/前方禁铜禁器件（datasheet 布局要求）；焊盘号映射待 datasheet 引脚表落图；焊盘映射待数据手册封装表核对"
     },
     "U6": {
       "package": "SOT-23-6 (DBV)",
@@ -50,13 +46,17 @@
         "VCCB": "6"
       }
     },
-    "U7": {
-      "package": "0402",
+    "U4": {
+      "package": "SOT-23-6 (DDC)",
       "status": "verified",
-      "source": "0402 无极性",
+      "source": "TI TPS563201 datasheet（pin6 数据手册名 VBST；本表逻辑名 BOOT→焊盘 6）",
       "pins": {
-        "1": "1",
-        "2": "2"
+        "VIN": "3",
+        "EN": "5",
+        "GND": "1",
+        "SW": "2",
+        "FB": "4",
+        "BOOT": "6"
       }
     },
     "L1": {
@@ -174,7 +174,7 @@
     "R_FBH": {
       "package": "0402",
       "status": "verified",
-      "source": "TPS563201 datasheet FB 分压公式",
+      "source": "TPS563201 datasheet FB 公式（v0.4 已闭合）",
       "pins": {
         "1": "1",
         "2": "2"
@@ -286,11 +286,214 @@
       "package": "PH2.0-6P",
       "status": "HOLD",
       "note": "按键卫星板座；B17 仅覆盖 4P，6P 需单独核；焊盘映射待数据手册封装表核对"
+    },
+    "C_BOOT": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_IN1": {
+      "package": "0805",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_IN2": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_OUT1": {
+      "package": "0805",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_OUT2": {
+      "package": "0805",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_A1": {
+      "package": "0805",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_A2": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_M1": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_M2": {
+      "package": "0805",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_B1": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_B2": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_U1": {
+      "package": "0805",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_U2": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_U3": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_VBUS1": {
+      "package": "0805",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_VBUS2": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_L1": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_L2": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_L3": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_L4": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_LBULK": {
+      "package": "6.3×7.7 圆柱",
+      "status": "HOLD",
+      "note": "LED 链储能（多焊盘座待封装）；焊盘映射待数据手册封装表核对"
+    },
+    "C_P1": {
+      "package": "0805",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_P2": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
     }
   },
   "summary": {
-    "verified": 19,
-    "hold": 19,
-    "coverage": "38/38"
+    "verified": 41,
+    "hold": 20,
+    "coverage": "61/61"
   }
 }

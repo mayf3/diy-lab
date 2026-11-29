@@ -1,0 +1,38 @@
+{
+  "schema": "cbu-pcb-preview/1.0",
+  "source": "eda/pcb-r0/PCB1-r0.epcb2",
+  "units": "0.1mil → mm",
+  "scale_px_per_mm": 10,
+  "board_mm": [
+    58.0,
+    66.0
+  ],
+  "pads": [
+    {
+      "num": "MH1",
+      "x_mm": 5.5,
+      "y_mm": 5.5,
+      "hole_mm": 2.7
+    },
+    {
+      "num": "MH2",
+      "x_mm": 52.5,
+      "y_mm": 5.5,
+      "hole_mm": 2.7
+    },
+    {
+      "num": "MH3",
+      "x_mm": 5.5,
+      "y_mm": 60.5,
+      "hole_mm": 2.7
+    },
+    {
+      "num": "MH4",
+      "x_mm": 52.5,
+      "y_mm": 60.5,
+      "hole_mm": 2.7
+    }
+  ],
+  "preview_front": "pcb-r0/preview-front.png",
+  "preview_back": "pcb-r0/preview-back.png"
+}

@@ -1,5 +1,5 @@
 {
-  "schema": "cbu-sourcing-verified/1.0",
+  "schema": "cbu-sourcing-verified/1.1",
   "date": "2026-11-29",
   "derived_from": "eda/selection-matrix.json",
   "api": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
@@ -13,6 +13,15 @@
       "stock": 10844,
       "url": "https://www.lcsc.com/product-detail/_C10758.html"
     },
+    "C109314": {
+      "refs": [
+        "C_OUT1",
+        "C_OUT2"
+      ],
+      "model": "22µF 0805 X5R 10V",
+      "stock": 16907,
+      "url": "https://www.lcsc.com/product-detail/_C109314.html"
+    },
     "C116592": {
       "refs": [
         "U4"
@@ -20,6 +29,27 @@
       "model": "TPS563201DDCR",
       "stock": 116970,
       "url": "https://www.lcsc.com/product-detail/_C116592.html"
+    },
+    "C131394": {
+      "refs": [
+        "C_BOOT",
+        "C_IN2",
+        "C_A2",
+        "C_M1",
+        "C_B1",
+        "C_B2",
+        "C_U2",
+        "C_U3",
+        "C_VBUS2",
+        "C_L1",
+        "C_L2",
+        "C_L3",
+        "C_L4",
+        "C_P2"
+      ],
+      "model": "0.1µF 0402 X7R 25V",
+      "stock": 8983740,
+      "url": "https://www.lcsc.com/product-detail/_C131394.html"
     },
     "C137952": {
       "refs": [
@@ -72,11 +102,20 @@
     },
     "C25744": {
       "refs": [
-        "R_EN"
+        "R_EN",
+        "R_FBL"
       ],
       "model": "10kΩ 0402 1%",
       "stock": 30734561,
       "url": "https://www.lcsc.com/product-detail/_C25744.html"
+    },
+    "C25779": {
+      "refs": [
+        "R_FBH"
+      ],
+      "model": "33kΩ 0402 1%",
+      "stock": 1920193,
+      "url": "https://www.lcsc.com/product-detail/_C25779.html"
     },
     "C25905": {
       "refs": [
@@ -105,7 +144,6 @@
     },
     "C5149201": {
       "refs": [
-        "B23",
         "B23"
       ],
       "model": "3×3 SK6812MINI-E 眼灯模组",
@@ -114,12 +152,24 @@
     },
     "C5378720": {
       "refs": [
-        "B24",
         "B24"
       ],
       "model": "SK6812 星形模组",
       "stock": 96544,
       "url": "https://www.lcsc.com/product-detail/_C5378720.html"
+    },
+    "C6119932": {
+      "refs": [
+        "C_IN1",
+        "C_A1",
+        "C_M2",
+        "C_U1",
+        "C_VBUS1",
+        "C_P1"
+      ],
+      "model": "10µF 0805 X7R 25V",
+      "stock": 57616,
+      "url": "https://www.lcsc.com/product-detail/_C6119932.html"
     },
     "C722763": {
       "refs": [
@@ -158,10 +208,10 @@
     },
     "C970704": {
       "refs": [
-        "B21",
+        "C_LBULK",
         "B21"
       ],
-      "model": "470µF/6.3V 固态电解（5V 主轨）",
+      "model": "470µF 6.3V 固态",
       "stock": 2546,
       "url": "https://www.lcsc.com/product-detail/_C970704.html"
     }
@@ -173,21 +223,13 @@
     "F1": "PTC 选型未核（B12）",
     "F2": "PTC 选型未核（B12）",
     "F3": "PTC 选型未核（B12）",
-    "R_FBH": "封装已定（0402），阻值 CALC 待定稿（此前 pad-map 遗漏此件，已补齐）",
-    "R_FBL": "封装已定（0402），阻值待与 R_FBH 联立定稿",
     "SW1": "K1 说话；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
     "SW2": "K2 重复；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
     "SW3": "K3 魔法；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
     "SW4": "K4 晚安；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
     "SW6": "BOOT；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
     "J9": "调试 UART 座；需重新检索有 C 号供货",
-    "J10": "按键卫星板座；B17 仅覆盖 4P，6P 需单独核",
-    "B01": "板框待机械冻结；非元件",
-    "B02": "报价需 BOM 冻结",
-    "B22": "非立创 SMT 库存件；声学轮定腔体",
-    "B25": "结构件",
-    "B27": "外置件",
-    "B28": "外置件"
+    "J10": "按键卫星板座；B17 仅覆盖 4P，6P 需单独核"
   },
   "alternates": {
     "U5": "ICS-43434 C5656610 库存 9734（datasheet 级替代候选，落图前复核 L/R 与焊盘）"

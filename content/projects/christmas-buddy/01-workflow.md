@@ -144,3 +144,12 @@ Review Findings/三项设计决策（待你签字）。只绑定 127.0.0.1，动
 - T12：**38/38 器件唯一权威矩阵**（21 VERIFIED/15 HOLD/2 NA；补 R_FBH/R_FBL；U4 BOOT→pad6；MAX98357A C910544、USB-C C165948 等真实 C 号；ICS-43434 替代候选）；四视图由矩阵单一派生（BOM/selection-table/sourcing/pad-map），一致性门禁接入 run_check。
 - **数据手册复核发现 9 个 GAP**（TPS563201 自举电容/输入输出电容、多路去耦等）→ 网表 v0.4 修订（38→约53 件）是下一步硬门槛。
 - 物理焊盘交叉验证：55 引脚映射/0 缺陷/95 待封装；PCB 板框 API 签名已实测（create(net,layer,...)），板框层语义未解 → 不盲写，阻塞清单精确到器件与工具。
+
+## Phase 5 B5：完整电路 v0.4 与真实 PCB R0（2026-11-29）
+
+- **电路 v0.4**：数据手册复核的 9 类 GAP 闭合为 23 个外围件 → 61 器件/196 引脚/54 网络；模型 ERC 0 错误 0 警告；计算依据 `eda/design-calcs.json`，静音故障矩阵 `eda/fault-matrix.json`（含 Pi GPIO 卡高/ESP32 重启两处非静音诚实结论）；v0.3 模型与快照归档 `eda/history/`。
+- **真实原理图双路径**：从模型生成 2424 条记录的真实工程并导出 125728 字符网表；快照恢复与独立重建各自 **196/196 逐引脚全等**；回执绑定模型/快照/两次导出 SHA256。官方 `SCH_SourceDrc.check` 在 pro-api 0.3.78 为 UNSUPPORTED，未宣称编辑器 ERC 通过。
+- **PCB R0**：真实 58×66mm 板框 + 4×Ø2.7mm NPTH；官方 `pcb_Drc.checkDetailed` 返回 `state=passed, totalCount=0`；STEP 36107 bytes；正反面预览由真实 BOARD/PAD 记录派生。元件导入/布局/布线被封装阻塞：61/61 footprint_geom HOLD，清单见 `eda/pcb-r0/BLOCKERS.md`（采购 HOLD 13、被动件 33、IC/分立 8、模块/连接器 7）。
+- **选型门禁**：BOM 混组拆分（HOLD 成员独立行，不隐藏）+ ref 级 C/MPN/封装映射比较；8 项负向测试全部拒绝非法变异；动态器件数（不再硬编码 38/150）。
+- **事故留档**：B4 HTTP 测试误写真实决策库（3 条 B4-e2e）→ 备份、按前缀清理为 0、`serve.py` 增加 `--decisions-file`；新增隔离回归测试，真实库 SHA256/条数前后不变。8135 未切换。
+- 真实候选保持 UNAPPROVED；未采购、未下单、未通电、未合并。
