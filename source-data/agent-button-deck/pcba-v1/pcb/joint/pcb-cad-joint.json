@@ -5,7 +5,7 @@
  "inputs": {
   "pcb_step": {
    "path": "pcb/native/space-buddy-carrier-r1.step",
-   "sha256": "9f87601f7cc703e0b1aeb3c12102fc26fbddd6637933033009d315cf46a31a35"
+   "sha256": "b82bfcc39bf6cf54d7da846d1853c109cddb030e7c4f92a4f0a86506e72a3d2c"
   },
   "carrier_placeholder": {
    "path": "assembly/renders/assembly-g4/carrier.step",
@@ -50,6 +50,11 @@
    "detail": "两个 1×22 母排：塑体 2.5×55.89×8.5（板下），针脚顶 +3.2（板面上 1.6）"
   },
   {
+   "name": "4_mx_switch_bodies_at_key_positions",
+   "ok": true,
+   "detail": "[(-21.12, -14.52), (21.12, -14.49), (-21.12, 14.49), (21.12, 14.52)]"
+  },
+  {
    "name": "header_placement_in_assembly",
    "ok": true,
    "detail": "塑体底 10.7 / 针顶 22.4 / 中心 y=−1.975"
@@ -62,7 +67,7 @@
   {
    "name": "joint_fcstd_with_real_pcb",
    "ok": true,
-   "detail": "assembly/renders/assembly-g5/joint-model.FCStd（227531 B）"
+   "detail": "assembly/renders/assembly-g5/joint-model.FCStd（872146 B）"
   }
  ],
  "ok": true,
@@ -104,6 +109,24 @@
      3.2
     ]
    }
+  ],
+  "switch_bodies": [
+   [
+    -21.12,
+    -14.52
+   ],
+   [
+    21.12,
+    -14.49
+   ],
+   [
+    -21.12,
+    14.49
+   ],
+   [
+    21.12,
+    14.52
+   ]
   ],
   "pin_y0": -28.64,
   "tail_above_pcb": 1.6,

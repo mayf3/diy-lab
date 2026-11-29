@@ -78,7 +78,10 @@ def main():
     real = Part.read(REAL)
     solids = list(real.Solids)
     board = max(solids, key=lambda s: s.BoundBox.XLength * s.BoundBox.YLength)
-    headers = [s for s in solids if s is not board]
+    headers = [s for s in solids if s is not board
+               and 2.4 < s.BoundBox.XLength < 2.6 and 55.0 < s.BoundBox.YLength < 56.0]
+    switch_bodies = [s for s in solids if s is not board and s not in headers
+                     and 15.2 < s.BoundBox.XLength < 16.0 and 15.2 < s.BoundBox.YLength < 16.0]
     bb = board.BoundBox
     ck("step_board_62x72", abs(bb.XLength - 62.0) < 0.05 and abs(bb.YLength - 72.0) < 0.05,
        f"板框 {bb.XLength:.3f} × {bb.YLength:.3f} mm（名义 62×72；1mil 网格取整）")
@@ -122,6 +125,14 @@ def main():
     ck("headers_bottom_side_geometry", ok_hdr,
        "两个 1×22 母排：塑体 2.5×55.89×8.5（板下），针脚顶 +3.2（板面上 1.6）")
 
+    # MX 开关 3D 实体：4 个 15.6×15.6 体，中心与装配键位一致（±21.1 / ±14.5）
+    sw_centers = [(round((s.BoundBox.XMin + s.BoundBox.XMax) / 2, 2),
+                   round((s.BoundBox.YMin + s.BoundBox.YMax) / 2, 2)) for s in switch_bodies]
+    want_sw = {(-21.1, -14.5), (21.1, -14.5), (-21.1, 14.5), (21.1, 14.5)}
+    ok_sw = len(switch_bodies) == 4 and all(
+        any(abs(c[0] - w[0]) < 0.15 and abs(c[1] - w[1]) < 0.15 for c in sw_centers) for w in want_sw)
+    ck("4_mx_switch_bodies_at_key_positions", ok_sw, f"{sw_centers}")
+
     # 与装配坐标一致：平移 +Z_CARRIER_BOT 后，母排应在 z 10.7..22.4、y −29.9..26.0
     ok_place = True
     for h in info:
@@ -143,8 +154,6 @@ def main():
     pcbshape.translate(App.Vector(0, 0, Z_CARRIER_BOT))
     doc.addObject("Part::Feature", "PCB_REAL_carrier+headers").Shape = pcbshape
     for nm in ("body", "base", "plate", "devkitc",
-               "switch-k1", "switch-k2", "switch-k3", "switch-k4",
-               "stem-a", "stem-b", "stem-c", "stem-d",
                "cap-a", "cap-b", "cap-c", "cap-d",
                "screw-1", "screw-2", "screw-3", "screw-4",
                "insert-1", "insert-2", "insert-3", "insert-4",
@@ -174,6 +183,7 @@ def main():
         "measured": {
             "board_mm": [round(bb.XLength, 3), round(bb.YLength, 3), round(bb.ZLength, 3)],
             "holes": len(real_holes), "mount_holes": len(mh), "headers": info,
+            "switch_bodies": sw_centers,
             "pin_y0": PIN_Y0, "tail_above_pcb": TAIL, "plate_t": PLATE_T,
         },
         "boundary": ("仅几何配合：机械轴未定档（无轴焊盘/走线），未生成 Gerber/CPL，未冻结、未下单；"

@@ -93,3 +93,12 @@
 - `getCurrentRenderedAreaImage` 必须在 `openDocument` 后用**无参或真实 tabId**；`activateDocument`/`zoomToAllPrimitives` 对裸 uuid 返回 false。
 - `RayTracerEngine.exportImage()` 在无 3D 视图时挂起超时，不可用。
 - 大文件（STEP/源码）经 invoke 分块取回（300–400KB/次）并写盘，避免上下文膨胀。
+
+## G5+ 机械轴封装与询价导出（2026-11-29）
+
+- `eda.lib_Device.search(key, libraryUuid?, classification?, symbolType?, items, page)` 可检索系统库；`MX1A-11NW`（Cherry MX，LCSC C3316924）与 `CPG151101S11_C9900013508`（Kailh 热插拔座）均存在。
+- `eda.pcb_PrimitiveComponent.create(device, layer, x, y, rotation, primitiveLock=false, addIntoBom=true)`：第 6 参是 primitiveLock，第 7 参才是 Add into BOM；传 6 个参数会默认 BOM=yes。
+- 放置后 `pcb_PrimitiveComponent.modify(id,{designator,addIntoBom,manufacturer,manufacturerId,supplier,supplierId})` 生效；`footprint` 是库结构绑定，不能经 schematic `properties.Footprint` 修改（`PARAM_INVALID`）。headless 下无法把原理图符号的 Footprint 从占位 SMD 改为 MX，故 DRC 留 1 条 netlist-sync 提示；引脚/网络一致性用独立脚本审计。
+- 库 footprint 自带 2 个电气 pads + 3 个定位 Slot Region；再手工加 NPTH 会与 Slot 0mil 冲突，应直接使用库封装。
+- 导出：`pcb_ManufactureData.getGerberFile(name)` → zip（含 GTL/GBL/GTO/GBO/GTS/GBS/GKO/GDD + PTH/NPTH DRL + 飞针 JSON）；`getPickAndPlaceFile(name,'csv','mm')`；`getBomFile(name,'csv')`；均返回 File，可 `arrayBuffer()` 分块取回。CPL 会包含 `Add into BOM=no` 的 K1–K4，BOM 不会——完整 BOM 需外部合并。
+- 标准型 SMT 下限 70×70mm；62×72 载板加左右 5mm 可去除工艺边→72×72，Mark Ø1.0/边距 3.85、定位孔 Ø2.0。

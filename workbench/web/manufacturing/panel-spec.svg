@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="820" viewBox="-50 -50 820 820">
+<rect width="820" height="820" fill="#f7f7f4"/>
+<!-- panel 72x72 at 10 px/mm -->
+<rect x="40" y="40" width="720" height="720" fill="#dfe9df" stroke="#2f6b45" stroke-width="2"/>
+<!-- board 62x72 centered -->
+<rect x="90" y="40" width="620" height="720" fill="#f2f7f2" stroke="#7a3fb0" stroke-width="2"/>
+<line x1="90" y1="40" x2="90" y2="760" stroke="#b03a2e" stroke-width="2" stroke-dasharray="12 8"/>
+<line x1="710" y1="40" x2="710" y2="760" stroke="#b03a2e" stroke-width="2" stroke-dasharray="12 8"/>
+<!-- rails marked as breakaway 5mm -->
+<text x="55" y="30" font-size="14" fill="#333">5mm 工艺边（可去除）</text>
+<text x="590" y="30" font-size="14" fill="#333">5mm 工艺边（可去除）</text>
+<!-- Mark points: 1mm dia, centers 3.85 from panel edge, one offset 5mm -->
+<circle cx="78.5" cy="78.5" r="10" fill="#111"/>
+<circle cx="78.5" cy="721.5" r="10" fill="#111"/>
+<circle cx="721.5" cy="78.5" r="10" fill="#111"/>
+<circle cx="716.5" cy="716.5" r="10" fill="#111"/>
+<!-- locating holes 2mm, one offset 5mm -->
+<circle cx="65" cy="65" r="20" fill="none" stroke="#111" stroke-width="3"/>
+<circle cx="65" cy="735" r="20" fill="none" stroke="#111" stroke-width="3"/>
+<circle cx="735" cy="65" r="20" fill="none" stroke="#111" stroke-width="3"/>
+<circle cx="710" cy="710" r="20" fill="none" stroke="#111" stroke-width="3"/>
+<text x="60" y="790" font-size="15" fill="#222">Panel: 72×72mm · Board: 62×72mm · V-cut at x=31/41mm (board edge) · Mark Ø1.0 · Locating Ø2.0</text>
+<text x="60" y="812" font-size="13" fill="#555">QUOTE/DFM ONLY — not a released production panel. JLC to confirm V-cut/stamp and rail removal.</text>
+</svg>

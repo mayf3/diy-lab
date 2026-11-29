@@ -294,14 +294,27 @@ class G5NativePcbTests(unittest.TestCase):
         persist = json.loads((self.NATIVE / "persist-test.json").read_text(encoding="utf-8"))
         self.assertTrue(persist["identical"], "保存→关闭→重开读回必须一致")
         rb = json.loads((self.NATIVE / "pcb-readback.json").read_text(encoding="utf-8"))
-        self.assertEqual(rb["drc"], [], "DRC 必须 0 error")
-        self.assertEqual(len(rb["pads"]), 48)
-        self.assertEqual(len(rb["lines"]), 5)
+        types = []
+        def walk(node):
+            if isinstance(node, list):
+                for item in node:
+                    walk(item)
+            elif isinstance(node, dict):
+                if node.get("errorType"):
+                    types.append(node["errorType"])
+                for value in node.values():
+                    if isinstance(value, (list, dict)):
+                        walk(value)
+        walk(rb["drc"])
+        self.assertEqual(types, ["Netlist Error"], "只允许 1 条原理图/PCB 同步提示")
+        self.assertEqual(len(rb["pads"]), 56)
+        self.assertEqual(len(rb["lines"]), 36)
+        self.assertEqual([c["designator"] for c in rb["comps"]], ["J1", "J3", "K1", "K2", "K3", "K4"])
 
     def test_joint_check_and_fcstd(self):
         jc = json.loads((self.PCB / "joint" / "pcb-cad-joint.json").read_text(encoding="utf-8"))
         self.assertTrue(jc["ok"], f"联合检查失败: {jc['failed']}")
-        self.assertEqual(len(jc["checks"]), 10)
+        self.assertEqual(len(jc["checks"]), 11)
         self.assertEqual(jc["measured"]["holes"], 44)
         self.assertEqual(jc["measured"]["mount_holes"], 4)
         fcstd = ROOT / "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g5/joint-model.FCStd"
@@ -316,9 +329,48 @@ class G5NativePcbTests(unittest.TestCase):
         self.assertFalse(facts["pcb_frozen"])
         self.assertTrue(facts["pcb_joint_geometry_ok"])
 
-    def test_no_manufacturing_export(self):
-        for suffix in (".gbr", ".gtl", ".gbl", ".gko", ".gml", ".drl", ".zip"):
-            self.assertEqual(list((self.PCB).rglob(f"*{suffix}")), [], f"不得出现制造文件 {suffix}")
+    def test_switch_binding_and_netlist_audit(self):
+        import subprocess
+        proc = subprocess.run([sys.executable, str(self.PCB / "check_pcb_netlist.py")],
+                              capture_output=True, text=True, timeout=30, cwd=str(ROOT))
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        audit = json.loads((self.PCB / "netlist-consistency.json").read_text(encoding="utf-8"))
+        self.assertTrue(audit["ok"], audit["failed"])
+        self.assertGreaterEqual(len(audit["checks"]), 13)
+        rb = json.loads((self.NATIVE / "pcb-readback.json").read_text(encoding="utf-8"))
+        self.assertEqual([c["designator"] for c in rb["comps"]], ["J1", "J3", "K1", "K2", "K3", "K4"])
+        switch_pads = [p for p in rb["pads"] if p["hole"] == ["ROUND", 59.056]]
+        self.assertEqual(len(switch_pads), 8)
+        self.assertEqual(sorted(p["net"] for p in switch_pads),
+                         sorted(["GND"] * 4 + ["GPIO4", "GPIO5", "GPIO6", "GPIO7"]))
+
+    def test_first_article_quote_pack(self):
+        first = ROOT / "source-data/agent-button-deck/pcba-v1/manufacturing/first-article"
+        for name in ("complete-bom.csv", "tht-insertion.csv", "panel-spec.svg",
+                     "panel-spec.md", "quote-request.md", "decision.json"):
+            self.assertTrue((first / name).is_file(), f"缺首件询价文件 {name}")
+        decision = json.loads((first / "decision.json").read_text(encoding="utf-8"))
+        self.assertFalse(any(decision["authorization"].values()), "未授权不得下单/付款/外发/放行")
+        self.assertEqual(len(decision["blockers"]), 4)
+        page = ROOT / "workbench/web/manufacturing-decision.html"
+        self.assertTrue(page.is_file())
+        text = page.read_text(encoding="utf-8")
+        self.assertIn("72×72", text)
+        self.assertIn("QUOTE / DFM ONLY", text)
+
+    def test_quote_only_exports_are_marked(self):
+        quote = self.PCB / "quote-only"
+        for name in ("space-buddy-r1-quote-gerber.zip", "space-buddy-r1-quote-cpl.csv",
+                     "space-buddy-r1-quote-bom-eda.csv", "pcb-layout-final.png"):
+            self.assertTrue((quote / name).is_file(), f"缺询价文件 {name}")
+        for suffix in (".gbr", ".gtl", ".gbl", ".gko", ".gml", ".drl"):
+            self.assertEqual(list((self.PCB).rglob(f"*{suffix}")), [], f"不得出现裸制造文件 {suffix}")
+        page = ROOT / "workbench/web/manufacturing-decision.html"
+        self.assertTrue(page.is_file(), "首件制造决策页必须存在")
+        html = page.read_text(encoding="utf-8")
+        self.assertIn("未下单", html)
+        self.assertIn("UNKNOWN", html)
+        self.assertIn("72×72", html)
 
 
 class WorkbenchHardwareCardTests(unittest.TestCase):
@@ -467,7 +519,7 @@ class EdaTypeContractTests(unittest.TestCase):
                         "PCB 对象应有读回核验")
         self.assertTrue(facts.get("pcb_layout_started"),
                         "G5 原生布局证据存在时应标记已开始")
-        self.assertEqual(facts.get("pcb_drc"), "0 error")
+        self.assertEqual(facts.get("pcb_drc"), "物理 0；1 条 netlist-sync flag")
         self.assertFalse(facts.get("pcb_design_verified"),
                         "设计验证未完成")
         self.assertFalse(facts.get("pcb_frozen"),

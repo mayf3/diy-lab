@@ -222,7 +222,7 @@
    "evidence": null
   },
   "pcb": {
-   "status": "G5 原生 Layout 草案完成（板框 62×72/R3 圆角、44 个母排焊盘、4×Ø3.6 非金属化安装孔、GND 走线、丝印；DRC 0 error；保存→关闭→重开读回一致）。轴体未定档：四轴区仅丝印占位、无轴焊盘/走线；未冻结、未导出 Gerber/CPL。",
+   "status": "G5+ 机械轴真实封装已绑定：4×MX 5-pin（库封装 SW-TH_MX1A-11NW，datasheet 依据）；GPIO4–7/GND 布线完成；物理 DRC 0（仅 1 条原理图 Footprint 字段同步提示，headless API 限制）；保存→关闭→重开读回一致；报价/DFM 候选 Gerber/CPL/BOM/STEP 已导出。未冻结、未下单。",
    "draft_entry": "source-data/agent-button-deck/pcba-v1/pcb/g3-pcb-draft-r1.py",
    "draft_outputs": [
     "source-data/agent-button-deck/pcba-v1/pcb/draft/pcb-draft-r1.json",
@@ -230,11 +230,11 @@
    ],
    "official_basis": "PCB_ESP32-S3-DevKitC-1_V1.1_20220429.pdf 第1页标注（SHA256 3f6716…，2026-11-29 重下载核验一致）：排距 22.86=25.40−2×1.27、间距 2.54、板框 25.40×62.74、USB 区 8.00",
    "draft_contents": [
-    "J1/J3 1×22P 母排焊盘坐标（官方 DXF：排距 22.86；pin22 距 USB 端 7.96，pin1 在远端）",
-    "44 焊盘网络：J1.4–7=GPIO4–7，GND=J1.22/J3.1/21/22（其余隔离）",
-    "GND 顶面走线（J3-22→J1-22→J3-21→J3-1）",
-    "四键 2×2 轴区 14×14 丝印占位（x=±21.1, y=±14.5），等样轴定档后加焊盘",
-    "底面母排/顶面轴的丝印与防反插方向标记（USB 前侧/pin1）"
+    "J1/J3 44 针母排焊盘（官方 DXF 7.96mm 起点；pin1 在后）",
+    "K1–K4 MX 5-pin 真实库封装（2 电气脚 + 3 定位槽；左列 0°/右列 180°）",
+    "GPIO4–7 与 GND 布线（物理 DRC 0）",
+    "4×Ø3.6 非金属化安装孔、GND 左干线/右侧底层母线",
+    "丝印 USB 前侧/pin1/轴区与防反插标记"
    ],
    "joint_conflict_exposed": "已解除（G5）：键位外移 ±21.1 后，轴体/键帽与母排塑体（x±12.68）净距 0.62mm；以嘉立创原生 STEP 与 G4-2 装配模型实算复核。",
    "eda_canvas_blocker": "已解除（2026-11-29）：pcb_Document.importChanges(schUuid,true) 非交互导入 + openDocument 返回 tabId + DMT_EditorControl.getDocumentReadyState(tabId)=ready 后布局；PCB1 9c301e7941e42cc1 已可保存/重开。",
@@ -325,7 +325,7 @@
     "next": "PCB Layout 正式开始（板框/元件定位/布线/安装孔/丝印/DRC）→ PCB STEP 导出 → FreeCAD 联合验证"
    },
    "eda_layout": {
-    "status": "draft（原生画布，未冻结）",
+    "status": "draft-quote（原生画布，未冻结）",
     "build_evidence": "source-data/agent-button-deck/pcba-v1/pcb/build_pcb_evidence.py",
     "joint_check": "source-data/agent-button-deck/pcba-v1/pcb/check_pcb_cad.py",
     "native_files": [
@@ -335,8 +335,12 @@
      "source-data/agent-button-deck/pcba-v1/pcb/native/pcb-readback.json",
      "source-data/agent-button-deck/pcba-v1/pcb/native/persist-test.json",
      "source-data/agent-button-deck/pcba-v1/pcb/pinmap-r1.json",
+     "source-data/agent-button-deck/pcba-v1/pcb/netlist-consistency.json",
      "source-data/agent-button-deck/pcba-v1/pcb/joint/pcb-cad-joint.json",
-     "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g5/joint-model.FCStd"
+     "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g5/joint-model.FCStd",
+     "source-data/agent-button-deck/pcba-v1/pcb/quote-only/space-buddy-r1-quote-gerber.zip",
+     "source-data/agent-button-deck/pcba-v1/pcb/quote-only/space-buddy-r1-quote-cpl.csv",
+     "source-data/agent-button-deck/pcba-v1/pcb/quote-only/space-buddy-r1-quote-bom-eda.csv"
     ],
     "states": {
      "object_verified": true,
@@ -345,14 +349,13 @@
      "frozen": false
     },
     "drc": "pcb_Drc.check(true,false,true) → []（0 error）",
-    "pinmap_checks": "29/29（pcb/build_pcb_evidence.py）",
-    "joint_checks": "10/10（FreeCAD 实算：板框/厚度/44 孔/4 安装孔/母排高度/针脚-支撑板避让）",
+    "pinmap_checks": "34/34（含 4 轴 8 焊盘与 36 条走线）",
+    "joint_checks": "11/11（真实 STEP 含 4 个 MX 3D 体，键位 ±21.1/±14.5）",
     "not_done": [
-     "Gerber/钻孔/CPL",
-     "轴体真实封装与轴区焊盘/网络",
-     "完整 GND 覆铜/电源平面",
-     "丝印外观评审",
-     "工厂 DFM 书面确认"
+     "工厂书面工艺回复（双面插件焊/顺序/夹具/整机装配/模块烧录）",
+     "静音轴 SKU 定档与实物针长/十字测量",
+     "四项首件阻断实测",
+     "正式生产放行"
     ]
    }
   }
@@ -419,14 +422,15 @@
   }
  },
  "joint_check": {
-  "status": "PCB↔CAD 联合几何检查通过（10/10，2026-11-29；真实 STEP 替换占位）",
+  "status": "PCB↔CAD 联合检查 11/11（2026-11-29；真实 STEP 含 4 个 MX 3D 体）",
   "evidence": "source-data/agent-button-deck/pcba-v1/pcb/joint/pcb-cad-joint.json",
-  "contract": "共同机械坐标原点=底座地板上表面；PCB 原生 STEP z 0..1.6 ↔ 装配 z 19.2..20.8；EDA y=装配 y（原生 STEP 实测）；x 镜像来自 DevKitC 倒装",
-  "scope": "板框/厚度/44 插件孔/4 安装孔/母排塑体与针脚/支撑板过孔；不含轴体焊盘（未定档）与电气性能。",
+  "contract": "板框/厚度/44 插件孔/4 安装孔/母排/4 个 15.6mm MX 体位置；EDA y=装配 y",
+  "scope": "几何配合；不含轴体焊脚长度/键帽配合/电气性能（另列首件阻断）",
   "not_verified": [
-   "轴体焊盘/网络",
-   "Gerber/DFM",
-   "整机实物试装"
+   "键帽-轴配合",
+   "USB 对中",
+   "M3 嵌件压装",
+   "轴焊脚长度"
   ]
  },
  "workbench_nine": {
@@ -434,10 +438,10 @@
   "cad_done": "G4-2 装配检查 29 零件/405 对/13 步全绿；G5 真实 PCB STEP 联合检查 10/10",
   "factory_can": "待厂家书面答复（询问单 10 条已备：底面插件焊/镶件 M3/热插拔座/试装测试/报价）",
   "blockers": [
-   "轴体 SKU 定档 + 到货实测（真实 MX 封装/针长）",
-   "USB 对中公差/键帽孔公差待小样实测",
-   "工厂书面答复（底面插件焊/针脚 1.6 与 1.5 支撑板顺序/镶件/试装）",
-   "首批采购尚未付款授权"
+   "静音轴 SKU 定档 + 实物针长/十字/五脚测量",
+   "厂家书面确认双面插件焊顺序/夹具/整机装配/模块烧录",
+   "四项首件阻断小样实测",
+   "首批采购/打样付款授权"
   ],
   "next_owner": [
    {
@@ -458,6 +462,28 @@
    "factory_can": "已备可直接提交的嘉立创咨询材料（底面插件焊/支撑板顺序/热插拔/镶件/分色打印/整机试装）",
    "package_incomplete_note": "缺件报告见 PR-C",
    "product_not_ready_note": "未就绪——PCB 原生布局草案完成但轴体未定档、杆件未实测、制造未授权"
+  },
+  "decision_page": "/manufacturing-decision.html",
+  "first_article": {
+   "status": "quote-preparation（未下单/未付款/未外发）",
+   "routes": {
+    "A": "嘉立创包料制板+PCBA+3D打印+专项整机装配（优先争取，待书面）",
+    "B": "嘉立创电子/机械零件+专业装配商采购协调/试装/烧录/测试（盈创力等候选）",
+    "C": "一站式 EMS 首件（候选，需报价/资质）"
+   },
+   "panel": "成品 62×72 不变；左右各 5mm 可去除工艺边 → 72×72，满足标准型 70×70 下限；4×Mark/4×定位孔",
+   "blockers": [
+    "键帽十字孔配合（C1 小样）",
+    "USB 对中/插拔（DevKitC 实测）",
+    "M3 嵌件壁厚/压装（试样）",
+    "轴焊脚有效长度（样轴+1.5 板+1.6 PCB）"
+   ],
+   "authorization": {
+    "order": false,
+    "payment": false,
+    "external_share": false,
+    "production_release": false
+   }
   }
  },
  "guard": {

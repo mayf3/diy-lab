@@ -1,6 +1,6 @@
 # Space Buddy R1 · 44 针物理映射（G5 原生 PCB）
 
-生成：`pcb/build_pcb_evidence.py`（2026-11-29）。自检：**PASS**（29/29）。
+生成：`pcb/build_pcb_evidence.py`（2026-11-29）。自检：**PASS**（34/34）。
 
 官方依据：乐鑫 ESP32-S3-DevKitC-1 v1.1 引脚图 + 尺寸 DXF（62.74×25.40，pin1 距 USB 端 61.3mm，pin22 距 USB 端 7.96mm，行距 2.54）。
 倒装（绕长轴 180°）：J1 左列→载板 +x（EDA x=+450mil），pin1 仍在远离 USB 的一端。
@@ -8,8 +8,8 @@
 ## 网络三层次（不得混为一谈）
 
 - **原理图网表**：J1/J3 + K1–K4（两电气脚开关符号；K1–K4 Convert to PCB=no）：GPIO4–7 各有 1 个开关脚，GND 含 4 个开关脚 + 4 个排针脚
-- **当前 PCB 已导入网络**：仅 GPIO4/5/6/7 + GND：44 个排针焊盘已入网 8 个（GPIO4–7×4 + GND×4），其余 36 个排针脚未接；轴区无焊盘
-- **绑定真实轴后的目标网络**：待样轴定档：新增 4 个 MX 封装（每轴 2 电气脚 + 3 塑料定位孔），GPIO4–7 由 J1.4–7 引至 K1–K4 pin1，GND 连 K1–K4 pin2；届时重跑 DRC/Gerber
+- **当前 PCB 已导入网络**：GPIO4/5/6/7 + GND：44 个排针中 8 个入网，K1–K4 的 8 个电气焊盘已入网；其余 36 个排针脚未接
+- **绑定真实轴后的目标网络**：已绑定 MX 5-pin 库封装（SW-TH_MX1A-11NW）：GPIO4–7 由 J1.4–7 引至 K1–K4 pin1，GND 连 K1–K4 pin2；物理 DRC 0，仅剩 1 条原理图 Footprint 字段同步提示（headless API 限制）
 
 | 列 | 引脚 | 官方信号 | EDA 焊盘 x (mil) | y (mil) | 网络 | 用途 |
 | --- | --- | --- | --- | --- | --- | --- |

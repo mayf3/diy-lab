@@ -7,38 +7,38 @@
  "files": [
   {
    "path": "space-buddy-carrier-r1.epcb2",
-   "sha256": "4d35b3365724fc04f49b9bd266ac6d41367251a35d34d08bd4e4c4037acf344c",
-   "bytes": 52912
+   "sha256": "ee966faa7ceaa71e78c4f8d069b9198cc82f150342513385de4e283b4c49aa54",
+   "bytes": 68356
   },
   {
    "path": "space-buddy-carrier-r1.step",
-   "sha256": "9f87601f7cc703e0b1aeb3c12102fc26fbddd6637933033009d315cf46a31a35",
-   "bytes": 1988879
+   "sha256": "b82bfcc39bf6cf54d7da846d1853c109cddb030e7c4f92a4f0a86506e72a3d2c",
+   "bytes": 6298733
   },
   {
    "path": "pcb-layout-top.png",
-   "sha256": "de71ec509ebfb0d54f3ec1dca3aca4083aee882daf8ef227adbfe820e87c0c3b",
-   "bytes": 107893
+   "sha256": "f74f6cafcc6d789fa4d629583aaefd9640bd435b2a7c5f9e4e5fd5da31823d51",
+   "bytes": 127196
   },
   {
    "path": "pcb-readback.json",
-   "sha256": "d32eb2cea11c94dc8276c85faedbc4c36e92c863b5ba143d3534a95b92aec750",
-   "bytes": 13838
+   "sha256": "27a2dbb0c6c822c0ee84d2b8119c5bec01c9647e0699747fad755336630b46fd",
+   "bytes": 28615
   },
   {
    "path": "persist-test.json",
-   "sha256": "df50403d3cad6b695b07ae38d1af5279d70303cdb10ec335e6ea7c7edec5d72d",
-   "bytes": 13924
+   "sha256": "b769de286a19634179a124a3a875f5c6a737c0b5c52164efc1ba752e8d9833ba",
+   "bytes": 22529
   },
   {
    "path": "components.csv",
-   "sha256": "7d402f39b1b963298a4236a52f1a74a0cdf1cec3f96f0b5db8e6ddc372122a15",
-   "bytes": 142
+   "sha256": "52e8892fb1fc50ab07018df602ec63d485528dc93672afb019b9579195c7ed08",
+   "bytes": 282
   },
   {
    "path": "pads.csv",
-   "sha256": "1128cb9c5dd4596922e367b8a9409f30630f5d7f585d4a01aeaca1c94ad8edb9",
-   "bytes": 2389
+   "sha256": "67474fda69bcad264f7ed40b7d97ae1e432b95f80d1af12ca38657fa60c2d11c",
+   "bytes": 2813
   },
   {
    "path": "esp32-s3-devkitc-1-v1.1-dimensions.dxf",

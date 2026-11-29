@@ -1,0 +1,75 @@
+{
+ "project": "Space Buddy R1 · G5+ 机械轴绑定与包工包料候选",
+ "generated_at": "2026-11-29",
+ "checks": [
+  {
+   "name": "schematic_GPIO4",
+   "ok": true,
+   "detail": "[('J1', '4'), ('K1', '1')]"
+  },
+  {
+   "name": "schematic_GPIO5",
+   "ok": true,
+   "detail": "[('J1', '5'), ('K2', '1')]"
+  },
+  {
+   "name": "schematic_GPIO6",
+   "ok": true,
+   "detail": "[('J1', '6'), ('K3', '1')]"
+  },
+  {
+   "name": "schematic_GPIO7",
+   "ok": true,
+   "detail": "[('J1', '7'), ('K4', '1')]"
+  },
+  {
+   "name": "schematic_GND",
+   "ok": true,
+   "detail": "[('J1', '22'), ('J3', '1'), ('J3', '21'), ('J3', '22'), ('K1', '2'), ('K2', '2'), ('K3', '2'), ('K4', '2')]"
+  },
+  {
+   "name": "pcb_nets_only_planned",
+   "ok": true,
+   "detail": "['GND', 'GPIO4', 'GPIO5', 'GPIO6', 'GPIO7']"
+  },
+  {
+   "name": "pcb_GPIO4_pads",
+   "ok": true,
+   "detail": "actual=[(-981, -471), (450, 672.4)]"
+  },
+  {
+   "name": "pcb_GPIO5_pads",
+   "ok": true,
+   "detail": "actual=[(450, 572.4), (981, -671)]"
+  },
+  {
+   "name": "pcb_GPIO6_pads",
+   "ok": true,
+   "detail": "actual=[(-981, 671), (450, 472.4)]"
+  },
+  {
+   "name": "pcb_GPIO7_pads",
+   "ok": true,
+   "detail": "actual=[(450, 372.4), (981, 471)]"
+  },
+  {
+   "name": "pcb_GND_pads",
+   "ok": true,
+   "detail": "actual=[(-731, -371), (-731, 771), (-450, -1127.6), (-450, -1027.6), (-450, 972.4), (450, -1127.6), (731, -771), (731, 371)]"
+  },
+  {
+   "name": "firmware_gpio",
+   "ok": true,
+   "detail": "[4, 5, 6, 7]"
+  },
+  {
+   "name": "firmware_keys",
+   "ok": true,
+   "detail": "['KEY_F13', 'KEY_F14', 'KEY_F15', 'KEY_F16']"
+  }
+ ],
+ "ok": true,
+ "failed": [],
+ "eda_sync_note": "原生 DRC 仍有 1 条 'Schematic Netlist vs PCB Netlist' 同步提示：headless API 不能替换原理图符号的结构性 Footprint 绑定；本脚本以 PROTEL 网表引脚 + PCB 焊盘坐标/网络 + 固件映射独立验证电气一致性。",
+ "physical_drc": "0 clearance / 0 connection errors; 1 netlist-sync flag only"
+}

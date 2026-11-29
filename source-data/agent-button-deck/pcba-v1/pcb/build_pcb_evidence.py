@@ -139,11 +139,38 @@ def main() -> None:
     check("mount_holes_Ø3.6_at_24x28", ok, "Ø3.6mm 非金属化，±24/±28mm")
 
     # ── 5. 走线 / 丝印 / DRC / 持久化 ───────────────────────────────────
-    check("gnd_trace_count", len(rb["lines"]) == 5, f"{len(rb['lines'])}")
-    check("gnd_trace_net", all(l["net"] == "GND" and l["layer"] == 1 for l in rb["lines"]))
+    check("trace_count_36", len(rb["lines"]) == 36, f"{len(rb['lines'])}")
+    trace_nets = sorted({l["net"] for l in rb["lines"]})
+    check("trace_nets_planned", trace_nets == ["GND", "GPIO4", "GPIO5", "GPIO6", "GPIO7"], str(trace_nets))
     check("silk_inside_board", all(abs(s["y"]) < 1417.3 and abs(s["x"]) < 1220.5 for s in rb["strings"]
                                   if s["layer"] == 3))
-    check("drc_zero_error", rb.get("drc") == [], str(rb.get("drc")))
+    def drc_types(node, out=None):
+        out = out if out is not None else []
+        if isinstance(node, list):
+            for item in node:
+                drc_types(item, out)
+        elif isinstance(node, dict):
+            if node.get("errorType"):
+                out.append(node["errorType"])
+            for value in node.values():
+                if isinstance(value, (list, dict)):
+                    drc_types(value, out)
+        return out
+    types = drc_types(rb.get("drc"))
+    physical = [t for t in types if t not in ("Netlist Error",)]
+    check("physical_drc_zero", not physical, f"physical={physical}; all={types}")
+    check("netlist_sync_flag_only", types == ["Netlist Error"], str(types))
+
+    # MX 5-pin 开关绑定（真实库封装 SW-TH_MX1A-11NW；BOM 暂不纳入，SKU 未定）
+    sw = [c for c in rb["comps"] if c["designator"].startswith("K")]
+    check("switch_components_4", len(sw) == 4, str([c["designator"] for c in sw]))
+    check("switch_footprint_mx", all("MX1A-11NW" in str(c.get("footprint")) for c in sw),
+          str([c.get("footprint") for c in sw]))
+    sw_pads = [p_ for p_ in rb["pads"] if p_["hole"] == ["ROUND", 59.056]]
+    check("switch_pads_8", len(sw_pads) == 8, f"{len(sw_pads)}")
+    check("switch_pad_nets", sorted(p_["net"] for p_ in sw_pads) ==
+          sorted(["GND"] * 4 + ["GPIO4", "GPIO5", "GPIO6", "GPIO7"]),
+          str(sorted(p_["net"] for p_ in sw_pads)))
     check("persist_save_close_reopen_identical", persist.get("identical") is True,
           f"{persist.get('before_sha256', '')[:16]} == {persist.get('after_sha256', '')[:16]}")
 
@@ -183,13 +210,19 @@ def main() -> None:
     with open(NATIVE / "components.csv", "w", newline="", encoding="utf-8") as f:
         f.write("designator,footprint,layer,x_mil,y_mil,rotation,pins\n")
         for c in rb["comps"]:
-            f.write(f"{c['designator']},HDR-TH_22P-P2.54-V-F,{c['layer']},"
-                    f"{c['x']},{c['y']},{c['rotation']},22\n")
+            fp = "SW-TH_MX1A-11NW" if c["designator"].startswith("K") else "HDR-TH_22P-P2.54-V-F"
+            pins = 2 if c["designator"].startswith("K") else 22
+            f.write(f"{c['designator']},{fp},{c['layer']},"
+                    f"{c['x']},{c['y']},{c['rotation']},{pins}\n")
     with open(NATIVE / "pads.csv", "w", newline="", encoding="utf-8") as f:
         f.write("belongs_to,pad_number,net,layer,x_mil,y_mil,pad_shape,hole\n")
         for p_ in sorted(rb["pads"], key=lambda q: (q["x"], q["y"])):
-            owner = "J1" if p_["x"] > 0 and abs(p_["x"]) < 600 else (
-                "J3" if p_["x"] < 0 and abs(p_["x"]) < 600 else "MH")
+            centers = {"K1": (-831, -571), "K2": (831, -571), "K3": (-831, 571), "K4": (831, 571)}
+            sw_owner = next((d for d, (cx, cy) in centers.items()
+                             if abs(p_["x"] - cx) < 260 and abs(p_["y"] - cy) < 260
+                             and p_["hole"] == ["ROUND", 59.056]), None)
+            owner = sw_owner or ("J1" if p_["x"] > 0 and abs(p_["x"]) < 600 else (
+                "J3" if p_["x"] < 0 and abs(p_["x"]) < 600 else "MH"))
             f.write(f"{owner},{p_['num']},{p_['net']},{p_['layer']},{p_['x']},{p_['y']},"
                     f"{'|'.join(str(x) for x in p_['pad'])},{'|'.join(str(x) for x in (p_['hole'] or []))}\n")
 
@@ -197,8 +230,8 @@ def main() -> None:
         "project": "Space Buddy R1 · 载板 PCB 原生布局 G5",
         "net_scope": {
             "schematic_netlist": "J1/J3 + K1–K4（两电气脚开关符号；K1–K4 Convert to PCB=no）：GPIO4–7 各有 1 个开关脚，GND 含 4 个开关脚 + 4 个排针脚",
-            "pcb_imported_nets": "仅 GPIO4/5/6/7 + GND：44 个排针焊盘已入网 8 个（GPIO4–7×4 + GND×4），其余 36 个排针脚未接；轴区无焊盘",
-            "pcb_final_after_switch_binding": "待样轴定档：新增 4 个 MX 封装（每轴 2 电气脚 + 3 塑料定位孔），GPIO4–7 由 J1.4–7 引至 K1–K4 pin1，GND 连 K1–K4 pin2；届时重跑 DRC/Gerber",
+            "pcb_imported_nets": "GPIO4/5/6/7 + GND：44 个排针中 8 个入网，K1–K4 的 8 个电气焊盘已入网；其余 36 个排针脚未接",
+            "pcb_final_after_switch_binding": "已绑定 MX 5-pin 库封装（SW-TH_MX1A-11NW）：GPIO4–7 由 J1.4–7 引至 K1–K4 pin1，GND 连 K1–K4 pin2；物理 DRC 0，仅剩 1 条原理图 Footprint 字段同步提示（headless API 限制）",
         },
         "generated_at": "2026-11-29",
         "generator": "pcb/build_pcb_evidence.py",

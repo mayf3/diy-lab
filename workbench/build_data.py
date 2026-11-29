@@ -77,7 +77,7 @@ def build() -> dict:
             'reverse_insert': asm_checks.get('measured', {}).get('reverse_insert_note', ''),
             'viewer': '/g4-assembly-viewer.html',
             'package': {'file_count': manifest.get('file_count'), 'bytes': manifest.get('total_bytes'),
-                         'missing': 'Gerber/钻孔/CPL/PCB STEP（PCB 未冻结）'} if manifest else None,
+                         'missing': '正式 Gerber/CPL（询价候选已导出；PCB 未冻结）'} if manifest else None,
             'manufacturing_blockers': contract.get('facts', {}).get('manufacturing_blockers', []),
         }
     except Exception as exc:

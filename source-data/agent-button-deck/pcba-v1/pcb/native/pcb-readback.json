@@ -1,27 +1,219 @@
 {
- "tab": "9c301e7941e42cc1@4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
  "comps": [
   {
    "id": "b984ea350299afcc",
    "designator": "J1",
-   "name": "={Manufacturer Part}",
    "layer": 2,
    "x": 450,
    "y": -77.56,
-   "rotation": 270
+   "rotation": 270,
+   "addIntoBom": true,
+   "manufacturer": "Bossie(博锡)",
+   "manufacturerId": "BX-PM2.54-1-22PY",
+   "footprint": {
+    "libraryUuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+    "uuid": "876fd4b18d638c4b",
+    "name": "HDR-TH_22P-P2.54-V-F"
+   },
+   "otherProperty": {
+    "Footprint": "HDR-TH_22P-P2.54-V-F",
+    "LCSC Part Name": "1x22P 间距:2.54mm 直插",
+    "Supplier Footprint": "插件,P=2.54mm",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/BX-PM2.54-1-22PY/19218541.html",
+    "3D Model": "0181345c91514c0db21026e917058281",
+    "3D Model Title": "HDR-TH_22P-P2.54-V-F",
+    "3D Model Transform": "2199.99552,98.425,0,0,0,0,0,0,-125.984",
+    "Holes Structure": "1x22P",
+    "Pitch": "2.54mm",
+    "Row Spacing": "-",
+    "Circular Hole / Square Hole": "方孔",
+    "Mounting Type": "直插",
+    "Number of Rows": "单排",
+    "Number of Positions": "22P",
+    "Current Rating": "3A",
+    "Voltage Rating (Max)": "-",
+    "Holes Direction": "顶部",
+    "Insulation Height": "8.5mm",
+    "Contact Material": "黄铜",
+    "Contact Plating": "金",
+    "Operating Temperature": "-40℃~+105℃",
+    "PIN Length": "3.2mm",
+    "Description": "插孔结构:1x22P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:22P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I5"
+   }
   },
   {
    "id": "8abae3c051db4e3a",
    "designator": "J3",
-   "name": "={Manufacturer Part}",
    "layer": 2,
    "x": -450,
    "y": -77.56,
-   "rotation": 270
+   "rotation": 270,
+   "addIntoBom": true,
+   "manufacturer": "Bossie(博锡)",
+   "manufacturerId": "BX-PM2.54-1-22PY",
+   "footprint": {
+    "libraryUuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+    "uuid": "876fd4b18d638c4b",
+    "name": "HDR-TH_22P-P2.54-V-F"
+   },
+   "otherProperty": {
+    "Footprint": "HDR-TH_22P-P2.54-V-F",
+    "LCSC Part Name": "1x22P 间距:2.54mm 直插",
+    "Supplier Footprint": "插件,P=2.54mm",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/BX-PM2.54-1-22PY/19218541.html",
+    "3D Model": "0181345c91514c0db21026e917058281",
+    "3D Model Title": "HDR-TH_22P-P2.54-V-F",
+    "3D Model Transform": "2199.99552,98.425,0,0,0,0,0,0,-125.984",
+    "Holes Structure": "1x22P",
+    "Pitch": "2.54mm",
+    "Row Spacing": "-",
+    "Circular Hole / Square Hole": "方孔",
+    "Mounting Type": "直插",
+    "Number of Rows": "单排",
+    "Number of Positions": "22P",
+    "Current Rating": "3A",
+    "Voltage Rating (Max)": "-",
+    "Holes Direction": "顶部",
+    "Insulation Height": "8.5mm",
+    "Contact Material": "黄铜",
+    "Contact Plating": "金",
+    "Operating Temperature": "-40℃~+105℃",
+    "PIN Length": "3.2mm",
+    "Description": "插孔结构:1x22P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:22P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": "$1I6"
+   }
+  },
+  {
+   "id": "5cedc2e306d25910",
+   "designator": "K1",
+   "layer": 1,
+   "x": -856,
+   "y": -421,
+   "rotation": 0,
+   "addIntoBom": false,
+   "manufacturer": "TBD",
+   "manufacturerId": "MX-5PIN-SILENT (Boba U4 / Lichicx)",
+   "footprint": {
+    "libraryUuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+    "uuid": "d4db5776ee51acd8",
+    "name": "SW-TH_MX1A-11NW"
+   },
+   "otherProperty": {
+    "Footprint": "SW-TH_MX1A-11NW",
+    "LCSC Part Name": "MX1A-11NW",
+    "Supplier Footprint": "-",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/MX1A-11NW/3881518.html",
+    "3D Model": "82a0b1b0736d4246abdfab1c08b9c459|0819f05c4eef4c71ace90d822a990e87",
+    "3D Model Title": "SW-TH_MX1A-11NW",
+    "3D Model Transform": "614.172,614.172,0,0,0,0,24.409,-150.59,-125.984",
+    "Description": "",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": ""
+   }
+  },
+  {
+   "id": "34d78ed8856ffd40",
+   "designator": "K2",
+   "layer": 1,
+   "x": 856,
+   "y": -721,
+   "rotation": 180,
+   "addIntoBom": false,
+   "manufacturer": "TBD",
+   "manufacturerId": "MX-5PIN-SILENT (Boba U4 / Lichicx)",
+   "footprint": {
+    "libraryUuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+    "uuid": "d4db5776ee51acd8",
+    "name": "SW-TH_MX1A-11NW"
+   },
+   "otherProperty": {
+    "Footprint": "SW-TH_MX1A-11NW",
+    "LCSC Part Name": "MX1A-11NW",
+    "Supplier Footprint": "-",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/MX1A-11NW/3881518.html",
+    "3D Model": "82a0b1b0736d4246abdfab1c08b9c459|0819f05c4eef4c71ace90d822a990e87",
+    "3D Model Title": "SW-TH_MX1A-11NW",
+    "3D Model Transform": "614.172,614.172,0,0,0,0,24.409,-150.59,-125.984",
+    "Description": "",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": ""
+   }
+  },
+  {
+   "id": "cf3c1a1ad7c888ec",
+   "designator": "K3",
+   "layer": 1,
+   "x": -856,
+   "y": 721,
+   "rotation": 0,
+   "addIntoBom": false,
+   "manufacturer": "TBD",
+   "manufacturerId": "MX-5PIN-SILENT (Boba U4 / Lichicx)",
+   "footprint": {
+    "libraryUuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+    "uuid": "d4db5776ee51acd8",
+    "name": "SW-TH_MX1A-11NW"
+   },
+   "otherProperty": {
+    "Footprint": "SW-TH_MX1A-11NW",
+    "LCSC Part Name": "MX1A-11NW",
+    "Supplier Footprint": "-",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/MX1A-11NW/3881518.html",
+    "3D Model": "82a0b1b0736d4246abdfab1c08b9c459|0819f05c4eef4c71ace90d822a990e87",
+    "3D Model Title": "SW-TH_MX1A-11NW",
+    "3D Model Transform": "614.172,614.172,0,0,0,0,24.409,-150.59,-125.984",
+    "Description": "",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": ""
+   }
+  },
+  {
+   "id": "4ab7348780c4b0b0",
+   "designator": "K4",
+   "layer": 1,
+   "x": 856,
+   "y": 421,
+   "rotation": 180,
+   "addIntoBom": false,
+   "manufacturer": "TBD",
+   "manufacturerId": "MX-5PIN-SILENT (Boba U4 / Lichicx)",
+   "footprint": {
+    "libraryUuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+    "uuid": "d4db5776ee51acd8",
+    "name": "SW-TH_MX1A-11NW"
+   },
+   "otherProperty": {
+    "Footprint": "SW-TH_MX1A-11NW",
+    "LCSC Part Name": "MX1A-11NW",
+    "Supplier Footprint": "-",
+    "JLCPCB Part Class": "Extended Part",
+    "Datasheet": "https://item.szlcsc.com/datasheet/MX1A-11NW/3881518.html",
+    "3D Model": "82a0b1b0736d4246abdfab1c08b9c459|0819f05c4eef4c71ace90d822a990e87",
+    "3D Model Title": "SW-TH_MX1A-11NW",
+    "3D Model Transform": "614.172,614.172,0,0,0,0,24.409,-150.59,-125.984",
+    "Description": "",
+    "Reuse Block": "",
+    "Group ID": "",
+    "Channel ID": ""
+   }
   }
  ],
  "pads": [
   {
+   "id": "3f9f5b67a7a0548b",
    "num": "",
    "net": "",
    "layer": 12,
@@ -40,6 +232,7 @@
    "metallization": false
   },
   {
+   "id": "a62832c491bfc40f",
    "num": "",
    "net": "",
    "layer": 12,
@@ -58,6 +251,7 @@
    "metallization": false
   },
   {
+   "id": "268c2c9e27b62877",
    "num": "",
    "net": "",
    "layer": 12,
@@ -76,6 +270,7 @@
    "metallization": false
   },
   {
+   "id": "99803b2c5169bcd7",
    "num": "",
    "net": "",
    "layer": 12,
@@ -94,6 +289,7 @@
    "metallization": false
   },
   {
+   "id": "b984ea350299afcce30",
    "num": "1",
    "net": "",
    "layer": 12,
@@ -113,6 +309,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce31",
    "num": "2",
    "net": "",
    "layer": 12,
@@ -131,6 +328,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce32",
    "num": "3",
    "net": "",
    "layer": 12,
@@ -149,6 +347,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce33",
    "num": "4",
    "net": "GPIO4",
    "layer": 12,
@@ -167,6 +366,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce34",
    "num": "5",
    "net": "GPIO5",
    "layer": 12,
@@ -185,6 +385,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce35",
    "num": "6",
    "net": "GPIO6",
    "layer": 12,
@@ -203,6 +404,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce36",
    "num": "7",
    "net": "GPIO7",
    "layer": 12,
@@ -221,6 +423,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce37",
    "num": "8",
    "net": "",
    "layer": 12,
@@ -239,6 +442,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce38",
    "num": "9",
    "net": "",
    "layer": 12,
@@ -257,6 +461,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce39",
    "num": "10",
    "net": "",
    "layer": 12,
@@ -275,6 +480,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce40",
    "num": "11",
    "net": "",
    "layer": 12,
@@ -293,6 +499,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce41",
    "num": "12",
    "net": "",
    "layer": 12,
@@ -311,6 +518,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce42",
    "num": "13",
    "net": "",
    "layer": 12,
@@ -329,6 +537,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce43",
    "num": "14",
    "net": "",
    "layer": 12,
@@ -347,6 +556,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce44",
    "num": "15",
    "net": "",
    "layer": 12,
@@ -365,6 +575,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce45",
    "num": "16",
    "net": "",
    "layer": 12,
@@ -383,6 +594,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce46",
    "num": "17",
    "net": "",
    "layer": 12,
@@ -401,6 +613,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce47",
    "num": "18",
    "net": "",
    "layer": 12,
@@ -419,6 +632,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce48",
    "num": "19",
    "net": "",
    "layer": 12,
@@ -437,6 +651,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce49",
    "num": "20",
    "net": "",
    "layer": 12,
@@ -455,6 +670,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce50",
    "num": "21",
    "net": "",
    "layer": 12,
@@ -473,6 +689,7 @@
    "metallization": true
   },
   {
+   "id": "b984ea350299afcce51",
    "num": "22",
    "net": "GND",
    "layer": 12,
@@ -491,6 +708,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae30",
    "num": "1",
    "net": "GND",
    "layer": 12,
@@ -510,6 +728,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae31",
    "num": "2",
    "net": "",
    "layer": 12,
@@ -528,6 +747,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae32",
    "num": "3",
    "net": "",
    "layer": 12,
@@ -546,6 +766,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae33",
    "num": "4",
    "net": "",
    "layer": 12,
@@ -564,6 +785,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae34",
    "num": "5",
    "net": "",
    "layer": 12,
@@ -582,6 +804,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae35",
    "num": "6",
    "net": "",
    "layer": 12,
@@ -600,6 +823,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae36",
    "num": "7",
    "net": "",
    "layer": 12,
@@ -618,6 +842,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae37",
    "num": "8",
    "net": "",
    "layer": 12,
@@ -636,6 +861,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae38",
    "num": "9",
    "net": "",
    "layer": 12,
@@ -654,6 +880,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae39",
    "num": "10",
    "net": "",
    "layer": 12,
@@ -672,6 +899,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae40",
    "num": "11",
    "net": "",
    "layer": 12,
@@ -690,6 +918,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae41",
    "num": "12",
    "net": "",
    "layer": 12,
@@ -708,6 +937,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae42",
    "num": "13",
    "net": "",
    "layer": 12,
@@ -726,6 +956,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae43",
    "num": "14",
    "net": "",
    "layer": 12,
@@ -744,6 +975,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae44",
    "num": "15",
    "net": "",
    "layer": 12,
@@ -762,6 +994,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae45",
    "num": "16",
    "net": "",
    "layer": 12,
@@ -780,6 +1013,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae46",
    "num": "17",
    "net": "",
    "layer": 12,
@@ -798,6 +1032,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae47",
    "num": "18",
    "net": "",
    "layer": 12,
@@ -816,6 +1051,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae48",
    "num": "19",
    "net": "",
    "layer": 12,
@@ -834,6 +1070,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae49",
    "num": "20",
    "net": "",
    "layer": 12,
@@ -852,6 +1089,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae50",
    "num": "21",
    "net": "GND",
    "layer": 12,
@@ -870,6 +1108,7 @@
    "metallization": true
   },
   {
+   "id": "8abae3c051db4e3ae51",
    "num": "22",
    "net": "GND",
    "layer": 12,
@@ -884,6 +1123,158 @@
    "hole": [
     "ROUND",
     41.338
+   ],
+   "metallization": true
+  },
+  {
+   "id": "5cedc2e306d25910e12",
+   "num": "2",
+   "net": "GND",
+   "layer": 12,
+   "x": -731,
+   "y": -371,
+   "rotation": 0,
+   "pad": [
+    "ELLIPSE",
+    86.6,
+    86.6
+   ],
+   "hole": [
+    "ROUND",
+    59.056
+   ],
+   "metallization": true
+  },
+  {
+   "id": "5cedc2e306d25910e13",
+   "num": "1",
+   "net": "GPIO4",
+   "layer": 12,
+   "x": -981,
+   "y": -471,
+   "rotation": 0,
+   "pad": [
+    "ELLIPSE",
+    86.6,
+    86.6
+   ],
+   "hole": [
+    "ROUND",
+    59.056
+   ],
+   "metallization": true
+  },
+  {
+   "id": "34d78ed8856ffd40e12",
+   "num": "2",
+   "net": "GND",
+   "layer": 12,
+   "x": 731,
+   "y": -771,
+   "rotation": 180,
+   "pad": [
+    "ELLIPSE",
+    86.6,
+    86.6
+   ],
+   "hole": [
+    "ROUND",
+    59.056
+   ],
+   "metallization": true
+  },
+  {
+   "id": "34d78ed8856ffd40e13",
+   "num": "1",
+   "net": "GPIO5",
+   "layer": 12,
+   "x": 981,
+   "y": -671,
+   "rotation": 180,
+   "pad": [
+    "ELLIPSE",
+    86.6,
+    86.6
+   ],
+   "hole": [
+    "ROUND",
+    59.056
+   ],
+   "metallization": true
+  },
+  {
+   "id": "cf3c1a1ad7c888ece12",
+   "num": "2",
+   "net": "GND",
+   "layer": 12,
+   "x": -731,
+   "y": 771,
+   "rotation": 0,
+   "pad": [
+    "ELLIPSE",
+    86.6,
+    86.6
+   ],
+   "hole": [
+    "ROUND",
+    59.056
+   ],
+   "metallization": true
+  },
+  {
+   "id": "cf3c1a1ad7c888ece13",
+   "num": "1",
+   "net": "GPIO6",
+   "layer": 12,
+   "x": -981,
+   "y": 671,
+   "rotation": 0,
+   "pad": [
+    "ELLIPSE",
+    86.6,
+    86.6
+   ],
+   "hole": [
+    "ROUND",
+    59.056
+   ],
+   "metallization": true
+  },
+  {
+   "id": "4ab7348780c4b0b0e12",
+   "num": "2",
+   "net": "GND",
+   "layer": 12,
+   "x": 731,
+   "y": 371,
+   "rotation": 180,
+   "pad": [
+    "ELLIPSE",
+    86.6,
+    86.6
+   ],
+   "hole": [
+    "ROUND",
+    59.056
+   ],
+   "metallization": true
+  },
+  {
+   "id": "4ab7348780c4b0b0e13",
+   "num": "1",
+   "net": "GPIO7",
+   "layer": 12,
+   "x": 981,
+   "y": 471,
+   "rotation": 180,
+   "pad": [
+    "ELLIPSE",
+    86.6,
+    86.6
+   ],
+   "hole": [
+    "ROUND",
+    59.056
    ],
    "metallization": true
   }
@@ -904,34 +1295,313 @@
    "x1": -450,
    "y1": -1127.56,
    "x2": -450,
-   "y2": -1027.56,
+   "y2": -1000,
    "width": 20
   },
   {
    "net": "GND",
    "layer": 1,
    "x1": -450,
-   "y1": -1027.56,
-   "x2": -520,
+   "y1": -1000,
+   "x2": -1150,
+   "y2": -1000,
+   "width": 20
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "x1": -1150,
+   "y1": -1000,
+   "x2": -1150,
    "y2": -1027.56,
    "width": 20
   },
   {
    "net": "GND",
    "layer": 1,
-   "x1": -520,
-   "y1": -1027.56,
-   "x2": -520,
+   "x1": -1150,
+   "y1": 972.44,
+   "x2": -450,
    "y2": 972.44,
    "width": 20
   },
   {
    "net": "GND",
    "layer": 1,
-   "x1": -520,
-   "y1": 972.44,
-   "x2": -450,
+   "x1": -1150,
+   "y1": -371,
+   "x2": -731,
+   "y2": -371,
+   "width": 20
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "x1": -1150,
+   "y1": -1000,
+   "x2": -1150,
+   "y2": -371,
+   "width": 20
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "x1": -1150,
+   "y1": 771,
+   "x2": -731,
+   "y2": 771,
+   "width": 20
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "x1": -1150,
+   "y1": -371,
+   "x2": -1150,
+   "y2": 771,
+   "width": 20
+  },
+  {
+   "net": "GND",
+   "layer": 1,
+   "x1": -1150,
+   "y1": 771,
+   "x2": -1150,
    "y2": 972.44,
+   "width": 20
+  },
+  {
+   "net": "GND",
+   "layer": 2,
+   "x1": 450,
+   "y1": -1127.56,
+   "x2": 560,
+   "y2": -1127.56,
+   "width": 20
+  },
+  {
+   "net": "GND",
+   "layer": 2,
+   "x1": 560,
+   "y1": 300,
+   "x2": 731,
+   "y2": 300,
+   "width": 20
+  },
+  {
+   "net": "GND",
+   "layer": 2,
+   "x1": 731,
+   "y1": 300,
+   "x2": 731,
+   "y2": 371,
+   "width": 20
+  },
+  {
+   "net": "GND",
+   "layer": 2,
+   "x1": 560,
+   "y1": -771,
+   "x2": 731,
+   "y2": -771,
+   "width": 20
+  },
+  {
+   "net": "GND",
+   "layer": 2,
+   "x1": 560,
+   "y1": -1127.56,
+   "x2": 560,
+   "y2": -771,
+   "width": 20
+  },
+  {
+   "net": "GND",
+   "layer": 2,
+   "x1": 560,
+   "y1": -771,
+   "x2": 560,
+   "y2": 300,
+   "width": 20
+  },
+  {
+   "net": "GPIO6",
+   "layer": 1,
+   "x1": 450,
+   "y1": 472,
+   "x2": 350,
+   "y2": 472,
+   "width": 20
+  },
+  {
+   "net": "GPIO6",
+   "layer": 1,
+   "x1": 350,
+   "y1": 472,
+   "x2": 350,
+   "y2": 622,
+   "width": 20
+  },
+  {
+   "net": "GPIO6",
+   "layer": 1,
+   "x1": 350,
+   "y1": 622,
+   "x2": -500,
+   "y2": 622,
+   "width": 20
+  },
+  {
+   "net": "GPIO6",
+   "layer": 1,
+   "x1": -500,
+   "y1": 622,
+   "x2": -500,
+   "y2": 681,
+   "width": 20
+  },
+  {
+   "net": "GPIO6",
+   "layer": 1,
+   "x1": -500,
+   "y1": 681,
+   "x2": -981,
+   "y2": 681,
+   "width": 20
+  },
+  {
+   "net": "GPIO6",
+   "layer": 1,
+   "x1": -981,
+   "y1": 681,
+   "x2": -981,
+   "y2": 671,
+   "width": 20
+  },
+  {
+   "net": "GPIO5",
+   "layer": 1,
+   "x1": 450,
+   "y1": 572,
+   "x2": 520,
+   "y2": 572,
+   "width": 20
+  },
+  {
+   "net": "GPIO5",
+   "layer": 1,
+   "x1": 520,
+   "y1": 572,
+   "x2": 520,
+   "y2": -691,
+   "width": 20
+  },
+  {
+   "net": "GPIO5",
+   "layer": 1,
+   "x1": 520,
+   "y1": -691,
+   "x2": 981,
+   "y2": -691,
+   "width": 20
+  },
+  {
+   "net": "GPIO5",
+   "layer": 1,
+   "x1": 981,
+   "y1": -691,
+   "x2": 981,
+   "y2": -671,
+   "width": 20
+  },
+  {
+   "net": "GPIO7",
+   "layer": 2,
+   "x1": 450,
+   "y1": 372,
+   "x2": 500,
+   "y2": 372,
+   "width": 20
+  },
+  {
+   "net": "GPIO7",
+   "layer": 2,
+   "x1": 500,
+   "y1": 372,
+   "x2": 500,
+   "y2": 450,
+   "width": 20
+  },
+  {
+   "net": "GPIO7",
+   "layer": 2,
+   "x1": 500,
+   "y1": 450,
+   "x2": 981,
+   "y2": 450,
+   "width": 20
+  },
+  {
+   "net": "GPIO7",
+   "layer": 2,
+   "x1": 981,
+   "y1": 450,
+   "x2": 981,
+   "y2": 471,
+   "width": 20
+  },
+  {
+   "net": "GPIO4",
+   "layer": 2,
+   "x1": 450,
+   "y1": 672,
+   "x2": 400,
+   "y2": 672,
+   "width": 20
+  },
+  {
+   "net": "GPIO4",
+   "layer": 2,
+   "x1": 400,
+   "y1": 672,
+   "x2": 400,
+   "y2": 922,
+   "width": 20
+  },
+  {
+   "net": "GPIO4",
+   "layer": 2,
+   "x1": 400,
+   "y1": 922,
+   "x2": -560,
+   "y2": 922,
+   "width": 20
+  },
+  {
+   "net": "GPIO4",
+   "layer": 2,
+   "x1": -560,
+   "y1": 922,
+   "x2": -560,
+   "y2": -441,
+   "width": 20
+  },
+  {
+   "net": "GPIO4",
+   "layer": 2,
+   "x1": -560,
+   "y1": -441,
+   "x2": -981,
+   "y2": -441,
+   "width": 20
+  },
+  {
+   "net": "GPIO4",
+   "layer": 2,
+   "x1": -981,
+   "y1": -441,
+   "x2": -981,
+   "y2": -471,
    "width": 20
   }
  ],
@@ -983,7 +1653,6 @@
   {
    "layer": 11,
    "net": "",
-   "width": 6,
    "points": [
     1220,
     1299,
@@ -1065,7 +1734,6 @@
   {
    "layer": 3,
    "net": "",
-   "width": 4,
    "points": [
     555,
     -847,
@@ -1083,7 +1751,6 @@
   {
    "layer": 3,
    "net": "",
-   "width": 4,
    "points": [
     555,
     295,
@@ -1101,7 +1768,6 @@
   {
    "layer": 3,
    "net": "",
-   "width": 4,
    "points": [
     -1107,
     -847,
@@ -1119,7 +1785,6 @@
   {
    "layer": 3,
    "net": "",
-   "width": 4,
    "points": [
     -1107,
     295,
@@ -1135,6 +1800,52 @@
    ]
   }
  ],
- "drc": [],
- "drcEmpty": true
+ "drc": [
+  {
+   "name": "Netlist Error",
+   "list": [
+    {
+     "name": "Netlist Error",
+     "list": [
+      {
+       "visible": true,
+       "errorType": "Netlist Error",
+       "errorObjType": "Netlist Error",
+       "ruleName": "Import Changes",
+       "ruleTypeName": "Import Changes",
+       "obj1": {
+        "typeName": "Schematic Netlist",
+        "suffix": ""
+       },
+       "obj2": {
+        "typeName": "PCB Netlist",
+        "suffix": ""
+       },
+       "objs": [
+        "err1"
+       ],
+       "explanation": {
+        "str": "PCB and schematic netlist does not match. You can click on the rule name \"Import Changes\" to view the difference.",
+        "param": {}
+       },
+       "globalIndex": "err1",
+       "parentId": "DRCTab|_|Errors|_|Netlist Error|_|Netlist Error"
+      }
+     ],
+     "count": 1,
+     "title": [
+      "Netlist Error",
+      "(1)"
+     ],
+     "visible": true
+    }
+   ],
+   "visible": true,
+   "count": 1,
+   "title": [
+    "Netlist Error",
+    "(1)"
+   ]
+  }
+ ]
 }
