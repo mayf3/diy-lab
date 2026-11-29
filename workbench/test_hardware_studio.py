@@ -28,6 +28,10 @@ FC_PY = "/Applications/FreeCAD.app/Contents/Resources/bin/python"
 CAD_DIR = ROOT / "source-data/agent-button-deck/pcba-v1/cad"
 
 
+def space_state(wb):
+    return next(p for p in wb["projects"] if p["id"] == "space-buddy-r1")
+
+
 def run_validator(changed=None, project=PROJECT):
     args = [sys.executable, str(CHECKER), "--project", str(project)]
     if changed:
@@ -58,9 +62,14 @@ class StaleEvidenceTests(unittest.TestCase):
 
     def setUp(self):
         self._backup = DIMS.read_bytes()
+        # 真实重跑会写回执；测试结束恢复，避免把测试副作用留在工作树
+        self._receipt = CAD_DIR / "renders/case-r1/receipt.json"
+        self._receipt_backup = self._receipt.read_bytes() if self._receipt.is_file() else None
 
     def tearDown(self):
         DIMS.write_bytes(self._backup)
+        if self._receipt_backup is not None:
+            self._receipt.write_bytes(self._receipt_backup)
         run_build_data()  # 恢复工作台为绿色基线
 
     def test_dims_change_without_rerun_is_stale_in_validator(self):
@@ -82,11 +91,11 @@ class StaleEvidenceTests(unittest.TestCase):
             proc = run_build_data()
             self.assertEqual(proc.returncode, 0, proc.stderr)
             wb = json.loads((ROOT / "workbench/web/workbench.json").read_text())
-            facts = wb["hardware"]["facts"]
+            facts = space_state(wb)["facts"]
             self.assertEqual(facts["cad_evidence_state"], "stale",
                              f"第 {build_no} 次重建后仍必须显示过期")
-            self.assertFalse(wb["hardware"]["facts"]["product_ready"])
-            self.assertEqual(wb["hardware"]["ok"], False,
+            self.assertFalse(space_state(wb)["facts"]["product_ready"])
+            self.assertEqual(space_state(wb)["ok"], False,
                              "过期状态下工作台不得显示校验通过")
 
     def test_recovery_requires_real_rerun(self):
@@ -227,7 +236,7 @@ class BuildPathTests(unittest.TestCase):
         proc = run_build_data(cwd=tempfile.gettempdir())
         self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
         wb = json.loads((ROOT / "workbench/web/workbench.json").read_text())
-        self.assertTrue(wb["hardware"]["ok"])
+        self.assertTrue(space_state(wb)["ok"])
 
     def test_build_data_reports_failure_readable_when_project_broken(self):
         # 项目文件损坏 → 工作台必须得到明确失败信息，而非旧的成功结论
@@ -271,13 +280,13 @@ class WorkbenchHardwareCardTests(unittest.TestCase):
 
     def test_hardware_section_present_and_facts_flow(self):
         wb = json.loads((ROOT / "workbench/web/workbench.json").read_text(encoding="utf-8"))
-        hw = wb.get("hardware") or {}
+        hw = space_state(wb)
         self.assertTrue(hw.get("ok"), f"校验未通过：{hw.get('failures')}")
         facts = hw.get("facts") or {}
         self.assertFalse(facts.get("product_ready"), "产品未完成不得标就绪")
         self.assertEqual(facts.get("pcb_status"), "进行中（原生工程已建立，产物未齐）")
         self.assertFalse(facts.get("package_complete"))
-        nine = wb.get("hardware_next") or {}
+        nine = hw.get("nine") or {}
         for key in ("looks_like", "appearance_progress", "blockers",
                     "next_owner", "needs_user"):
             self.assertIn(key, nine, f"九问卡缺字段：{key}")

@@ -1,0 +1,27 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "adversarial",
+  "description": "M5 对抗矩阵（清单/覆盖/Gerber/批准治理）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "source-data/christmas-buddy/manifest_adversarial_tests.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-11-29T01:29:17+00:00",
+  "duration_s": 18.87,
+  "counts": {
+    "passed": 61,
+    "failed": 0,
+    "total": 61
+  },
+  "tree_digest": "8c2b670ea220201227c3bf12765df797c830316d29521e3ec42ae82ee6a9dad0",
+  "tree_files": 142,
+  "scope": [
+    "*"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "26feab09f038ec19e17dafd013907625ccdcd1b1a7413384e2f68d2741abbed8",
+  "output_tail": "  [PASS] A21 修改 tool_version → ARTIFACT_INVENTORY_MISMATCH FAIL\n  [PASS] A22 修改目录 files 清单（删一行登记） → ARTIFACT_INVENTORY_MISMATCH FAIL\n  [PASS] A23 新增符号链接（未重建）→ skipped_symlinks 清单漂移 FAIL\n  [PASS] A24 删除一个 NOT_YET 条目 → ARTIFACT_INVENTORY_MISMATCH FAIL\n  [PASS] A25 增加虚构 NOT_YET 条目 → ARTIFACT_INVENTORY_MISMATCH FAIL\n  [PASS] A26 修改顶层 product → 专用规则 FAIL\n  [PASS] A27 篡改 schema 版本 → 专用规则 FAIL\n  [PASS] A26-FI 故障注入自检（禁用清单比较后诊断消失）\n  [PASS] A28-P CAD 目录工件 BOUND 登记（kind=dir/slot=cad）+ 重复 build/check 双哈希稳定\n  [PASS] A29 修改 scheme_a/base.step（不重建） → FAIL\n  [PASS] A30 删除 scheme_a/base.step → FAIL\n  [PASS] A31 新增 STEP 文件（清单漂移） → FAIL\n  [PASS] A32 修改 scheme_b/core/pcb.step → FAIL\n  [PASS] A33 删除 scheme_a 表登记 → build 拒绝（覆盖规则：ARTIFACT_TABLE 覆盖完整性拒绝（Batch4.3.3）: …）\n  [PASS] A34 删除 scheme_b 表登记 → build 拒绝（覆盖规则：ARTIFACT_TABLE 覆盖完整性拒绝（Batch4.3.3）: …）\n  [PASS] A34-FI 故障注入自检（禁用覆盖检查器后拒绝消失）\n  [PASS] A36 删 DFM 表登记 → build 拒绝（ARTIFACT_TABLE 覆盖完整性拒绝（Batch4.…）\n  [PASS] A37 删 NOT_YET 条目 → 缺失登记 FAIL\n  [PASS] A38 表行+NOT_YET 双删 → check 缺失登记 FAIL + build 拒绝\n  [PASS] A39 不存在工件伪造 BOUND → 不得误标 FAIL\n  [PASS] A40 已存在工件保留 NOT_YET → 须升级 BOUND FAIL\n  [PASS] A41 同工件 BOUND+NOT_YET → 重复登记 FAIL\n  [PASS] A41-FI 故障注入自检（禁用覆盖检查器后缺失登记诊断消失）\n  [PASS] A42 Gerber 目录不存在 → NOT_YET（check PASS）\n  [PASS] A43 空目录 → build 拒绝（GERBER_PACKAGE_INCOMPLETE: 空目录不得 B…）\n  [PASS] A44 只有部分 Gerber（缺 SolderMask×2） → build 拒绝（GERBER_PACKAGE_INCOMPLETE: 缺少 TOP_…）\n  [PASS] A45 缺少 Board Outline → build 拒绝（GERBER_PACKAGE_INCOMPLETE: 缺少 BOAR…）\n  [PASS] A46 缺少 Drill → build 拒绝（GERBER_PACKAGE_INCOMPLETE: 缺少 DRIL…）\n  [PASS] A47 完整 Gerber 包（六必需角色）→ BOUND\n  [PASS] A48 修改 Gerber 文件 → 目录哈希漂移 FAIL\n  [PASS] A49 删除 Gerber 文件 → FAIL（目录哈希漂移 + GERBER_PACKAGE_INCOMPLETE）\n  [PASS] A49-FI 故障注入自检（禁用 Gerber 验证器后拒绝消失）\n  [PASS] A50 Codex 反例（纯函数）：Top 前缀不补足 TOP 层——精确缺 TOP_COPPER+TOP_SOLDERMASK，其余四层正确\n  [PASS] A51 反例包 → build 拒绝（缺 TOP_COPPER+TOP_SOLDERMASK）\n  [PASS] A52 正向前缀包（ChristmasBuddy-*）→ 六角色全识别、BOUND、check PASS\n  [PASS] A53 前缀污染对抗五词（Top→✓/Bottom→✓/Copper→✓/SolderMask→✓/Drill→✓）——仅末尾层标识有效\n  [PASS] A54 反例包（不重建）→ check FAIL（GERBER 缺 TOP_COPPER+TOP_SOLDERMASK）\n  [PASS] A55-FI 故障注入（旧 token 集合 parser 下反例零缺失=bug 重现；新 parser 下精确两缺失）\n\n结果: ALL PASS"
+}

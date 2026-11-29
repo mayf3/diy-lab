@@ -1,0 +1,28 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "component_selection",
+  "description": "BOM 元件身份（C 编号/来源/HOLD）结构校验",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/check_component_selection.py"
+  ],
+  "exit_code": 1,
+  "status": "FAIL",
+  "started_at": "2026-11-29T01:29:13+00:00",
+  "duration_s": 0.05,
+  "counts": {
+    "passed": 0,
+    "failed": 1,
+    "total": 1
+  },
+  "tree_digest": "8e589f634680d9b05fd08f017a1508e9663e915bf5a2439dd519d46200f65d51",
+  "tree_files": 2,
+  "scope": [
+    "bom.csv",
+    "../scripts/check_component_selection.py"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "74767423340dd5759b77b09a67172b8a4b54fe4d4d36219caf594f89bee47bba",
+  "output_tail": "[FAIL] 元件选型：verified=0 hold=3 missing=25\n  待核实：B03 Raspberry Pi Zero 2 W（51\n  待核实：B04 MAX98357A（I2S Class-D 3W\n  待核实：B05 ESP32-S3-WROOM-1-N8R2\n  待核实：B06 TPS563201（5V→3.3V 主选）\n  待核实：B07 AMS1117-3.3（方案 B 低负载路径备选\n  待核实：B08 INMP441（I2S 底端口）\n  待核实：B09 SN74LVC1T45DBVR\n  待核实：B10 2N7002（强制静音门）\n  待核实：B11 SMAJ5.0A（5V 输入浪涌）\n  待核实：B12 F1 3A hold / F2 1.6A hol\n  待核实：B13 SS-12D00 或同级（后壳硬断电）\n  待核实：B14 TS-1187A 6×6（K1-K4 主板 + \n  规则：非 HOLD 行必须有立创 C 编号与 https 来源；不确定就标 HOLD。\n  尚无任何一行具备可下单身份。\n结果: FAIL"
+}

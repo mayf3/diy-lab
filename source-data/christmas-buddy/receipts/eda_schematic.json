@@ -1,0 +1,29 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "eda_schematic",
+  "description": "真实 EDA 工程只读探针（器件/导线/网表/DRC）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/eda_probe.py"
+  ],
+  "exit_code": 1,
+  "status": "FAIL",
+  "started_at": "2026-11-29T01:26:12+00:00",
+  "duration_s": 4.25,
+  "counts": {
+    "passed": 0,
+    "failed": 1,
+    "total": 1
+  },
+  "tree_digest": "416cc66aa3a122e538eb143fdbb24ad3a029ca4850b9b995a26cb698e4b8b120",
+  "tree_files": 3,
+  "scope": [
+    "eda/netlist.py",
+    "eda/netlist.json",
+    "scripts/eda_probe.py"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "fceb4e135009cd095b851b98ba84907070a46ec63d121123b4a5122035a8cfa5",
+  "output_tail": "[FAIL] EDA project: 38 器件 / 150 导线 / 0 网\n  证据: source-data/christmas-buddy/eda/eda-project.json\n  网表摘要: source-data/christmas-buddy/eda/eda-netlist-export.json\n  状态: partial — 仅放置器件、未连接（导出网表 net=0）"
+}

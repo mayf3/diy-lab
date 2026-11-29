@@ -12,6 +12,8 @@
 """
 
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -23,42 +25,29 @@ def load(relpath):
 
 
 class ButtonDeckR1ConsistencyTests(unittest.TestCase):
+    """内容层断言：路线、文档与界面文案不得回退。
+
+    状态与数量不在本类维护；它们由 workbench/kernel 从工件推导，
+    并由 GeneratedWorkbenchConsistencyTests 验证可重建。
+    """
+
     def setUp(self):
-        self.catalog = load("workbench/catalog.json")
         self.projects = load("source-data/productization/projects.json")
         self.env = load("docs/eda/environment-status.json")
         self.button = next(
             (p for p in self.projects["projects"] if p["id"] == "agent-button-deck"), None)
-        self.button_catalog = self.catalog["projects"]["agent-button-deck"]
-        # artifacts 在 catalog 条目里；productization 条目没有该字段
-        self.artifacts = {a["name"]: a for a in self.button_catalog["artifacts"]}
 
     def test_native_usb_route_is_confirmed_in_project_record(self):
         self.assertIn("HID", self.button["constraint"])
         self.assertIn("OTG", self.button["constraint"])
         self.assertNotIn("需要重新评估", self.button["constraint"])
 
-    def test_current_artifacts_do_not_claim_serial_runtime(self):
-        for name, artifact in self.artifacts.items():
-            if "旧串口" in name or "基线" in name:
-                continue  # 明确标注的历史基线允许保留
-            detail = artifact.get("detail", "")
-            self.assertNotIn(
-                "115200", detail,
-                f"现行产物 {name} 的描述引用了已被 R1 否定的串口运行口径")
-            self.assertNotIn(
-                "常驻 bridge", detail.replace("不依赖常驻 bridge", ""),
-                f"现行产物 {name} 的描述不得宣称依赖常驻 bridge")
-
-    def test_old_serial_firmware_is_not_presented_as_current(self):
-        stale_names = [n for n in self.artifacts if "现有按键固件" in n]
-        for name in stale_names:
-            self.fail(f"旧串口固件仍以原名出现在现行产物清单：{name}（应标注为基线/历史对照）")
-        baseline = [n for n in self.artifacts if "旧串口固件" in n]
-        if baseline:
-            artifact = self.artifacts[baseline[0]]
-            self.assertEqual(artifact.get("status"), "hold",
-                             "基线固件即使保留，也必须是 hold 状态而非现行产物")
+    def test_serial_runtime_is_not_presented_as_current(self):
+        # 现行 project.json 的领域/接口描述不得再宣称串口运行口径。
+        project = load("hardware/space-buddy-r1/project.json")
+        text = json.dumps(project, ensure_ascii=False)
+        self.assertNotIn("115200", text)
+        self.assertIn("HID", text)
 
     def test_r1_revision_doc_exists_and_declares_hid(self):
         doc = ROOT / "source-data/agent-button-deck/pcba-v1/revision-r1-usb-hid.md"
@@ -100,21 +89,71 @@ class ButtonDeckR1ConsistencyTests(unittest.TestCase):
 
 
 class GeneratedWorkbenchConsistencyTests(unittest.TestCase):
-    """生成文件必须与上游数据一致（workbench.json 由 build_data.py 生成）。"""
+    """单一权威来源：workbench.json 必须可从真实工件重建，catalog 不得含状态。"""
 
-    def test_generated_workbench_matches_upstream(self):
-        catalog = load("workbench/catalog.json")
-        generated = load("workbench/web/workbench.json")
-        button = next(
-            (p for p in generated["projects"] if p["id"] == "agent-button-deck"), None)
-        self.assertIsNotNone(button, "生成数据缺少 agent-button-deck")
-        upstream = catalog["projects"]["agent-button-deck"]
-        self.assertEqual(button["tagline"], upstream["tagline"])
-        self.assertEqual(button["stages"], upstream["stages"])
-        generated_names = [a["name"] for a in button["artifacts"]]
-        for name in ("R1 概念效果图", "HID 固件草稿", "R1 设计修订记录"):
-            self.assertIn(name, generated_names,
-                          f"生成数据缺少 R1 产物：{name}")
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = load("workbench/catalog.json")
+        cls.generated = load("workbench/web/workbench.json")
+
+    def test_projects_are_presentation_merged(self):
+        ids = [p["id"] for p in self.generated["projects"]]
+        self.assertEqual(ids, ["christmas-buddy", "space-buddy-r1"])
+        for project in self.generated["projects"]:
+            meta = self.catalog["projects"][project["id"]]
+            self.assertEqual(project["presentation"]["tagline"], meta["tagline"])
+            self.assertEqual(project["presentation"]["workspace"], meta["workspace"])
+
+    def test_catalog_contains_no_duplicated_status(self):
+        forbidden = {"stages", "artifacts", "status_block", "reference_studies",
+                     "stage_label", "freeze", "domain_status", "status_lines"}
+        for pid, entry in self.catalog["projects"].items():
+            overlap = forbidden & set(entry)
+            self.assertFalse(overlap, f"{pid} 仍在 catalog 维护状态字段：{sorted(overlap)}")
+
+    def test_all_documents_exist(self):
+        for doc in self.catalog["documents"]:
+            self.assertTrue((ROOT / doc["path"]).is_file(), f"文档不存在：{doc['path']}")
+
+    def test_workbench_json_is_reproducible(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "wb.json"
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "workbench/build_data.py"), "--no-probe", "--out", str(out)],
+                capture_output=True, text=True, timeout=240, cwd=str(ROOT))
+            self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+            fresh = json.loads(out.read_text(encoding="utf-8"))
+        def normalize(value):
+            if isinstance(value, dict):
+                return {k: normalize(v) for k, v in value.items()
+                        if k not in {"generated_at", "checked_at"}}
+            if isinstance(value, list):
+                return [normalize(v) for v in value]
+            return value
+
+        current = normalize(json.loads(json.dumps(self.generated)))
+        fresh = normalize(fresh)
+        for payload in (current, fresh):
+            payload.pop("environment", None)  # 实时探针在 --no-probe 下为空
+            payload.pop("environment_ok", None)
+        self.assertEqual(current, fresh,
+                         "workbench.json 与重建结果不一致：派生视图被手工编辑")
+
+    def test_derived_counts_match_sources(self):
+        verification = load("source-data/christmas-buddy/proof/verification.json")
+        manifest = load("source-data/christmas-buddy/m5_manifest.json")
+        state = next(p for p in self.generated["projects"] if p["id"] == "christmas-buddy")
+        self.assertEqual(state["proof"]["theorem_count"]["value"], len(verification["theorems"]))
+        self.assertEqual(state["artifacts"]["bound"]["value"],
+                         sum(1 for e in manifest["artifacts"] if e["status"] == "BOUND"))
+        self.assertEqual(state["artifacts"]["not_yet"]["value"], len(manifest["not_yet"]))
+
+    def test_space_buddy_readiness_is_computed_not_declared(self):
+        state = next(p for p in self.generated["projects"] if p["id"] == "space-buddy-r1")
+        self.assertTrue(state["ok"])
+        self.assertFalse(state["facts"]["product_ready"])
+        self.assertFalse(state["release"]["manufacturing"]["authorized"])
 
 
 class ZeroSolderConstraintTests(unittest.TestCase):
@@ -269,120 +308,69 @@ if __name__ == "__main__":
 
 
 class StatusBlockTests(unittest.TestCase):
-    """工作台必须显示：版本/G 阶段/负责人/最近完成/下一项/阻断/需决策/各域状态。"""
+    """状态不再由 catalog 维护：必须从项目文件与校验器推导。"""
 
     def setUp(self):
-        self.catalog = load("workbench/catalog.json")
-        self.button = self.catalog["projects"]["agent-button-deck"]
         self.generated = load("workbench/web/workbench.json")
-        self.gen_button = next(
-            (p for p in self.generated["projects"] if p["id"] == "agent-button-deck"), None)
+        self.state = next(
+            (p for p in self.generated["projects"] if p["id"] == "space-buddy-r1"), None)
+        self.project = load("hardware/space-buddy-r1/project.json")
 
-    def test_status_block_fields_complete(self):
-        sb = self.button.get("status_block")
-        self.assertIsInstance(sb, dict, "button-deck 缺少 status_block")
-        for field in ("version", "g_stage", "owner", "last_completed",
-                      "next_work", "blockers", "needs_user_decision",
-                      "freeze", "domain_status"):
-            self.assertIn(field, sb, f"status_block 缺少字段：{field}")
-        self.assertIn("visual", sb["freeze"])
-        self.assertIn("dimensions", sb["freeze"])
-        self.assertIn("manufacturing", sb["freeze"])
-
-    def test_status_block_flows_to_generated_data(self):
-        self.assertIsNotNone(self.gen_button)
-        self.assertEqual(self.gen_button.get("status_block"),
-                         self.button.get("status_block"))
+    def test_state_is_derived_with_evidence(self):
+        self.assertIsNotNone(self.state)
+        facts = self.state["facts"]
+        for field in ("quad", "cad_evidence_state", "product_ready", "package_missing"):
+            self.assertIn(field, facts, f"派生事实缺少字段：{field}")
+        self.assertFalse(facts["product_ready"])
 
     def test_eda_ready_is_not_design_ready(self):
-        sb = self.button["status_block"]
-        self.assertFalse(sb["product_ready"],
-                         "EDA/设计数据不得把产品标为已就绪")
-        self.assertIn("EDA ready", sb["product_ready_note"])
+        self.assertIn("EDA 环境", self.project.get("guard", {}).get("product_ready_note", "")
+                      or json.dumps(self.project, ensure_ascii=False))
+        self.assertFalse(self.state["facts"]["design_ready"])
+
+    def test_nine_questions_are_kept_as_declared_project_record(self):
+        nine = self.state.get("nine") or {}
+        for key in ("looks_like", "cad_done", "factory_can", "blockers",
+                    "next_owner", "needs_user"):
+            self.assertIn(key, nine, f"九问卡缺字段：{key}")
+        # 九问来自项目文件（DECLARED），不是工作台第二份状态
+        for key, value in (self.project.get("workbench_nine") or {}).items():
+            self.assertEqual(nine.get(key), value, f"九问字段被改写：{key}")
+        self.assertIn("appearance_progress", nine)
 
 
 class ReferenceStudiesTests(unittest.TestCase):
-    """参考工程研究区：只登记来源/许可/模式，不得把第三方文件登记为本地资产。"""
+    """参考工程研究：只登记来源/许可/模式，不得复制第三方文件。"""
 
     def setUp(self):
-        catalog = load("workbench/catalog.json")
-        self.catalog = catalog
-        self.studies = catalog["projects"]["agent-button-deck"].get("reference_studies")
-        generated = load("workbench/web/workbench.json")
-        gen_button = next(
-            (p for p in generated["projects"] if p["id"] == "agent-button-deck"), None)
-        self.gen_studies = gen_button.get("reference_studies") if gen_button else None
-
-    def _study(self):
-        self.assertIsInstance(self.studies, list, "button-deck 缺少 reference_studies 区")
-        study = next((s for s in self.studies if "HachimoDock" in s["name"]), None)
-        self.assertIsNotNone(study, "HachimoDock 参考研究未登记")
-        return study
-
-    def test_hachimodock_study_registered_with_license_and_boundary(self):
-        study = self._study()
-        for field in ("url", "license", "study_doc", "completeness",
-                      "patterns", "tasks", "open_questions", "boundary"):
-            self.assertIn(field, study, f"参考研究缺少字段：{field}")
-        self.assertIn("SDFL-PPO", study["license"], "MakerWorld 仅限平台打印边界必须记录")
-        self.assertIn("非商业", study["license"], "仓库非商业许可边界必须记录")
-
-    def test_completeness_is_four_state_and_honest(self):
-        completeness = self._study()["completeness"]
-        self.assertIsInstance(completeness, dict, "完成度必须是四态结构")
-        expected = {
-            "来源与许可审计": "完成",
-            "六方面资料研究": "完成",
-            "原始 PCB/EDA/STEP 工程直接审查": "未完成",
-            "实物制造复现": "未完成",
-        }
-        self.assertEqual(completeness, expected,
-                         "完成度四态口径漂移：未下载的工程文件与未复现的实物不得标为完成")
+        self.catalog = load("workbench/catalog.json")
+        self.doc = ROOT / "source-data/agent-button-deck/pcba-v1/reference-studies/hachimodock-study.md"
+        self.text = self.doc.read_text(encoding="utf-8")
 
     def test_study_doc_is_in_documents_allowlist(self):
-        study = self._study()
         allowlisted = [d for d in self.catalog["documents"]
-                       if d.get("path") == study["study_doc"]]
-        self.assertTrue(allowlisted,
-                        "study_doc 必须登记进 documents allowlist 才能成为文档链接")
-        self.assertEqual(allowlisted[0]["id"], "hachimodock-study")
-        self.assertTrue((ROOT / study["study_doc"]).is_file(),
-                        "allowlist 指向的研究文档实际不存在")
-
-    def test_g1_decision_items_match_confirmed_preferences(self):
-        decisions = " | ".join(
-            self.catalog["projects"]["agent-button-deck"]["status_block"]["decision_items"])
-        self.assertNotIn("手感", decisions, "tactile-light+quiet 已确认，不得再列为待决策")
-        self.assertNotIn("机构定档", decisions, "按键机构偏好已确认，不得再列为待决策")
-        self.assertIn("键帽四色打印路线", decisions, "四色打印路线保留为 G2 前待决策")
-        self.assertIn("F13", decisions)
-        blockers = " | ".join(
-            self.catalog["projects"]["agent-button-deck"]["status_block"]["blockers"])
-        self.assertIn("样轴", blockers, "轴体 SKU 等待样轴验证，应登记为阻断")
-
-    def test_tasks_map_to_g2_g4_g6_without_new_gates(self):
-        tasks = " | ".join(self._study()["tasks"])
-        for gate in ("G2-", "G4-", "G6-"):
-            self.assertIn(gate, tasks, f"缺少 {gate} 显式任务映射")
+                       if d.get("id") == "hachimodock-study"]
+        self.assertTrue(allowlisted, "研究文档必须登记进 documents allowlist")
+        self.assertEqual(allowlisted[0]["path"], "source-data/agent-button-deck/pcba-v1/reference-studies/hachimodock-study.md")
+        self.assertTrue((ROOT / allowlisted[0]["path"]).is_file())
 
     def test_study_doc_exists_and_declares_no_copy_rule(self):
-        doc = ROOT / "source-data/agent-button-deck/pcba-v1/reference-studies/hachimodock-study.md"
-        self.assertTrue(doc.is_file(), "hachimodock-study.md 缺失")
-        text = doc.read_text(encoding="utf-8")
-        self.assertIn("SHA256", text)
-        self.assertIn("不复制", text)
-        self.assertIn("四列", text)
-        self.assertIn("完成度四态", text)
+        self.assertTrue(self.doc.is_file(), "hachimodock-study.md 缺失")
+        for needle in ("SHA256", "不复制", "四列", "完成度四态"):
+            self.assertIn(needle, self.text)
 
-    def test_reference_studies_flow_to_generated_data(self):
-        self.assertEqual(self.gen_studies, self.studies,
-                         "reference_studies 未透传到生成的 workbench.json")
+    def test_license_and_boundary_recorded(self):
+        self.assertIn("SDFL-PPO", self.text)
+        self.assertIn("非商业", self.text)
+
+    def test_tasks_map_to_g2_g4_g6_without_new_gates(self):
+        for gate in ("G2", "G4", "G6"):
+            self.assertIn(gate, self.text, f"缺少 {gate} 显式任务映射")
 
     def test_no_third_party_files_committed_into_repo(self):
         ref_dir = ROOT / "source-data/agent-button-deck/pcba-v1/reference-studies"
-        allowed_ext = {".md"}
         for f in ref_dir.iterdir():
-            self.assertIn(f.suffix, allowed_ext,
+            self.assertIn(f.suffix, {".md"},
                           f"参考研究目录出现非文档文件 {f.name}（不得复制第三方工程文件）")
 
 class ComponentRegistryTests(unittest.TestCase):
