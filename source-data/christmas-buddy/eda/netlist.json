@@ -907,7 +907,7 @@
     },
     {
       "ref": "L1",
-      "part": "功率电感 4.7µH/2A",
+      "part": "4.7µH/2A 一体成型（计算值 4.7µH，Isat≥2.5A）",
       "mpn": "（选型轮按 datasheet 公式核定）",
       "kind": "passive",
       "note": "CHECK：数值为候选",
@@ -1482,7 +1482,7 @@
     },
     {
       "ref": "R_FBH",
-      "part": "分压上臂（CALC）",
+      "part": "33kΩ ±1% 0402（TPS563201 反馈上臂，Vout=3.30V）",
       "mpn": "0402（C 编号待核）",
       "kind": "passive",
       "note": "",
@@ -1516,7 +1516,7 @@
     },
     {
       "ref": "R_FBL",
-      "part": "分压下臂（CALC）",
+      "part": "10kΩ ±1% 0402（反馈下臂）",
       "mpn": "0402（C 编号待核）",
       "kind": "passive",
       "note": "",
@@ -2183,6 +2183,36 @@
         "5",
         "6"
       ]
+    },
+    {
+      "ref": "C_BULK",
+      "part": "470µF/6.3V 固态或铝电解（5V 主轨 bulk）",
+      "mpn": "RVT0J471M0607",
+      "kind": "passive",
+      "note": "上电浪涌/负载瞬变缓冲；靠近 U4 VIN",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": true,
+          "pull": null,
+          "note": "+",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "-",
+          "flag": null
+        }
+      }
     }
   ],
   "nets": {
@@ -2457,6 +2487,15 @@
         "dir": "PWR",
         "vdom": "5V",
         "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_BULK",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": true,
         "pull": null,
         "flag": null
       }
@@ -3117,6 +3156,15 @@
       },
       {
         "ref": "U7",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_BULK",
         "pin": "2",
         "dir": "PWR",
         "vdom": "0V",

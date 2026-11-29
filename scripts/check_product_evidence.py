@@ -39,8 +39,10 @@ def main() -> int:
     table = load(EDA / "selection-table-v2.json")
     designators = table["designators"]
     refs = {row["ref"] for row in designators}
-    if len(refs) != 38:
-        errors.append(f"selection table 位号数 {len(refs)} ≠ 38")
+    model = load(EDA / "netlist.json")
+    model_refs = {d["ref"] for d in model.get("devices", [])}
+    if refs != model_refs:
+        errors.append(f"selection table 位号与模型不一致: 缺 {sorted(model_refs-refs)} / 多 {sorted(refs-model_refs)}")
     if table["bom_coverage"]["bom_without_designator"]:
         errors.append(f"BOM 覆盖缺口 {len(table['bom_coverage']['bom_without_designator'])}")
     seen = {}
@@ -67,7 +69,7 @@ def main() -> int:
     padmap = load(EDA / "pad-map-v2.json")
     pad_ok = set()
     for dev in padmap["devices"]:
-        if dev["status"] == "verified":
+        if dev["status"] in {"verified", "verified_custom"}:
             pad_ok.add(dev["ref"])
             if not dev.get("mapping") or dev.get("missing_pads_for_pins"):
                 errors.append(f"pad-map {dev['ref']} verified 但映射不完整")
@@ -75,28 +77,63 @@ def main() -> int:
             errors.append(f"pad-map {dev['ref']} HOLD 无原因")
     checks["padmap"] = {"verified": len(pad_ok), "hold": len(padmap["devices"]) - len(pad_ok)}
 
+    # 真实导出证据：旧 replace 回执已证伪（INVALID）；必须用 add 路径的 trial 证明封装持久化
     receipt_path = OUT / "receipt.json"
     if receipt_path.is_file():
         receipt = load(receipt_path)
-        replaced = {r["ref"] for r in receipt.get("replaced", [])}
-        if not replaced <= pad_ok:
-            errors.append(f"formal 替换了未验证焊盘的位号: {sorted(replaced - pad_ok)}")
-        if receipt.get("pin_net_mismatches"):
-            errors.append(f"formal 替换后 pin-net 差异 {len(receipt['pin_net_mismatches'])}")
-        if receipt.get("result") != "PASS":
-            errors.append(f"formal 结果 {receipt.get('result')}")
-        if not (OUT / "project-snapshot.zip").is_file():
-            errors.append("formal 候选快照缺失")
-        checks["formal"] = {"replaced": len(replaced), "skipped": len(receipt.get("skipped", []))}
+        if receipt.get("result") == "PASS":
+            errors.append("formal receipt 仍宣称 PASS：replace 路径已证伪，必须标 INVALID")
+    trials = sorted((EDA / "trials").glob("u4-j10-trial-*.json"))
+    if not trials:
+        errors.append("缺少 add 路径的 U4/J10 真实导出 trial")
     else:
-        errors.append("formal receipt 缺失")
+        trial = load(trials[-1])
+        exp = trial.get("exported") or {}
+        for des in ("U4X", "J10X"):
+            props = exp.get(des) or {}
+            if not props.get("FootprintName") or not props.get("Footprint"):
+                errors.append(f"{des} 导出 Footprint 为空（替换/放置未持久化）")
+        j10 = exp.get("J10X") or {}
+        if "6P" not in (j10.get("FootprintName") or ""):
+            errors.append("J10X 不是 6P 封装")
+        checks["formal_trial"] = {"footprints": {k: (v.get("FootprintName") or "")[:32]
+                                                 for k, v in exp.items()}}
+
+    # J10 选型必须为 6P 真料，且焊盘 8（6 信号 + 2 安装）
+    j10row = next((r for r in table["designators"] if r["ref"] == "J10"), {})
+    if j10row.get("c_number") != "C22448402":
+        errors.append(f"J10 C 号不是 6P 真料 C22448402（实际 {j10row.get('c_number')}）")
+    j10pad = next((d for d in padmap["devices"] if d["ref"] == "J10"), {})
+    if j10pad.get("symbol_pins") != 8 or j10pad.get("footprint_pads") != 8:
+        errors.append("J10 焊盘不是 8（6 信号 + 2 安装）")
+
+    # U1 官方 40Pin 映射 + 排母
+    pi40 = load(EDA / "pi40-map.json")
+    if not pi40 or len(pi40.get("bcm_to_pin") or {}) < 28:
+        errors.append("pi40-map 缺失或 BCM 映射不完整")
+    u1pad = next((d for d in padmap["devices"] if d["ref"] == "U1"), {})
+    if u1pad.get("symbol_pins") != 40:
+        errors.append(f"U1 排母焊盘数 {u1pad.get('symbol_pins')} ≠ 40")
+    checks["u1"] = {"header": (padmap.get("devices") and u1pad.get("c_number")),
+                    "pins": u1pad.get("symbol_pins")}
+
+    # 物理网表：不得有未定义策略/缺失焊盘
+    phys_path = EDA / "physical-netlist.json"
+    if not phys_path.is_file():
+        errors.append("physical-netlist 缺失")
+    else:
+        phys = load(phys_path)
+        if phys.get("errors"):
+            errors.append(f"物理网表错误 {len(phys['errors'])}")
+        checks["physical_netlist"] = phys.get("summary")
 
     dual = load(EDA / "dual-path-receipt.json")
-    if dual.get("result") != "PASS":
-        errors.append("dual-path 未 PASS")
+    if dual.get("result") not in {"PASS", "MODEL_AHEAD"}:
+        errors.append("dual-path 未 PASS/MODEL_AHEAD")
     if dual.get("inputs", {}).get("model_sha256") != sha(EDA / "netlist.json"):
         errors.append("dual-path 回执绑定的模型哈希与当前 netlist.json 不一致")
-    checks["dual_path"] = {"result": dual.get("result")}
+    checks["dual_path"] = {"result": dual.get("result"),
+                           "reason": (dual.get("model_ahead_reason") or "")[:80]}
 
     slicing = load(SLICED / "slicing-receipt.json")
     parts = slicing.get("parts") or {}

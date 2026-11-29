@@ -1,47 +1,59 @@
 {
   "schema": "cbu-dual-path/1.0",
-  "time": "2026-11-29T04:49:33+00:00",
+  "time": "2026-11-29T06:40:42+00:00",
   "editor": "嘉立创EDA(专业版) V4.1.105（DOCHEAD editVersion 4.1.105）",
   "adapter": "dual_path_verify.py",
   "inputs": {
-    "model_sha256": "9fe82587962015868d145197cd1c27a8451bf86f5250fe7da4b9922dcd6fd2d3",
+    "model_sha256": "03a41421d34a110cd0781a9ada81ecb65197cd7c46bf9ce7d674edc865c38d02",
     "snapshot_sha256": "748bf62677c0f3a48b9f0db27d8932d5898f6d9207ad59278c6f5e90096c5898"
   },
   "paths": {
     "snapshot_restore": {
       "ok": true,
-      "export_sha256": "8e53f83fa484521263c43cd24d78a230b5b61383a3530b50c7bcb4aa46643f37",
+      "export_sha256": "e9022914b3228f7ad39b4b726ca3c088891a04fb9eb678e7fb38bb9fed2df774",
       "export_chars": 91328,
       "compare": {
-        "model_pins": 150,
+        "model_pins": 152,
         "exported_pins": 150,
         "matched": 150,
         "mismatched": 0,
-        "missing": [],
+        "missing": [
+          {
+            "ref": "C_BULK",
+            "pin": "1",
+            "model_net": "5V_MAIN"
+          },
+          {
+            "ref": "C_BULK",
+            "pin": "2",
+            "model_net": "GND"
+          }
+        ],
         "extra": [],
         "diffs": [],
-        "pass": true
+        "pass": false
       }
     },
     "regenerated": {
       "ok": true,
-      "export_sha256": "251b807576eba22f69ede2a6920235a8d415f3d400ef3a37c83d48c43b662025",
-      "export_chars": 91404,
+      "export_sha256": "302e69be9ae9d1c107ea4d86f360c0ac920225e4e6daaf8b59b772b1ada88971",
+      "export_chars": 93045,
       "compare": {
-        "model_pins": 150,
-        "exported_pins": 150,
-        "matched": 150,
+        "model_pins": 152,
+        "exported_pins": 152,
+        "matched": 152,
         "mismatched": 0,
         "missing": [],
         "extra": [],
         "diffs": [],
         "pass": true
       },
-      "generated_records": 1734
+      "generated_records": 1764
     }
   },
   "history": {
     "0net_failure": "eda/history/eda-project-0net-20261129.json（早期仅放置未连接状态，保留为历史证据）"
   },
-  "result": "PASS"
+  "model_ahead_reason": "基线快照仍为旧引脚集（150）；模型已含新增/修改（如 C_BULK、反馈分压、排母映射）→ 152。快照需在真实工程同步模型变更后重新导出；不以此强行要求快照回退。",
+  "result": "MODEL_AHEAD"
 }

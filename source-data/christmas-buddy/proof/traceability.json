@@ -409,7 +409,7 @@
       "reqs": [
         "REQ-007"
       ],
-      "claim": "真实嘉立创 EDA 工程的导出网表与设计模型逐引脚一致；连接机制在独立探测工程复现并通过重开验收",
+      "claim": "EDA 连接机制在独立探测工程通过重开导出验收；正式基线工程与模型存在已记录的 MODEL_AHEAD 差异（150 vs 152），同步前不得宣称一致",
       "model": {
         "module": null,
         "theorems": []
@@ -421,18 +421,19 @@
       ],
       "artifact": [
         "eda/eda-project.json",
-        "eda/exports/netlist-compare.json",
-        "eda/probe/connectivity-result.json"
+        "eda/probe/connectivity-result.json",
+        "eda/dual-path-receipt.json",
+        "eda/physical-netlist.json"
       ],
       "runtime": {
         "status": "TESTED",
         "kind": "script",
-        "receipt": "eda_netlist_consistency",
-        "note": "真实导出 38 器件/150 引脚，与模型 0 差异；ERC 未执行（人工门禁 eda_erc）"
+        "receipt": "eda_connectivity_probe",
+        "note": "连接机制与 add 路径封装持久化已证；正式基线需同步 C_BULK/U1/分压变更后重新导出"
       },
       "human": {
         "gate": "eda_erc",
-        "note": "ERC 需人在编辑器执行；API SourceDrc 未实现"
+        "note": "ERC 需人在编辑器执行（SourceDrc 未实现）"
       }
     }
   ],

@@ -2,57 +2,253 @@
   "schema": "cbu-designator-map/1.0",
   "note": "位号→BOM 项的受控映射（来源：netlist.json devices 的 ref/part + bom.csv 行 + 两份选型证据）。本文件只登记映射与分类，不登记库存/价格结论——那些由生成器从 sourcing-verified.json / component-selection.json 计算。",
   "entries": {
-    "U1": {"bom": "B03", "class": "module_external", "mpn": "Raspberry Pi Zero 2 W", "note": "Pi 模块不在载板贴片；载板侧应拆为 B16 2×20 排母。U1 符号的 BCM 名称不是物理焊盘号 → 物理映射阻塞，必须先拆分/建 40P 表"},
-    "U2": {"bom": "B04", "class": "onboard_smt", "mpn": "MAX98357AETE"},
-    "U7": {"bom": null, "class": "custom_jumper", "mpn": "GAIN 脚接地带", "note": "自绘 2 脚桥接符号；非采购件，PCB 用焊盘/走线实现"},
-    "U5": {"bom": "B08", "class": "onboard_smt", "mpn": "INMP441"},
-    "U3": {"bom": "B05", "class": "onboard_smt", "mpn": "ESP32-S3-WROOM-1-N8R2"},
-    "U6": {"bom": "B09", "class": "onboard_smt", "mpn": "SN74LVC1T45DBVR"},
-    "U4": {"bom": "B06", "class": "onboard_smt", "mpn": "TPS563201DDCR"},
-    "L1": {"bom": "B19", "class": "onboard_smt", "mpn": "4.7µH/2A 功率电感", "note": "电感值/饱和电流按 TPS563201 datasheet 公式核定后选型"},
-    "F1": {"bom": "B12", "class": "onboard_smt", "mpn": "PTC 3A hold"},
-    "F2": {"bom": "B12", "class": "onboard_smt", "mpn": "PTC 1.6A hold"},
-    "F3": {"bom": "B12", "class": "onboard_smt", "mpn": "PTC 0.75A hold"},
-    "D1": {"bom": "B11", "class": "onboard_smt", "mpn": "SMAJ5.0A"},
-    "SW5": {"bom": "B13", "class": "onboard_tht", "mpn": "SS-12D00-G3"},
-    "R_MODE": {"bom": "B20-R620K", "class": "onboard_smt", "mpn": "620kΩ ±1% 0402"},
-    "R_G": {"bom": "B20-R100K", "class": "onboard_smt", "mpn": "100kΩ 0402"},
-    "Q1": {"bom": "B10", "class": "onboard_smt", "mpn": "2N7002"},
-    "R_EN": {"bom": "B20-R10K", "class": "onboard_smt", "mpn": "10kΩ 0402"},
-    "C_EN": {"bom": "B20-C1U", "class": "onboard_smt", "mpn": "1µF 0402"},
-    "R_EN2": {"bom": "B20-R100K", "class": "onboard_smt", "mpn": "100kΩ 0402"},
-    "R_CC1": {"bom": "B20-R5K1", "class": "onboard_smt", "mpn": "5.1kΩ 0402"},
-    "R_CC2": {"bom": "B20-R5K1", "class": "onboard_smt", "mpn": "5.1kΩ 0402"},
-    "J1": {"bom": "B15", "class": "onboard_smd_conn", "mpn": "USB-C 16P 卧贴"},
-    "R_FBH": {"bom": "B20-RFB", "class": "onboard_smt", "mpn": "TPS563201 反馈分压上臂（值待计算）"},
-    "R_FBL": {"bom": "B20-RFB", "class": "onboard_smt", "mpn": "TPS563201 反馈分压下臂（值待计算）"},
-    "S1": {"bom": null, "class": "custom_jumper", "mpn": "焊桥 方案A"},
-    "S2": {"bom": null, "class": "custom_jumper", "mpn": "焊桥 方案B"},
-    "SW1": {"bom": "B14", "class": "onboard_smt", "mpn": "TS-1187A-B-E-B"},
-    "SW2": {"bom": "B14", "class": "onboard_smt", "mpn": "TS-1187A-B-E-B"},
-    "SW3": {"bom": "B14", "class": "onboard_smt", "mpn": "TS-1187A-B-E-B"},
-    "SW4": {"bom": "B14", "class": "onboard_smt", "mpn": "TS-1187A-B-E-B"},
-    "SW6": {"bom": "B14", "class": "onboard_smt", "mpn": "TS-1187A-B-E-B"},
-    "J4": {"bom": "B17-2P", "class": "onboard_smd_conn", "mpn": "PH2.0-2P 卧贴"},
-    "J5": {"bom": "B17-4P", "class": "onboard_smd_conn", "mpn": "PH2.0-4P 卧贴"},
-    "J6": {"bom": "B17-4P", "class": "onboard_smd_conn", "mpn": "PH2.0-4P 卧贴"},
-    "J7": {"bom": "B17-4P", "class": "onboard_smd_conn", "mpn": "PH2.0-4P 卧贴"},
-    "J8": {"bom": "B17-4P", "class": "onboard_smd_conn_dnp", "mpn": "PH2.0-4P 卧贴（V1 不装配）"},
-    "J9": {"bom": "B18", "class": "onboard_smd_conn", "mpn": "SH1.0-4P 卧贴"},
-    "J10": {"bom": "B17-6P", "class": "onboard_smd_conn", "mpn": "PH2.0-6P 卧贴"}
+    "U1": {
+      "bom": "B16",
+      "class": "onboard_tht",
+      "mpn": "2×20P 2.54 排母（Pi 载板接口）",
+      "c_override": "C19679440",
+      "note": "Pi 模块外购（B03）；载板侧用 2×20 排母，按官方 40Pin 表映射 BCM→物理针号（eda/pi40-map.json）"
+    },
+    "U2": {
+      "bom": "B04",
+      "class": "onboard_smt",
+      "mpn": "MAX98357AETE"
+    },
+    "U7": {
+      "bom": null,
+      "class": "custom_jumper",
+      "mpn": "GAIN 脚接地带",
+      "note": "自绘 2 脚桥接符号；非采购件，PCB 用焊盘/走线实现"
+    },
+    "U5": {
+      "bom": "B08",
+      "class": "onboard_smt",
+      "mpn": "INMP441"
+    },
+    "U3": {
+      "bom": "B05",
+      "class": "onboard_smt",
+      "mpn": "ESP32-S3-WROOM-1-N8R2"
+    },
+    "U6": {
+      "bom": "B09",
+      "class": "onboard_smt",
+      "mpn": "SN74LVC1T45DBVR"
+    },
+    "U4": {
+      "bom": "B06",
+      "class": "onboard_smt",
+      "mpn": "TPS563201DDCR"
+    },
+    "L1": {
+      "bom": "B19",
+      "class": "onboard_smt",
+      "mpn": "4.7µH/3A 一体成型（7.3×7.3mm）",
+      "note": "电感值/饱和电流按 TPS563201 datasheet 公式核定后选型",
+      "c_override": "C9900003590"
+    },
+    "F1": {
+      "bom": "B12",
+      "class": "onboard_smt",
+      "mpn": "PTC 3A hold"
+    },
+    "F2": {
+      "bom": "B12",
+      "class": "onboard_smt",
+      "mpn": "PTC 1.6A hold"
+    },
+    "F3": {
+      "bom": "B12",
+      "class": "onboard_smt",
+      "mpn": "PTC 0.75A hold"
+    },
+    "D1": {
+      "bom": "B11",
+      "class": "onboard_smt",
+      "mpn": "SMAJ5.0A"
+    },
+    "SW5": {
+      "bom": "B13",
+      "class": "onboard_tht",
+      "mpn": "SS-12D00-G3"
+    },
+    "R_MODE": {
+      "bom": "B20-R620K",
+      "class": "onboard_smt",
+      "mpn": "620kΩ ±1% 0402"
+    },
+    "R_G": {
+      "bom": "B20-R100K",
+      "class": "onboard_smt",
+      "mpn": "100kΩ 0402"
+    },
+    "Q1": {
+      "bom": "B10",
+      "class": "onboard_smt",
+      "mpn": "2N7002"
+    },
+    "R_EN": {
+      "bom": "B20-R10K",
+      "class": "onboard_smt",
+      "mpn": "10kΩ 0402"
+    },
+    "C_EN": {
+      "bom": "B20-C1U",
+      "class": "onboard_smt",
+      "mpn": "1µF 0402"
+    },
+    "R_EN2": {
+      "bom": "B20-R100K",
+      "class": "onboard_smt",
+      "mpn": "100kΩ 0402"
+    },
+    "R_CC1": {
+      "bom": "B20-R5K1",
+      "class": "onboard_smt",
+      "mpn": "5.1kΩ 0402"
+    },
+    "R_CC2": {
+      "bom": "B20-R5K1",
+      "class": "onboard_smt",
+      "mpn": "5.1kΩ 0402"
+    },
+    "J1": {
+      "bom": "B15",
+      "class": "onboard_smd_conn",
+      "mpn": "USB-C 16P 卧贴"
+    },
+    "R_FBH": {
+      "bom": "B20-RFB",
+      "class": "onboard_smt",
+      "mpn": "TPS563201 反馈分压上臂（值待计算）"
+    },
+    "R_FBL": {
+      "bom": "B20-RFB",
+      "class": "onboard_smt",
+      "mpn": "TPS563201 反馈分压下臂（值待计算）"
+    },
+    "S1": {
+      "bom": null,
+      "class": "custom_jumper",
+      "mpn": "焊桥 方案A"
+    },
+    "S2": {
+      "bom": null,
+      "class": "custom_jumper",
+      "mpn": "焊桥 方案B"
+    },
+    "SW1": {
+      "bom": "B14",
+      "class": "onboard_smt",
+      "mpn": "TS-1187A-B-E-B"
+    },
+    "SW2": {
+      "bom": "B14",
+      "class": "onboard_smt",
+      "mpn": "TS-1187A-B-E-B"
+    },
+    "SW3": {
+      "bom": "B14",
+      "class": "onboard_smt",
+      "mpn": "TS-1187A-B-E-B"
+    },
+    "SW4": {
+      "bom": "B14",
+      "class": "onboard_smt",
+      "mpn": "TS-1187A-B-E-B"
+    },
+    "SW6": {
+      "bom": "B14",
+      "class": "onboard_smt",
+      "mpn": "TS-1187A-B-E-B"
+    },
+    "J4": {
+      "bom": "B17-2P",
+      "class": "onboard_smd_conn",
+      "mpn": "PH2.0-2P 卧贴"
+    },
+    "J5": {
+      "bom": "B17-4P",
+      "class": "onboard_smd_conn",
+      "mpn": "PH2.0-4P 卧贴"
+    },
+    "J6": {
+      "bom": "B17-4P",
+      "class": "onboard_smd_conn",
+      "mpn": "PH2.0-4P 卧贴"
+    },
+    "J7": {
+      "bom": "B17-4P",
+      "class": "onboard_smd_conn",
+      "mpn": "PH2.0-4P 卧贴"
+    },
+    "J8": {
+      "bom": "B17-4P",
+      "class": "onboard_smd_conn_dnp",
+      "mpn": "PH2.0-4P 卧贴（V1 不装配）"
+    },
+    "J9": {
+      "bom": "B18",
+      "class": "onboard_smd_conn",
+      "mpn": "SH1.0-4P 卧贴"
+    },
+    "J10": {
+      "bom": "B17-6P",
+      "class": "onboard_smd_conn",
+      "mpn": "WAFER-PH2.0-6PWT-W1-P（6P 卧贴）",
+      "c_override": "C22448402",
+      "note": "6P SMD；库符号含 6 信号脚 + 2 安装脚（7/8），安装脚连接策略需显式（暂按 NC，待 datasheet 确认）"
+    },
+    "C_BULK": {
+      "bom": "B21",
+      "class": "onboard_smt",
+      "mpn": "470µF/6.3V 固态或铝电解"
+    }
   },
   "bom_only": {
-    "B01": {"class": "pcb_fab", "note": "载板打样（非元件）"},
-    "B02": {"class": "smt_service", "note": "贴片加工服务（非元件）"},
-    "B07": {"class": "dnp", "note": "AMS1117 方案 B 备选，V1 DNP；原理图未放置"},
-    "B16": {"class": "onboard_tht", "mpn": "2×20P 2.54 排母", "note": "Pi 载板接口；U1 拆分后才能形成物理焊盘映射"},
-    "B21": {"class": "onboard_smt_missing_ref", "mpn": "470µF/6.3V", "note": "BOM 有、原理图无对应位号 → 需补 C_BULK 并重导出网表"},
-    "B22": {"class": "external_module", "note": "28mm 4Ω/3W 喇叭（非贴片件）"},
-    "B23": {"class": "external_module", "note": "3×3 SK6812 眼模组，经 J5/J6 级联（非板载芯片）"},
-    "B24": {"class": "external_module", "note": "SK6812 星形模组，经 J7 级联"},
-    "B25": {"class": "mechanical", "note": "M2.5 螺钉/脚垫"},
-    "B26": {"class": "cable", "note": "PH2.0-3P 级联线（可选）"},
-    "B27": {"class": "external_power", "note": "认证 5V/3A 电源"},
-    "B28": {"class": "consumable", "note": "PLA 耗材"}
+    "B01": {
+      "class": "pcb_fab",
+      "note": "载板打样（非元件）"
+    },
+    "B02": {
+      "class": "smt_service",
+      "note": "贴片加工服务（非元件）"
+    },
+    "B07": {
+      "class": "dnp",
+      "note": "AMS1117 方案 B 备选，V1 DNP；原理图未放置"
+    },
+    "B22": {
+      "class": "external_module",
+      "note": "28mm 4Ω/3W 喇叭（非贴片件）"
+    },
+    "B23": {
+      "class": "external_module",
+      "note": "3×3 SK6812 眼模组，经 J5/J6 级联（非板载芯片）"
+    },
+    "B24": {
+      "class": "external_module",
+      "note": "SK6812 星形模组，经 J7 级联"
+    },
+    "B25": {
+      "class": "mechanical",
+      "note": "M2.5 螺钉/脚垫"
+    },
+    "B26": {
+      "class": "cable",
+      "note": "PH2.0-3P 级联线（可选）"
+    },
+    "B27": {
+      "class": "external_power",
+      "note": "认证 5V/3A 电源"
+    },
+    "B28": {
+      "class": "consumable",
+      "note": "PLA 耗材"
+    },
+    "B03": {
+      "class": "external_module",
+      "note": "Raspberry Pi Zero 2 W 模块外购，不贴载板"
+    }
   }
 }

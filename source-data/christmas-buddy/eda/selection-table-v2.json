@@ -3,10 +3,9 @@
   "generated_on": "2026-11-29",
   "rule": "每行必须能回答：位号/型号/C 号/库存/封装/焊盘映射/阻塞原因；云库存在与真实库存分开记录；不得编造 C 号。",
   "counts": {
-    "blocked_mapping": 1,
-    "blocked_stock": 3,
+    "blocked_stock": 4,
     "custom_jumper": 3,
-    "ready": 18,
+    "ready": 19,
     "blocked_value": 3,
     "blocked_c": 3,
     "ready_stock_unverified": 7
@@ -15,22 +14,24 @@
     {
       "ref": "U1",
       "part": "Raspberry Pi Zero 2 W",
-      "class": "module_external",
-      "bom_id": "B03",
-      "mpn": "Raspberry Pi Zero 2 W",
+      "class": "onboard_tht",
+      "bom_id": "B16",
+      "mpn": "2×20P 2.54 排母（Pi 载板接口）",
       "manufacturer": null,
-      "c_number": null,
+      "c_number": "C19679440",
       "stock": null,
       "library": null,
       "alternates": [],
       "symbol": null,
       "footprint": null,
-      "pad_status": "HOLD",
-      "source": [],
-      "blockers": [
-        "BCM 名称不是物理焊盘号；需拆为 B16 排母或建 40P 官方映射表"
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "status": "blocked_mapping"
+      "blockers": [
+        "#47 SMT 库存=0：2×20P 排母：检索项库存 0 → HOLD"
+      ],
+      "status": "blocked_stock"
     },
     {
       "ref": "U2",
@@ -182,19 +183,21 @@
     },
     {
       "ref": "L1",
-      "part": "功率电感 4.7µH/2A",
+      "part": "4.7µH/2A 一体成型（计算值 4.7µH，Isat≥2.5A）",
       "class": "onboard_smt",
       "bom_id": "B19",
-      "mpn": "4.7µH/2A 功率电感",
+      "mpn": "4.7µH/3A 一体成型（7.3×7.3mm）",
       "manufacturer": null,
-      "c_number": null,
+      "c_number": "C9900003590",
       "stock": null,
       "library": null,
       "alternates": [],
       "symbol": null,
       "footprint": null,
       "pad_status": "HOLD",
-      "source": [],
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
       "blockers": [
         "电感值/饱和电流待 datasheet 公式核定"
       ],
@@ -571,7 +574,7 @@
     },
     {
       "ref": "R_FBH",
-      "part": "分压上臂（CALC）",
+      "part": "33kΩ ±1% 0402（TPS563201 反馈上臂，Vout=3.30V）",
       "class": "onboard_smt",
       "bom_id": "B20-RFB",
       "mpn": "TPS563201 反馈分压上臂（值待计算）",
@@ -600,7 +603,7 @@
     },
     {
       "ref": "R_FBL",
-      "part": "分压下臂（CALC）",
+      "part": "10kΩ ±1% 0402（反馈下臂）",
       "class": "onboard_smt",
       "bom_id": "B20-RFB",
       "mpn": "TPS563201 反馈分压下臂（值待计算）",
@@ -986,16 +989,16 @@
       "part": "PH2.0-6P 按键卫星板座",
       "class": "onboard_smd_conn",
       "bom_id": "B17-6P",
-      "mpn": "PH2.0-6P 卧贴",
+      "mpn": "WAFER-PH2.0-6PWT-W1-P（6P 卧贴）",
       "manufacturer": null,
-      "c_number": "C9900095162",
+      "c_number": "C22448402",
       "stock": null,
       "library": null,
       "alternates": [
         {
           "c_number": "C9900095162",
           "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "仅云库存在，库存未核",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
           "stock": null
         }
       ],
@@ -1003,12 +1006,41 @@
       "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
       "pad_status": "verified",
       "source": [
+        "位号级 C 覆盖（designator-map，带理由）",
         "#45 云库检索"
       ],
       "blockers": [
-        "C 号来自云库；真实库存/价格未核"
+        "位号级覆盖 C 号；真实库存/价格未核"
       ],
       "status": "ready_stock_unverified"
+    },
+    {
+      "ref": "C_BULK",
+      "part": "470µF/6.3V 固态或铝电解（5V 主轨 bulk）",
+      "class": "onboard_smt",
+      "bom_id": "B21",
+      "mpn": "470µF/6.3V 固态或铝电解",
+      "manufacturer": "Dmbj Rvt0j471m0607 470uf 6",
+      "c_number": "C970704",
+      "stock": 2546,
+      "library": "expand",
+      "alternates": [
+        {
+          "c_number": "C494546",
+          "source": "嘉立创客户端云库（贴片库编号）",
+          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
+          "stock": null
+        }
+      ],
+      "symbol": "SHW470UF6.3V6.3X11",
+      "footprint": "CAP-TH_BD6.3-P2.50-D1.0-FD",
+      "pad_status": "verified",
+      "source": [
+        "#47 SMT 库存检索",
+        "#45 云库检索"
+      ],
+      "blockers": [],
+      "status": "ready"
     }
   ],
   "bom_coverage": {
