@@ -1,5 +1,26 @@
 #!/usr/bin/env python3
-"""Christmas Buddy V1 初版原理图 · 网表级设计 v0.3 + ERC v2（P0-1/2/3 修复 + 系统性规则）。
+"""Christmas Buddy V1 原理图 · 网表级设计 v0.4 + ERC v2。
+
+v0.4 变更（Batch5 · 按最终器件数据手册闭合 reference circuit；保留 v0.3 基线
+于 history/netlist-v03-baseline.json 与 history/netlist_v03.py）：
+  U4 TPS563201：+C_BOOT 0.1µF（VBST–SW 自举）、+C_IN1 10µF/25V、+C_IN2 0.1µF（VIN）、
+     +C_OUT1/2 22µF/10V（3V3）；FB 定稿 R_FBH=33k/R_FBL=10k（Vref 0.768V→3.30V）。
+     计算：ΔI_L=(Vin−Vout)Vout/(Vin·L·f)=(1.7×3.3)/(5×4.7µH×580k)=0.412A；
+     ΔVout=ΔI/(8fC)=0.41/(8×580k×44µ)=2.0mV；I_L,pk=1.5+0.206=1.71A（L Isat≥2.5A 选型线）。
+  U2 MAX98357A：+C_A1 10µF/+C_A2 0.1µF（5V 本地去耦；输出磁珠按 EMC 阶段可选，未加）。
+  U5 INMP441：+C_M1 0.1µF/+C_M2 10µF（3V3）；LRSL=GND（左声道，v0.3 已有）。
+  U6 SN74LVC1T45：+C_B1/C_B2 0.1µF（VCCA/VCCB 双电源去耦）。
+  U3 ESP32-S3：+C_U1 10µF/+C_U2,C_U3 0.1µF（3V3 本地）。
+  J1 USB-C：+C_VBUS1 10µF/16V、+C_VBUS2 0.1µF（热插/浪涌储能；TVS D1 在位）。
+  LED 链：每连接器 +0.1µF（C_L1..L4）+ C_LBULK 470µF/6.3V（32×~12mA=384mA 峰值的
+     链级储能；SK6812 刷新瞬态由 bulk 供）。
+  U1 Pi Zero 2W：+C_P1 10µF/+C_P2 0.1µF（5V 入口）。
+  故障安全矩阵（fault-matrix.json）：Pi 死机/SD 内部下拉→AMP 关断静音；Pi GPIO 卡高=
+  等同 BCM25 高（(L+R)/2 模式使能，但无 I2S 时钟/data 时无输出）；GPIO 高阻同卡高；
+  ESP32 重启（IO17 高阻）→ Q1 关断→不静默（音频随 Pi 继续，非安全失效）；
+  ESP32 IO17=HIGH→Q1 强制 SD≈0V→静音。不得把单点假设推广为全部故障。
+
+v0.3 变更（PR #32 Batch2，保留原文）：
 
 v0.3 变更（PR #32 Batch2，修复 4 条 Codex 审查线程 + LED 拓扑重构）：
   P0-1  R_EN 上拉 5V_MAIN → 3V3_MCU。依据：ESP32-S3 数据手册 VIH=0.75×VDD1，绝对上限
@@ -257,6 +278,31 @@ DEVICES = [
         P("3", "BTN_K3", "IN", "3V3"), P("4", "BTN_K4", "IN", "3V3"),
         P("5", "GND", "PWR", "0V"), P("6", "KEY_NC", "NC", "-", flag="dnp")], kind="conn",
         note="卫星板上的 4 键与此并联（SW1-4 在主板上，二者取其一装配——装配轮决定）"),
+
+    # ---- v0.4 数据手册复核新增外围（23 件；计算依据见 docstring）----
+    D("C_BOOT", "0.1µF 0402 X7R 25V", "C131394（0.1µF 套件）", [P("1", "BUCK_BOOT", "PAS", "5V"), P("2", "BUCK_SW", "PAS", "5V")], kind="passive", note="TPS563201 VBST–SW 自举（datasheet 要求 0.1µF）"),
+    D("C_IN1", "10µF 0805 X7R 25V", "C6119932", [P("1", "5V_MAIN", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="buck 输入储能：I_rms≈Iout√(D(1−D))=1.5×0.474=0.71A → 10µF/25V 降额后 ≥6µF@5V"),
+    D("C_IN2", "0.1µF 0402 X7R 25V", "C131394", [P("1", "5V_MAIN", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="buck 输入高频旁路"),
+    D("C_OUT1", "22µF 0805 X5R 10V", "C109314", [P("1", "3V3_MCU", "PAS", "3V3"), P("2", "GND", "PAS", "0V")], kind="passive", note="输出纹波 ΔV=ΔI/(8fC)=0.41A/(8×580k×44µF)=2.0mV≪33mV 预算"),
+    D("C_OUT2", "22µF 0805 X5R 10V", "C109314", [P("1", "3V3_MCU", "PAS", "3V3"), P("2", "GND", "PAS", "0V")], kind="passive", note="输出第二颗（并联保证直流偏压降额后 ≥20µF）"),
+    D("C_A1", "10µF 0805 X7R 25V", "C6119932", [P("1", "5V_MAIN", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="MAX98357A 本地储能（瞬态 1W 音频）"),
+    D("C_A2", "0.1µF 0402 X7R 25V", "C131394", [P("1", "5V_MAIN", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="MAX98357A 高频旁路"),
+    D("C_M1", "0.1µF 0402 X7R 25V", "C131394", [P("1", "3V3_MCU", "PAS", "3V3"), P("2", "GND", "PAS", "0V")], kind="passive", note="INMP441 高频旁路"),
+    D("C_M2", "10µF 0805 X7R 25V", "C6119932", [P("1", "3V3_MCU", "PAS", "3V3"), P("2", "GND", "PAS", "0V")], kind="passive", note="INMP441 电源储能"),
+    D("C_B1", "0.1µF 0402 X7R 25V", "C131394", [P("1", "3V3_MCU", "PAS", "3V3"), P("2", "GND", "PAS", "0V")], kind="passive", note="SN74LVC1T45 VCCA 去耦"),
+    D("C_B2", "0.1µF 0402 X7R 25V", "C131394", [P("1", "5V_LED", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="SN74LVC1T45 VCCB 去耦（缓冲后的 LED 数据域）"),
+    D("C_U1", "10µF 0805 X7R 25V", "C6119932", [P("1", "3V3_MCU", "PAS", "3V3"), P("2", "GND", "PAS", "0V")], kind="passive", note="ESP32-S3 本地储能"),
+    D("C_U2", "0.1µF 0402 X7R 25V", "C131394", [P("1", "3V3_MCU", "PAS", "3V3"), P("2", "GND", "PAS", "0V")], kind="passive", note="ESP32-S3 旁路 1"),
+    D("C_U3", "0.1µF 0402 X7R 25V", "C131394", [P("1", "3V3_MCU", "PAS", "3V3"), P("2", "GND", "PAS", "0V")], kind="passive", note="ESP32-S3 旁路 2（天线/射频侧）"),
+    D("C_VBUS1", "10µF 0805 X7R 16V", "C6119932", [P("1", "5V_IN", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="USB-C 热插浪涌储能（配 D1 TVS）"),
+    D("C_VBUS2", "0.1µF 0402 X7R 25V", "C131394", [P("1", "5V_IN", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="USB-C 高频旁路"),
+    D("C_L1", "0.1µF 0402 X7R 25V", "C131394", [P("1", "5V_LED", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="J5 眼模组链级去耦"),
+    D("C_L2", "0.1µF 0402 X7R 25V", "C131394", [P("1", "5V_LED", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="J6 眼模组链级去耦"),
+    D("C_L3", "0.1µF 0402 X7R 25V", "C131394", [P("1", "5V_LED", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="J7 星灯链级去耦"),
+    D("C_L4", "0.1µF 0402 X7R 25V", "C131394", [P("1", "5V_LED_EXT", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="J8 树灯扩展链级去耦（DNP 时仍贴，保护座）"),
+    D("C_LBULK", "470µF 6.3V 固态", "C970704", [P("1", "5V_LED", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="LED 链储能：32×12mA=384mA 峰值，SK6812 刷新瞬态由 bulk 供（配 C_L1..4 高频）"),
+    D("C_P1", "10µF 0805 X7R 25V", "C6119932", [P("1", "5V_MAIN", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="Pi Zero 2W 5V 入口储能"),
+    D("C_P2", "0.1µF 0402 X7R 25V", "C131394", [P("1", "5V_MAIN", "PAS", "5V"), P("2", "GND", "PAS", "0V")], kind="passive", note="Pi Zero 2W 入口旁路"),
 ]
 
 NET_ATTR = {
@@ -492,7 +538,7 @@ def main() -> None:
         md.append("- 全部通过（0 error, 0 warning）")
     (BASE / "erc_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
-    print(f"netlist v0.3: {len(DEVICES)} devices, {len(nets)} nets; ERC errors={len(errors)} warns={len(warns)}")
+    print(f"netlist v0.4: {len(DEVICES)} devices, {len(nets)} nets; ERC errors={len(errors)} warns={len(warns)}")
     for e in errors:
         print("  ERROR:", e)
     for w in warns:

@@ -1,0 +1,50 @@
+{
+  "schema": "cbu-v04-build/1.0",
+  "time": "2026-11-29T06:43:29+00:00",
+  "model": {
+    "path": "eda/netlist.json",
+    "sha256": "e2c8a89c8deeb3797140049e66ee4364358366a5e5eb4b9588a3faa5d2f74ddc",
+    "devices": 61,
+    "pins": 196
+  },
+  "archived_v03_snapshot": null,
+  "editor": "嘉立创EDA(专业版) V4.1.105 / pro-api 0.3.78",
+  "erc_semantics": {
+    "editor_api": "SCH_SourceDrc.check 在 0.3.78 API 中抛 UNSUPPORTED（官方未实现）；真实 ERC 仅能在 GUI 运行，本轮不作自动化宣称。",
+    "model_erc": "eda/netlist.py run_erc：单网络/悬空/电源冲突等模型级检查；不等于编辑器 ERC。"
+  },
+  "result": "PASS",
+  "generated": {
+    "records": 2424,
+    "bytes": 764980,
+    "file": "sch/Schematic1/P1.esch2"
+  },
+  "export": {
+    "sha256": "129942241c367ea0aee04e1fd736412433e5a0a2a54d9a99821a2284854a0fc0",
+    "chars": 125728,
+    "open_document": {
+      "ok": true,
+      "value": "opened",
+      "logs": [],
+      "durationMs": 535
+    },
+    "compare": {
+      "model_pins": 196,
+      "exported_pins": 196,
+      "matched": 196,
+      "mismatched": 0,
+      "missing": [],
+      "extra": [],
+      "diffs": [],
+      "pass": true
+    },
+    "saved": "exports/netlist-from-eda.json",
+    "archived_v03": "history/netlist-from-eda-v03.json"
+  },
+  "snapshot": {
+    "path": "project-snapshot/ChristmasBuddy-V1-v04-snapshot.zip",
+    "sha256": "f4dd3b3e875e543a7d91ec931ab9bf8932b749658966fa785c85ae86b6dae9a5",
+    "entries": 4,
+    "total_bytes": 789544
+  }
+}

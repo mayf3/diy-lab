@@ -2,32 +2,34 @@
   "schema": "check-receipt/1.0",
   "project": "christmas-buddy",
   "check": "selection_matrix",
-  "description": "选型矩阵 38/38 与四视图 C 号一致性",
+  "description": "选型矩阵（动态器件数）与五视图 ref 级 C/封装映射一致性",
   "cmd": [
     "/opt/homebrew/bin/python3.14",
     "scripts/check_selection_matrix.py"
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T05:05:04+00:00",
+  "started_at": "2026-11-29T06:46:57+00:00",
   "duration_s": 0.04,
   "counts": {
     "passed": 1,
     "failed": 0,
     "total": 1
   },
-  "tree_digest": "bca28097d2ec4b0a01d135df0be709c01451184f7135e5e1b254dfd7cdc78f89",
-  "tree_files": 7,
+  "tree_digest": "427d2f77ef351e245f3861332d1889b3a08057af47888c9737c5fa9e4a0d05b4",
+  "tree_files": 9,
   "scope": [
     "eda/selection-matrix.json",
     "eda/pad-map.json",
     "eda/selection-table.json",
     "eda/sourcing-verified.json",
     "eda/netlist.json",
+    "eda/gen_selection_views.py",
     "bom.csv",
-    "../scripts/check_selection_matrix.py"
+    "../scripts/check_selection_matrix.py",
+    "../scripts/test_selection_gate.py"
   ],
   "python": "/opt/homebrew/bin/python3.14",
-  "output_sha256": "35e801950ad3c8758f5fda88aeea05fd9df83c749687f7025d28f5ea5674e194",
-  "output_tail": "[PASS] 选型矩阵一致性：38/38，verified=21，hold=15，pad 覆盖 38/38，C 号三视图一致"
+  "output_sha256": "0256f7771f7f062e62d7e7586a83a0d87205e46c52588fb99ac6b8f6a633922d",
+  "output_tail": "[PASS] 选型矩阵一致性：61 器件 / 196 引脚，verified=46 hold=13 footprint_geom_verified=0，pad 覆盖 61/61，ref 级 C/封装映射一致"
 }

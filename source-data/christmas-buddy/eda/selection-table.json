@@ -1,5 +1,5 @@
 {
-  "schema": "cbu-selection-table/1.0",
+  "schema": "cbu-selection-table/1.1",
   "date": "2026-11-29",
   "derived_from": "eda/selection-matrix.json",
   "rows": [
@@ -7,7 +7,6 @@
       "ref": "U1",
       "part": "Raspberry Pi Zero 2 W",
       "mpn": "Raspberry Pi Zero 2 W (512MB)",
-      "kind": "module",
       "class": "模块（无单一贴片 C 编号）",
       "pins": 21,
       "datasheet": "raspberrypi.com 产品页（官方 pinout：BCM≠物理引脚序号）",
@@ -16,6 +15,13 @@
       "footprint": "65×30mm module · 2×20P 2.54 header",
       "assembly": "module+2×20 排母(THT)",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "65×30×5(含针)",
       "note": "采购走官方/代理渠道（非立创 SMT）；40P 物理引脚映射与排母选型待落图（B16 排母 HOLD）"
     },
@@ -23,7 +29,6 @@
       "ref": "U2",
       "part": "MAX98357A",
       "mpn": "MAX98357AETE+T",
-      "kind": "ic",
       "class": "板载芯片",
       "pins": 9,
       "datasheet": "Analog Devices MAX98357A datasheet",
@@ -32,78 +37,20 @@
       "footprint": "TQFN-16 3×3",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "3×3×0.75",
       "note": "库存 19761（SMT 检索 2026-11-29）；焊盘 1..16 映射待 datasheet 封装表落图"
-    },
-    {
-      "ref": "U3",
-      "part": "ESP32-S3-WROOM-1-N8R2",
-      "mpn": "ESP32-S3-WROOM-1-N8R2",
-      "kind": "module",
-      "class": "模块（无单一贴片 C 编号）",
-      "pins": 19,
-      "datasheet": "Espressif ESP32-S3-WROOM-1 datasheet",
-      "c_number": "C2913204",
-      "c_status": "VERIFIED",
-      "footprint": "18×25.5×3.1 module 44 pad",
-      "assembly": "SMT (module)",
-      "pad_map_status": "HOLD",
-      "model_3d": "18×25.5×3.1",
-      "note": "天线净空：模块天线端下方/前方禁铜禁器件（datasheet 布局要求）；焊盘号映射待 datasheet 引脚表落图"
-    },
-    {
-      "ref": "U4",
-      "part": "TPS563201（候选主选）",
-      "mpn": "TPS563201DDCR",
-      "kind": "power",
-      "class": "板载芯片",
-      "pins": 6,
-      "datasheet": "TI TPS563201 datasheet（pin6 数据手册名 VBST；本表逻辑名 BOOT→焊盘 6）",
-      "c_number": "C116592",
-      "c_status": "VERIFIED",
-      "footprint": "SOT-23-6 (DDC)",
-      "assembly": "SMT",
-      "pad_map_status": "verified",
-      "model_3d": "2.9×1.6×1.1",
-      "note": "统一最终型号 TPS563201DDCR；BOOT/VBST 命名已核对（逻辑 BOOT = 物理 pad6）"
-    },
-    {
-      "ref": "U5",
-      "part": "INMP441",
-      "mpn": "INMP441（HOLD；替代候选 ICS-43434 C5656610 库存 9734）",
-      "kind": "ic",
-      "class": "板载芯片",
-      "pins": 6,
-      "datasheet": "TDK InvenSense INMP441 datasheet；ICS-43434 替代需先核 L/R 与焊盘",
-      "c_number": null,
-      "c_status": "HOLD",
-      "footprint": "LGA-9（底端口）",
-      "assembly": "SMT",
-      "pad_map_status": "HOLD",
-      "model_3d": "待补",
-      "note": "INMP441 SMT 库存 0；ICS-43434 为 datasheet 级替代候选（引脚功能对应 WS/SCK/SD/VDD/GND/LR，落图前须以替代手册复核焊盘与方向）；声孔朝外壳 Ø2.2 孔"
-    },
-    {
-      "ref": "U6",
-      "part": "SN74LVC1T45",
-      "mpn": "SN74LVC1T45DBVR",
-      "kind": "ic",
-      "class": "板载芯片",
-      "pins": 6,
-      "datasheet": "TI SN74LVC1T45 datasheet DBV pinout",
-      "c_number": "C7843",
-      "c_status": "VERIFIED",
-      "footprint": "SOT-23-6 (DBV)",
-      "assembly": "SMT",
-      "pad_map_status": "verified",
-      "model_3d": "2.9×1.6×1.1",
-      "note": ""
     },
     {
       "ref": "U7",
       "part": "GAIN 脚接地带",
       "mpn": "0Ω 0402 (GAIN strap)",
-      "kind": "passive",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "0402 无极性",
@@ -112,14 +59,108 @@
       "footprint": "0402",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "1.0×0.5×0.35",
       "note": ""
+    },
+    {
+      "ref": "U5",
+      "part": "INMP441",
+      "mpn": "INMP441（HOLD；替代候选 ICS-43434 C5656610 库存 9734）",
+      "class": "板载芯片",
+      "pins": 6,
+      "datasheet": "TDK InvenSense INMP441 datasheet；ICS-43434 替代需先核 L/R 与焊盘",
+      "c_number": null,
+      "c_status": "HOLD",
+      "footprint": "LGA-9（底端口）",
+      "assembly": "SMT",
+      "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "待补",
+      "note": "INMP441 SMT 库存 0；ICS-43434 为 datasheet 级替代候选（引脚功能对应 WS/SCK/SD/VDD/GND/LR，落图前须以替代手册复核焊盘与方向）；声孔朝外壳 Ø2.2 孔"
+    },
+    {
+      "ref": "U3",
+      "part": "ESP32-S3-WROOM-1-N8R2",
+      "mpn": "ESP32-S3-WROOM-1-N8R2",
+      "class": "模块（无单一贴片 C 编号）",
+      "pins": 19,
+      "datasheet": "Espressif ESP32-S3-WROOM-1 datasheet",
+      "c_number": "C2913204",
+      "c_status": "VERIFIED",
+      "footprint": "18×25.5×3.1 module 44 pad",
+      "assembly": "SMT (module)",
+      "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "18×25.5×3.1",
+      "note": "天线净空：模块天线端下方/前方禁铜禁器件（datasheet 布局要求）；焊盘号映射待 datasheet 引脚表落图"
+    },
+    {
+      "ref": "U6",
+      "part": "SN74LVC1T45",
+      "mpn": "SN74LVC1T45DBVR",
+      "class": "板载芯片",
+      "pins": 6,
+      "datasheet": "TI SN74LVC1T45 datasheet DBV pinout",
+      "c_number": "C7843",
+      "c_status": "VERIFIED",
+      "footprint": "SOT-23-6 (DBV)",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "2.9×1.6×1.1",
+      "note": ""
+    },
+    {
+      "ref": "U4",
+      "part": "TPS563201（候选主选）",
+      "mpn": "TPS563201DDCR",
+      "class": "板载芯片",
+      "pins": 6,
+      "datasheet": "TI TPS563201 datasheet（pin6 数据手册名 VBST；本表逻辑名 BOOT→焊盘 6）",
+      "c_number": "C116592",
+      "c_status": "VERIFIED",
+      "footprint": "SOT-23-6 (DDC)",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "2.9×1.6×1.1",
+      "note": "统一最终型号 TPS563201DDCR；BOOT/VBST 命名已核对（逻辑 BOOT = 物理 pad6）"
     },
     {
       "ref": "L1",
       "part": "功率电感 4.7µH/2A",
       "mpn": "4.7µH/2A 一体成型（候选 C17460656 库存 15，值待核）",
-      "kind": "passive",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "TPS563201 datasheet 推荐电感范围",
@@ -128,6 +169,13 @@
       "footprint": "0630",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "候选库存过低且电感值待核；需重新检索 4.7µH/≥2A/0630"
     },
@@ -135,7 +183,6 @@
       "ref": "F1",
       "part": "PTC 3A hold",
       "mpn": "PTC 3A hold",
-      "kind": "protect",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "待补",
@@ -144,6 +191,13 @@
       "footprint": "1206/1812",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "PTC 选型未核（B12）"
     },
@@ -151,7 +205,6 @@
       "ref": "F2",
       "part": "PTC 1.6A hold",
       "mpn": "PTC 1.6A hold",
-      "kind": "protect",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "待补",
@@ -160,6 +213,13 @@
       "footprint": "1206/1812",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "PTC 选型未核（B12）"
     },
@@ -167,7 +227,6 @@
       "ref": "F3",
       "part": "PTC 0.75A hold",
       "mpn": "PTC 0.75A hold",
-      "kind": "protect",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "待补",
@@ -176,6 +235,13 @@
       "footprint": "1206/1812",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "PTC 选型未核（B12）"
     },
@@ -183,7 +249,6 @@
       "ref": "D1",
       "part": "TVS SMAJ5.0A",
       "mpn": "SMAJ5.0A",
-      "kind": "protect",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "SMAJ datasheet（K=1,A=2）",
@@ -192,6 +257,13 @@
       "footprint": "SMA (DO-214AC)",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "4.3×2.6×2.1",
       "note": ""
     },
@@ -199,7 +271,6 @@
       "ref": "SW5",
       "part": "电源侧键",
       "mpn": "SS-12D00-G3",
-      "kind": "mech",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "SS-12D00 datasheet（1/2/3 脚与拨向关系待封装图核对）",
@@ -208,6 +279,13 @@
       "footprint": "SS-12D00（3 脚插件）",
       "assembly": "THT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "电源硬断电拨动；3 脚映射待落图"
     },
@@ -215,7 +293,6 @@
       "ref": "R_MODE",
       "part": "620kΩ ±1% ((L+R)/2 模式电阻)",
       "mpn": "620kΩ 0402 1%",
-      "kind": "passive",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "0402 无极性",
@@ -224,6 +301,13 @@
       "footprint": "0402",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "1.0×0.5×0.35",
       "note": ""
     },
@@ -231,7 +315,6 @@
       "ref": "R_G",
       "part": "100kΩ 下拉",
       "mpn": "100kΩ 0402 1%",
-      "kind": "passive",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "0402 无极性",
@@ -240,6 +323,13 @@
       "footprint": "0402",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": ""
     },
@@ -247,7 +337,6 @@
       "ref": "Q1",
       "part": "2N7002",
       "mpn": "2N7002",
-      "kind": "discrete",
       "class": "无源/连接器/结构件",
       "pins": 3,
       "datasheet": "2N7002 SOT-23 标准",
@@ -256,6 +345,13 @@
       "footprint": "SOT-23",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "2.9×1.3×1.0",
       "note": ""
     },
@@ -263,7 +359,6 @@
       "ref": "R_EN",
       "part": "10kΩ 上拉",
       "mpn": "10kΩ 0402 1%",
-      "kind": "passive",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "0402 无极性",
@@ -272,6 +367,13 @@
       "footprint": "0402",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": ""
     },
@@ -279,7 +381,6 @@
       "ref": "C_EN",
       "part": "1µF",
       "mpn": "1µF 0402 X5R 16V",
-      "kind": "passive",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "0402 无极性",
@@ -288,6 +389,13 @@
       "footprint": "0402",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": ""
     },
@@ -295,7 +403,6 @@
       "ref": "R_EN2",
       "part": "100kΩ",
       "mpn": "100kΩ 0402 1%",
-      "kind": "passive",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "0402 无极性",
@@ -304,6 +411,13 @@
       "footprint": "0402",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": ""
     },
@@ -311,7 +425,6 @@
       "ref": "R_CC1",
       "part": "5.1kΩ Rd",
       "mpn": "5.1kΩ 0402 1%",
-      "kind": "passive",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "0402 无极性",
@@ -320,6 +433,13 @@
       "footprint": "0402",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": ""
     },
@@ -327,7 +447,6 @@
       "ref": "R_CC2",
       "part": "5.1kΩ Rd",
       "mpn": "5.1kΩ 0402 1%",
-      "kind": "passive",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "0402 无极性",
@@ -336,6 +455,13 @@
       "footprint": "0402",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": ""
     },
@@ -343,7 +469,6 @@
       "ref": "J1",
       "part": "USB-C 16pin 母座",
       "mpn": "TYPE-C-31-M-12（16P 母座）",
-      "kind": "conn",
       "class": "无源/连接器/结构件",
       "pins": 6,
       "datasheet": "16P USB-C 座（A1..B12 焊盘；按座 datasheet 与极性核对）",
@@ -352,46 +477,64 @@
       "footprint": "USB-C 16P SMT 母座",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "库存 389447；16P 焊盘-网络映射落图前核对"
     },
     {
       "ref": "R_FBH",
       "part": "分压上臂（CALC）",
-      "mpn": "0402 电阻（分压上臂，值 CALC≈33kΩ 待按 TPS 公式定稿）",
-      "kind": "passive",
+      "mpn": "33kΩ 0402 1%",
       "class": "无源/连接器/结构件",
       "pins": 2,
-      "datasheet": "TPS563201 datasheet FB 分压公式",
-      "c_number": null,
-      "c_status": "HOLD",
+      "datasheet": "TPS563201 datasheet FB 公式（v0.4 已闭合）",
+      "c_number": "C25779",
+      "c_status": "VERIFIED",
       "footprint": "0402",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
-      "note": "封装已定（0402），阻值 CALC 待定稿（此前 pad-map 遗漏此件，已补齐）"
+      "note": "FB 分压定稿：Vout=0.768×(1+33/10)=3.30V；1% 电阻 ±2.2% 总误差"
     },
     {
       "ref": "R_FBL",
       "part": "分压下臂（CALC）",
-      "mpn": "0402 电阻（分压下臂，值 CALC=10kΩ）",
-      "kind": "passive",
+      "mpn": "10kΩ 0402 1%",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "TPS563201 datasheet FB 分压公式",
-      "c_number": null,
-      "c_status": "HOLD",
+      "c_number": "C25744",
+      "c_status": "VERIFIED",
       "footprint": "0402",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
-      "note": "封装已定（0402），阻值待与 R_FBH 联立定稿"
+      "note": "FB 下臂 10k（v0.4 定稿）"
     },
     {
       "ref": "S1",
       "part": "焊桥（方案A：ESP32 驱动 LED）",
       "mpn": "PCB 焊桥（方案A：ESP32 驱动 LED）",
-      "kind": "bridge",
       "class": "PCB 结构（无采购件）",
       "pins": 2,
       "datasheet": "待补",
@@ -400,6 +543,13 @@
       "footprint": "焊桥",
       "assembly": "PCB",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "NOT_APPLICABLE",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "PCB 铜箔桥，无采购件"
     },
@@ -407,7 +557,6 @@
       "ref": "S2",
       "part": "焊桥（方案B：Pi 驱动 LED）",
       "mpn": "PCB 焊桥（方案B：Pi 驱动 LED）",
-      "kind": "bridge",
       "class": "PCB 结构（无采购件）",
       "pins": 2,
       "datasheet": "待补",
@@ -416,6 +565,13 @@
       "footprint": "焊桥",
       "assembly": "PCB",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "NOT_APPLICABLE",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "同 S1；与 S1 互斥焊接"
     },
@@ -423,7 +579,6 @@
       "ref": "SW1",
       "part": "轻触开关 K1 说话",
       "mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
-      "kind": "mech",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "TS-1187A 6×6 轻触",
@@ -432,6 +587,13 @@
       "footprint": "6×6 SMT",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "K1 说话；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）"
     },
@@ -439,7 +601,6 @@
       "ref": "SW2",
       "part": "轻触开关 K2 重复",
       "mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
-      "kind": "mech",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "TS-1187A 6×6 轻触",
@@ -448,6 +609,13 @@
       "footprint": "6×6 SMT",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "K2 重复；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）"
     },
@@ -455,7 +623,6 @@
       "ref": "SW3",
       "part": "轻触开关 K3 魔法灯效",
       "mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
-      "kind": "mech",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "TS-1187A 6×6 轻触",
@@ -464,6 +631,13 @@
       "footprint": "6×6 SMT",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "K3 魔法；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）"
     },
@@ -471,7 +645,6 @@
       "ref": "SW4",
       "part": "轻触开关 K4 晚安",
       "mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
-      "kind": "mech",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "TS-1187A 6×6 轻触",
@@ -480,6 +653,13 @@
       "footprint": "6×6 SMT",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "K4 晚安；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）"
     },
@@ -487,7 +667,6 @@
       "ref": "SW6",
       "part": "BOOT 轻触",
       "mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
-      "kind": "mech",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "TS-1187A 6×6 轻触",
@@ -496,6 +675,13 @@
       "footprint": "6×6 SMT",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "BOOT；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）"
     },
@@ -503,7 +689,6 @@
       "ref": "J4",
       "part": "PH2.0-2P 扬声器座",
       "mpn": "WAFER-PH2.0-2PLB",
-      "kind": "conn",
       "class": "无源/连接器/结构件",
       "pins": 2,
       "datasheet": "PH2.0 座（焊盘=引脚序号）",
@@ -512,6 +697,13 @@
       "footprint": "PH2.0-2P 卧式",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": ""
     },
@@ -519,7 +711,6 @@
       "ref": "J5",
       "part": "PH2.0-4P 左眼模组（链级1）",
       "mpn": "PH2.0-4P",
-      "kind": "conn",
       "class": "无源/连接器/结构件",
       "pins": 4,
       "datasheet": "PH2.0 座",
@@ -528,6 +719,13 @@
       "footprint": "PH2.0-4P",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "左眼模组链级1"
     },
@@ -535,7 +733,6 @@
       "ref": "J6",
       "part": "PH2.0-4P 右眼模组（链级2）",
       "mpn": "PH2.0-4P",
-      "kind": "conn",
       "class": "无源/连接器/结构件",
       "pins": 4,
       "datasheet": "PH2.0 座",
@@ -544,6 +741,13 @@
       "footprint": "PH2.0-4P",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "右眼模组链级2"
     },
@@ -551,7 +755,6 @@
       "ref": "J7",
       "part": "PH2.0-4P 星星灯（链级3）",
       "mpn": "PH2.0-4P",
-      "kind": "conn",
       "class": "无源/连接器/结构件",
       "pins": 4,
       "datasheet": "PH2.0 座",
@@ -560,6 +763,13 @@
       "footprint": "PH2.0-4P",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "星星灯链级3"
     },
@@ -567,7 +777,6 @@
       "ref": "J8",
       "part": "PH2.0-4P 树灯扩展（链级4，V1 不装配）",
       "mpn": "PH2.0-4P",
-      "kind": "conn",
       "class": "无源/连接器/结构件",
       "pins": 4,
       "datasheet": "PH2.0 座",
@@ -576,6 +785,13 @@
       "footprint": "PH2.0-4P",
       "assembly": "SMT",
       "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "树灯扩展链级4（V1 不装配）"
     },
@@ -583,7 +799,6 @@
       "ref": "J9",
       "part": "SH1.0-4P 调试座",
       "mpn": "SH1.0-4P（SMT 库存 0 → HOLD）",
-      "kind": "conn",
       "class": "无源/连接器/结构件",
       "pins": 4,
       "datasheet": "SH1.0 座",
@@ -592,6 +807,13 @@
       "footprint": "SH1.0-4P",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "调试 UART 座；需重新检索有 C 号供货"
     },
@@ -599,7 +821,6 @@
       "ref": "J10",
       "part": "PH2.0-6P 按键卫星板座",
       "mpn": "PH2.0-6P（未核）",
-      "kind": "conn",
       "class": "无源/连接器/结构件",
       "pins": 6,
       "datasheet": "PH2.0 座",
@@ -608,14 +829,526 @@
       "footprint": "PH2.0-6P",
       "assembly": "SMT",
       "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
       "model_3d": "待补",
       "note": "按键卫星板座；B17 仅覆盖 4P，6P 需单独核"
+    },
+    {
+      "ref": "C_BOOT",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "buck 自举 VBST–SW"
+    },
+    {
+      "ref": "C_IN1",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "10µF 0805 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C6119932",
+      "c_status": "VERIFIED",
+      "footprint": "0805",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "2.0×1.25×0.5",
+      "note": "buck 输入储能"
+    },
+    {
+      "ref": "C_IN2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "buck 输入旁路"
+    },
+    {
+      "ref": "C_OUT1",
+      "part": "22µF 0805 X5R 10V",
+      "mpn": "22µF 0805 X5R 10V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C109314",
+      "c_status": "VERIFIED",
+      "footprint": "0805",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "2.0×1.25×0.5",
+      "note": "3V3 输出"
+    },
+    {
+      "ref": "C_OUT2",
+      "part": "22µF 0805 X5R 10V",
+      "mpn": "22µF 0805 X5R 10V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C109314",
+      "c_status": "VERIFIED",
+      "footprint": "0805",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "2.0×1.25×0.5",
+      "note": "3V3 输出第二颗"
+    },
+    {
+      "ref": "C_A1",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "10µF 0805 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C6119932",
+      "c_status": "VERIFIED",
+      "footprint": "0805",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "2.0×1.25×0.5",
+      "note": "MAX98357A 储能"
+    },
+    {
+      "ref": "C_A2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "MAX98357A 旁路"
+    },
+    {
+      "ref": "C_M1",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "INMP441 旁路"
+    },
+    {
+      "ref": "C_M2",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "10µF 0805 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C6119932",
+      "c_status": "VERIFIED",
+      "footprint": "0805",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "2.0×1.25×0.5",
+      "note": "INMP441 储能"
+    },
+    {
+      "ref": "C_B1",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "U6 VCCA 去耦"
+    },
+    {
+      "ref": "C_B2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "U6 VCCB 去耦"
+    },
+    {
+      "ref": "C_U1",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "10µF 0805 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C6119932",
+      "c_status": "VERIFIED",
+      "footprint": "0805",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "2.0×1.25×0.5",
+      "note": "ESP32 储能"
+    },
+    {
+      "ref": "C_U2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "ESP32 旁路1"
+    },
+    {
+      "ref": "C_U3",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "ESP32 旁路2"
+    },
+    {
+      "ref": "C_VBUS1",
+      "part": "10µF 0805 X7R 16V",
+      "mpn": "10µF 0805 X7R 16V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C6119932",
+      "c_status": "VERIFIED",
+      "footprint": "0805",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "2.0×1.25×0.5",
+      "note": "USB-C 热插储能"
+    },
+    {
+      "ref": "C_VBUS2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "USB-C 旁路"
+    },
+    {
+      "ref": "C_L1",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "J5 链去耦"
+    },
+    {
+      "ref": "C_L2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "J6 链去耦"
+    },
+    {
+      "ref": "C_L3",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "J7 链去耦"
+    },
+    {
+      "ref": "C_L4",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "J8 链去耦"
+    },
+    {
+      "ref": "C_LBULK",
+      "part": "470µF 6.3V 固态",
+      "mpn": "470µF 6.3V 固态",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C970704",
+      "c_status": "VERIFIED",
+      "footprint": "6.3×7.7 圆柱",
+      "assembly": "SMT",
+      "pad_map_status": "HOLD",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "HOLD",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "待补",
+      "note": "LED 链储能（多焊盘座待封装）"
+    },
+    {
+      "ref": "C_P1",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "10µF 0805 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C6119932",
+      "c_status": "VERIFIED",
+      "footprint": "0805",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "2.0×1.25×0.5",
+      "note": "Pi 5V 储能"
+    },
+    {
+      "ref": "C_P2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "0.1µF 0402 X7R 25V",
+      "class": "无源/连接器/结构件",
+      "pins": 2,
+      "datasheet": "标准 0402/0805 无极性（IPC-7351 通用焊盘）",
+      "c_number": "C131394",
+      "c_status": "VERIFIED",
+      "footprint": "0402",
+      "assembly": "SMT",
+      "pad_map_status": "verified",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "HOLD",
+        "model_3d": "HOLD",
+        "assembly": "VERIFIED"
+      },
+      "model_3d": "1.0×0.5×0.35",
+      "note": "Pi 5V 旁路"
     },
     {
       "ref": "B01",
       "part": "PCB 打样（2层 1.6mm）",
       "mpn": "PCB 打样（2层 1.6mm）",
-      "kind": "non-device",
       "class": "BOM 级模块/外购件",
       "pins": 0,
       "datasheet": "",
@@ -624,6 +1357,13 @@
       "footprint": "—",
       "assembly": "—",
       "pad_map_status": "—",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "NOT_APPLICABLE",
+        "footprint_geom": "NOT_APPLICABLE",
+        "model_3d": "NOT_APPLICABLE",
+        "assembly": "NOT_APPLICABLE"
+      },
       "model_3d": "—",
       "note": "板框待机械冻结；非元件"
     },
@@ -631,7 +1371,6 @@
       "ref": "B02",
       "part": "SMT 贴片加工",
       "mpn": "SMT 贴片加工",
-      "kind": "non-device",
       "class": "BOM 级模块/外购件",
       "pins": 0,
       "datasheet": "",
@@ -640,6 +1379,13 @@
       "footprint": "—",
       "assembly": "—",
       "pad_map_status": "—",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "NOT_APPLICABLE",
+        "footprint_geom": "NOT_APPLICABLE",
+        "model_3d": "NOT_APPLICABLE",
+        "assembly": "NOT_APPLICABLE"
+      },
       "model_3d": "—",
       "note": "报价需 BOM 冻结"
     },
@@ -647,7 +1393,6 @@
       "ref": "B21",
       "part": "470µF/6.3V 固态电解（5V 主轨）",
       "mpn": "470µF/6.3V 固态电解（5V 主轨）",
-      "kind": "non-device",
       "class": "BOM 级模块/外购件",
       "pins": 0,
       "datasheet": "",
@@ -656,6 +1401,13 @@
       "footprint": "—",
       "assembly": "—",
       "pad_map_status": "—",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "NOT_APPLICABLE",
+        "footprint_geom": "NOT_APPLICABLE",
+        "model_3d": "NOT_APPLICABLE",
+        "assembly": "NOT_APPLICABLE"
+      },
       "model_3d": "—",
       "note": "RVT0J471M0607"
     },
@@ -663,7 +1415,6 @@
       "ref": "B22",
       "part": "28mm 4Ω/3W 扬声器",
       "mpn": "28mm 4Ω/3W 扬声器",
-      "kind": "non-device",
       "class": "BOM 级模块/外购件",
       "pins": 0,
       "datasheet": "",
@@ -672,6 +1423,13 @@
       "footprint": "—",
       "assembly": "—",
       "pad_map_status": "—",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "NOT_APPLICABLE",
+        "footprint_geom": "NOT_APPLICABLE",
+        "model_3d": "NOT_APPLICABLE",
+        "assembly": "NOT_APPLICABLE"
+      },
       "model_3d": "—",
       "note": "非立创 SMT 库存件；声学轮定腔体"
     },
@@ -679,7 +1437,6 @@
       "ref": "B23",
       "part": "3×3 SK6812MINI-E 眼灯模组",
       "mpn": "3×3 SK6812MINI-E 眼灯模组",
-      "kind": "non-device",
       "class": "BOM 级模块/外购件",
       "pins": 0,
       "datasheet": "",
@@ -688,6 +1445,13 @@
       "footprint": "—",
       "assembly": "—",
       "pad_map_status": "—",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "NOT_APPLICABLE",
+        "footprint_geom": "NOT_APPLICABLE",
+        "model_3d": "NOT_APPLICABLE",
+        "assembly": "NOT_APPLICABLE"
+      },
       "model_3d": "—",
       "note": "经 J4-J8 链级连接，非板载贴片"
     },
@@ -695,7 +1459,6 @@
       "ref": "B24",
       "part": "SK6812 星形模组",
       "mpn": "SK6812 星形模组",
-      "kind": "non-device",
       "class": "BOM 级模块/外购件",
       "pins": 0,
       "datasheet": "",
@@ -704,6 +1467,13 @@
       "footprint": "—",
       "assembly": "—",
       "pad_map_status": "—",
+      "statuses": {
+        "procurement": "VERIFIED",
+        "pinmap": "NOT_APPLICABLE",
+        "footprint_geom": "NOT_APPLICABLE",
+        "model_3d": "NOT_APPLICABLE",
+        "assembly": "NOT_APPLICABLE"
+      },
       "model_3d": "—",
       "note": "星灯模组"
     },
@@ -711,7 +1481,6 @@
       "ref": "B25",
       "part": "M2.5 螺钉/脚垫",
       "mpn": "M2.5 螺钉/脚垫",
-      "kind": "non-device",
       "class": "BOM 级模块/外购件",
       "pins": 0,
       "datasheet": "",
@@ -720,6 +1489,13 @@
       "footprint": "—",
       "assembly": "—",
       "pad_map_status": "—",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "NOT_APPLICABLE",
+        "footprint_geom": "NOT_APPLICABLE",
+        "model_3d": "NOT_APPLICABLE",
+        "assembly": "NOT_APPLICABLE"
+      },
       "model_3d": "—",
       "note": "结构件"
     },
@@ -727,7 +1503,6 @@
       "ref": "B27",
       "part": "5V/3A 认证电源",
       "mpn": "5V/3A 认证电源",
-      "kind": "non-device",
       "class": "BOM 级模块/外购件",
       "pins": 0,
       "datasheet": "",
@@ -736,6 +1511,13 @@
       "footprint": "—",
       "assembly": "—",
       "pad_map_status": "—",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "NOT_APPLICABLE",
+        "footprint_geom": "NOT_APPLICABLE",
+        "model_3d": "NOT_APPLICABLE",
+        "assembly": "NOT_APPLICABLE"
+      },
       "model_3d": "—",
       "note": "外置件"
     },
@@ -743,7 +1525,6 @@
       "ref": "B28",
       "part": "PLA 耗材",
       "mpn": "PLA 耗材",
-      "kind": "non-device",
       "class": "BOM 级模块/外购件",
       "pins": 0,
       "datasheet": "",
@@ -752,6 +1533,13 @@
       "footprint": "—",
       "assembly": "—",
       "pad_map_status": "—",
+      "statuses": {
+        "procurement": "HOLD",
+        "pinmap": "NOT_APPLICABLE",
+        "footprint_geom": "NOT_APPLICABLE",
+        "model_3d": "NOT_APPLICABLE",
+        "assembly": "NOT_APPLICABLE"
+      },
       "model_3d": "—",
       "note": "外置件"
     }
