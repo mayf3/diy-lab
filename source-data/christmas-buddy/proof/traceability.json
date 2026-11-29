@@ -423,9 +423,10 @@
       ],
       "runtime": {
         "status": "NOT_YET",
-        "reason": "探针实测：38 器件、150 导线、导出网表 0 网；原理图未连接，DRC 未确认"
+        "reason": "机制已验证：netflag 写入落盘（GND/3V3_MCU）；但 4.1.105 的网表编译 API 未实现，机读导出仍 0 net，需 GUI 更新网表；详见 reports/08"
       },
       "human": null
     }
-  ]
+  ],
+  "scope_limitation": "本文件校验引用真实存在且回执现势（PASS/未过期/身份匹配）；它不声称全部工作台代码已被数学模型证明。代码↔模型的深层一致性由 Lean 定理（结构合同）、firmware/smoke.py 的逐分支穷举比对、以及各检查器自身正/负向与故障注入测试分别承担。"
 }

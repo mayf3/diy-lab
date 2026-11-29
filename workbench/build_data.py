@@ -44,6 +44,19 @@ def build(*, probe_env: bool = True) -> dict:
     cb_gates = gates.evaluate_gates("christmas-buddy", cb_decisions, cb_state)
     book = cb_src.get("tasks") or {"tasks": []}
     cb_dag = evaluate(book, ROOT, "christmas-buddy", cb_receipts, cb_gates)
+
+    # 七态阶梯第 6/7 态：允许首次通电 = 允许下单 AND 制造授权门禁已关闭；
+    # 实际通电观察只认 RUNTIME 证据（当前为 False，不冒充）
+    fabrication_closed = bool(cb_gates.get("fabrication", {}).get("closed"))
+    order_structural = bool(cb_state["release"]["manufacturing"]["order_allowed"])
+    order_entry = order_structural and fabrication_closed
+    power_on_allowed = order_entry
+    cb_state["release"]["manufacturing"]["order_entry"] = order_entry
+    cb_state["release"]["manufacturing"]["power_on_allowed"] = power_on_allowed
+    cb_state["ladder"]["power_on_allowed"]["value"] = power_on_allowed
+    cb_state["ladder"]["power_on_allowed"]["detail"] = (
+        "允许下单=是，制造授权回执=是" if power_on_allowed else
+        f"order_structural={order_structural}, fabrication_gate_closed={fabrication_closed}")
     cb_verify = verify.build(
         ROOT,
         cb_src.get("netlist_trace") or {},

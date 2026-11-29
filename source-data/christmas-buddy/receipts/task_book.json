@@ -1,5 +1,5 @@
 {
-  "schema": "check-receipt/1.0",
+  "schema": "check-receipt/2.0",
   "project": "christmas-buddy",
   "check": "task_book",
   "description": "任务书 DAG 生成一致性（不写文件）",
@@ -12,16 +12,25 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T01:23:38+00:00",
+  "input_changed": false,
+  "inputs": [
+    "source-data/christmas-buddy/tasks/product-spec.json",
+    "scripts/gen_eng_tasks.py"
+  ],
+  "input_files": 2,
+  "input_digest": "68877af655b3d15f76009b6584c603cadf0f48ef2338c951bbef14e0cb1272d1",
+  "post_input_digest": "68877af655b3d15f76009b6584c603cadf0f48ef2338c951bbef14e0cb1272d1",
+  "outputs_declared": [
+    "source-data/christmas-buddy/tasks/christmas-buddy-v1.tasks.json",
+    "source-data/christmas-buddy/tasks/traceability.md"
+  ],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-11-29T02:18:03+00:00",
   "duration_s": 0.04,
   "counts": null,
-  "tree_digest": "fc68cbc39f2f2d5f6891cd54d7f2b20c875af3efb1bf074cb992f024de1aac5c",
-  "tree_files": 4,
-  "scope": [
-    "tasks/",
-    "../scripts/gen_eng_tasks.py"
-  ],
-  "python": "/opt/homebrew/bin/python3.14",
   "output_sha256": "5d70d361860ce59bcc266a92d90443a14faa7133b20b2028a0cde716fb4d45e9",
   "output_tail": "PASS tasks-dag: 21 tasks, issues=[]"
 }

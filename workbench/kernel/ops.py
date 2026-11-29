@@ -42,6 +42,10 @@ def describe() -> dict:
     return {
         "schema": "operation-tiers/1.0",
         "note": "HTTP 不提供任意命令执行；重新生成与冻结只能由本机 CLI 发起。",
+        "manufacturing_approval_http": {
+            "enabled": False,
+            "reason": "A 轨收口期间制造批准禁用；隔离全链验收通过后由本人在本机以 freeze.py --approve 执行",
+        },
         "tiers": TIERS,
         "http_endpoints": {
             "readonly": ["/api/workbench", "/api/status", "/api/decisions", "/api/operations", "/api/notes"],

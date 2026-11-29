@@ -1,5 +1,5 @@
 {
-  "schema": "check-receipt/1.0",
+  "schema": "check-receipt/2.0",
   "project": "christmas-buddy",
   "check": "mech_assembly",
   "description": "机械装配 + STEP 几何复核",
@@ -9,15 +9,28 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T01:23:47+00:00",
-  "duration_s": 77.77,
-  "counts": null,
-  "tree_digest": "617a02a9972049c6ca9a7d4fb296f1c03c18b00983e855453ed0b5cfbde8407c",
-  "tree_files": 90,
-  "scope": [
-    "mech/"
+  "input_changed": false,
+  "inputs": [
+    "source-data/christmas-buddy/mech/build_mech.py",
+    "source-data/christmas-buddy/mech/openings.py",
+    "source-data/christmas-buddy/mech/mech_params.json"
   ],
-  "python": "/opt/homebrew/bin/python3.14",
+  "input_files": 3,
+  "input_digest": "a25733ad4a5bc58f7728a86d7481e64134af4f7387517f62c0c141e65a4e0e55",
+  "post_input_digest": "a25733ad4a5bc58f7728a86d7481e64134af4f7387517f62c0c141e65a4e0e55",
+  "outputs_declared": [
+    "source-data/christmas-buddy/mech/outputs/",
+    "source-data/christmas-buddy/mech/assembly_check.json",
+    "source-data/christmas-buddy/mech/assembly_check.md"
+  ],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7",
+    "cadquery": "2.8.0"
+  },
+  "started_at": "2026-11-29T02:16:47+00:00",
+  "duration_s": 75.7,
+  "counts": null,
   "output_sha256": "ee8a17cf1e58658f45081d2f36841923176d3d5c14a9e92b7275c2587aef6534",
   "output_tail": "assembly_check: 26/26 PASS; outputs -> <repo>/source-data/christmas-buddy/mech/outputs"
 }

@@ -225,12 +225,48 @@ function renderProject(view, root) {
         rowFor('ERC 错误', project.eda?.netlist_erc_errors)))));
 
   const manufacturing = release.manufacturing || {};
-  parts.push(card('制造资格', '结构推导，不由工作台或 Agent 授予',
+  parts.push(card('制造资格', '唯一权威：M5 验证器（m5_manifest.py）；工作台不自设第二套规则',
     h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px' },
-      pill(manufacturing.authorized ? '可制造（需人工授权）' : '不可制造', manufacturing.authorized ? 'ok' : 'warn')),
+      pill(manufacturing.available === false ? '验证器不可用（HOLD）' :
+        (manufacturing.authorized ? '发布批准成立' : '未获发布批准'),
+        manufacturing.available === false ? 'bad' : (manufacturing.authorized ? 'ok' : 'warn')),
+      pill('允许下单：' + (manufacturing.order_entry ? '是' : '否'), manufacturing.order_entry ? 'ok' : 'warn'),
+      pill('允许首次通电：' + (manufacturing.power_on_allowed ? '是' : '否'),
+        manufacturing.power_on_allowed ? 'ok' : 'warn')),
     manufacturing.reasons?.length
       ? h('div', { class: 'list' }, ...manufacturing.reasons.map((reason) => row(reason)))
       : h('p', { class: 'sub', text: '结构条件已满足；仍需人工门禁回执。' })));
+
+  // 七态阶梯（A2）：存在→验证→冻结→批准→下单→通电→实测，任何状态不得互相冒充
+  const ladder = project.ladder || {};
+  const ladderNames = {
+    artifacts_exist: '1 工件存在', verification_passed: '2 验证通过', frozen: '3 候选冻结',
+    approved: '4 发布批准', order_allowed: '5 允许下单（结构）', power_on_allowed: '6 允许首次通电',
+    power_on_observed: '7 实际通电观察',
+  };
+  const ladderRows = Object.entries(ladderNames).map(([key, label]) => {
+    const step = ladder[key];
+    if (!step) return null;
+    const detail = Array.isArray(step.detail) ? step.detail.join('；')
+      : (typeof step.detail === 'string' ? step.detail : JSON.stringify(step.detail));
+    return row(label, step.basis + ' · ' + detail,
+      pill(step.value ? '是' : '否', step.value ? 'ok' : 'warn'));
+  }).filter(Boolean);
+  if (ladderRows.length) {
+    parts.push(card('七态阶梯', 'M5 权威验证入口逐态推导；状态不得互相冒充', h('div', { class: 'list' }, ...ladderRows)));
+  }
+
+  // PR #44 产品记录（DECLARED/RUNTIME）：EDA 工程 / AI 语音 / 打印入口
+  const records = project.product_records || {};
+  const recordRows = [
+    records.eda_workspace ? row('EDA 工程登记', records.eda_workspace.detail || '', evidencePill('DECLARED')) : null,
+    records.ai_voice ? row('AI 语音原型', records.ai_voice.detail || '', evidencePill(records.ai_voice.evidence)) : null,
+    records.print_entry ? row('打印入口', records.print_entry.detail || '', evidencePill('DECLARED')) : null,
+  ].filter(Boolean);
+  if (recordRows.length) {
+    parts.push(h('div', { class: 'section' }, sectionHead('产品线入口（PR #44 并入）', '工作台只登记与展示，不冒充完成'),
+      card('', '', h('div', { class: 'list' }, ...recordRows))));
+  }
 
   if (project.id === 'christmas-buddy' && view.dag?.['christmas-buddy']) {
     const dag = view.dag['christmas-buddy'];
@@ -385,7 +421,7 @@ async function submitDecision(payload) {
   });
 }
 
-function decisionCard(item, onDone) {
+function decisionCard(item, onDone, manufacturingHttpEnabled) {
   const note = h('textarea', { class: 'note-input', placeholder: '可选：记录理由（写入回执）', maxlength: '2000' });
   const isFabrication = item.gate === 'fabrication';
   const confirm = isFabrication ? h('input', { type: 'checkbox' }) : null;
@@ -400,10 +436,17 @@ function decisionCard(item, onDone) {
       h('button', {
         class: 'btn small ' + (option.recommended ? 'primary' : ''),
         type: 'button',
+        disabled: isFabrication && !manufacturingHttpEnabled,
+        title: isFabrication && !manufacturingHttpEnabled
+          ? '制造批准当前禁用：隔离全链验收通过后由本人在本机执行 freeze.py --approve' : '',
         onclick: async (event) => {
           const button = event.currentTarget;
           if (isFabrication && !(confirm.checked && ack.checked)) {
             toast('制造授权需要同时勾选两项确认。', true);
+            return;
+          }
+          if (isFabrication && !manufacturingHttpEnabled) {
+            toast('制造批准当前禁用（见 ROLLBACK.md 与验证中心）。', true);
             return;
           }
           button.disabled = true;
@@ -442,7 +485,10 @@ function decisionCard(item, onDone) {
 async function renderDecisions(view, root) {
   const parts = [];
   let gateData = {};
+  let operations = {};
   try { gateData = await api('/api/decisions'); } catch (error) { gateData = {}; }
+  try { operations = await api('/api/operations'); } catch (error) { operations = {}; }
+  const manufacturingHttpEnabled = operations.manufacturing_approval_http?.enabled === true;
 
   const pending = (view.home?.pending_decisions || []);
   const pendingKeys = new Set(pending.map((d) => d.project + ':' + d.gate));
@@ -463,7 +509,7 @@ async function renderDecisions(view, root) {
 
   if (pending.length) {
     parts.push(h('div', { class: 'section' }, sectionHead('收件箱', '选择后立即写回执并重建视图'),
-      ...pending.map((item) => decisionCard(item, () => location.reload()))));
+      ...pending.map((item) => decisionCard(item, () => location.reload(), manufacturingHttpEnabled))));
   } else {
     parts.push(card('收件箱', null, h('p', { class: 'empty', text: '没有待决策事项。' })));
   }

@@ -147,6 +147,11 @@ class Workbench:
             "power-on" if gate == "first_power" else (
                 "physical-evidence" if gate in {"print_measure"} else "decision"))
         if kind == "manufacturing":
+            # A 轨收口期间，制造批准一律不开放 HTTP 入口：走 CLI freeze + 人工回执，
+            # 且必须通过隔离全链验收。这里直接拒绝，避免误点生成授权回执。
+            raise WorkbenchError(403, "manufacturing_approval_disabled",
+                                 "制造批准当前在本页面禁用：请在隔离全链验收通过后，"
+                                 "由本人在本机用 workbench/freeze.py --approve 显式执行。")
             if body.get("confirm_manufacturing") is not True or body.get("acknowledge_irreversible") is not True:
                 raise WorkbenchError(400, "manufacturing_confirmation_required",
                                      "制造授权必须同时确认候选与不可逆风险；普通选择不构成授权。")

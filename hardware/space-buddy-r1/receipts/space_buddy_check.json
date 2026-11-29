@@ -1,0 +1,32 @@
+{
+  "schema": "check-receipt/2.0",
+  "project": "space-buddy-r1",
+  "check": "space_buddy_check",
+  "description": "硬件工程校验器（四元组/证据失效/产品就绪）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "hardware/check_project.py",
+    "--project",
+    "hardware/space-buddy-r1/project.json"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "input_changed": false,
+  "inputs": [
+    "hardware/check_project.py",
+    "hardware/space-buddy-r1/"
+  ],
+  "input_files": 7,
+  "input_digest": "fe7e8ea79c23072125421d23a9b86749a843582a98e358dd254939e07ba639fb",
+  "post_input_digest": "fe7e8ea79c23072125421d23a9b86749a843582a98e358dd254939e07ba639fb",
+  "outputs_declared": [],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-11-29T03:19:03+00:00",
+  "duration_s": 0.33,
+  "counts": null,
+  "output_sha256": "1c2d1138af14e7b1f91ffeebe0e3fd9bd18cf9a2598b2111e8d4c2fcf41d1829",
+  "output_tail": "  ],\n  \"pcb_status\": \"进行中（原生工程已建立，产物未齐）\",\n  \"pcb_frozen\": false,\n  \"pcb_object_uuid\": \"9c301e7941e42cc1\",\n  \"pcb_object_verified\": true,\n  \"pcb_layout_started\": false,\n  \"pcb_design_verified\": false,\n  \"joint_status\": \"草案冲突已量化：K3/K4 键区×插座区重叠（见 domains.pcb.joint_conflict_exposed）；等：实物测量 → G4 联合检查三选一 → 板框冻结\",\n  \"package_complete\": false,\n  \"package_missing\": [\n   \"EDA 原生工程\",\n   \"Gerber\",\n   \"BOM（LCSC 编号）\",\n   \"CPL\",\n   \"PCB STEP\",\n   \"外壳 STEP\",\n   \"分件 STL\",\n   \"外壳 3MF\",\n   \"装配说明\",\n   \"零件清单\",\n   \"版本清单\"\n  ],\n  \"order_authorized\": false,\n  \"acceptance_done\": false,\n  \"product_ready_computed\": false,\n  \"product_ready_reasons\": [\n   \"CAD 设计检查未有效通过（尺寸存在占位/待实测项：connector_protrusion,board_envelope,usb_ports,usb_opening,usb_plug_envelope,skirt_usb_clearance,body,keys,boss）\",\n   \"PCB 版本未冻结（需真实 PCB 对象+DRC 全绿+联合验证通过）\",\n   \"板壳联合验证未完成\",\n   \"制造包缺件：EDA 原生工程、Gerber、BOM（LCSC 编号）、CPL、PCB STEP、外壳 STEP、分件 STL、外壳 3MF、装配说明、零件清单、版本清单\"\n  ],\n  \"design_ready\": false,\n  \"manufacturing_authorized\": false,\n  \"product_accepted\": false,\n  \"product_ready\": false,\n  \"eda_environment_note\": \"EDA 环境已激活且读写往返验收（2026-11-26，MakerLab-EDA-Check-20261126.eprj3）——环境可用 ≠ 产品 PCB 存在\"\n },\n \"stale_preview\": [],\n \"note\": \"全部状态由本脚本从真实文件与回执计算；--changed 仅为影响预览\"\n}"
+}

@@ -1,24 +1,33 @@
 {
-  "schema": "check-receipt/1.0",
+  "schema": "check-receipt/2.0",
   "project": "christmas-buddy",
   "check": "netlist_erc",
-  "description": "网表 ERC（模型层，不等于 EDA 工程 ERC）",
+  "description": "网表 ERC（模型层，不等于 EDA 工程 DRC）",
   "cmd": [
     "/opt/homebrew/bin/python3.14",
     "source-data/christmas-buddy/eda/netlist.py"
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T01:23:36+00:00",
-  "duration_s": 0.05,
-  "counts": null,
-  "tree_digest": "4c0264f29e9f9fe2effb12548b7e84e5d4ef28799f14fe14febfbbdc877d2774",
-  "tree_files": 2,
-  "scope": [
-    "eda/netlist.py",
-    "eda/netlist.json"
+  "input_changed": false,
+  "inputs": [
+    "source-data/christmas-buddy/eda/netlist.py",
+    "source-data/christmas-buddy/interfaces/interfaces.json"
   ],
-  "python": "/opt/homebrew/bin/python3.14",
+  "input_files": 2,
+  "input_digest": "edb285996f3b17e367833506f2c2702fe0becbfc527b078e05b0f1a770759db2",
+  "post_input_digest": "edb285996f3b17e367833506f2c2702fe0becbfc527b078e05b0f1a770759db2",
+  "outputs_declared": [
+    "source-data/christmas-buddy/eda/netlist.json",
+    "source-data/christmas-buddy/eda/erc_report.md"
+  ],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-11-29T02:18:03+00:00",
+  "duration_s": 0.04,
+  "counts": null,
   "output_sha256": "2790dfce3dba0b3251624a8dee52462556f79a0cde8f215d6a2efb9eede299d0",
   "output_tail": "netlist v0.3: 38 devices, 54 nets; ERC errors=0 warns=0"
 }

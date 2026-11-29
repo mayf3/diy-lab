@@ -1,5 +1,5 @@
 {
-  "schema": "check-receipt/1.0",
+  "schema": "check-receipt/2.0",
   "project": "christmas-buddy",
   "check": "firmware_smoke",
   "description": "软件原型：Lean↔实现穷举比对 + 端到端离线场景",
@@ -9,20 +9,28 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T01:23:36+00:00",
+  "input_changed": false,
+  "inputs": [
+    "source-data/christmas-buddy/firmware/state_machine.py",
+    "source-data/christmas-buddy/firmware/pipeline.py",
+    "source-data/christmas-buddy/firmware/smoke.py",
+    "source-data/christmas-buddy/proof/src/ChristmasBuddy/StateMachine.lean"
+  ],
+  "input_files": 4,
+  "input_digest": "d05dc9880d9713c179c3a5ae5b45aa05159373d1b4c51a9fd82a1446bdf6f500",
+  "post_input_digest": "d05dc9880d9713c179c3a5ae5b45aa05159373d1b4c51a9fd82a1446bdf6f500",
+  "outputs_declared": [],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-11-29T02:18:47+00:00",
   "duration_s": 0.04,
   "counts": {
     "passed": 23,
     "failed": 0,
     "total": 23
   },
-  "tree_digest": "71aa26fb172fd1c46038f4a0a03e9141673badea640f287bb352a874b5297d86",
-  "tree_files": 5,
-  "scope": [
-    "firmware/",
-    "proof/src/ChristmasBuddy/StateMachine.lean"
-  ],
-  "python": "/opt/homebrew/bin/python3.14",
   "output_sha256": "965a17e2bf8c20dba467e077aed17829f9d82a010a8bad7847659bd2d08d5f12",
   "output_tail": "[PASS] Lean step 规则解析（≥10 条有序规则）\n[PASS] 穷举 84 个转移与 Lean 完全一致\n[PASS] 晚安优先：任意状态 sleep → Goodnight\n[PASS] 晚安终态：只有 wake 能离开 Goodnight\n[PASS] 麦克风/扬声器互斥（全部状态）\n[PASS] 每个状态都存在回到 Idle 的事件序列\n[PASS] K1 按住进入 Listening\n[PASS] K1 松开进入 Thinking\n[PASS] 完整对话回到 Idle\n[PASS] 离线后端产生一条音频输出（模拟）\n[PASS] 记录端到端时延（模拟，不代表真机）\n[PASS] 无上一条回答时 repeat 返回 False\n[PASS] 有上一条回答时 repeat 成功\n[PASS] K3 进入魔法灯效\n[PASS] 灯效结束回 Idle\n[PASS] 晚安态静音且灯灭\n[PASS] 晚安态不再产生音频\n[PASS] wake 回到 Idle\n[PASS] 总静音抑制音频输出\n[PASS] 静音不改变状态机轨迹\n[PASS] 未配置云端后端时明确失败（不伪造成功）\n[PASS] 所有状态都有 LED 模式\n[PASS] 音频安全不变量在实现侧成立\n\n结果: ALL PASS"
 }

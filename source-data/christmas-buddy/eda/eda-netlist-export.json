@@ -1,7 +1,7 @@
 {
   "schema": "eda-netlist-export/1.0",
   "source": "eda/eda-project.json",
-  "netlist_sha256": "90175b2ce4e358086b9bc06bacc4d8b8062b3e4e21a98320cc8f91f574788d57",
+  "netlist_sha256": "6384059c12aed1871cf82e0dbcf3a57ea351a16e736e76efd2ff867af72d4d5a",
   "nets": [],
   "designators": [
     "C_EN",
