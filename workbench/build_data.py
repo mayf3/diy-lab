@@ -51,6 +51,37 @@ def build() -> dict:
                         prj_full.get('appearance', {}).get('g2_3_refinements', '见项目记录'))
     except Exception:
         nine = {}
+    # G4-1 装配验证区：数据全部来自真实文件（检查器/步骤/契约/制造包清单）
+    assembly = None
+    try:
+        asm_out = ROOT / 'source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4'
+        asm_checks = json.loads((asm_out / 'checks.json').read_text())
+        asm_steps = json.loads((asm_out / 'steps.json').read_text())
+        asm_draft = json.loads((asm_out / 'assembly-draft.json').read_text())
+        contract_proc = subprocess.run(
+            [sys.executable, 'hardware/check_assembly_contract.py'],
+            capture_output=True, text=True, timeout=30, cwd=str(ROOT))
+        contract = json.loads(contract_proc.stdout) if contract_proc.stdout.strip() else {}
+        manifest_path = ROOT / 'source-data/agent-button-deck/pcba-v1/manufacturing/package/manifest.json'
+        manifest = json.loads(manifest_path.read_text()) if manifest_path.is_file() else {}
+        assembly = {
+            'ok': asm_checks.get('ok'),
+            'state': contract.get('facts', {}).get('contract_state'),
+            'steps': [{'id': s['id'], 'name': s['name'], 'status': s['status'],
+                        'max_interference': s.get('max_interference', 0)} for s in asm_steps['steps']],
+            'clearances': asm_checks.get('measured', {}).get('min_clearance_mm', {}),
+            'tolerance': asm_checks.get('measured', {}).get('tolerance_tables', {}),
+            'monte_carlo': asm_checks.get('measured', {}).get('monte_carlo', {}),
+            'dfa': asm_checks.get('measured', {}).get('dfa', {}),
+            'mount_comparison': asm_checks.get('measured', {}).get('mount_option_comparison', {}),
+            'reverse_insert': asm_checks.get('measured', {}).get('reverse_insert_note', ''),
+            'viewer': '/g4-assembly-viewer.html',
+            'package': {'file_count': manifest.get('file_count'), 'bytes': manifest.get('total_bytes'),
+                         'missing': 'Gerber/钻孔/CPL/PCB STEP（PCB 未冻结）'} if manifest else None,
+            'manufacturing_blockers': contract.get('facts', {}).get('manufacturing_blockers', []),
+        }
+    except Exception as exc:
+        assembly = {'ok': False, 'error': str(exc)[:300]}
     # Hardware Studio（PR-A）：统一项目模型校验器作为唯一真源（子进程，失败如实呈现）
     hardware = None
     try:
@@ -85,6 +116,7 @@ def build() -> dict:
         },
         'projects': projects,
         'hardware': hardware,
+        'assembly': assembly,
         'hardware_next': nine,
         'documents': catalog['documents'],
         'resources': catalog['resources'],

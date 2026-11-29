@@ -254,7 +254,7 @@
         "排距实测终判"
       ],
       "assembly_g4": {
-        "status": "G4-0 三维联合装配验证完成（DRAFT-UNFROZEN；不采购不冻结不 Gerber）",
+        "status": "G4-1 完整数字样机与虚拟装机验证完成（DRAFT-UNFROZEN；22 零件/6 步路径/公差+MC；装配契约 geom-validated，制造评审被占位门禁阻断——预期）",
         "entry": "source-data/agent-button-deck/pcba-v1/assembly/g4-assembly-r1.py",
         "checker": "source-data/agent-button-deck/pcba-v1/assembly/check_assembly.py",
         "outputs": [
@@ -267,7 +267,7 @@
         "stack_chain_draft": "地板间隙3.0→DevKitC底面3.2→板1.6→引脚0.5→母排8.5→载板1.6→轴11.6→键帽stub4（入轴2.0）→裙1.2→帽6",
         "answers": {
           "q1_stacking": "成立：键区与插座区 XY 重叠但 Z 分离（母排顶 19.2 / 轴底 20.8）；代价=壳体 H 26→30（草案）+USB 开孔 8.0→6.9+裙壁避让缺口 13.6",
-          "q2_interference": "STEP 实算 105 对：除设计内接合（键帽stub×轴体 121.5mm³×4）与主体-底座托盘嵌合（圆角 6.1mm³）外全部为 0；DevKitC 底面距地板 3.0；插头尖端距对接面 0.05",
+          "q2_interference": "STEP 实算：22 零件静态两两=0（除设计接合/配合）；6 步装配+USB 路径+按压行程+工具/手指/维修路径全过；关键最小间隙：DevKitC→地板 3.0、键帽侧 0.2、载板→内壁 0.1、螺丝径向 0.2",
           "q3_manufacturing": "一块载板+标准母排+轴体手插厂焊+DevKitC 免焊插接结构成立；唯一待确认=母排底面插件焊（嘉立创 DFM，已在 factory-delivery-plan 登记）"
         },
         "negative_self_checks": "人为平移轴体压入载板 → 检出 389mm³ 干涉；DevKitC 下坠穿地板 → 检出",
@@ -277,7 +277,22 @@
           "底座裙壁加 USB 避让缺口 13.6×2（两缺口间 1.1 中柱）",
           "支承柱 4×Ø6 至 z=19.2（=载板底）",
           "载板 62×73.0×1.6 草案板框"
-        ]
+        ],
+        "model": "g4-assembly-r2.py（读 assembly-dims.json）+ check_assembly.py v2",
+        "steps_result": "S1–S6 + USB 连接步骤全部 pass（0.5mm 保守采样）",
+        "findings_this_round": [
+          "底座内腔 0 间隙→每侧 +0.5（打印公差下原设计不可装配）",
+          "M2.5 镶件不可用（嘉立创仅 M3/M4/M5）→ 柱 Ø6→Ø10 + 14×14 平台 + M3×4×5 镶件；M3×20 螺丝、沉孔 Ø6.0",
+          "16×16 镶件平台与母排干涉 33mm³→柱移至 (±24,±28) 并取 14×14 平台",
+          "键帽裙边 25.2→24.0、内部空腔 16.8² ×8（4mm 行程不撞轴）",
+          "轴体模型拆为 15.6 座（3.5 高）+10.2 上盖（8.1 高）——行程检查驱动的模型修正",
+          "USB 对中公差和 1.12mm > 名义裕量 0.25mm → 开孔需加大或竖向可调（登记为待处理风险）",
+          "螺丝位置误差 0.25mm > 径向 0.2mm → 载板过孔建议 Ø3.6",
+          "反插：几何可插入（无机械键位）→ 丝印+装配图+出厂电测缓解"
+        ],
+        "contract": "hardware/assembly-contract.json + check_assembly_contract.py（状态机/步骤 DAG/无遗漏/占位门禁/免焊/授权）",
+        "manufacturing_package": "source-data/agent-button-deck/pcba-v1/manufacturing/package/（57 文件 1.0MB；manifest 全哈希；缺 Gerber 等——见 missing-items）",
+        "route_comparison": "source-data/agent-button-deck/pcba-v1/switch-route-comparison.md（A 直焊 vs B 热插拔座；倾向 B 不冻结）"
       }
     }
   },
@@ -349,11 +364,12 @@
   "workbench_nine": {
     "looks_like": "/g4-assembly-viewer.html",
     "cad_done": "G4-0 装配检查 checks.json 全绿（14 零件、105 对、STEP 实算）；壳体外观沿用 G2-3 冻结版",
-    "factory_can": "待 DFM 答复（话术已备，等轴体 SKU 定档）",
+    "factory_can": "待厂家书面答复（询问单 10 条已备：底面插件焊/镶件 M3/热插拔座/试装测试/报价）",
     "blockers": [
-      "样轴与 DevKitC 未到货（第一批采购由负责人执行）",
-      "PCB EDA 原生放置待画布可用（importChanges 需确认对话框）；G4 联合检查三选一未定",
-      "固件已编译未烧录（等 DevKitC 到货实测）"
+      "样轴与 DevKitC 未到货（实测回填）",
+      "PCB EDA 原生布局受阻（importChanges 确认对话框）→ Gerber/CPL/DFM 缺件",
+      "USB 对中公差最坏为负 → 开孔待实物定案",
+      "负责人授权前不下单/不付款/不冻结"
     ],
     "next_owner": [
       {

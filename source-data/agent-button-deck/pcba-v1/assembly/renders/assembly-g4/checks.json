@@ -2,42 +2,488 @@
  "ok": true,
  "failed": [],
  "checks": {
-  "两两干涉=0（除设计内接合）": true,
-  "bad_pairs_detail": "none",
-  "DevKitC 底面元件高于地板": true,
-  "载板底=母排顶（焊接接触）": true,
-  "母排底=引脚停止面": true,
-  "轴顶=草案推导": true,
-  "键帽在轴顶之上（stub 接合）": true,
-  "轴体上部穿过键孔（15.6<24.4 允许）": true,
-  "键区×插座区 XY 重叠但 Z 分离（堆叠成立）": true,
-  "USB 插头包络×壳体=0（开孔通过）": true,
-  "USB 插头包络×底座=0（裙壁缺口生效）": true,
-  "插头尖端抵达连接器对接面（≤0.6mm）": true,
-  "DevKitC 整体在地板之上": true,
-  "支承柱顶=载板底（19.2）": true,
-  "负向：人为平移制造干涉可检出": true,
-  "负向：DevKitC 下坠穿地板可检出": true
+  "静态两两干涉=0（除设计接合/配合）": true,
+  "interference_detail": "none",
+  "DevKitC 距地板 ≥2.0mm": true,
+  "键帽侧向间隙 ≥0.15mm": true,
+  "载板→内壁 ≥0.05mm": true,
+  "插头→裙壁缺口 ≥0.2mm": true,
+  "螺丝径向间隙 ≥0.15mm": true,
+  "全部装配/连接步骤路径无碰撞（0.5mm 保守采样）": true,
+  "steps_status": {
+   "S1": "static",
+   "S2": "pass",
+   "S3": "pass",
+   "S4": "pass",
+   "S5": "pass",
+   "S6": "pass",
+   "S7": "pass"
+  },
+  "键帽按压 4mm 全程无新增碰撞（壳体 0/I 轴体仅接合）": true,
+  "螺丝刀通道 Ø8×25 可用": true,
+  "键帽上方双指空间无遮挡": true,
+  "键帽上拔 12mm 维修路径无碰撞": true,
+  "reverse_insert_physically_possible": true,
+  "上装方案被量化否决（与下装对比）": true,
+  "壳-底座最坏情况仍为正间隙": true
  },
  "measured": {
-  "pair_interference_mm3": {
-   "body~base(designed-fit)": 6.122
+  "classified": {
+   "body~base": [
+    "designed-fit",
+    6.122
+   ],
+   "carrier~insert-1": [
+    "designed-fit",
+    0.0
+   ],
+   "carrier~insert-2": [
+    "designed-fit",
+    0.0
+   ],
+   "carrier~insert-3": [
+    "designed-fit",
+    0.0
+   ],
+   "carrier~insert-4": [
+    "designed-fit",
+    0.0
+   ],
+   "switch-k1~cap-a": [
+    "designed-engage",
+    113.93
+   ],
+   "switch-k2~cap-c": [
+    "designed-engage",
+    113.93
+   ],
+   "switch-k3~cap-b": [
+    "designed-engage",
+    113.93
+   ],
+   "switch-k4~cap-d": [
+    "designed-engage",
+    113.93
+   ]
   },
-  "clearances": {
-   "dev_bottom_gap_to_floor": 3.0,
-   "hdr_bottom": 10.7,
-   "carrier_bottom": 19.2,
-   "carrier_top": 20.8,
-   "switch_top": 32.4,
-   "cap_top": 41.6,
-   "usb_reach_mm": 0.05
+  "min_clearance_mm": {
+   "DevKitC→底座地板": 3.01,
+   "键帽→键孔（侧向）": 2.01,
+   "载板→壳体内壁": 0.1,
+   "DevKitC→壳体内腔": 0.0,
+   "插头→壳体开孔": 0.25,
+   "插头→底座裙壁缺口": 0.51,
+   "线缆→底座": 0.0,
+   "轴体→键孔（侧向）": 7.1,
+   "螺丝→沉孔/穿板孔（径向）": 0.2,
+   "螺丝→镶件（螺纹配合）": 0.05,
+   "母排→DevKitC 板顶（引脚停止）": 0.5,
+   "母排→底座地板": 1.32,
+   "载板→支承柱顶（接触）": 0.0
   },
-  "designed_engagement_mm3": {
-   "switch-k1~cap-a": 121.48,
-   "switch-k2~cap-c": 121.48,
-   "switch-k3~cap-b": 121.48,
-   "switch-k4~cap-d": 121.48
+  "steps": [
+   {
+    "id": "S1",
+    "name": "底座就位",
+    "parts": [
+     "base"
+    ],
+    "move": null,
+    "shift": {},
+    "present": [
+     "base"
+    ],
+    "pre": [],
+    "note": "工装面；无运动",
+    "status": "static",
+    "max_interference": 0.0
+   },
+   {
+    "id": "S2",
+    "name": "DevKitC 插入载板母排（自由空间对插，子组装抬升 +40）",
+    "parts": [
+     "carrier",
+     "header-j1",
+     "header-j3",
+     "devkitc",
+     "switch-k1",
+     "switch-k2",
+     "switch-k3",
+     "switch-k4"
+    ],
+    "move": {
+     "of": [
+      "devkitc"
+     ],
+     "vector": [
+      0,
+      0,
+      25.0
+     ]
+    },
+    "shift": {
+     "carrier": 40.0,
+     "header-j1": 40.0,
+     "header-j3": 40.0,
+     "switch-k1": 40.0,
+     "switch-k2": 40.0,
+     "switch-k3": 40.0,
+     "switch-k4": 40.0,
+     "devkitc": 15.0
+    },
+    "present": [
+     "base",
+     "carrier",
+     "header-j1",
+     "header-j3",
+     "devkitc",
+     "switch-k1",
+     "switch-k2",
+     "switch-k3",
+     "switch-k4"
+    ],
+    "pre": [
+     "S1"
+    ],
+    "note": "DevKitC 自下（+15→+40）插入抬升 40mm 的载板子组件",
+    "status": "pass",
+    "max_interference": 0.0,
+    "worst_pair": null,
+    "worst_t": 0.0,
+    "worst_z": null
+   },
+   {
+    "id": "S3",
+    "name": "载板子组件整体落入底座（坐上支承柱）",
+    "parts": [
+     "carrier",
+     "header-j1",
+     "header-j3",
+     "devkitc",
+     "switch-k1",
+     "switch-k2",
+     "switch-k3",
+     "switch-k4"
+    ],
+    "move": {
+     "of": [
+      "carrier",
+      "header-j1",
+      "header-j3",
+      "devkitc",
+      "switch-k1",
+      "switch-k2",
+      "switch-k3",
+      "switch-k4"
+     ],
+     "vector": [
+      0,
+      0,
+      -20.0
+     ]
+    },
+    "shift": {
+     "carrier": 20.0,
+     "header-j1": 20.0,
+     "header-j3": 20.0,
+     "switch-k1": 20.0,
+     "switch-k2": 20.0,
+     "switch-k3": 20.0,
+     "switch-k4": 20.0,
+     "devkitc": 20.0
+    },
+    "present": [
+     "base",
+     "carrier",
+     "header-j1",
+     "header-j3",
+     "devkitc",
+     "switch-k1",
+     "switch-k2",
+     "switch-k3",
+     "switch-k4"
+    ],
+    "pre": [
+     "S2"
+    ],
+    "note": "子组件自 +20 下行 20mm；检查与底座/柱/墙碰撞",
+    "status": "pass",
+    "max_interference": 0.0,
+    "worst_pair": null,
+    "worst_t": 0.0,
+    "worst_z": null
+   },
+   {
+    "id": "S4",
+    "name": "M3×20 螺丝 ×4（自底向上）",
+    "parts": [
+     "screw-1",
+     "screw-2",
+     "screw-3",
+     "screw-4"
+    ],
+    "move": {
+     "of": [
+      "screw-1",
+      "screw-2",
+      "screw-3",
+      "screw-4"
+     ],
+     "vector": [
+      0,
+      0,
+      20.0
+     ]
+    },
+    "shift": {
+     "screw-1": -20.0,
+     "screw-2": -20.0,
+     "screw-3": -20.0,
+     "screw-4": -20.0
+    },
+    "present": [
+     "base",
+     "carrier",
+     "header-j1",
+     "header-j3",
+     "devkitc",
+     "switch-k1",
+     "switch-k2",
+     "switch-k3",
+     "switch-k4",
+     "screw-1",
+     "screw-2",
+     "screw-3",
+     "screw-4",
+     "insert-1",
+     "insert-2",
+     "insert-3",
+     "insert-4"
+    ],
+    "pre": [
+     "S3"
+    ],
+    "note": "螺丝自 −20 上行至最终；批头通道 Ø8×25 另验",
+    "status": "pass",
+    "max_interference": 0.0,
+    "worst_pair": null,
+    "worst_t": 0.0,
+    "worst_z": null
+   },
+   {
+    "id": "S5",
+    "name": "键帽 ×4 压装",
+    "parts": [
+     "cap-a",
+     "cap-b",
+     "cap-c",
+     "cap-d"
+    ],
+    "move": {
+     "of": [
+      "cap-a",
+      "cap-b",
+      "cap-c",
+      "cap-d"
+     ],
+     "vector": [
+      0,
+      0,
+      -8.0
+     ]
+    },
+    "shift": {
+     "cap-a": 8.0,
+     "cap-b": 8.0,
+     "cap-c": 8.0,
+     "cap-d": 8.0
+    },
+    "present": [
+     "base",
+     "carrier",
+     "header-j1",
+     "header-j3",
+     "devkitc",
+     "switch-k1",
+     "switch-k2",
+     "switch-k3",
+     "switch-k4",
+     "screw-1",
+     "screw-2",
+     "screw-3",
+     "screw-4",
+     "insert-1",
+     "insert-2",
+     "insert-3",
+     "insert-4",
+     "cap-a",
+     "cap-b",
+     "cap-c",
+     "cap-d"
+    ],
+    "pre": [
+     "S3"
+    ],
+    "note": "键帽自 +8 下压入轴；壳体尚未装上",
+    "status": "pass",
+    "max_interference": 0.0,
+    "worst_pair": null,
+    "worst_t": 0.0,
+    "worst_z": null
+   },
+   {
+    "id": "S6",
+    "name": "上壳罩合并下扣",
+    "parts": [
+     "body"
+    ],
+    "move": {
+     "of": [
+      "body"
+     ],
+     "vector": [
+      0,
+      0,
+      -15.0
+     ]
+    },
+    "shift": {
+     "body": 15.0
+    },
+    "present": [
+     "base",
+     "carrier",
+     "header-j1",
+     "header-j3",
+     "devkitc",
+     "switch-k1",
+     "switch-k2",
+     "switch-k3",
+     "switch-k4",
+     "screw-1",
+     "screw-2",
+     "screw-3",
+     "screw-4",
+     "insert-1",
+     "insert-2",
+     "insert-3",
+     "insert-4",
+     "cap-a",
+     "cap-b",
+     "cap-c",
+     "cap-d",
+     "body"
+    ],
+    "pre": [
+     "S5",
+     "S4"
+    ],
+    "note": "键孔越过键帽（24.4 vs 24.0）；检查沿途",
+    "status": "pass",
+    "max_interference": 0.0,
+    "worst_pair": null,
+    "worst_t": 0.0,
+    "worst_z": null
+   },
+   {
+    "id": "S7",
+    "name": "USB 插头接入（连接验证，不属于产品装配）",
+    "parts": [],
+    "move": {
+     "of": [
+      "__plug__"
+     ],
+     "vector": [
+      0,
+      18.0,
+      0
+     ]
+    },
+    "shift": {},
+    "present": [
+     "base",
+     "body"
+    ],
+    "pre": [
+     "S6"
+    ],
+    "note": "插头 +y 18mm；检查壳体开孔/裙壁缺口/线缆包络",
+    "status": "pass",
+    "max_interference": 0.0,
+    "worst_pair": null
+   }
+  ],
+  "key_travel_pressed": {
+   "a": {
+    "body": 0.0,
+    "switch_info": 434.8
+   },
+   "b": {
+    "body": 0.0,
+    "switch_info": 434.8
+   },
+   "c": {
+    "body": 0.0,
+    "switch_info": 434.8
+   },
+   "d": {
+    "body": 0.0,
+    "switch_info": 434.8
+   }
+  },
+  "screwdriver_block_mm3": 0.0,
+  "reverse_insert_note": "DevKitC 翻转 180° 后与外壳/载板/母排碰撞 0.0mm³（几何上可插入，2×22 网格对称）；但 USB 双口朝后墙无开孔 → 功能不可用。无机械防反插特征：必须丝印（USB→前）+ 装配图 + 工厂电测。",
+  "mount_option_comparison": {
+   "under_mount": "成立（键区×插座 XY 重叠但 Z 分离；G4-0 已验证）",
+   "over_mount": {
+    "switch_conflict_mm3": 83.1,
+    "body_conflict_mm3": 903.8,
+    "dev_top_z": 31.1,
+    "ceiling_z": 30.0,
+    "verdict": "不可行"
+   }
+  },
+  "monte_carlo": {
+   "assumption": "正态分布假设（±3σ=公差），无实测分布数据——仅探索敏感度，不是失效概率证据",
+   "samples": 100000,
+   "usb_alignment_fail_rate": 0.6507,
+   "keycap_side_interference_rate": 0.0
+  },
+  "tolerance_tables": {
+   "keycap_side_clearance": {
+    "nominal_mm_per_side": 0.2,
+    "worst_case_mm_per_side": -0.0,
+    "verdict": "正间隙"
+   },
+   "body_pocket_clearance": {
+    "nominal_mm_per_side": 0.5,
+    "worst_case_mm_per_side": 0.25,
+    "verdict": "正间隙"
+   },
+   "usb_plug_alignment": {
+    "nominal_margin_mm": 0.25,
+    "tol_sum_contributors_mm": 1.12,
+    "note": "母排高±0.2+板厚±0.16+板±0.16+连接器±0.3+开孔±0.3；名义端隙 0.25 → 最坏为负，需加大开孔或竖向可调"
+   },
+   "screw_position": {
+    "carrier_hole_radial_mm": 0.2,
+    "position_error_worst_mm": 0.25,
+    "verdict": "径向 0.2 < 位置误差 0.25 → 载板过孔建议 Ø3.6（装配图纸注）"
+   }
+  },
+  "dfa": {
+   "part_count": 22,
+   "fasteners": 4,
+   "fastener_spec": "M3×20 + M3×4×5 镶件",
+   "assembly_steps": 6,
+   "tool": "PH1 螺丝刀（1 种工具）",
+   "insertion_directions": [
+    "+z",
+    "-z",
+    "+y"
+   ]
   }
  },
- "note": "全部数值从 STEP 实际几何重算（check_assembly.py），参数仅作期望值对比"
+ "step_bound": "路径 0.5mm 保守采样（相邻采样间穿透深度 ≤0.5mm）",
+ "note": "全部数值从 STEP 实际几何重算（check_assembly.py v2）"
 }

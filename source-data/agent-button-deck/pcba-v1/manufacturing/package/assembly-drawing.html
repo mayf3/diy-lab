@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>Space Buddy R1 · 装配示意（G4-1）</title>
+<style>body{font:14px/1.5 system-ui,"PingFang SC",sans-serif;margin:18px;color:#222}
+h2{font-size:16px} .t{color:#666;font-size:12px}</style></head><body>
+<h2>Space Buddy R1 · 装配示意（DRAFT-UNFROZEN · 非制造图 · 不用于下单）</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+<div><h3>俯视（键位与镶件）</h3>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="390">
+<rect x="20" y="20" width="380" height="350" fill="#fff9e9" stroke="#555"/>
+<rect x="-10" y="-25" width="110" height="110" fill="#eee" stroke="#888"/><rect x="-10" y="305" width="110" height="110" fill="#eee" stroke="#888"/><rect x="320" y="-25" width="110" height="110" fill="#eee" stroke="#888"/><rect x="320" y="305" width="110" height="110" fill="#eee" stroke="#888"/>
+<circle cx="90" cy="55" r="9" fill="none" stroke="#b8860b" stroke-width="3"/><circle cx="90" cy="335" r="9" fill="none" stroke="#b8860b" stroke-width="3"/><circle cx="330" cy="55" r="9" fill="none" stroke="#b8860b" stroke-width="3"/><circle cx="330" cy="335" r="9" fill="none" stroke="#b8860b" stroke-width="3"/>
+<text x="30" y="385" font-size="11" fill="#666">圆形=M3×4×5 镶件位置（工厂安装）；方块=2×2 键区 33mm 间距（placeholder）</text>
+</svg></div>
+<div><h3>正视堆叠（高度链）</h3><svg xmlns="http://www.w3.org/2000/svg" width="420" height="390"><rect x="40" y="30" width="300" height="34" fill="#ffd45e" stroke="#555" rx="3"/><text x="352" y="44" font-size="13">键帽 ×4（用户按压）</text><text x="352" y="59" font-size="11" fill="#666">z 35.6 → 41.6 mm</text><rect x="40" y="84" width="300" height="34" fill="#8a5a44" stroke="#555" rx="3"/><text x="352" y="98" font-size="13">轴体 ×4（工厂焊/插座）</text><text x="352" y="113" font-size="11" fill="#666">z 20.8 → 32.4 mm</text><rect x="40" y="138" width="300" height="34" fill="#3a7d5c" stroke="#555" rx="3"/><text x="352" y="152" font-size="13">载板 62×73×1.6（工厂 SMT/插件焊）</text><text x="352" y="167" font-size="11" fill="#666">z 19.2 → 20.8 mm</text><rect x="40" y="192" width="300" height="34" fill="#c9a227" stroke="#555" rx="3"/><text x="352" y="206" font-size="13">母排 ×2 × 8.5（工厂插件焊）</text><text x="352" y="221" font-size="11" fill="#666">z 10.7 → 19.2 mm</text><rect x="40" y="246" width="300" height="34" fill="#3b6ea5" stroke="#555" rx="3"/><text x="352" y="260" font-size="13">DevKitC（用户插接）</text><text x="352" y="275" font-size="11" fill="#666">z 8.6 → 10.2 mm</text><rect x="40" y="300" width="300" height="34" fill="#b7a4e3" stroke="#555" rx="3"/><text x="352" y="314" font-size="13">底座 + M3 镶件 ×4（工厂镶件安装；用户拧 4 螺丝）</text><text x="352" y="329" font-size="11" fill="#666">z 0 → 9.5 mm</text><rect x="40" y="354" width="300" height="34" fill="#fff9e9" stroke="#555" rx="3"/><text x="352" y="368" font-size="13">上壳（用户合盖）</text><text x="352" y="383" font-size="11" fill="#666">z 2.4 → 32.4 mm</text></svg></svg></div>
+</div><h3>装配顺序（用户视角）</h3><ol><li>工厂完成：载板 + 母排 + 轴体焊接、镶件压装、外壳打印</li>
+<li>用户：DevKitC 插入载板母排（USB 朝前墙）</li><li>用户：组件放入底座</li><li>用户：底部拧 M3×20 螺丝 ×4</li>
+<li>用户：压上键帽 ×4</li><li>用户：合上壳；插 USB 线开始使用</li></ol>
+<p class="t">本图由 build_package.py 从装配高度链与布局数据生成；全部尺寸未冻结。仅供参考评审。</p>
+</body></html>
