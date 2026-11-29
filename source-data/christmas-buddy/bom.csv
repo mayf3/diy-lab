@@ -2,23 +2,23 @@ id,类别,材料,型号或规格,数量,采购状态,采购链接或来源
 B01,PCB,载板打样,2层 1.6mm 1oz FR-4 外形58×66mm（板框随机械冻结轮定稿）,5,HOLD,https://www.jlc.com/（架构冻结后下单；本预研不下单）
 B02,SMT,贴片加工,载板双面贴片（方案A 含 U3 模块贴装）,5,HOLD,https://www.jlc.com/portal/smt.html（BOM 冻结后报价）
 B03,主控,单板机,Raspberry Pi Zero 2 W（512MB 无线）,1,HOLD,https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/（官方产品页 2026-11-28 curl 403 反爬，浏览器可达）
-B04,音频,功放,MAX98357A（I2S Class-D 3W@4Ω）,1,HOLD,https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf（已核验 200）
-B05,协处理器,WiFi/BLE 模块,ESP32-S3-WROOM-1-N8R2(C2913204),1,CHECK,https://www.lcsc.com/product-detail/wifi-modules_espressif-systems-esp32-s3-wroom-1-n8r2_C2913204.html；(C2913204)
-B06,电源,buck 转换器,TPS563201（5V→3.3V 主选）(C116592),1,CHECK,https://www.lcsc.com/product-detail/dc-dc-converters_texas-instruments-tps563201ddcr_C116592.html；(C116592)
+B04,音频,功放,MAX98357A（I2S Class-D 3W@4Ω）,1,CHECK,https://www.lcsc.com/product-detail/_C910544.html；(C910544)
+B05,协处理器,WiFi/BLE 模块,ESP32-S3-WROOM-1-N8R2(C2913204),1,CHECK,https://www.lcsc.com/product-detail/_C2913204.html；(C2913204)
+B06,电源,buck 转换器,TPS563201（5V→3.3V 主选）(C116592),1,CHECK,https://www.lcsc.com/product-detail/_C116592.html；(C116592)
 B07,电源,LDO 备选,AMS1117-3.3（方案 B 低负载路径备选 DNP）,1,HOLD,立创商城搜索 AMS1117-3.3（C 编号待核）
 B08,传感,MEMS 麦克风,INMP441（I2S 底端口）,1,HOLD,https://invensense.tdk.com/wp-content/uploads/2015/02/INMP441.pdf（待核验可达性）
-B09,逻辑,电平转换,SN74LVC1T45DBVR(C7843),1,CHECK,https://www.lcsc.com/product-detail/translators-level-shifters_texas-instruments-sn74lvc1t45dbvr_C7843.html；(C7843)
-B10,逻辑,N-MOSFET,2N7002（强制静音门）(C8545),1,CHECK,https://www.lcsc.com/product-detail/mosfets_jiangsu-changjing-electronics-technology-co-ltd-2n7002_C8545.html；(C8545)
-B11,保护,TVS,SMAJ5.0A（5V 输入浪涌）(C10758),1,CHECK,https://www.lcsc.com/product-detail/esd-and-surge-protection-tvs-esd_ruilon-shenzhen-ruilongyuan-elec-smaj5-0a_C10758.html；(C10758)
-B12,保护,PTC 自恢复保险,F1 3A hold / F2 1.6A hold / F3 0.75A hold,3,HOLD,立创商城 1206/0805 PTC（C 编号待核）
-B13,机电,电源拨动开关,SS-12D00 或同级（后壳硬断电）(C22355741),1,CHECK,https://www.lcsc.com/product-detail/slide-switches_sofng-ss-12d00-g3_C22355741.html；(C22355741)
-B14,机电,轻触按键,TS-1187A 6×6（K1-K4 主板 + BOOT 侧键）,5,HOLD,立创商城搜索 TS-1187A（C 编号待核）
-B15,连接,USB-C 母座,板载 16pin 5A 额定,1,HOLD,立创商城搜索 板载 USB-C 16P（C 编号待核）
+B09,逻辑,电平转换,SN74LVC1T45DBVR(C7843),1,CHECK,https://www.lcsc.com/product-detail/_C7843.html；(C7843)
+B10,逻辑,N-MOSFET,2N7002（强制静音门）(C8545),1,CHECK,https://www.lcsc.com/product-detail/_C8545.html；(C8545)
+B11,保护,TVS,SMAJ5.0A（5V 输入浪涌）(C10758),1,CHECK,https://www.lcsc.com/product-detail/_C10758.html；(C10758)
+B12,保护,PTC 自恢复保险,F1 3A hold / F2 1.6A hold / F3 0.75A hold,3,HOLD,https://www.lcsc.com/ （未核项见 selection-matrix HOLD）
+B13,机电,电源拨动开关,SS-12D00 或同级（后壳硬断电）(C22355741),1,CHECK,https://www.lcsc.com/product-detail/_C22355741.html；(C22355741)
+B14,机电,轻触按键,TS-1187A 6×6（K1-K4 主板 + BOOT 侧键）,5,HOLD,https://www.lcsc.com/ （未核项见 selection-matrix HOLD）
+B15,连接,USB-C 母座,板载 16pin 5A 额定,1,CHECK,https://www.lcsc.com/product-detail/_C165948.html；(C165948)
 B16,连接,排母,2×20P 2.54mm（Pi 载板接口）,1,HOLD,立创商城搜索 2x20 排母 2.54（C 编号待核）
-B17,连接,PH2.0 卧贴座,2P×1 + 3P×4（喇叭/眼×2/星/树灯扩展）(C722763),5,CHECK,https://www.lcsc.com/product-detail/wire-to-board-connector_cax-ph2-0-4p_C722763.html；(C722763)
-B18,连接,SH1.0 卧贴座,SH1.0-4P（调试 UART）,1,HOLD,立创商城搜索 SH1.0 4P 卧贴（C 编号待核）
-B19,电源,功率电感,4.7µH/2A 一体成型（候选值，按 datasheet 公式核定）,1,HOLD,立创商城搜索 4.7uH 一体成型电感（数值待核）
-B20,被动,阻容组,0402 电阻（5.1k×2、100k×5）+ 电容（100nF×6、10µF×2、22µF×2、1µF×1） C25905 C25741 C25744 C14445 C1525,1,CHECK,https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0402wgf5101tce_C25905.html；(C25905) (C25741) (C25744) (C14445) (C1525)
+B17,连接,PH2.0 卧贴座,2P×1 + 3P×4（喇叭/眼×2/星/树灯扩展）(C722763),5,CHECK,https://www.lcsc.com/product-detail/_C3029431.html；(C3029431) (C722763)
+B18,连接,SH1.0 卧贴座,SH1.0-4P（调试 UART）,1,HOLD,https://www.lcsc.com/ （未核项见 selection-matrix HOLD）
+B19,电源,功率电感,4.7µH/2A 一体成型（候选值，按 datasheet 公式核定）,1,HOLD,https://www.lcsc.com/ （未核项见 selection-matrix HOLD）
+B20,被动,阻容组,0402 电阻（5.1k×2、100k×5）+ 电容（100nF×6、10µF×2、22µF×2、1µF×1） C25905 C25741 C25744 C14445 C1525,1,CHECK,https://www.lcsc.com/product-detail/_C137952.html；(C137952) (C14445) (C17168) (C25741) (C25744) (C25905)
 B21,被动,储能电容,470µF/6.3V 固态或铝电解（5V 主轨缓冲）(C970704),1,CHECK,https://www.lcsc.com/product-detail/aluminum-electrolytic-capacitors-smd_dmbj-rvt0j471m0607-470uf-6-3v_C970704.html；(C970704)
 B22,执行器,喇叭,28mm 4Ω 3W 内腔喇叭（声学轮定腔体）,1,HOLD,立创商城/淘宝 28mm 4Ω 喇叭（接口按 4Ω 设计）
 B23,灯效,眼灯模组,3×3 SK6812 模组（带飞线级联）(C5149201),2,CHECK,https://www.lcsc.com/product-detail/rgb-leds-built-in-ic_opsco-optoelectronics-sk6812mini-e_C5149201.html；(C5149201)

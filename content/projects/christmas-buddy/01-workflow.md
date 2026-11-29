@@ -136,3 +136,11 @@ Review Findings/三项设计决策（待你签字）。只绑定 127.0.0.1，动
 - **决策回执**：候选内容哈希绑定 + 实质变更→STALE；三项决策（架构/EDA 路线/外观）待用户在统一工作台签字。
 - **真实切片**：BambuStudio CLI + P1S 0.4 + 0.20 Standard，三件 ≈9.6g（12m35s/3m22s/7m26s），gcode 入库；OB-2 未解除。
 - **PCB 布局（T13）阻塞如实记录**：无 footprint 时无法 importChanges，盲写板框有损坏风险 → 不伪造布局，待 T12 封装落地。
+
+## Phase 5 B4：封装矩阵与工作台收口（2026-11-29）
+
+- 工作台三条 Review 修复：浏览器决策绑定 candidate_digest（HTTP e2e 7/7：提交→修改→STALE→重新确认，隔离 store）；EDA 探针回执绑定实际脚本（改脚本即过期）；语音播放中回车真停止（wait_or_stop + 异步播放）。
+- 决策语义：B 改为 Pi Zero 2 W 单主控（从 architecture.json 派生）；外观盲评用真实 V1/V2 + 渲染哈希；候选身份显示与回执一致。
+- T12：**38/38 器件唯一权威矩阵**（21 VERIFIED/15 HOLD/2 NA；补 R_FBH/R_FBL；U4 BOOT→pad6；MAX98357A C910544、USB-C C165948 等真实 C 号；ICS-43434 替代候选）；四视图由矩阵单一派生（BOM/selection-table/sourcing/pad-map），一致性门禁接入 run_check。
+- **数据手册复核发现 9 个 GAP**（TPS563201 自举电容/输入输出电容、多路去耦等）→ 网表 v0.4 修订（38→约53 件）是下一步硬门槛。
+- 物理焊盘交叉验证：55 引脚映射/0 缺陷/95 待封装；PCB 板框 API 签名已实测（create(net,layer,...)），板框层语义未解 → 不盲写，阻塞清单精确到器件与工具。
