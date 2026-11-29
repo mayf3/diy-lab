@@ -279,9 +279,16 @@ function renderProject(view, root) {
     records.eda_lease ? row('工程写入责任人（租约）', records.eda_lease.detail || '',
       pill(records.eda_lease.value?.state === 'held' ? '写入中' : '空闲',
            records.eda_lease.value?.state === 'held' ? 'warn' : 'ok')) : null,
+    records.selection ? row('逐位号选型表', records.selection.detail || '', evidencePill('TESTED')) : null,
+    records.pad_map ? row('物理焊盘映射', records.pad_map.detail || '', evidencePill('TESTED')) : null,
+    records.formal_candidate ? row('正式库器件替换（候选工程）', records.formal_candidate.detail || '',
+      evidencePill('TESTED')) : null,
+    records.dual_path ? row('EDA 双路径可复现', records.dual_path.detail || '', evidencePill('TESTED')) : null,
+    records.slicing ? row('真实切片（BambuStudio）', records.slicing.detail || '', evidencePill('RUNTIME')) : null,
+    records.voice ? row('AI 语音试听', records.voice.detail || '', evidencePill('RUNTIME')) : null,
   ].filter(Boolean);
   if (recordRows.length) {
-    parts.push(h('div', { class: 'section' }, sectionHead('产品线入口（PR #44 并入）', '工作台只登记与展示，不冒充完成'),
+    parts.push(h('div', { class: 'section' }, sectionHead('产品线与证据入口（Phase 5）', '工作台只登记与展示，不冒充完成'),
       card('', '', h('div', { class: 'list' }, ...recordRows))));
   }
 

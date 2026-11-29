@@ -210,6 +210,36 @@
       "id": "component-dimensions-registry",
       "path": "source-data/agent-button-deck/pcba-v1/component-dimensions-registry.md",
       "name": "实物尺寸统一登记表"
+    },
+    {
+      "id": "cb-selection-table",
+      "path": "source-data/christmas-buddy/eda/selection-table-v2.md",
+      "name": "逐位号选型表 v2"
+    },
+    {
+      "id": "cb-pad-map",
+      "path": "source-data/christmas-buddy/eda/pad-map-v2.md",
+      "name": "物理焊盘映射 v2"
+    },
+    {
+      "id": "cb-formal-receipt",
+      "path": "source-data/christmas-buddy/eda/formal-candidate/receipt.json",
+      "name": "正式库替换回执"
+    },
+    {
+      "id": "cb-dual-path",
+      "path": "source-data/christmas-buddy/eda/dual-path-receipt.json",
+      "name": "EDA 双路径可复现回执"
+    },
+    {
+      "id": "cb-slicing",
+      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/sliced/slicing-receipt.json",
+      "name": "BambuStudio 真实切片回执"
+    },
+    {
+      "id": "cb-voice-demo",
+      "path": "source-data/christmas-buddy/ai/demo-output/reply-20261129-113034.wav",
+      "name": "AI 语音试听（TTS 回复）"
     }
   ],
   "resources": [

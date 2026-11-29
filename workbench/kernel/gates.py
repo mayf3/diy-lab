@@ -84,6 +84,20 @@ GATES = {
         "impact": ["T-ELEC-2"],
         "reversible": "ERC 可重复执行，不产生制造后果。",
     },
+    "u1_pi_interface": {
+        "project": "christmas-buddy",
+        "title": "Pi 载板接口建模方式（U1）",
+        "why": "U1 当前是 21 脚 BCM 逻辑名符号，不能当物理焊盘；要么拆成 B16 2×20 排母 + 官方 40P 映射，要么保留模块符号但禁止进入 PCB。",
+        "options": [
+            {"id": "split_header", "label": "拆成 2×20 排母 + 40P 官方映射（推荐）", "recommended": True,
+             "detail": "PCB 上只出现排母焊盘；Pi 引脚按官方 40-pin 表映射。"},
+            {"id": "keep_module", "label": "保留模块符号（不进入 PCB）", "recommended": False,
+             "detail": "继续用逻辑名，仅作系统框图；PCB 阶段仍需拆分。"},
+        ],
+        "scope": "design-candidate",
+        "impact": ["T-ELEC-2", "T-ELEC-3"],
+        "reversible": "设计选择；不构成制造授权。",
+    },
     "eda_pcb_outline": {
         "project": "christmas-buddy",
         "title": "最小 PCB 板框实验（GUI）",
@@ -317,7 +331,16 @@ def evaluate_gates(project: str, receipts: list[dict], state: dict) -> dict:
                 reason = "已记录人工证据" if closed else "未记录/未通过"
             else:
                 closed = latest.get("choice") in {o["id"] for o in definition["options"]}
-                reason = f"已选择 {latest.get('choice')}" if closed else "未选择"
+                if closed and definition.get("scope") == "design-candidate":
+                    bound = (latest.get("candidate") or {}).get("release_hash")
+                    current = candidate.get("release_hash")
+                    if bound and current and bound != current:
+                        closed = False
+                        reason = "候选已变化（回执绑定旧 release_hash），需重新确认"
+                    else:
+                        reason = f"已选择 {latest.get('choice')}"
+                else:
+                    reason = f"已选择 {latest.get('choice')}" if closed else "未选择"
         result[gate_id] = {
             **definition,
             "closed": closed,

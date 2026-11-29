@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29T04:34:46+00:00",
+  "generated_at": "2026-11-29T04:58:59+00:00",
   "generated_by": "workbench/build_data.py",
   "notice": "派生视图：请勿手工编辑；状态由 kernel 从工件/回执/决策推导。",
   "today": "2026-11-29",
@@ -16,7 +16,7 @@
       "editor_round_trip": "passed"
     },
     "probe": {
-      "checked_at": "2026-11-29T04:34:46+00:00",
+      "checked_at": "2026-11-29T04:58:59+00:00",
       "contract": "workbench/env-contract.json",
       "components": [
         {
@@ -201,7 +201,7 @@
           "source": "source-data/christmas-buddy/m5_manifest.json",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
-          "sha256": "c578838c3e045653eec0ef887ff6c1b2de09624022380c0126313ea1bf9085a7",
+          "sha256": "cf12c22e508019bf0e6ea97777203a2b1d8395c962ceceef134b84cb1b75bc60",
           "note": null
         },
         "release_spec": {
@@ -281,8 +281,8 @@
           "stale": false,
           "detail": "精确匹配=False"
         },
-        "release_hash": "34b8ec43d934f974545a253c37fec33c25c505d417a3373eda754630cd6a8f56",
-        "manifest_hash": "03b21148ad64c3e788de4f9382fafe3f0916d13c47151a1d237a8c0ca1475dfe",
+        "release_hash": "64ac3a729f16d300ae9db7b7cb06e1df5126985ad98e760ccfc01c18a92a2483",
+        "manifest_hash": "e847f016a111fb12c64bff8c7a976fe256608f525c81015ac3c943925579860c",
         "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
         "drift": [],
         "manifest_stale": false,
@@ -296,7 +296,7 @@
             "exit_code": 0,
             "pass": true,
             "cmd": "python3 source-data/christmas-buddy/m5_manifest.py check",
-            "tail": "m5_manifest check: PASS — 26 BOUND / 10 NOT_YET，release_hash=34b8ec43d934… manifest_hash=03b21148ad64… UNAPPROVED"
+            "tail": "m5_manifest check: PASS — 26 BOUND / 10 NOT_YET，release_hash=64ac3a729f16… manifest_hash=e847f016a111… UNAPPROVED"
           },
           "reasons": [
             "frozen: 四元组完整=False，在册=False",
@@ -419,7 +419,7 @@
         "bound": {
           "value": 26,
           "source": "source-data/christmas-buddy/m5_manifest.json",
-          "source_sha256": "c578838c3e045653eec0ef887ff6c1b2de09624022380c0126313ea1bf9085a7",
+          "source_sha256": "cf12c22e508019bf0e6ea97777203a2b1d8395c962ceceef134b84cb1b75bc60",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
           "stale": false,
@@ -428,7 +428,7 @@
         "not_yet": {
           "value": 10,
           "source": "source-data/christmas-buddy/m5_manifest.json",
-          "source_sha256": "c578838c3e045653eec0ef887ff6c1b2de09624022380c0126313ea1bf9085a7",
+          "source_sha256": "cf12c22e508019bf0e6ea97777203a2b1d8395c962ceceef134b84cb1b75bc60",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
           "stale": false,
@@ -437,7 +437,7 @@
         "drift_count": {
           "value": 0,
           "source": "source-data/christmas-buddy/m5_manifest.json",
-          "source_sha256": "c578838c3e045653eec0ef887ff6c1b2de09624022380c0126313ea1bf9085a7",
+          "source_sha256": "cf12c22e508019bf0e6ea97777203a2b1d8395c962ceceef134b84cb1b75bc60",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
           "stale": false,
@@ -586,24 +586,28 @@
         },
         "ai_voice": {
           "value": {
-            "schema": "cbu-voice-demo/1.0",
-            "time": "2026-11-29T08:58:54",
-            "mode": "selftest（系统 TTS 合成输入 → 本地 ASR 回读）",
+            "schema": "cbu-voice-demo/1.2",
+            "time": "2026-11-29T11:30:53",
+            "mode": "selftest（系统 TTS 合成输入 → 本地 ASR 回读；成年人测试数据）",
             "asr_model": "mlx-community/whisper-large-v3-turbo",
             "tts_voice": "Tingting",
             "question_text": "小精灵，今天可以给我讲一个星星的故事吗？",
             "asr_transcript": "小精灵,今天可以给我讲一个星形的故事吗?",
             "security_action": null,
             "reply_text": "我听到你说「小精灵,今天可以给我讲一个星形的故事吗?」。我是圣诞小精灵，要不要一起数星星？按住按钮再和我说话吧！",
-            "reply_audio": "demo-output/reply-20261129-085843.m4a",
-            "privacy": "本次保留输入音频（自检）",
-            "question_audio": "demo-output/question-20261129-085843.m4a",
-            "note": "音频已压缩为 m4a（AAC 64k）作为回执；原始 WAV 未入库（可随时重跑 --selftest --keep-audio 再生成）"
+            "volume_factor_applied": 0.6,
+            "bedtime_window": "21:00–07:00",
+            "bedtime_limited": false,
+            "privacy": "输入音频在 TemporaryDirectory 中，处理完成即清理（保留音频副本仅用于回执）",
+            "note": "声压级需人工验证；内容过滤/云端隐私控制/硬件静音尚未实现（明确标注）",
+            "question_audio": "demo-output/question-20261129-113034.m4a",
+            "reply_audio": "demo-output/reply-20261129-113034.m4a",
+            "version_note": "v0.3 状态机驱动（VoiceSession/双预检/真停止）"
           },
           "source": "source-data/christmas-buddy/ai/demo-output/receipt.json",
           "as_of": null,
           "evidence": "RUNTIME",
-          "sha256": "6d51d02d426600756ad403d4fca05e0dc43de3bd439286caf7214773d1682821",
+          "sha256": "35b8ff75586a4e26b33af3d02c6a26a8f6e0f49f9c2a901df8a8b3f307f9c5ba",
           "detail": "本地 ASR+TTS 语音链路真实运行的回执（LLM 未接，属模拟角色回复）"
         },
         "print_entry": {
@@ -614,6 +618,60 @@
           "evidence": "DECLARED",
           "stale": false,
           "detail": "待人工打印实测（C1/C2/C3 STL + 切片设置 + 材料≈12g + 测量说明）"
+        },
+        "selection": {
+          "value": 38,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": "就绪 25；阻塞 {'blocked_mapping': 1, 'blocked_stock': 3, 'custom_jumper': 3, 'ready': 18, 'blocked_value': 3, 'blocked_c': 3, 'ready_stock_unverified': 7}"
+        },
+        "pad_map": {
+          "value": 30,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": "verified 30/38 位号"
+        },
+        "formal_candidate": {
+          "value": 30,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": "库替换 30 位号，pin-net 差异 0；跳过 8（模块/无 C）"
+        },
+        "dual_path": {
+          "value": "PASS",
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": "快照恢复与从网表重建双路径真实导出"
+        },
+        "slicing": {
+          "value": 3,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "RUNTIME",
+          "stale": false,
+          "detail": "BambuStudio 02.08.02.61（macOS，命令行切片）"
+        },
+        "voice": {
+          "value": true,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "RUNTIME",
+          "stale": false,
+          "detail": "本地 ASR+TTS 链路回执（GPT 未接入，模拟回复不得称为真实对话）"
         },
         "eda_lease": {
           "value": {
@@ -631,8 +689,8 @@
       },
       "checks": {
         "summary": {
-          "checks_total": 15,
-          "checks_pass": 15,
+          "checks_total": 16,
+          "checks_pass": 16,
           "checks_stale": [],
           "checks_failed": [],
           "derived_cases": 93
@@ -642,10 +700,10 @@
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/adversarial.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T04:31:40+00:00",
+            "as_of": "2026-11-29T04:55:42+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "61 用例; 18.46s"
+            "detail": "61 用例; 17.1s"
           },
           "component_selection": {
             "value": "PASS",
@@ -660,10 +718,10 @@
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/conformance.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T04:34:41+00:00",
+            "as_of": "2026-11-29T04:58:55+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.06s"
+            "detail": "0.05s"
           },
           "eda_connectivity_probe": {
             "value": "PASS",
@@ -705,19 +763,19 @@
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/lean_proof.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T04:34:40+00:00",
+            "as_of": "2026-11-29T04:55:41+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.34s"
+            "detail": "0.32s"
           },
           "m5_check": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/m5_check.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T04:34:40+00:00",
+            "as_of": "2026-11-29T04:55:42+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.1s"
+            "detail": "0.08s"
           },
           "mech_assembly": {
             "value": "PASS",
@@ -742,6 +800,15 @@
             "source": "source-data/christmas-buddy/receipts/netlist_erc.json",
             "source_sha256": null,
             "as_of": "2026-11-29T02:18:03+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "0.04s"
+          },
+          "product_evidence": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/product_evidence.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T04:55:25+00:00",
             "evidence": "TESTED",
             "stale": false,
             "detail": "0.04s"
@@ -1446,7 +1513,7 @@
           "status": "done",
           "reasons": [],
           "evidence": [
-            "TESTED:lean_proof@2026-11-29T04:34:40+00:00"
+            "TESTED:lean_proof@2026-11-29T04:55:41+00:00"
           ],
           "risk": "证明通过 ≠ 制造通过（三层分工）"
         },
@@ -1466,7 +1533,7 @@
           "status": "done",
           "reasons": [],
           "evidence": [
-            "TESTED:conformance@2026-11-29T04:34:41+00:00"
+            "TESTED:conformance@2026-11-29T04:58:55+00:00"
           ],
           "risk": "只改一侧语义 → conformance 抓住"
         },
@@ -2006,7 +2073,7 @@
               "receipt": "m5_check",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T04:34:40+00:00",
+              "as_of": "2026-11-29T04:55:42+00:00",
               "reason": null,
               "note": "Python 层真实文件绑定"
             },
@@ -2075,7 +2142,7 @@
               "receipt": "adversarial",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T04:31:40+00:00",
+              "as_of": "2026-11-29T04:55:42+00:00",
               "reason": null,
               "note": null
             },
@@ -2131,7 +2198,7 @@
               "receipt": "adversarial",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T04:31:40+00:00",
+              "as_of": "2026-11-29T04:55:42+00:00",
               "reason": null,
               "note": null
             },
@@ -3210,6 +3277,68 @@
         "primitive_candidate": true,
         "primitive_rationale": "外部资源租约可抽象为通用原语（当前先做 EDA 领域最小实现）。",
         "prevention_rule": "写外部工程前必须持有可验证租约；不同工作树不构成隔离。"
+      },
+      {
+        "id": "LES-EDA-04",
+        "topic": "正式库替换按引脚名保持网络连通",
+        "original_problem": "自绘符号 150/150 逻辑网表一致，但符号引脚是自定名（BCM/GND1），不能当物理焊盘。",
+        "root_cause": "逻辑连通 ≠ 可制造：需要库符号引脚号 ↔ 封装焊盘号 ↔ 数据手册。",
+        "counterexample": "U1 BCM18 是 GPIO 名，封装上不存在编号 18。",
+        "fix": "lib_Symbol/lib_Footprint getGeometry 逐引脚号对齐焊盘；sch_SourcePrimitiveComponent.replace 在候选工程替换 30 个位号，关闭重开导出后 pin-net 差异 0；替换前后网名保持（按引脚名连通）。",
+        "fix_refs": [
+          {
+            "commit": "4591333",
+            "files": [
+              "scripts/build_pad_map.py",
+              "scripts/formal_replace.py"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "scripts/check_product_evidence.py"
+          ],
+          "negative_cases": 2,
+          "assertion": "替换位号 ⊆ 焊盘 verified；pin-net 差异必须 0"
+        },
+        "applies_to": [
+          "EDA 正式化",
+          "封装映射"
+        ],
+        "primitive_candidate": false,
+        "primitive_rationale": "EDA 领域适配。",
+        "prevention_rule": "进入 PCB 前必须有焊盘级映射；逻辑名不得当焊盘号。"
+      },
+      {
+        "id": "LES-SUP-01",
+        "topic": "云库存在 ≠ 有库存：C 号唯一化与语义分离",
+        "original_problem": "同一 MPN 出现两个 C 号（云库贴片库 C990… 与商城 C116592），BOM 用同一个 C 覆盖不同阻值/容值。",
+        "root_cause": "把“库里有器件”当成“可采购”，且 BOM 行是组合项。",
+        "counterexample": "B20 一行含 5.1k/100k/1µF/100nF，却共用一个 C；J10 6P 连接器被 4P 的 C 覆盖。",
+        "fix": "selection-table-v2：逐位号拆行、每值唯一 C；c_number 选库存证据优先者，其余进 alternates 并标来源；stock=0/无 C 单独状态；B17 按 2P/4P/6P 拆分。",
+        "fix_refs": [
+          {
+            "commit": "4591333",
+            "files": [
+              "scripts/build_selection_table.py",
+              "source-data/christmas-buddy/eda/designator-map.json"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "scripts/check_product_evidence.py"
+          ],
+          "negative_cases": 3,
+          "assertion": "同 C 不同值/无库存冒充 ready/BOM 缺口 全部 FAIL"
+        },
+        "applies_to": [
+          "采购",
+          "BOM"
+        ],
+        "primitive_candidate": true,
+        "primitive_rationale": "证据语义分离可抽象。",
+        "prevention_rule": "库存、价格、库存在三个不同证据，不得混写一个 'available'。"
       }
     ]
   },
@@ -3356,6 +3485,36 @@
           "T-ELEC-2"
         ],
         "reversible": "ERC 可重复执行，不产生制造后果。",
+        "closed": false,
+        "reason": "尚无回执",
+        "receipt_id": null,
+        "decided_at": null,
+        "choice": null
+      },
+      "u1_pi_interface": {
+        "project": "christmas-buddy",
+        "title": "Pi 载板接口建模方式（U1）",
+        "why": "U1 当前是 21 脚 BCM 逻辑名符号，不能当物理焊盘；要么拆成 B16 2×20 排母 + 官方 40P 映射，要么保留模块符号但禁止进入 PCB。",
+        "options": [
+          {
+            "id": "split_header",
+            "label": "拆成 2×20 排母 + 40P 官方映射（推荐）",
+            "recommended": true,
+            "detail": "PCB 上只出现排母焊盘；Pi 引脚按官方 40-pin 表映射。"
+          },
+          {
+            "id": "keep_module",
+            "label": "保留模块符号（不进入 PCB）",
+            "recommended": false,
+            "detail": "继续用逻辑名，仅作系统框图；PCB 阶段仍需拆分。"
+          }
+        ],
+        "scope": "design-candidate",
+        "impact": [
+          "T-ELEC-2",
+          "T-ELEC-3"
+        ],
+        "reversible": "设计选择；不构成制造授权。",
         "closed": false,
         "reason": "尚无回执",
         "receipt_id": null,
@@ -3741,6 +3900,34 @@
         ],
         "scope": "physical-evidence",
         "reversible": "ERC 可重复执行，不产生制造后果。",
+        "reason": "尚无回执"
+      },
+      {
+        "project": "christmas-buddy",
+        "project_title": "Christmas Buddy 圣诞精灵机器人",
+        "gate": "u1_pi_interface",
+        "title": "Pi 载板接口建模方式（U1）",
+        "why": "U1 当前是 21 脚 BCM 逻辑名符号，不能当物理焊盘；要么拆成 B16 2×20 排母 + 官方 40P 映射，要么保留模块符号但禁止进入 PCB。",
+        "options": [
+          {
+            "id": "split_header",
+            "label": "拆成 2×20 排母 + 40P 官方映射（推荐）",
+            "recommended": true,
+            "detail": "PCB 上只出现排母焊盘；Pi 引脚按官方 40-pin 表映射。"
+          },
+          {
+            "id": "keep_module",
+            "label": "保留模块符号（不进入 PCB）",
+            "recommended": false,
+            "detail": "继续用逻辑名，仅作系统框图；PCB 阶段仍需拆分。"
+          }
+        ],
+        "impact": [
+          "T-ELEC-2",
+          "T-ELEC-3"
+        ],
+        "scope": "design-candidate",
+        "reversible": "设计选择；不构成制造授权。",
         "reason": "尚无回执"
       },
       {
@@ -4189,6 +4376,36 @@
       "id": "component-dimensions-registry",
       "path": "source-data/agent-button-deck/pcba-v1/component-dimensions-registry.md",
       "name": "实物尺寸统一登记表"
+    },
+    {
+      "id": "cb-selection-table",
+      "path": "source-data/christmas-buddy/eda/selection-table-v2.md",
+      "name": "逐位号选型表 v2"
+    },
+    {
+      "id": "cb-pad-map",
+      "path": "source-data/christmas-buddy/eda/pad-map-v2.md",
+      "name": "物理焊盘映射 v2"
+    },
+    {
+      "id": "cb-formal-receipt",
+      "path": "source-data/christmas-buddy/eda/formal-candidate/receipt.json",
+      "name": "正式库替换回执"
+    },
+    {
+      "id": "cb-dual-path",
+      "path": "source-data/christmas-buddy/eda/dual-path-receipt.json",
+      "name": "EDA 双路径可复现回执"
+    },
+    {
+      "id": "cb-slicing",
+      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/sliced/slicing-receipt.json",
+      "name": "BambuStudio 真实切片回执"
+    },
+    {
+      "id": "cb-voice-demo",
+      "path": "source-data/christmas-buddy/ai/demo-output/reply-20261129-113034.wav",
+      "name": "AI 语音试听（TTS 回复）"
     }
   ],
   "resources": [

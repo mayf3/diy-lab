@@ -27,3 +27,16 @@
 
 - 若 |实测−标称| ≤ 0.2mm（OB-2 假设）→ 可用于正式件公差预算；否则在 `measurement-record.csv` 如实记录并调整印刷/设计补偿。
 - **禁止**未测量就填写数据；工作台只接受人工填入的实测值。
+
+## 真实切片结果（2026-11-29，BambuStudio CLI，P1S 0.4）
+
+官方 profile：machine=`BBL/Bambu Lab P1S 0.4 nozzle`；process=`0.20mm Standard @BBL P1P` 副本（仅改 compatible_printers→P1S，参数本体未改）；filament=`Bambu PLA Basic @BBL P1S 0.4`。
+
+| 测件 | 预计时间 | 材料体积 | 预计重量(×1.24g/cm³) | 产物 |
+|---|---|---|---|---|
+| C1-pcb-slot | 12m 35s | 5906.6 mm³ | 7.32 g | sliced/C1-pcb-slot.gcode |
+| C2-hole-gauge | 3m 22s | 972.2 mm³ | 1.21 g | sliced/C2-hole-gauge.gcode |
+| C3-usb-opening | 7m 26s | 889.7 mm³ | 1.10 g | sliced/C3-usb-opening.gcode |
+| **合计** | — | — | **≈ 9.63 g** | sliced/slicing-receipt.json |
+
+> 说明：weight 注释在官方 gcode 中因材料密度字段为空显示 0.00；重量按体积×密度折算，长度/体积为官方切片统计。真实打印仍待人工执行，OB-2 未解除。

@@ -1,0 +1,17 @@
+{
+  "schema": "cbu-netlist-consistency/1.0",
+  "date": "2026-11-29",
+  "eda_export": "eda/exports/netlist-from-eda.json（sch_ManufactureData.getNetlistFile 导出，91328 chars）",
+  "model": "source-data/christmas-buddy/eda/netlist.json（v0.3）",
+  "model_pins": 150,
+  "exported_pins": 150,
+  "matched": 150,
+  "mismatched": 0,
+  "missing_count": 0,
+  "extra_count": 0,
+  "consistency": "PASS",
+  "mismatch_detail": [],
+  "missing_detail": [],
+  "extra_detail": [],
+  "method": "逐引脚 (ref,pin)→net 三元组全等比较；明确不以 API ok:true 或导线数量作为一致性结论"
+}
