@@ -15,6 +15,8 @@
 #   9) 外观：恢复 G2-3 宇航员浮雕
 #  10) 装配顺序改为用户顺序（主体在键帽之前）；补 5 步拆卸/维修反向流程
 #  11) 增产出：FCStd 可编辑工程 + 剖视 STEP + 爆炸 STEP
+#  12) G5 修正：按乐鑫官方尺寸 DXF，母排 44 针距 DevKitC USB 端 7.96mm（原误 1.40mm）；
+#      载板焊盘/轴支撑板过孔/公针随动，J1 侧标识移入板内。
 import json
 import math
 import os
@@ -76,7 +78,7 @@ ROW_X = HDR_ROW / 2
 DEV_W, DEV_L = DEV[0], DEV[1]
 DEV_Y0 = -36.60
 DEV_Y1 = DEV_Y0 + DEV_L
-PIN_Y0 = DEV_Y0 + 1.4                    # 首针 y = −35.2
+PIN_Y0 = DEV_Y0 + V("devkitc.pin_offset_from_usb_edge")  # 官方 DXF：pin22 距 USB 端 7.96mm
 HDR_Y_CENTER = PIN_Y0 + 53.34 / 2        # −8.53
 
 # 堆叠链
@@ -292,7 +294,7 @@ for sx in (-1, 1):
     for y in HDR_PIN_YS:
         dev = dev.fuse(cyl(0.35, 6.0, sx * ROW_X, y, Z_DEV_BOARD_TOP))
 # J1 标识（倒装后 J1 应在 +x 侧——G4-1 镜像核实项）
-dev = dev.fuse(rr(3.0, 3.0, 0.4, 0.0, z=Z_DEV_BOARD_TOP, x=13.2, y=DEV_Y0 + 10.0))
+dev = dev.fuse(rr(3.0, 3.0, 0.4, 0.0, z=Z_DEV_BOARD_TOP, x=11.0, y=DEV_Y0 + 10.0))
 
 # ── 7) 轴 ×4（座 15.6×3.5 + 上盖 10.2×8.1 + 十字轴 + 针脚 + 定位脚）─────────
 sw_shapes = []

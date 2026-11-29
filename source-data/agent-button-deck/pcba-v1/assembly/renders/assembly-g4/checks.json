@@ -25,7 +25,7 @@
    "S7": null,
    "S8": null,
    "S9": "采样通过·界限充分（终点余隙 12.25 ≥ 步长 0.5）",
-   "S10": "采样通过·界限充分（终点余隙 0.57 ≥ 步长 0.5）",
+   "S10": "采样通过·界限充分（终点余隙 0.60 ≥ 步长 0.5）",
    "S11": "离散采样通过（终点余隙 0.20 < 步长；未做连续碰撞检测）",
    "S12": "采样通过·界限充分（终点余隙 8.12 ≥ 步长 0.5）",
    "S13": "采样通过·界限充分（终点余隙 5.38 ≥ 步长 0.5）"
@@ -90,7 +90,7 @@
    "cap_to_body": 1.217,
    "carrier_to_body": 0.6,
    "header_to_plate": 0.7,
-   "header_to_switch": 0.0,
+   "header_to_switch": 1.47,
    "screw_to_insert": 0.05,
    "screw_tip_to_body_nut_pocket_bottom": 0.0,
    "plug_to_body": 0.25,
@@ -572,9 +572,9 @@
     ],
     "op": "用户（维修）",
     "status": "pass",
-    "bound": "采样通过·界限充分（终点余隙 0.57 ≥ 步长 0.5）",
+    "bound": "采样通过·界限充分（终点余隙 0.60 ≥ 步长 0.5）",
     "max_interference": 0.0,
-    "final_clear": 0.57,
+    "final_clear": 0.6,
     "worst_pair": null
    },
    {

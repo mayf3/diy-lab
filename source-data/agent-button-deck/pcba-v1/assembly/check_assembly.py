@@ -303,8 +303,11 @@ def main():
     measured["tool_finger"] = {"screwdriver_mm3": round(tool_vol, 1), "finger_mm3": round(finger, 1)}
 
     # ══════ 反插（旋转+平移）════════
-    dev_y_center = -5.23
-    hdr_ys = [round(-35.2 + i * 2.54, 2) for i in range(22)]
+    dev = dims["parts"]["devkitc"]
+    dev_y0 = -36.60
+    dev_y_center = dev_y0 + dev["board"]["v"][1] / 2
+    pin_y0 = dev_y0 + dev["pin_offset_from_usb_edge"]["v"]
+    hdr_ys = [round(pin_y0 + i * 2.54, 2) for i in range(22)]
     sockets = [(sx * 11.43, y) for sx in (-1, 1) for y in hdr_ys]
 
     def mism(rows_shift=0.0, lateral=0.0, rotate=180.0):

@@ -2,10 +2,11 @@
 
 | 缺件 | 原因 | 前置条件 |
 | --- | --- | --- |
-| Gerber / 钻孔文件 | PCB 尚未在 EDA 原生画布完成布局（importChanges 需确认对话框，自动环境受阻） | PCB Layout 冻结 + 授权导出 |
-| CPL / 坐标文件 | 同上 | 同上 |
-| PCB STEP | 同上 | 同上 |
+| Gerber / 钻孔文件 | 原生布局草案已存在（DRC 0 error），但轴体未定档、未冻结 | 轴封装绑定 + 冻结 + 授权导出 |
+| CPL / 坐标文件 | 同上（且轴/母排插件坐标需工厂工艺确认） | 同上 |
+| PCB STEP | ✅ 已导出并归档：pcb/native/space-buddy-carrier-r1.step（1.99MB） | — |
 | 官方 DFM 报告（jlc-dfm.com） | 需 Gerber/源文件上传 | Gerber 生成后 |
 | 报价 / 交期 | 需厂家回复 factory-inquiry.md | 厂家书面回复 |
-| 小样实测证据 | 需负责人授权采购试印/试装 | Batch 5 授权 |
+| 小样实测证据 | 需负责人授权采购试印/试装 | 采购授权 |
 | 固件烧录与功能实测 | 需 DevKitC 到货 | 实物 |
+| 轴区焊盘/布线 | 轴体 SKU 未定档 | 样轴定档 |
