@@ -105,6 +105,33 @@
       ],
       "next_step": "依据实际装配问题决定是否需要局部转接，不预先重做控制板。",
       "constraint": "不把减少手工接线理解为必须替换成熟控制系统。"
+    },
+    {
+      "id": "christmas-buddy",
+      "name": "Christmas Buddy 圣诞精灵机器人",
+      "priority": "Phase 5 主线：真实原理图 + 语音原型并行",
+      "source": {
+        "ref": "origin/feat/christmas-buddy-v1-phase5-t11",
+        "commit": "dacb7dd",
+        "note": "EDA 工程在 ~/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1（不入库），快照与生成器入仓"
+      },
+      "observed": [
+        "真实嘉立创 EDA 工程（.eprj3）已创建并可打开/编辑；原理图 v0.1 = 38 器件自绘符号 + 150 引脚网络导线",
+        "真实 EDA 网表导出 91328 字符；与模型网表逐引脚比较 150/150 全等（netlist-consistency.json）",
+        "工程快照（剥离账号字段）+ 生成器（eda_adapter.py）入仓；恢复副本编辑器回读 38 器件验证通过",
+        "语音原型本地 ASR（mlx_whisper large-v3-turbo）与 TTS（say 中文）实测跑通；安全门 4/4",
+        "C1-C3 测件 STL 实测体积与理论吻合；切片设置与材料估算已备（待人工打印，OB-2 未解除）"
+      ],
+      "recommended_route": "方案 A（Pi Zero 2 W + ESP32-S3）+ 本地 .eprj3 + 58×66mm 双层板 —— 均为可逆设计候选，正式签字走工作台 GATE",
+      "next_step": "T12 续：C 编号/封装锁定 + 库符号替换；T13：58×66 候选布局 + DRC",
+      "open_items": [
+        "架构 A/B 用户签字",
+        "EDA 路线确认",
+        "盲评 V1/V2",
+        "麦克风权限",
+        "C1-C3 打印实测"
+      ],
+      "constraint": "不采购/不下单/不通电/不合并；制造授权保持 UNAPPROVED"
     }
   ]
 }

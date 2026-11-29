@@ -39,5 +39,43 @@
       "hook": "实物测试证据",
       "impl": "mech/outputs/print-coupon/measurement-record.csv（待人填写）"
     }
-  ]
+  ],
+  "phase5_artifacts": {
+    "note": "Phase 5 起，工作台优先展示真实产物（可打开/可操作/可观看）",
+    "eda_project": {
+      "path": "~/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3",
+      "register": "source-data/christmas-buddy/eda/workspace-register.json",
+      "status": "T11 完成 + T12 v0.1（自绘符号 38 器件；真实网表逐引脚 150/150 一致）；快照+生成器入仓",
+      "images": [
+        "public/media/christmas-buddy/eda-sch-layout-preview.png",
+        "public/media/christmas-buddy/eda-sch-crop-mcu.png",
+        "public/media/christmas-buddy/eda-sch-crop-conn.png"
+      ],
+      "next": "T12 下轮：C 编号/封装锁定 + 真实 EDA 网表一致性报告；T13：PCB 布局",
+      "snapshot": "source-data/christmas-buddy/eda/project-snapshot/ChristmasBuddy-V1-snapshot.zip",
+      "adapter": "source-data/christmas-buddy/eda/eda_adapter.py",
+      "netlist_consistency": "source-data/christmas-buddy/eda/netlist-consistency.json（150/150 PASS）",
+      "eda_export": "source-data/christmas-buddy/eda/exports/netlist-from-eda.json"
+    },
+    "ai_voice_prototype": {
+      "path": "source-data/christmas-buddy/ai/",
+      "status": "链路真实跑通（本地 ASR mlx_whisper 大模型 + say TTS）；安全门 4/4；LLM 待家长 GATE 选服务",
+      "receipt": "source-data/christmas-buddy/ai/demo-output/receipt.json",
+      "docs": "source-data/christmas-buddy/ai/README.md",
+      "parental": "source-data/christmas-buddy/ai/parental.json",
+      "version": "v0.2（parental 生效/跨午夜就寝/音量系数 0.6/静音与停止/异常清理闭环/Provider 接口）",
+      "tests": "source-data/christmas-buddy/ai/voice_tests.py（19 项，正负+故障注入）"
+    },
+    "print_entry": {
+      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/",
+      "status": "待人工打印实测（C1/C2/C3 STL + 切片设置 + 材料≈12g + 测量说明）",
+      "docs": "slicing-settings.md + measurement-record.csv"
+    },
+    "workbench_8135": {
+      "status": "本分支验收于 127.0.0.1:8136（8135 被并行集成会话占用）；回环绑定+白名单动作+决策回执已实测",
+      "start": "python3 workbench/build_data.py && python3 workbench/serve.py --port 8136",
+      "screenshot": "public/media/christmas-buddy/workbench-8136.png"
+    }
+  },
+  "tool_versions": "source-data/christmas-buddy/tool-versions.json（Python 3.14 固定）"
 }
