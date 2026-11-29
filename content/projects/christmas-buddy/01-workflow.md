@@ -42,3 +42,87 @@
 - 任何「下单/采购」类动作在你确认前不会发生；如果 Agent 报告里出现未经确认的订单，立即终止。
 
 下一关：架构确认 → 嘉立创 EDA 建图（T-SCH）。
+
+## Phase 5 · 真实产物（2026-11-29 起优先展示）
+
+> 本阶段不再增加治理检查器；一切进展以**可打开/可操作/可观看**的真实产物衡量。
+> 详细状态与回执见 `source-data/christmas-buddy/reports/07-phase5-t11-t12-eda-workspace.md`。
+
+### 嘉立创 EDA 真实工程（T11 完成）
+
+- 工程位置：`~/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3`
+  （本地 `.eprj3` 文件夹化工程，用嘉立创EDA专业版打开即可编辑）。
+- 原理图 v0.1：**38 个器件**（真实位号 + 数据手册级引脚名）与 **150 条带网络名的导线**，
+  与 M5 模型网表（38 器件/54 网络）同源；符号为自绘矩形（正式库符号与 C 编号锁定在 T12 下一轮）。
+- 布局预览（由生成同源数据绘制，非编辑器截图）：
+
+![原理图布局预览](/media/christmas-buddy/eda-sch-crop-mcu.png)
+
+![连接器区预览](/media/christmas-buddy/eda-sch-crop-conn.png)
+
+### AI 语音原型（§7 链路真实跑通）
+
+- 按住说话 → **本地 ASR**（mlx_whisper whisper-large-v3-turbo，离线）→ LLM（可插拔；默认本地角色模板，
+  真实服务需家长 GATE 授权，**ChatGPT 订阅不含 API 额度**）→ **本地 TTS**（macOS 中文语音）→ 播放。
+- 安全：晚安/静音/停止在 LLM **之前**由本地硬规则裁决；云端输出永不具备硬件控制权限。
+- 实测回执：`source-data/christmas-buddy/ai/demo-output/receipt.json`（TTS 合成问句→ASR 回读→回复音频）。
+
+### 试打印入口（待人工打印实测）
+
+- C1/C2/C3 测件 STL + 切片设置 + 材料估算（由 STL 体积计算，合计≈12g）+ 测量说明：
+  `source-data/christmas-buddy/mech/outputs/print-coupon/slicing-settings.md`。
+- **未实测前不解除打印公差假设（OB-2）**；测量数据只接受人工填写。
+
+### 当前阻塞（需要你）
+
+1. **EDA 路线确认**：本地 `.eprj3` 工程已按推荐路线打通；如需云端团队工程请提供 teamUuid。
+2. **架构 A/B 签字（A05）**：A=4.15 vs B=3.43，推荐 A（Pi Zero 2W + ESP32-S3）。
+3. **盲评 V1/V2**：答案在 blind-key.md，家长/用户打分后写入 visual-specs。
+4. **麦克风权限**：授予后跑 `--talk` 真实录音回执。
+5. **打印与实测**：C1-C3 打印后用卡尺填 measurement-record.csv。
+
+## 从仓库复现 EDA 工程（Review #4729502007 修复入口）
+
+不再依赖作者机器上的一次性手工产物——仓库现在同时提供**快照**与**可复现生成器**：
+
+### 方式一：快照恢复（验证过 38 器件回读）
+
+```bash
+# 1) 解压快照到任意独立目录（已剥离账号/昵称字段）
+unzip source-data/christmas-buddy/eda/project-snapshot/ChristmasBuddy-V1-snapshot.zip -d ~/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1
+# 2) 用嘉立创EDA(专业版)打开
+open -a "嘉立创EDA(专业版)" ~/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3
+```
+
+恢复验证回执：`source-data/christmas-buddy/eda/snapshot-verify-receipt.json`
+（独立目录恢复 → 编辑器重开 → `sch_PrimitiveComponent.getAll` 回读 38 器件）。
+
+### 方式二：从生成器全新构建（不依赖任何手工会话）
+
+```bash
+python3 source-data/christmas-buddy/eda/eda_adapter.py   # 见模块文档；核心 API：
+#   create_project → ensure_skeleton → build_schematic_file(netlist.json → 38 符号+导线)
+#   → open_session → export_netlist → snapshot/restore_snapshot
+```
+
+生成器原理与实测事实（文档流顺序、parentId 绑定、三段寻址）写在 `eda_adapter.py` 模块文档。
+
+### 电气一致性证据（非 API 返回值的口头结论）
+
+`source-data/christmas-buddy/eda/netlist-consistency.json`：从编辑器**真实导出**网表
+（`eda/exports/netlist-from-eda.json`，91328 字符）与模型网表**逐引脚**比较：
+**150/150 全等，0 不一致 / 0 缺失 / 0 多余**。
+
+### 工作台（本机回环）
+
+```bash
+python3 workbench/build_data.py && python3 workbench/serve.py --port 8136
+# 浏览器打开 http://127.0.0.1:8136/ → 项目「Christmas Buddy 圣诞精灵机器人」
+```
+
+页面提供：工程登记/快照/网表一致性/原理图预览/语音试听/STL 与切片/测量记录/待办与
+Review Findings/三项设计决策（待你签字）。只绑定 127.0.0.1，动作白名单（打开 EDA 工程/
+打开项目目录/登记决策），无任意命令执行入口。
+
+> 备注：默认端口 8135 当前被并行集成会话（`diy-lab-integration`）的工作台占用，
+> 本分支验收用 8136；合并后由工作台会话统一端口。
