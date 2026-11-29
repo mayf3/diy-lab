@@ -1,9 +1,9 @@
 {
  "package": "Space Buddy R1 · G4-1 制造评审包（不含 Gerber——PCB 未冻结）",
- "generated_at": "2026-11-29T12:11:10",
+ "generated_at": "2026-11-29T15:39:48",
  "generated_by": "manufacturing/build_package.py",
  "version": {
-  "pcb": "layout-draft-g5",
+  "pcb": "layout-draft-g5+mx",
   "cad": 4,
   "fw": "compiled-untested-1",
   "bom": "batch1-v3"
@@ -11,7 +11,7 @@
  "eda_native_project": {
   "kind": "EDA 原生工程引用（云 uuid 4ab9e526… / 本地 .eprj3）",
   "local_folder": "~/Documents/LCEDA-Pro/projects/Space Buddy Deck R1/",
-  "schematic_source_sha256": "34ba92bec7a34d1bad96a715897add23166cb7c761b95093af7f66ca46bff1ac",
+  "schematic_source_sha256": "fda5c43d461f27ec98c255e916c69fc31a4b9b7ba3e405650a8d1caeefa6a38d",
   "note": "工程二进制不复制进仓库；哈希绑定本地源用于可审查性"
  },
  "files": [
@@ -426,14 +426,14 @@
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/native/MANIFEST.json",
    "kind": "PCB 原生证据（G5 导出/截图/读回/官方 DXF）",
-   "sha256": "279c5dca8bea29bd2555e7825dbab7b62adf16d70c6d615112668b11521cb204",
+   "sha256": "352344bb9007525b7a6852a81ca05e7853a992b15087c140ef1b8280a18f153f",
    "bytes": 2028
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/native/components.csv",
    "kind": "PCB 原生证据（G5 导出/截图/读回/官方 DXF）",
-   "sha256": "7d402f39b1b963298a4236a52f1a74a0cdf1cec3f96f0b5db8e6ddc372122a15",
-   "bytes": 142
+   "sha256": "52e8892fb1fc50ab07018df602ec63d485528dc93672afb019b9579195c7ed08",
+   "bytes": 282
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/native/esp32-s3-devkitc-1-pinlayout-v1.1.jpg",
@@ -456,68 +456,152 @@
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/native/pads.csv",
    "kind": "PCB 原生证据（G5 导出/截图/读回/官方 DXF）",
-   "sha256": "1128cb9c5dd4596922e367b8a9409f30630f5d7f585d4a01aeaca1c94ad8edb9",
-   "bytes": 2389
+   "sha256": "67474fda69bcad264f7ed40b7d97ae1e432b95f80d1af12ca38657fa60c2d11c",
+   "bytes": 2813
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/native/pcb-layout-top.png",
    "kind": "PCB 原生证据（G5 导出/截图/读回/官方 DXF）",
-   "sha256": "de71ec509ebfb0d54f3ec1dca3aca4083aee882daf8ef227adbfe820e87c0c3b",
-   "bytes": 107893
+   "sha256": "f74f6cafcc6d789fa4d629583aaefd9640bd435b2a7c5f9e4e5fd5da31823d51",
+   "bytes": 127196
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/native/pcb-readback.json",
    "kind": "PCB 原生证据（G5 导出/截图/读回/官方 DXF）",
-   "sha256": "d32eb2cea11c94dc8276c85faedbc4c36e92c863b5ba143d3534a95b92aec750",
-   "bytes": 13838
+   "sha256": "27a2dbb0c6c822c0ee84d2b8119c5bec01c9647e0699747fad755336630b46fd",
+   "bytes": 28615
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/native/persist-test.json",
    "kind": "PCB 原生证据（G5 导出/截图/读回/官方 DXF）",
-   "sha256": "df50403d3cad6b695b07ae38d1af5279d70303cdb10ec335e6ea7c7edec5d72d",
-   "bytes": 13924
+   "sha256": "b769de286a19634179a124a3a875f5c6a737c0b5c52164efc1ba752e8d9833ba",
+   "bytes": 22529
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/native/space-buddy-carrier-r1.epcb2",
    "kind": "PCB 原生证据（G5 导出/截图/读回/官方 DXF）",
-   "sha256": "4d35b3365724fc04f49b9bd266ac6d41367251a35d34d08bd4e4c4037acf344c",
-   "bytes": 52912
+   "sha256": "ee966faa7ceaa71e78c4f8d069b9198cc82f150342513385de4e283b4c49aa54",
+   "bytes": 68356
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/native/space-buddy-carrier-r1.step",
    "kind": "PCB 原生证据（G5 导出/截图/读回/官方 DXF）",
-   "sha256": "9f87601f7cc703e0b1aeb3c12102fc26fbddd6637933033009d315cf46a31a35",
-   "bytes": 1988879
+   "sha256": "b82bfcc39bf6cf54d7da846d1853c109cddb030e7c4f92a4f0a86506e72a3d2c",
+   "bytes": 6298733
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/pinmap-r1.json",
    "kind": "PCB↔CAD 联合证据（G5）",
-   "sha256": "94ecfeec1507162d92e4d33762c90578d8c312ad52f15207e636d1326cabcf0b",
-   "bytes": 17346
+   "sha256": "8ddddafa4261827faaa5143c9111f071cf8d95e7fa03604c298480f4d60fe543",
+   "bytes": 29364
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/pinmap-r1.md",
    "kind": "PCB↔CAD 联合证据（G5）",
-   "sha256": "5ddcb8c520550572bb1bfa45d8f69719811e0f6a167cf1dc24522951d1dd29bc",
-   "bytes": 4088
+   "sha256": "52c5524924f5f481a37f94d3e2bd31daababfac271ef0383f8997bb15b5de2d6",
+   "bytes": 4106
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/pcb/netlist-consistency.json",
+   "kind": "PCB↔CAD 联合证据（G5）",
+   "sha256": "1c519100824586017b5a4533c7b76740a8ff6895d2f0602be0e0338bc84ecef3",
+   "bytes": 1976
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/joint/pcb-cad-joint.json",
    "kind": "PCB↔CAD 联合证据（G5）",
-   "sha256": "06da7042247c8e7e31a0c99f54da03bb6e3bab7a9bac3f1eb567041e3bcfd98c",
-   "bytes": 2694
+   "sha256": "e60b1388c3b47b44e8477aa2c0d65174b8649f4154597b080ab1c6ff3bccb817",
+   "bytes": 3009
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/pcb/joint/pcb-cad-joint.md",
    "kind": "PCB↔CAD 联合证据（G5）",
-   "sha256": "e0ad2083c934028c4b817eecb64a45be3faca2197142eec58eb61df66f8f611c",
-   "bytes": 2019
+   "sha256": "a4e0c2e4c353a767da36ef1bb94ec8b82682905066d9615313470e013d8604ba",
+   "bytes": 2137
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g5/joint-model.FCStd",
    "kind": "PCB↔CAD 联合证据（G5）",
-   "sha256": "54d76058f634bb32da24fecfb2a7acf401d2da03f249939ca691bb11a49c5122",
-   "bytes": 227531
+   "sha256": "060b08fdfc8dc0d3e0117246ff5c745659ee3b9a965eb4a4350df0277c300e0b",
+   "bytes": 872146
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/pcb/quote-only/README.md",
+   "kind": "询价/DFM 候选（QUOTE ONLY）",
+   "sha256": "4ff723bc63d4189b51fa5d4f2020694be0b6c94702ea3a4310ef2c00e57e4cea",
+   "bytes": 914
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/pcb/quote-only/pcb-layout-final.png",
+   "kind": "询价/DFM 候选（QUOTE ONLY）",
+   "sha256": "f74f6cafcc6d789fa4d629583aaefd9640bd435b2a7c5f9e4e5fd5da31823d51",
+   "bytes": 127196
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/pcb/quote-only/space-buddy-r1-quote-bom-eda.csv",
+   "kind": "询价/DFM 候选（QUOTE ONLY）",
+   "sha256": "18502f2c6276116c33d652b9437f2c1f15518dff4a8752fd09a013b044729889",
+   "bytes": 390
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/pcb/quote-only/space-buddy-r1-quote-cpl.csv",
+   "kind": "询价/DFM 候选（QUOTE ONLY）",
+   "sha256": "95ae04c3df936932494ae821113090dfe4be37359928de161ecfafa3da4e4a6a",
+   "bytes": 2990
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/pcb/quote-only/space-buddy-r1-quote-gerber.zip",
+   "kind": "询价/DFM 候选（QUOTE ONLY）",
+   "sha256": "f15519500fdbd3f20e6ccb37413151252001a0f44ec3663e892b9817a4d105ab",
+   "bytes": 40193
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/manufacturing/first-article/README.md",
+   "kind": "首件询价包（BOM/插件/工艺边/决策数据）",
+   "sha256": "3fffb9aaf04a669584e47eb7c5cad8f7aeff3c945533109530321cc751b7ee5f",
+   "bytes": 541
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/manufacturing/first-article/complete-bom.csv",
+   "kind": "首件询价包（BOM/插件/工艺边/决策数据）",
+   "sha256": "32c6c48bd02a3b21dc21f9dde35eb4fb7a6e4498a761517039658bd9c5908504",
+   "bytes": 1957
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/manufacturing/first-article/decision.json",
+   "kind": "首件询价包（BOM/插件/工艺边/决策数据）",
+   "sha256": "2bccf1b640627ec1f638cf3710bb56b09d14429ccd1b85481d61d915ae75659f",
+   "bytes": 4445
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/manufacturing/first-article/panel-spec.md",
+   "kind": "首件询价包（BOM/插件/工艺边/决策数据）",
+   "sha256": "657cb4ee0e5dfd28c7ee3dc0307fbc087774686dc76b51f546c89105a54cac51",
+   "bytes": 771
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/manufacturing/first-article/panel-spec.svg",
+   "kind": "首件询价包（BOM/插件/工艺边/决策数据）",
+   "sha256": "2754a23325cf1bf475858eb2b102568f11e6e5f254fefbd7c4f73b6b6836bd8e",
+   "bytes": 1745
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/manufacturing/first-article/quote-request.md",
+   "kind": "首件询价包（BOM/插件/工艺边/决策数据）",
+   "sha256": "581401e481a75e22bff6c407d3d3d12a4c41df3c986f0307df4863ac0d091603",
+   "bytes": 3069
+  },
+  {
+   "path": "source-data/agent-button-deck/pcba-v1/manufacturing/first-article/tht-insertion.csv",
+   "kind": "首件询价包（BOM/插件/工艺边/决策数据）",
+   "sha256": "47f40147d5d6e4dc62570c1d533389ca2a52eb16d485bbcf46b01ff628a981aa",
+   "bytes": 478
+  },
+  {
+   "path": "workbench/web/manufacturing-decision.html",
+   "kind": "首件制造决策页",
+   "sha256": "43bd4079cb546c6dd0cb8c4d02e1beb5881e58ea9705b9848c3100e194480833",
+   "bytes": 11071
   },
   {
    "path": "source-data/agent-button-deck/pcba-v1/firmware-hid/AgentButtonDeckHID.ino",
@@ -538,8 +622,8 @@
    "bytes": 5717
   }
  ],
- "file_count": 87,
- "total_bytes": 11828584,
- "missing": "见 missing-items.md（Gerber/钻孔/CPL 因 PCB 未冻结缺件；PCB STEP/截图/DRC 已有真实导出）",
+ "file_count": 101,
+ "total_bytes": 17051951,
+ "missing": "见 missing-items.md（正式生产 Gerber/CPL 未放行；询价候选已真实导出）",
  "order_authorized": false
 }

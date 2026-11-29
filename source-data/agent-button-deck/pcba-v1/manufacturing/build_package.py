@@ -57,11 +57,24 @@ def gen_manifest() -> dict:
             files.append({"path": rel(f), "kind": "PCB 原生证据（G5 导出/截图/读回/官方 DXF）",
                           "sha256": sha(f), "bytes": f.stat().st_size})
     for f in [BASE / "pcb/pinmap-r1.json", BASE / "pcb/pinmap-r1.md",
+              BASE / "pcb/netlist-consistency.json",
               BASE / "pcb/joint/pcb-cad-joint.json", BASE / "pcb/joint/pcb-cad-joint.md",
               BASE / "assembly/renders/assembly-g5/joint-model.FCStd"]:
         if f.is_file():
             files.append({"path": rel(f), "kind": "PCB↔CAD 联合证据（G5）", "sha256": sha(f),
                           "bytes": f.stat().st_size})
+    for f in sorted((BASE / "pcb/quote-only").glob("*")):
+        if f.is_file():
+            files.append({"path": rel(f), "kind": "询价/DFM 候选（QUOTE ONLY）", "sha256": sha(f),
+                          "bytes": f.stat().st_size})
+    for f in sorted((HERE / "first-article").glob("*")):
+        if f.is_file():
+            files.append({"path": rel(f), "kind": "首件询价包（BOM/插件/工艺边/决策数据）", "sha256": sha(f),
+                          "bytes": f.stat().st_size})
+    page = ROOT / "workbench/web/manufacturing-decision.html"
+    if page.is_file():
+        files.append({"path": rel(page), "kind": "首件制造决策页", "sha256": sha(page),
+                      "bytes": page.stat().st_size})
     fw = BASE / "firmware-hid"
     for name, kind in (("AgentButtonDeckHID.ino", "固件源码"),
                        ("build-evidence.json", "固件编译证据"),
@@ -79,12 +92,12 @@ def gen_manifest() -> dict:
         "package": "Space Buddy R1 · G4-1 制造评审包（不含 Gerber——PCB 未冻结）",
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "generated_by": "manufacturing/build_package.py",
-        "version": {"pcb": "layout-draft-g5", "cad": 4, "fw": "compiled-untested-1", "bom": "batch1-v3"},
+        "version": {"pcb": "layout-draft-g5+mx", "cad": 4, "fw": "compiled-untested-1", "bom": "batch1-v3"},
         "eda_native_project": eda_ref,
         "files": files,
         "file_count": len(files),
         "total_bytes": sum(f["bytes"] for f in files),
-        "missing": "见 missing-items.md（Gerber/钻孔/CPL 因 PCB 未冻结缺件；PCB STEP/截图/DRC 已有真实导出）",
+        "missing": "见 missing-items.md（正式生产 Gerber/CPL 未放行；询价候选已真实导出）",
         "order_authorized": False,
     }
     return manifest
@@ -204,10 +217,10 @@ def gen_docs(draft: dict, checks: dict) -> dict:
 - PCB 冻结后：嘉立创官方 DFM（jlc-dfm.com，需 Gerber/源文件）完整检查
 - 小样实测：键帽十字孔 / 轴体定位 / USB 开口 / 螺母孔（见 reliability-matrix.md）
 """
-    docs["factory-inquiry.md"] = """# 嘉立创制造咨询（可直接提交 · G5 · 2026-11-29）
+    docs["factory-inquiry.md"] = """# 嘉立创制造咨询（可直接提交 · G5+ · 2026-11-29）
 
 致嘉立创（PCB/PCBA + 3D 打印）：
-本单为首件样机（1–5 件），非量产；PCB 为原生布局草案（DRC 0 error，未冻结，轴体待定档）。
+本单为首件样机（1–5 件），非量产；PCB 为原生布局草案（物理 DRC 0；1 条原理图 Footprint 同步提示；未冻结，静音轴 SKU 待定）。
 请逐条书面回复（1–10），未回复项本团队保持 UNKNOWN，不据此下单。
 
 **随附材料（可上传/邮件）**
@@ -217,19 +230,27 @@ def gen_docs(draft: dict, checks: dict) -> dict:
 4. `manufacturing/package/assembly-drawing.html` —— 装配示意（高度链/键位/镶件）
 5. `manufacturing/package/insert-map.json` —— M3 镶件位置图数据
 6. `manufacturing/package/process-color-list.md` —— 分件材料/颜色
+7. `pcb/quote-only/space-buddy-r1-quote-gerber.zip` —— 询价候选 Gerber+钻孔
+8. `pcb/quote-only/space-buddy-r1-quote-cpl.csv` —— CPL（含 K1–K4 THT 坐标）
+9. `manufacturing/first-article/panel-spec.svg` —— 62×72 + 5mm 工艺边 → 72×72
+10. `manufacturing/first-article/quote-request.md` —— 首件询价函（含价格空表）
 
 ## PCB / PCBA（本轮已有原生布局草案，可附截图/STEP）
-0. 载板：2 层 FR4 1.6mm，62×72mm，绿油白字；44×Ø1.05 插件孔（1.60mm 方/圆焊盘）、4×Ø3.6 非金属化安装孔、底面 2×1×22P 母排、顶面 4 个 MX 轴区（待定档）。请确认最小线宽/间距（当前 GND 20mil）与孔环是否满足贵司标准工艺。
+0. 载板：2 层 FR4 1.6mm，成品 62×72mm；44×Ø1.05 插件孔、4×Ø3.6 非金属化安装孔、底面 2×1×22P 母排、顶面 4×MX 5-pin（2 电气脚+3 定位槽）。物理 DRC 0。
+0b. **尺寸/拼板**：62mm 宽低于标准型 SMT 70mm 下限。拟左右各加 5mm 可去除工艺边 → 72×72，V-cut/邮票孔，4×Mark Ø1.0（3.85mm 边距，一个错 5mm）+4×定位孔 Ø2.0。请确认可接、去料方式与报价；成品尺寸不得改变。
+0c. 代采优先：母排 C18078140、静音 MX 5-pin 轴（Boba U4/Lichicx，4+2 备）、M3×4×5 嵌件、M3×30 螺丝。**ESP32-S3-DevKitC-1 N8R8 v1.1 预焊排针是完整模块（非贴片芯片）**，能否代购、随 PCBA 一起交付或由装配商采购？
 1. 1×22P 2.54 母排（BX-PM2.54-1-22PY）采用**板底插件焊**（元件在底面、焊盘面过波峰）是否可承接？如需波峰治具请报价。
-2. 四键机械轴：路线 A 直焊 MX 轴（手插+厂焊）与路线 B 焊 Kailh 热插拔座（客供料或代购，请确认 CPG151101S11 对应 LCSC 编号与封装），两条路线分别报价与交期？
+2. 四键机械轴：路线 A 直焊 MX 5-pin 轴（本板已按 SW-TH_MX1A-11NW 库封装布线）与路线 B 焊 Kailh 热插拔座（LCSC C9900013508 / CPG151101S11，需另版封装），两条路线分别报价与交期？
 3. 客供料（轴/热插拔座）邮寄通道与贴装费规则。
 3b. **焊接顺序**：母排针脚在载板顶面高 1.6mm，而轴支撑板厚 1.5mm（Ø2.5 过孔避让）。请确认先焊母排→再装支撑板→最后焊轴体的顺序与治具；若贵司要求支撑板一体回流，请说明可行工艺。
 3c. 板底母排塑体高 8.5mm，过波峰/回流时如何保护塑体与防止浮高？
 4. 板厚 1.6±0.16、母排塑高 8.5 的实际来料公差可否书面确认？
 5. 能否提供：AOI/飞针电测（含短路/开路）、上电功能测试（四键 F13–F16）？测试点建议见电测说明。
+5b. **烧录**：PCBA programming service 只支持板上芯片；本机为 DevKitC 完整模块。能否在整机装配后用 USB 烧录 HEX/BIN 并做四键功能测试？若不能，请明确转交装配商。
+5c. 能否承接**整机试装**（载板+母排+轴+支撑板+外壳+键帽+嵌件+DevKitC）？请报 1 台与 1–5 台价格/交期。
 
 ## 3D 打印
-6. 镶件安装服务确认：M3×4×5 ×4 处（孔 Ø3.6×5、壁 3.2、平区 14×14，位置图随单）。
+6. 镶件安装服务确认：M3×4×5 ×4 处（官方孔 Ø3.6×7、设计孔深 7.7；壁 3.2、平区 14×14，位置图随单）。
 7. 材料与颜色：上壳奶油白、底座薰衣草紫、键帽四色（见 process-color-list.md）；SLA/FDM 建议与公差。
 8. 分件上传确认：上壳/底座/键帽 ×4 分件打印。
 
@@ -241,12 +262,12 @@ def gen_docs(draft: dict, checks: dict) -> dict:
 
 | 缺件 | 原因 | 前置条件 |
 | --- | --- | --- |
-| Gerber / 钻孔文件 | 原生布局草案已存在（DRC 0 error），但轴体未定档、未冻结 | 轴封装绑定 + 冻结 + 授权导出 |
-| CPL / 坐标文件 | 同上（且轴/母排插件坐标需工厂工艺确认） | 同上 |
-| PCB STEP | ✅ 已导出并归档：pcb/native/space-buddy-carrier-r1.step（1.99MB） | — |
+| 正式 Gerber / 钻孔 | 询价候选已导出（pcb/quote-only/*.zip），但未冻结、未获生产授权 | 厂家 DFM + 冻结 + 授权 |
+| 正式 CPL / 坐标 | 询价候选已导出（含 K1–K4 THT 坐标）；插件焊顺序待确认 | 同上 |
+| PCB STEP | ✅ 已导出并归档：pcb/native/space-buddy-carrier-r1.step（6.3MB，含 4 个 MX 3D 体；QUOTE ONLY） | — |
 | 官方 DFM 报告（jlc-dfm.com） | 需 Gerber/源文件上传 | Gerber 生成后 |
 | 报价 / 交期 | 需厂家回复 factory-inquiry.md | 厂家书面回复 |
-| 小样实测证据 | 需负责人授权采购试印/试装 | 采购授权 |
+| 四项首件小样 | 键帽十字孔/嵌件柱/轴脚-支撑板/USB 双孔通道 | 负责人授权试印 |
 | 固件烧录与功能实测 | 需 DevKitC 到货 | 实物 |
 | 轴区焊盘/布线 | 轴体 SKU 未定档 | 样轴定档 |
 """
@@ -270,9 +291,9 @@ def gen_docs(draft: dict, checks: dict) -> dict:
 | --- | --- | --- |
 | 原理图网表断言（GPIO/GND/隔离） | 软件 | ✅ 52 项全过（eda-assert-netlist.py） |
 | ERC 0 error | 软件 | ✅（2 组预期浮动，逐引脚分类） |
-| PCB DRC | 软件 | ✅ 0 error（原生画布 pcb_Drc.check；轴区未布线） |
-| 原理图↔PCB 网表一致性 | 软件 | ✅ 44 针映射 29/29（官方 DXF，最大偏差 0.041mil） |
-| PCB↔CAD 几何一致性 | 软件 | ✅ 10/10（真实 STEP 替换占位） |
+| PCB DRC | 软件 | ✅ 物理 0；1 条原理图 Footprint 同步提示（headless API） |
+| 原理图↔PCB↔固件一致性 | 软件 | ✅ 独立审计 13/13（PROTEL 引脚+焊盘坐标/网络+GPIO 映射） |
+| PCB↔CAD 几何一致性 | 软件 | ✅ 11/11（真实 STEP 含 4 个 MX 3D 体） |
 | PCB 工程可恢复 | 软件 | ✅ 保存→关闭→重开读回一致（哈希相同） |
 | GPIO↔固件映射（K1–K4/F13–F16） | 软件 | ✅ check_firmware_mapping.py |
 | 开机按住不误触发 | 软件+实物 | ✅ 代码级（初态=digitalRead）；⏳ 实物 |

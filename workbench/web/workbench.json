@@ -590,8 +590,9 @@
       "pcb_status": "进行中（原生布局草案完成，未冻结）",
       "pcb_layout_evidence": "source-data/agent-button-deck/pcba-v1/pcb/pinmap-r1.json",
       "pcb_joint_evidence": "source-data/agent-button-deck/pcba-v1/pcb/joint/pcb-cad-joint.json",
-      "pcb_drc": "0 error",
+      "pcb_drc": "物理 0；1 条 netlist-sync flag",
       "pcb_joint_geometry_ok": true,
+      "pcb_netlist_audit_ok": true,
       "pcb_frozen": false,
       "pcb_object_uuid": "9c301e7941e42cc1",
       "pcb_object_verified": true,
@@ -755,9 +756,9 @@
     "reverse_insert": "",
     "viewer": "/g4-assembly-viewer.html",
     "package": {
-      "file_count": 87,
-      "bytes": 11828584,
-      "missing": "Gerber/钻孔/CPL/PCB STEP（PCB 未冻结）"
+      "file_count": 101,
+      "bytes": 17051951,
+      "missing": "正式 Gerber/CPL（询价候选已导出；PCB 未冻结）"
     },
     "manufacturing_blockers": [
       "body.H:placeholder/awaiting",
@@ -786,10 +787,10 @@
     "cad_done": "G4-2 装配检查 29 零件/405 对/13 步全绿；G5 真实 PCB STEP 联合检查 10/10",
     "factory_can": "待厂家书面答复（询问单 10 条已备：底面插件焊/镶件 M3/热插拔座/试装测试/报价）",
     "blockers": [
-      "轴体 SKU 定档 + 到货实测（真实 MX 封装/针长）",
-      "USB 对中公差/键帽孔公差待小样实测",
-      "工厂书面答复（底面插件焊/针脚 1.6 与 1.5 支撑板顺序/镶件/试装）",
-      "首批采购尚未付款授权"
+      "静音轴 SKU 定档 + 实物针长/十字/五脚测量",
+      "厂家书面确认双面插件焊顺序/夹具/整机装配/模块烧录",
+      "四项首件阻断小样实测",
+      "首批采购/打样付款授权"
     ],
     "next_owner": [
       {
@@ -810,6 +811,28 @@
       "factory_can": "已备可直接提交的嘉立创咨询材料（底面插件焊/支撑板顺序/热插拔/镶件/分色打印/整机试装）",
       "package_incomplete_note": "缺件报告见 PR-C",
       "product_not_ready_note": "未就绪——PCB 原生布局草案完成但轴体未定档、杆件未实测、制造未授权"
+    },
+    "decision_page": "/manufacturing-decision.html",
+    "first_article": {
+      "status": "quote-preparation（未下单/未付款/未外发）",
+      "routes": {
+        "A": "嘉立创包料制板+PCBA+3D打印+专项整机装配（优先争取，待书面）",
+        "B": "嘉立创电子/机械零件+专业装配商采购协调/试装/烧录/测试（盈创力等候选）",
+        "C": "一站式 EMS 首件（候选，需报价/资质）"
+      },
+      "panel": "成品 62×72 不变；左右各 5mm 可去除工艺边 → 72×72，满足标准型 70×70 下限；4×Mark/4×定位孔",
+      "blockers": [
+        "键帽十字孔配合（C1 小样）",
+        "USB 对中/插拔（DevKitC 实测）",
+        "M3 嵌件壁厚/压装（试样）",
+        "轴焊脚有效长度（样轴+1.5 板+1.6 PCB）"
+      ],
+      "authorization": {
+        "order": false,
+        "payment": false,
+        "external_share": false,
+        "production_release": false
+      }
     },
     "appearance_progress": "本轮外观原型完成（头盔双环/椭圆面罩/圆肩双臂/舷窗十字框/五角星节奏），几何检查全绿；未单独升级为用户确认冻结"
   },

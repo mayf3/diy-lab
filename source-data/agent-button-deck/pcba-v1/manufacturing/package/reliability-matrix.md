@@ -4,9 +4,9 @@
 | --- | --- | --- |
 | 原理图网表断言（GPIO/GND/隔离） | 软件 | ✅ 52 项全过（eda-assert-netlist.py） |
 | ERC 0 error | 软件 | ✅（2 组预期浮动，逐引脚分类） |
-| PCB DRC | 软件 | ✅ 0 error（原生画布 pcb_Drc.check；轴区未布线） |
-| 原理图↔PCB 网表一致性 | 软件 | ✅ 44 针映射 29/29（官方 DXF，最大偏差 0.041mil） |
-| PCB↔CAD 几何一致性 | 软件 | ✅ 10/10（真实 STEP 替换占位） |
+| PCB DRC | 软件 | ✅ 物理 0；1 条原理图 Footprint 同步提示（headless API） |
+| 原理图↔PCB↔固件一致性 | 软件 | ✅ 独立审计 13/13（PROTEL 引脚+焊盘坐标/网络+GPIO 映射） |
+| PCB↔CAD 几何一致性 | 软件 | ✅ 11/11（真实 STEP 含 4 个 MX 3D 体） |
 | PCB 工程可恢复 | 软件 | ✅ 保存→关闭→重开读回一致（哈希相同） |
 | GPIO↔固件映射（K1–K4/F13–F16） | 软件 | ✅ check_firmware_mapping.py |
 | 开机按住不误触发 | 软件+实物 | ✅ 代码级（初态=digitalRead）；⏳ 实物 |

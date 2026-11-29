@@ -1,6 +1,6 @@
 # Space Buddy R1 · PCB↔CAD 联合检查（G5）
 
-引擎：FreeCAD 1.1.4.20260928 (Git shallow).Unknown.2026/09/28 13:46:34.(HEAD detached at 4fd3bf320).4fd3bf320d9566a27e60069fc8387448aaa3a094；自检：**PASS**（10/10）。
+引擎：FreeCAD 1.1.4.20260928 (Git shallow).Unknown.2026/09/28 13:46:34.(HEAD detached at 4fd3bf320).4fd3bf320d9566a27e60069fc8387448aaa3a094；自检：**PASS**（11/11）。
 
 | 检查 | 结果 | 实测 |
 | --- | --- | --- |
@@ -11,9 +11,10 @@
 | real_vs_placeholder_hole_drift | PASS | 占位孔 44 个；真实孔不在占位孔内的 0 |
 | 4_mount_holes_Ø3.6_at_24x28 | PASS | [(-24.0, -27.99), (-24.0, 27.99), (24.0, -27.99), (24.0, 27.99)] |
 | headers_bottom_side_geometry | PASS | 两个 1×22 母排：塑体 2.5×55.89×8.5（板下），针脚顶 +3.2（板面上 1.6） |
+| 4_mx_switch_bodies_at_key_positions | PASS | [(-21.12, -14.52), (21.12, -14.49), (-21.12, 14.49), (21.12, 14.52)] |
 | header_placement_in_assembly | PASS | 塑体底 10.7 / 针顶 22.4 / 中心 y=−1.975 |
 | solder_tail_plate_relief | PASS | 针脚 +1.6 > 支撑板 1.5；Ø2.5 过孔 44/44，缺失 0 |
-| joint_fcstd_with_real_pcb | PASS | assembly/renders/assembly-g5/joint-model.FCStd（227531 B） |
+| joint_fcstd_with_real_pcb | PASS | assembly/renders/assembly-g5/joint-model.FCStd（872146 B） |
 
 ## 关键结论
 
