@@ -304,6 +304,17 @@
           "反插：翻转 180° 后 44 针与座孔最小错位 1.02mm → 几何上插不进（针距不对称 1.4/7.96）",
           "键帽漂移/浮高：裙底距壳顶 0.4（按下）~4.4（静止）→ H=30 保持，外观项登记"
         ]
+      },
+      "eda_native_blocker": {
+        "finding": "C 线实验（2026-11-29，V4.1.105）：PCB 画布无法就绪",
+        "evidence": [
+          "openDocument(PCB uuid) 返回句柄但 getDocumentReadyState=notLoaded（headless 与可见渲染均复现）",
+          "pcb_Document.importChanges({}) 返回 true，但 PCB1.epcb2 磁盘文件零字节增长（无落盘）",
+          "原理图文档同一 API 正常 ready 并可导出网表/BOM —— 仅 PCB 画布受阻",
+          "GUI『转为 PCB』菜单动作未被任何已公开 API 覆盖（dmt_*/pcb_* 全量搜索无转换接口）"
+        ],
+        "cleanup": "实验残留 PCB2 已从工程删除；实验会话全部关闭（alive=0）",
+        "next": "等待版本更新或由负责人在 GUI 手动执行一次『转为 PCB』（随后可全自动验证）；在此之前 PCB 布局保持草案"
       }
     }
   },

@@ -46,7 +46,7 @@ def main() -> int:
     for p in manifest:
         if receipt["outputs"].get(f"step_sha256::{p}") != sha(OUT / f"{p}.step"):
             fresh = False
-    for key, rel in (("model_script_sha256", ASM / "g4-assembly-r3.py"),
+    for key, rel in (("model_script_sha256", ASM / "g4-assembly-r4.py"),
                      ("checker_sha256", ASM / "check_assembly.py"),
                      ("dims_sha256", ASM / "assembly-dims.json")):
         if receipt["inputs"].get(key) != sha(rel):

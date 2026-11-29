@@ -87,6 +87,25 @@
     "src": "G4-2：x 由 16.5→21.1（MX 针脚避开母排插座体）；y 由 16.5→14.5（针脚焊点包络避开镶件平台）；键距 42.2×29.0（壳体键孔联动，checkbox 未冻结）",
     "confidence": "placeholder",
     "measure": "awaiting"
+   },
+   "nut_pocket": {
+    "v": {
+     "dia": 3.6,
+     "depth": 7.7,
+     "insert": "M3×4×5（自腔侧压入，法兰朝下）",
+     "xy": [
+      24.0,
+      28.0
+     ]
+    },
+    "tol": 0.1,
+    "src": "G4-2：上壳顶板 underside Ø7×2.7 铆柱 + M3 镶件孔；镶件由工厂压装",
+    "confidence": "placeholder",
+    "measure": "pending-factory",
+    "xy": [
+     24.0,
+     28.0
+    ]
    }
   },
   "base": {
@@ -121,9 +140,9 @@
      2.0
     ],
     "tol": 0.2,
-    "src": "JLC 规范：镶件平区 ≥14×14（取下限以避让母排）",
-    "confidence": "standard",
-    "measure": "pending-factory"
+    "src": "柱顶平台：改为载板垫块（无镶件；镶件移至上壳顶板）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
    },
    "screw_recess": {
     "v": [
@@ -432,11 +451,11 @@
   },
   "screw": {
    "spec": {
-    "v": "M3×20 盘头（头 Ø5.5×2.0，杆 Ø3.0，螺杆长 18）",
+    "v": "M3×30 盘头（头 Ø5.5×2.0，杆 Ø3.0×28）",
     "tol": 0.1,
-    "src": "GB/T 818 标准件；杆 18 = 沉孔2+穿板0.4+柱内穿孔至镶件+啮合5.0（全插入）",
+    "src": "G4-2 收敛：贯穿底板+载板+支撑板入上壳镶件 M3×4×5，啮合 2.8mm（> 1×d 判据的下限场景，随询问单请厂家确认）",
     "confidence": "standard",
-    "measure": "confirmed"
+    "measure": "pending-factory"
    },
    "engagement_min": {
     "v": 3.5,
@@ -526,7 +545,14 @@
    "tol": 0.2,
    "src": "G4-1 新增加固件：母排顶面焊脚(≤1.5)与轴体底面冲突 → 1.5mm 支撑板（键盘标准做法）兼轴体定位板；尾部过孔 Ø2.5 让焊脚穿过",
    "confidence": "placeholder",
-   "measure": "awaiting"
+   "measure": "awaiting",
+   "pin_len_note": {
+    "v": 3.5,
+    "tol": 0.3,
+    "src": "MX 针长假设（awaiting datasheet）：穿 1.5 板 + 1.6 PCB 后尾长 ≈0.4mm → 焊接长度 UNKNOWN 风险",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   }
   }
  },
  "pending_research": [

@@ -171,12 +171,14 @@ def gen_docs(draft: dict, checks: dict) -> dict:
     # DFM 自检报告
     clr = M["clearances"]
     tol = M["tolerance_tables"]
+    release = M.get("release_blockers", [])
     docs["dfm-report.md"] = f"""# DFM 自检报告（G4-1；官方 DFM 工具待 Gerber）
 
 ## 已通过（机器验证）
 - 虚拟装机检查 checks.json: **{'OK' if checks['ok'] else 'FAILED'}**（29 零件 / 405 对静态干涉=0 / 12 步装配+拆卸路径 / 键帽全区间行程+偏心 / 孔阵 / 焊脚避让 / 反插几何阻断）
-- 最小间隙（STEP 实算）：DevKitC→底座 {clr.get('devkitc_to_base')}mm；键帽→壳体 {clr.get('cap_to_body')}mm；载板→内壁 {clr.get('carrier_to_body')}mm；插头→壳体 {clr.get('plug_to_body')}mm；母排焊脚→支撑板 {clr.get('header_to_plate')}mm
-- 公差最坏情况：载板-内腔 {tol['carrier_to_case']['worst_per_side']}mm（{tol['carrier_to_case']['verdict']}）；键帽孔 {tol['cap_hole']['worst_per_side']}mm（{tol['cap_hole']['verdict']}）；镶件壁最坏 {tol['boss']['worst_wall']}mm
+- 最小间隙（STEP 实算）：DevKitC→底座 {clr.get('devkitc_to_base')}mm；键帽→壳体 {clr.get('cap_to_body')}mm；载板→内壁 {clr.get('carrier_to_body')}mm；插头→壳体 {clr.get('plug_to_body')}mm
+- 公差最坏情况：载板-内腔 {tol['carrier_to_case']['worst_per_side']}mm（{tol['carrier_to_case']['verdict']}）；键帽孔 {tol['cap_hole']['worst_per_side']}mm（{tol['cap_hole']['verdict']}）
+- 制造放行阻断项（FAIL/UNKNOWN，{len(release)} 项）：{'; '.join(release)}
 
 ## 未通过/风险项（必须处理）
 - **USB 插头对中裕量**：名义 {tol['usb_plug_alignment']['nominal_margin_mm']}mm < 公差和 {tol['usb_plug_alignment']['tol_sum_contributors_mm']}mm → 最坏为负；对策：开孔 +1mm 或竖向可调安装（待实物实测后定）
