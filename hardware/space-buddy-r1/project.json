@@ -306,15 +306,23 @@
         ]
       },
       "eda_native_blocker": {
-        "finding": "C 线实验（2026-11-29，V4.1.105）：PCB 画布无法就绪",
+        "status": "已解除",
+        "finding": "importChanges(schematicUuid, force=true) 位置参数非交互模式生效：J1/J3 载板焊盘进入 PCB（PCB1.epcb2 301B→112KB）；开关 Convert to PCB=no 正确排除",
         "evidence": [
-          "openDocument(PCB uuid) 返回句柄但 getDocumentReadyState=notLoaded（headless 与可见渲染均复现）",
-          "pcb_Document.importChanges({}) 返回 true，但 PCB1.epcb2 磁盘文件零字节增长（无落盘）",
-          "原理图文档同一 API 正常 ready 并可导出网表/BOM —— 仅 PCB 画布受阻",
-          "GUI『转为 PCB』菜单动作未被任何已公开 API 覆盖（dmt_*/pcb_* 全量搜索无转换接口）"
+          "openDocument(PCB uuid) 返回 tabId 句柄 → getDocumentReadyState(tabId)=ready",
+          "importChanges(schUuid, true) = true → pcb_PrimitiveComponent.getAllPrimitiveId() = 2（HDR-TH_22P-P2.54-V-F）",
+          "pcb_Net.getAllNets() = NET-A, NET-B, $1N1（实验工程三网络完整）",
+          "PCB1.epcb2 从 301B 增长到 112,773B（真实元件数据落盘）",
+          "pcb_Document.save() = true（磁盘持久化确认）"
         ],
-        "cleanup": "实验残留 PCB2 已从工程删除；实验会话全部关闭（alive=0）",
-        "next": "等待版本更新或由负责人在 GUI 手动执行一次『转为 PCB』（随后可全自动验证）；在此之前 PCB 布局保持草案"
+        "api_notes": [
+          "importChanges(uuid?, force?) — force=true 为非交互模式（跳过确认弹窗，等完再返回）",
+          "createBoard(schUuid, pcbUuid) 关联原理图与 PCB；传原理图实体 UUID",
+          "openDocument 返回 tabId 句柄；getDocumentReadyState/waiForDocumentReady 用 tabId 而非裸 UUID",
+          "pcb_Document.save() 必须显式调用（不同于 sch 的自动异步落盘）"
+        ],
+        "blockers_resolved": "importChanges 确认对话框阻断 → force=true 位置参数跳过；PCB 画布 notLoaded → tabId 探测证实已加载",
+        "next": "PCB Layout 正式开始（板框/元件定位/布线/安装孔/丝印/DRC）→ PCB STEP 导出 → FreeCAD 联合验证"
       }
     }
   },
@@ -380,7 +388,7 @@
     }
   },
   "joint_check": {
-    "status": "草案冲突已量化：K3/K4 键区×插座区重叠（见 domains.pcb.joint_conflict_exposed）；等：实物测量 → G4 联合检查三选一 → 板框冻结",
+    "status": "PCB 原生 J1/J3 焊盘已导入（112KB epcb2）；待定位/板框/布线 → STEP 导出 → FreeCAD 联合验证",
     "contract": "PCB 板框/安装孔/排母高度/开关高度/USB 连接器位置 × 外壳开孔/螺柱/键帽行程/维修空间，共同机械坐标原点=底座地板上表面"
   },
   "workbench_nine": {
@@ -388,10 +396,9 @@
     "cad_done": "G4-0 装配检查 checks.json 全绿（14 零件、105 对、STEP 实算）；壳体外观沿用 G2-3 冻结版",
     "factory_can": "待厂家书面答复（询问单 10 条已备：底面插件焊/镶件 M3/热插拔座/试装测试/报价）",
     "blockers": [
-      "样轴与 DevKitC 未到货（实测回填）",
-      "PCB EDA 原生布局受阻（importChanges 确认对话框）→ Gerber/CPL/DFM 缺件",
-      "USB 对中公差最坏为负 → 开孔待实物定案",
-      "负责人授权前不下单/不付款/不冻结"
+      "PCB Layout 草案进行中（EDA 原生画布已解锁；2 母排焊盘已导入）",
+      "样轴/DevKitC 到货实测回填",
+      "USB 对中公差待实测；键帽孔公差待小样校准"
     ],
     "next_owner": [
       {
