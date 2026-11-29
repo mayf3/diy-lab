@@ -1,0 +1,370 @@
+{
+  "schema": "cbu-pin-aliases/1.1",
+  "note": "逻辑引脚 → 库符号引脚（可为数组，表示一个逻辑脚对应多个物理焊盘）。未列出的必须同名。安装/散热/NC 脚必须有显式策略；pending_datasheet 视为阻塞而不是通过。",
+  "aliases": {
+    "U4": {
+      "FB": "VFB",
+      "BOOT": "VBST"
+    },
+    "U2": {
+      "SD_MODE": "SD_MODE#",
+      "GAIN": "GAIN_SLOT",
+      "LRC": "LRCLK"
+    },
+    "U5": {
+      "LRSL": "L/R"
+    },
+    "J1": {
+      "VBUS": "VBUS",
+      "GND": "GND",
+      "DP": [
+        "DP1",
+        "DP2"
+      ],
+      "DN": [
+        "DN1",
+        "DN2"
+      ]
+    },
+    "SW1": {
+      "1": "A",
+      "2": "C"
+    },
+    "SW2": {
+      "1": "A",
+      "2": "C"
+    },
+    "SW3": {
+      "1": "A",
+      "2": "C"
+    },
+    "SW4": {
+      "1": "A",
+      "2": "C"
+    },
+    "SW6": {
+      "1": "A",
+      "2": "C"
+    },
+    "U1": {
+      "P5V1": [
+        "2",
+        "4"
+      ],
+      "P5V2": [
+        "2",
+        "4"
+      ],
+      "GND1": [
+        "6",
+        "9",
+        "14",
+        "20",
+        "25",
+        "30",
+        "34",
+        "39"
+      ],
+      "P3V3": [
+        "1",
+        "17"
+      ],
+      "BCM2": "3",
+      "BCM3": "5",
+      "BCM5": "29",
+      "BCM6": "31",
+      "BCM7": "26",
+      "BCM8": "24",
+      "BCM10": "19",
+      "BCM14": "8",
+      "BCM15": "10",
+      "BCM18": "12",
+      "BCM19": "35",
+      "BCM20": "38",
+      "BCM21": "40",
+      "BCM23": "16",
+      "BCM24": "18",
+      "BCM25": "22",
+      "BCM26": "37"
+    }
+  },
+  "pin_strategies": {
+    "U2": {
+      "GND": {
+        "strategy": "net",
+        "net": "GND",
+        "note": "三处 GND + EP 全部接 GND（datasheet 推荐）"
+      },
+      "VDD": {
+        "strategy": "net",
+        "net": "5V_MAIN",
+        "note": "两个 VDD 焊盘都接 5V（不得只接一个）"
+      },
+      "EP": {
+        "strategy": "net",
+        "net": "GND",
+        "note": "TQFN 裸露散热焊盘接 GND"
+      },
+      "N.C.": {
+        "strategy": "nc",
+        "note": "datasheet 标注 N.C.，悬空"
+      }
+    },
+    "U5": {
+      "GND": {
+        "strategy": "net",
+        "net": "GND"
+      },
+      "VDD": {
+        "strategy": "net",
+        "net": "3V3_MCU"
+      },
+      "CHIPEN": {
+        "strategy": "net",
+        "net": "3V3_MCU",
+        "note": "使能脚；接高电平，待 datasheet 复核阈值"
+      }
+    },
+    "U3": {
+      "GND": {
+        "strategy": "net",
+        "net": "GND"
+      },
+      "3V3": {
+        "strategy": "net",
+        "net": "3V3_MCU"
+      },
+      "EN": {
+        "strategy": "net",
+        "net": "MCU_EN"
+      },
+      "TXD0": {
+        "strategy": "net",
+        "net": "UART_ESP_TX"
+      },
+      "RXD0": {
+        "strategy": "net",
+        "net": "UART_PI_TX"
+      },
+      "IO1": {
+        "strategy": "nc",
+        "note": "未使用 GPIO，悬空（Espressif 默认允许）"
+      },
+      "IO2": {
+        "strategy": "nc"
+      },
+      "IO3": {
+        "strategy": "nc"
+      },
+      "IO8": {
+        "strategy": "nc"
+      },
+      "IO19": {
+        "strategy": "nc"
+      },
+      "IO20": {
+        "strategy": "nc"
+      },
+      "IO21": {
+        "strategy": "nc"
+      },
+      "IO35": {
+        "strategy": "nc"
+      },
+      "IO36": {
+        "strategy": "nc"
+      },
+      "IO37": {
+        "strategy": "nc"
+      },
+      "IO38": {
+        "strategy": "nc"
+      },
+      "IO39": {
+        "strategy": "nc"
+      },
+      "IO40": {
+        "strategy": "nc"
+      },
+      "IO41": {
+        "strategy": "nc"
+      },
+      "IO42": {
+        "strategy": "nc"
+      },
+      "IO45": {
+        "strategy": "nc"
+      },
+      "IO46": {
+        "strategy": "nc"
+      },
+      "IO47": {
+        "strategy": "nc"
+      },
+      "IO48": {
+        "strategy": "nc"
+      },
+      "IO5": {
+        "strategy": "nc",
+        "note": "未使用 GPIO，悬空"
+      }
+    },
+    "J1": {
+      "SBU1": {
+        "strategy": "nc",
+        "note": "V1 不使用 SBU；悬空"
+      },
+      "SBU2": {
+        "strategy": "nc"
+      },
+      "EH": {
+        "strategy": "net",
+        "net": "GND",
+        "note": "USB-C 外壳固定脚接 GND（EMC；如需 RC 泄放另议）"
+      }
+    },
+    "J10": {
+      "7": {
+        "strategy": "pending_datasheet",
+        "note": "6P 卧贴安装/固定脚；连接方式待官方 datasheet 确认，不擅自接 GND"
+      },
+      "8": {
+        "strategy": "pending_datasheet",
+        "note": "同上"
+      }
+    },
+    "SW1": {
+      "B": {
+        "strategy": "pair_with",
+        "with": "A",
+        "note": "4 脚轻触内部成对（A-B/C-D），按标准封装；datasheet 复核"
+      },
+      "D": {
+        "strategy": "pair_with",
+        "with": "C",
+        "note": "同上"
+      }
+    },
+    "SW2": {
+      "B": {
+        "strategy": "pair_with",
+        "with": "A",
+        "note": "4 脚轻触内部成对（A-B/C-D），按标准封装；datasheet 复核"
+      },
+      "D": {
+        "strategy": "pair_with",
+        "with": "C",
+        "note": "同上"
+      }
+    },
+    "SW3": {
+      "B": {
+        "strategy": "pair_with",
+        "with": "A",
+        "note": "4 脚轻触内部成对（A-B/C-D），按标准封装；datasheet 复核"
+      },
+      "D": {
+        "strategy": "pair_with",
+        "with": "C",
+        "note": "同上"
+      }
+    },
+    "SW4": {
+      "B": {
+        "strategy": "pair_with",
+        "with": "A",
+        "note": "4 脚轻触内部成对（A-B/C-D），按标准封装；datasheet 复核"
+      },
+      "D": {
+        "strategy": "pair_with",
+        "with": "C",
+        "note": "同上"
+      }
+    },
+    "SW6": {
+      "B": {
+        "strategy": "pair_with",
+        "with": "A",
+        "note": "4 脚轻触内部成对（A-B/C-D），按标准封装；datasheet 复核"
+      },
+      "D": {
+        "strategy": "pair_with",
+        "with": "C",
+        "note": "同上"
+      }
+    },
+    "SW5": {
+      "3": {
+        "strategy": "pair_with",
+        "with": "1",
+        "note": "SS-12D00 固定脚/第三脚；按同侧同网"
+      }
+    },
+    "J4": {
+      "3": {
+        "strategy": "pending_datasheet",
+        "note": "PH2.0-2P 的固定/安装脚；待 datasheet 确认"
+      },
+      "4": {
+        "strategy": "pending_datasheet",
+        "note": "同上"
+      }
+    },
+    "J9": {
+      "5": {
+        "strategy": "pending_datasheet",
+        "note": "SH1.0-4P 固定脚；待 datasheet 确认"
+      },
+      "6": {
+        "strategy": "pending_datasheet",
+        "note": "同上"
+      }
+    },
+    "U1": {
+      "7": {
+        "strategy": "nc",
+        "note": "BCM4 未使用"
+      },
+      "11": {
+        "strategy": "nc",
+        "note": "BCM17 未使用"
+      },
+      "13": {
+        "strategy": "nc",
+        "note": "BCM27 未使用"
+      },
+      "15": {
+        "strategy": "nc",
+        "note": "BCM22 未使用"
+      },
+      "21": {
+        "strategy": "nc",
+        "note": "BCM9 未使用"
+      },
+      "23": {
+        "strategy": "nc",
+        "note": "BCM11 未使用"
+      },
+      "27": {
+        "strategy": "nc",
+        "note": "ID_SD 保留针，禁止占用"
+      },
+      "28": {
+        "strategy": "nc",
+        "note": "ID_SC 保留针，禁止占用"
+      },
+      "32": {
+        "strategy": "nc",
+        "note": "BCM12 未使用"
+      },
+      "33": {
+        "strategy": "nc",
+        "note": "BCM13 未使用"
+      },
+      "36": {
+        "strategy": "nc",
+        "note": "BCM16 未使用"
+      }
+    }
+  }
+}

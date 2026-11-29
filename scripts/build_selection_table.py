@@ -94,6 +94,7 @@ def classify(entry: dict, sourcing: dict, selection: dict, padmap: dict) -> dict
     bom_id = mapping.get("bom")
     stock = stock_entry(sourcing, ref, bom_id)
     cloud = cloud_entry(selection, bom_id)
+    override = mapping.get("c_override")
 
     result = {
         "ref": ref, "part": entry["part"], "class": kind, "bom_id": bom_id,
@@ -107,7 +108,10 @@ def classify(entry: dict, sourcing: dict, selection: dict, padmap: dict) -> dict
     hold_text = hold_reason(sourcing, bom_id)
     if hold_text and "库存 0" in hold_text:
         result["blockers"].append("#47 SMT 库存=0：" + hold_text[:80])
-    if stock:
+    if override:
+        result["c_number"] = override
+        result["source"].append("位号级 C 覆盖（designator-map，带理由）")
+    if stock and not override:
         result["c_number"] = stock.get("c_number")
         result["stock"] = stock.get("stock")
         result["library"] = stock.get("library")
@@ -146,11 +150,11 @@ def classify(entry: dict, sourcing: dict, selection: dict, padmap: dict) -> dict
     elif "（值待计算）" in result["mpn"]:
         result["status"] = "blocked_value"
         result["blockers"].append("反馈分压值待计算，封装可先占位")
-    elif ref == "U1":
-        result["status"] = "blocked_mapping"
-        result["blockers"].append("BCM 名称不是物理焊盘号；需拆为 B16 排母或建 40P 官方映射表")
     elif result["stock"] == 0 or any("库存=0" in b for b in result["blockers"]):
         result["status"] = "blocked_stock"
+    elif override:
+        result["status"] = "ready_stock_unverified"
+        result["blockers"].append("位号级覆盖 C 号；真实库存/价格未核")
     elif not result["c_number"]:
         result["status"] = "blocked_c"
         result["blockers"].append("无已验证 C 号（不得编造）")

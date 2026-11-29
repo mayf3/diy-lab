@@ -2,7 +2,7 @@
   "schema": "m5-release-manifest/3.0",
   "product": "christmas-buddy-v1",
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T04:55:41Z",
+  "generated_at": "2026-11-29T06:41:17Z",
   "release_candidate": {
     "product": "christmas-buddy-v1",
     "tuple": {
@@ -13,8 +13,8 @@
     },
     "tuple_state": "preresearch（版本由 release-spec.json 控制；冻结须 GATE 门禁人工批准）",
     "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
-    "release_hash": "64ac3a729f16d300ae9db7b7cb06e1df5126985ad98e760ccfc01c18a92a2483",
-    "manifest_hash": "e847f016a111fb12c64bff8c7a976fe256608f525c81015ac3c943925579860c",
+    "release_hash": "8353fd004382ef7ee529634412a2a49af6a38fe393d0a126a41a8154819f6ebe",
+    "manifest_hash": "9b55d909a240a79e889f1a90466592652886f2b73354240e9a4d44f68dc29d90",
     "approval_state": "UNAPPROVED",
     "approver": null,
     "approval_records": [],
@@ -66,8 +66,8 @@
     {
       "path": "eda/netlist.json",
       "logical_name": "网表",
-      "sha256": "9fe82587962015868d145197cd1c27a8451bf86f5250fe7da4b9922dcd6fd2d3",
-      "bytes": 78234,
+      "sha256": "03a41421d34a110cd0781a9ada81ecb65197cd7c46bf9ce7d674edc865c38d02",
+      "bytes": 79361,
       "version_slot": "pcb",
       "tool": "netlist.py",
       "tool_version": "netlist.py",

@@ -98,21 +98,22 @@ def main(argv: list[str]) -> int:
     pad_ok = {d["ref"] for d in padmap["devices"] if d["status"] == "verified"}
     items = {row["ref"]: row for row in table["designators"]}
 
-    # 1) 恢复候选工程
+    # 1) 资源所有权先于一切写入：每次试验用唯一目录，绝不复用/删除已有候选
     snapshot_zip = next((EDA / "project-snapshot").glob("*.zip"))
-    if CANDIDATE.exists():
-        shutil.rmtree(CANDIDATE)
-    CANDIDATE.mkdir(parents=True)
-    EDA_ADAPTER.restore_snapshot(snapshot_zip, CANDIDATE)
-    project_file = next(CANDIDATE.glob("*.eprj3"))
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    candidate = Path.home() / f"Documents/LCEDA-Pro/projects/CB-Formal-{stamp}"
+    candidate.mkdir(parents=True)  # 目录存在但不覆盖任何已有工程
     lease = eda_lease.EdaLease()
-    token = lease.acquire(project_file, "workbench-v2-formal", "write-wire",
-                          session_id="formal-replace")["token"]
+    # 先对“目录资源”取锁（路径已存在），再恢复/写入
+    token = lease.acquire(candidate, "workbench-v2-formal", "write-wire",
+                          session_id=f"formal-{stamp}")["token"]
+    EDA_ADAPTER.restore_snapshot(snapshot_zip, candidate)
+    project_file = next(candidate.glob("*.eprj3"))
 
     receipt = {"schema": "cbu-formal-replace/1.0",
                "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "base_snapshot": str(snapshot_zip.relative_to(ROOT)),
-               "candidate": str(project_file),
+               "candidate": str(candidate),
                "replaced": [], "skipped": [], "pin_net_mismatches": [],
                "result": None}
     try:
@@ -177,7 +178,7 @@ def main(argv: list[str]) -> int:
         zip_path = OUT / "project-snapshot.zip"
         if zip_path.exists():
             zip_path.unlink()
-        EDA_ADAPTER.snapshot(CANDIDATE, zip_path)
+        EDA_ADAPTER.snapshot(candidate, zip_path)
         receipt["candidate_snapshot"] = str(zip_path.relative_to(ROOT))
         receipt["result"] = "PASS" if not receipt["pin_net_mismatches"] else "FAIL"
     finally:

@@ -92,13 +92,22 @@ def _product_evidence_records(root: Path) -> dict:
     counts = table.get("counts") or {}
     ready = sum(v for k, v in counts.items() if k in {"ready", "ready_stock_unverified"})
     pads = padmap.get("counts") or {}
+    phys = _json_or_none(eda / "physical-netlist.json") or {}
     return {
+        "physical_netlist": derived((phys.get("summary") or {}).get("physical_devices", 0), None,
+                                    evidence="TESTED",
+                                    detail=(f"物理网表 {phys['summary']['physical_devices']} 位号；"
+                                            f"阻塞 {phys['summary']['blocked']}；错误 {phys['summary']['errors']}"
+                                            if phys else "物理网表缺失")),
         "selection": derived(len(table.get("designators") or []), None, evidence="TESTED",
                              detail=(f"就绪 {ready}；阻塞 {counts}" if table else "选型表缺失")),
         "pad_map": derived(pads.get("verified", 0), None, evidence="TESTED",
                            detail=f"verified {pads.get('verified', 0)}/{pads.get('devices', 0)} 位号"),
         "formal_candidate": derived(len(formal.get("replaced") or []), None, evidence="TESTED",
-                                    detail=(f"库替换 {len(formal.get('replaced') or [])} 位号，"
+                                    detail=("replace 路径已证伪（Footprint 未持久化）；"
+                                            "add 路径试验 U4/J10 封装已持久化，正式重建待进行"
+                                            if formal.get("result") == "INVALID" else
+                                            f"库替换 {len(formal.get('replaced') or [])} 位号，"
                                             f"pin-net 差异 {len(formal.get('pin_net_mismatches') or [])}；"
                                             f"跳过 {len(formal.get('skipped') or [])}（模块/无 C）")),
         "dual_path": derived(dual.get("result"), None, evidence="TESTED",

@@ -279,6 +279,8 @@ function renderProject(view, root) {
     records.eda_lease ? row('工程写入责任人（租约）', records.eda_lease.detail || '',
       pill(records.eda_lease.value?.state === 'held' ? '写入中' : '空闲',
            records.eda_lease.value?.state === 'held' ? 'warn' : 'ok')) : null,
+    records.physical_netlist ? row('物理网表（焊盘级）', records.physical_netlist.detail || '',
+      evidencePill('TESTED')) : null,
     records.selection ? row('逐位号选型表', records.selection.detail || '', evidencePill('TESTED')) : null,
     records.pad_map ? row('物理焊盘映射', records.pad_map.detail || '', evidencePill('TESTED')) : null,
     records.formal_candidate ? row('正式库器件替换（候选工程）', records.formal_candidate.detail || '',

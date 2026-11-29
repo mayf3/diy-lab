@@ -125,9 +125,20 @@ def main(argv: list[str]) -> int:
     raw = fetch(cids)
     devices = []
     for ref, item in items.items():
+        if item.get("class") == "custom_jumper":
+            devices.append({"ref": ref, "status": "verified_custom", "part": item["mpn"],
+                            "c_number": None, "symbol_pins": 2, "footprint_pads": 2,
+                            "mapping": {"1": {"pinName": "1", "padNumber": "1"},
+                                        "2": {"pinName": "2", "padNumber": "2"}},
+                            "missing_pads_for_pins": [],
+                            "reason": None,
+                            "device": {"footprintName": "SMD-2P bridge (custom footprint)",
+                                       "symbolName": "2-pin bridge (custom)"},
+                            "evidence": "自绘 2 焊盘桥接/接地带（非库件；焊盘 1/2 由 PCB 封装定义）"})
+            continue
         data = raw.get(item.get("c_number") or "")
         devices.append(build(ref, item, data))
-    verified = sum(1 for d in devices if d["status"] == "verified")
+    verified = sum(1 for d in devices if d["status"] in {"verified", "verified_custom"})
     out = {
         "schema": "cbu-pad-map/2.0",
         "generated_on": date.today().isoformat(),

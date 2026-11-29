@@ -20,17 +20,17 @@
     "source-data/christmas-buddy/mech/outputs/print-coupon/sliced/",
     "source-data/christmas-buddy/ai/demo-output/"
   ],
-  "input_files": 26,
-  "input_digest": "22087f23c2ef3cf02324e2a68f70c2234fb7097762511430f01f43c3f80e9a1f",
-  "post_input_digest": "22087f23c2ef3cf02324e2a68f70c2234fb7097762511430f01f43c3f80e9a1f",
+  "input_files": 27,
+  "input_digest": "f10b9b5a2ddf2599d6e0d53b6a7a4888735fc9370f219f95f1863d0af3cca19a",
+  "post_input_digest": "f10b9b5a2ddf2599d6e0d53b6a7a4888735fc9370f219f95f1863d0af3cca19a",
   "outputs_declared": [],
   "external": [],
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-11-29T04:55:25+00:00",
+  "started_at": "2026-11-29T06:42:30+00:00",
   "duration_s": 0.04,
   "counts": null,
-  "output_sha256": "89738ceb70e403fef122678140447c01ceb48ca8fe3672ab15300a5b2a65784d",
-  "output_tail": "{\n \"ok\": true,\n \"checks\": {\n  \"selection\": {\n   \"refs\": 38,\n   \"bom_gaps\": 0,\n   \"c_conflicts\": 0,\n   \"ready\": {\n    \"blocked_mapping\": 1,\n    \"blocked_stock\": 3,\n    \"custom_jumper\": 3,\n    \"ready\": 18,\n    \"blocked_value\": 3,\n    \"blocked_c\": 3,\n    \"ready_stock_unverified\": 7\n   }\n  },\n  \"padmap\": {\n   \"verified\": 30,\n   \"hold\": 8\n  },\n  \"formal\": {\n   \"replaced\": 30,\n   \"skipped\": 8\n  },\n  \"dual_path\": {\n   \"result\": \"PASS\"\n  },\n  \"slicing\": {\n   \"parts\": 3,\n   \"tool\": \"BambuStudio 02.08.02.61（macOS，命令行切片）\"\n  },\n  \"voice\": {\n   \"audio_files\": 4\n  }\n },\n \"errors\": []\n}"
+  "output_sha256": "0eee91a64f890ec98ac5024b2e510880246907a6dc2b41041143a2e7731bccb4",
+  "output_tail": "    \"ready\": 19,\n    \"blocked_value\": 3,\n    \"blocked_c\": 3,\n    \"ready_stock_unverified\": 7\n   }\n  },\n  \"padmap\": {\n   \"verified\": 36,\n   \"hold\": 3\n  },\n  \"formal_trial\": {\n   \"footprints\": {\n    \"U4X\": \"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-B\",\n    \"J10X\": \"CONN-SMD_6P-P2.00_WAFER-PH2.0-6P\"\n   }\n  },\n  \"u1\": {\n   \"header\": \"C19679440\",\n   \"pins\": 40\n  },\n  \"physical_netlist\": {\n   \"model_devices\": 39,\n   \"physical_devices\": 36,\n   \"blocked\": 9,\n   \"errors\": 0\n  },\n  \"dual_path\": {\n   \"result\": \"MODEL_AHEAD\",\n   \"reason\": \"基线快照仍为旧引脚集（150）；模型已含新增/修改（如 C_BULK、反馈分压、排母映射）→ 152。快照需在真实工程同步模型变更后重新导出；不以此强行要求快照\"\n  },\n  \"slicing\": {\n   \"parts\": 3,\n   \"tool\": \"BambuStudio 02.08.02.61（macOS，命令行切片）\"\n  },\n  \"voice\": {\n   \"audio_files\": 4\n  }\n },\n \"errors\": []\n}"
 }

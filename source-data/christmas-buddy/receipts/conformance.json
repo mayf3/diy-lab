@@ -21,14 +21,14 @@
     "source-data/christmas-buddy/receipts/"
   ],
   "input_files": 21,
-  "input_digest": "d194b91b4118bf8e76f58fcc96f375213e3432fe72d3a4705cc91372bb6f834d",
-  "post_input_digest": "d194b91b4118bf8e76f58fcc96f375213e3432fe72d3a4705cc91372bb6f834d",
+  "input_digest": "7c2d4a2dbc384a4405df55aa72a278d040ced090924f62b1cb4a76cf79d27909",
+  "post_input_digest": "7c2d4a2dbc384a4405df55aa72a278d040ced090924f62b1cb4a76cf79d27909",
   "outputs_declared": [],
   "external": [],
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-11-29T04:58:55+00:00",
+  "started_at": "2026-11-29T06:42:30+00:00",
   "duration_s": 0.05,
   "counts": null,
   "output_sha256": "34a69ee1ef5203600b96e72d564db4cf6fc793559fb2fffdf4590c5f77268b38",
