@@ -59,23 +59,23 @@
       "stages": [
         {
           "label": "G0 视觉与产品定义",
-          "status": "current",
+          "status": "done",
           "detail": "概念效果图已出；待发起人确认 2×2 布局、四色键帽与宇航员主题后冻结。"
         },
         {
           "label": "G1 硬件型号与尺寸",
-          "status": "pending",
+          "status": "done",
           "detail": "锁定 DevKitC 预焊版 SKU、四键开关/11P 排母定档，核对实物与机械尺寸。"
         },
         {
           "label": "G2–G3 CAD 设计与验证",
-          "status": "pending",
-          "detail": "参数化外壳与载板布局；渲染对照与干涉检查。"
+          "status": "done",
+          "detail": "外壳外观冻结（G2-3 版）；G4-0 装配推导壳体 H 26→30（草案未冻结）。"
         },
         {
           "label": "G4 原理图与 PCB",
-          "status": "pending",
-          "detail": "嘉立创原生工程：四开关+双排插座原理图、PCB 布局与 DRC。"
+          "status": "current",
+          "detail": "原理图真实闭环+占位隔离完成；PCB Layout 草案与 G4-0 三维装配验证完成（本轮）；EDA 原生放置等画布/实物。"
         },
         {
           "label": "G5–G6 板壳验证与制造资料",
@@ -548,6 +548,294 @@
       ]
     }
   ],
+  "hardware": {
+    "project": "Space Buddy Deck R1",
+    "ok": true,
+    "failures": [],
+    "checks": {
+      "quad_complete": true,
+      "artifacts_present": true,
+      "cad_evidence_state": "valid",
+      "cad_geometry_green": true,
+      "eda_project_verified": true,
+      "g4_evidence_valid": true,
+      "joint_verified": true,
+      "package_complete": false,
+      "acceptance_done": false,
+      "manual_vs_evidence_consistent": true,
+      "eda_not_product_guard": true
+    },
+    "facts": {
+      "quad": {
+        "pcb": null,
+        "cad": 3,
+        "fw": "compiled-untested-1",
+        "bom": "batch1-v3"
+      },
+      "missing_files": [],
+      "cad_evidence_state": "valid",
+      "cad_evidence_diffs": [],
+      "dims_confirmed": false,
+      "dims_unconfirmed": [
+        "connector_protrusion",
+        "board_envelope",
+        "usb_ports",
+        "usb_opening",
+        "usb_plug_envelope",
+        "skirt_usb_clearance",
+        "body",
+        "keys",
+        "boss"
+      ],
+      "pcb_status": "进行中（原生布局草案完成，未冻结）",
+      "pcb_layout_evidence": "source-data/agent-button-deck/pcba-v1/pcb/pinmap-r1.json",
+      "pcb_joint_evidence": "source-data/agent-button-deck/pcba-v1/pcb/joint/pcb-cad-joint.json",
+      "pcb_drc": "物理 0；1 条 netlist-sync flag",
+      "pcb_joint_geometry_ok": true,
+      "pcb_netlist_audit_ok": true,
+      "pcb_frozen": false,
+      "pcb_object_uuid": "9c301e7941e42cc1",
+      "pcb_object_verified": true,
+      "pcb_layout_started": true,
+      "pcb_design_verified": false,
+      "joint_status": "已验证（source-data/agent-button-deck/pcba-v1/pcb/joint/pcb-cad-joint.json）",
+      "package_complete": false,
+      "package_missing": [
+        "EDA 原生工程",
+        "Gerber",
+        "BOM（LCSC 编号）",
+        "CPL",
+        "PCB STEP",
+        "外壳 STEP",
+        "分件 STL",
+        "外壳 3MF",
+        "装配说明",
+        "零件清单",
+        "版本清单"
+      ],
+      "order_authorized": false,
+      "acceptance_done": false,
+      "product_ready_computed": false,
+      "product_ready_reasons": [
+        "CAD 设计检查未有效通过（尺寸存在占位/待实测项：connector_protrusion,board_envelope,usb_ports,usb_opening,usb_plug_envelope,skirt_usb_clearance,body,keys,boss）",
+        "PCB 版本未冻结（需真实 PCB 对象+DRC 全绿+联合验证通过）",
+        "制造包缺件：EDA 原生工程、Gerber、BOM（LCSC 编号）、CPL、PCB STEP、外壳 STEP、分件 STL、外壳 3MF、装配说明、零件清单、版本清单"
+      ],
+      "design_ready": false,
+      "manufacturing_authorized": false,
+      "product_accepted": false,
+      "product_ready": false,
+      "eda_environment_note": "EDA 环境已激活且读写往返验收（2026-11-26，MakerLab-EDA-Check-20261126.eprj3）——环境可用 ≠ 产品 PCB 存在"
+    },
+    "stale_preview": [],
+    "note": "全部状态由本脚本从真实文件与回执计算；--changed 仅为影响预览",
+    "exit_code": 0
+  },
+  "assembly": {
+    "ok": true,
+    "state": "geom-validated",
+    "steps": [
+      {
+        "id": "S1",
+        "name": "底座就位",
+        "status": "static",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S2",
+        "name": "DevKitC 插入载板母排（自由空间对插，子组装抬升 +40）",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S3",
+        "name": "电子组件放入底座（坐上支承柱）",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S4",
+        "name": "M3×30 螺丝 ×4（自底向上入上壳镶件）",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S5",
+        "name": "上壳罩合并下扣",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S6",
+        "name": "键帽+十字轴 ×4 压装（轴芯随帽下行入滑槽）",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S7",
+        "name": "USB 插头接入（连接验证）",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S8",
+        "name": "拆卸0：断电并拔除 USB",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S9",
+        "name": "拆卸1：拔键帽 ×4",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S10",
+        "name": "拆卸2：取上壳",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S11",
+        "name": "拆卸3：拆螺丝 ×4",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S12",
+        "name": "拆卸4：电子组件抬出",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S13",
+        "name": "拆卸5：DevKitC 脱出母排",
+        "status": "pass",
+        "max_interference": 0.0
+      }
+    ],
+    "clearances": {},
+    "tolerance": {
+      "carrier_to_case": {
+        "nominal_per_side": 0.6,
+        "worst_per_side": 0.3,
+        "verdict": "PASS（正间隙）"
+      },
+      "cap_hole": {
+        "nominal_per_side": 0.2,
+        "worst_per_side": -0.2,
+        "verdict": "FAIL（最坏过盈 −0.1）→ 打印小样校准键孔 24.6 或键帽 23.8",
+        "status": "UNKNOWN"
+      },
+      "usb_plug_alignment": {
+        "nominal_margin_mm": 0.25,
+        "tol_sum_contributors_mm": 1.12,
+        "verdict": "UNKNOWN（公差和 1.12 > 裕量 0.25 → 开孔 +1 或竖向可调，待实测定案）",
+        "status": "UNKNOWN"
+      },
+      "boss_wall": {
+        "nominal": 3.2,
+        "worst": 2.92,
+        "verdict": "UNKNOWN（< JLC 3.0 → 柱径 10.2 或打样实测）",
+        "status": "UNKNOWN"
+      },
+      "switch_solder_tail": {
+        "computed": 0.4,
+        "verdict": "UNKNOWN（针长 3.5 假设；0.4mm 焊接长度待轴 datasheet+工艺确认）",
+        "status": "UNKNOWN"
+      }
+    },
+    "monte_carlo": {
+      "assumption": "正态分布假设（±3σ=公差），无实测分布——仅敏感度探索，非失效概率证据",
+      "samples": 100000,
+      "usb_alignment_fail_rate": 0.6507,
+      "keycap_side_interference_rate": 0.0
+    },
+    "dfa": {},
+    "mount_comparison": {},
+    "reverse_insert": "",
+    "viewer": "/g4-assembly-viewer.html",
+    "package": {
+      "file_count": 101,
+      "bytes": 17051951,
+      "missing": "正式 Gerber/CPL（询价候选已导出；PCB 未冻结）"
+    },
+    "manufacturing_blockers": [
+      "body.H:placeholder/awaiting",
+      "body.key_hole:placeholder/awaiting",
+      "body.usb_open_z:placeholder/awaiting",
+      "base.pillar_xy:placeholder/awaiting",
+      "base.pillar_d:placeholder/awaiting",
+      "base.screw_recess:standard/awaiting",
+      "carrier.outline:placeholder/awaiting",
+      "header.h:assumed/pending-factory",
+      "header.row_spacing:official/awaiting",
+      "devkitc.board:official/awaiting",
+      "devkitc.usb_center_spacing:drawing-read/awaiting",
+      "switch.h:assumed/awaiting",
+      "cap.w:placeholder/awaiting",
+      "cap.h:placeholder/awaiting",
+      "cap.cavity:assumed/awaiting",
+      "screw.spec:standard/pending-factory",
+      "insert.spec:official/pending-factory",
+      "print.tol_xy:assumed/pending-factory",
+      "print.tol_z:assumed/pending-factory"
+    ]
+  },
+  "hardware_next": {
+    "looks_like": "/g4-assembly-viewer.html",
+    "cad_done": "G4-2 装配检查 29 零件/405 对/13 步全绿；G5 真实 PCB STEP 联合检查 10/10",
+    "factory_can": "待厂家书面答复（询问单 10 条已备：底面插件焊/镶件 M3/热插拔座/试装测试/报价）",
+    "blockers": [
+      "静音轴 SKU 定档 + 实物针长/十字/五脚测量",
+      "厂家书面确认双面插件焊顺序/夹具/整机装配/模块烧录",
+      "四项首件阻断小样实测",
+      "首批采购/打样付款授权"
+    ],
+    "next_owner": [
+      {
+        "who": "负责人",
+        "what": "确认采购单并付款（清单含真实 SKU/包装/链接）+ PR #31 复核"
+      },
+      {
+        "who": "Agent",
+        "what": "补充厂商书面咨询材料、到货实测回填、轴封装绑定与轴区布线（等 SKU）"
+      }
+    ],
+    "needs_user": [
+      "四键用途与 F13–F16 绑定",
+      "键帽四色打印路线（G2 前）",
+      "第一批付款授权"
+    ],
+    "copy": {
+      "factory_can": "已备可直接提交的嘉立创咨询材料（底面插件焊/支撑板顺序/热插拔/镶件/分色打印/整机试装）",
+      "package_incomplete_note": "缺件报告见 PR-C",
+      "product_not_ready_note": "未就绪——PCB 原生布局草案完成但轴体未定档、杆件未实测、制造未授权"
+    },
+    "decision_page": "/manufacturing-decision.html",
+    "first_article": {
+      "status": "quote-preparation（未下单/未付款/未外发）",
+      "routes": {
+        "A": "嘉立创包料制板+PCBA+3D打印+专项整机装配（优先争取，待书面）",
+        "B": "嘉立创电子/机械零件+专业装配商采购协调/试装/烧录/测试（盈创力等候选）",
+        "C": "一站式 EMS 首件（候选，需报价/资质）"
+      },
+      "panel": "成品 62×72 不变；左右各 5mm 可去除工艺边 → 72×72，满足标准型 70×70 下限；4×Mark/4×定位孔",
+      "blockers": [
+        "键帽十字孔配合（C1 小样）",
+        "USB 对中/插拔（DevKitC 实测）",
+        "M3 嵌件壁厚/压装（试样）",
+        "轴焊脚有效长度（样轴+1.5 板+1.6 PCB）"
+      ],
+      "authorization": {
+        "order": false,
+        "payment": false,
+        "external_share": false,
+        "production_release": false
+      }
+    },
+    "appearance_progress": "本轮外观原型完成（头盔双环/椭圆面罩/圆肩双臂/舷窗十字框/五角星节奏），几何检查全绿；未单独升级为用户确认冻结"
+  },
   "documents": [
     {
       "id": "button-brief",

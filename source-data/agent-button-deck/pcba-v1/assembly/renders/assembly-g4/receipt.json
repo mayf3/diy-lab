@@ -1,0 +1,52 @@
+{
+ "created_at": "2026-11-29T12:01:30",
+ "tool": "3.11.14",
+ "freecad_version": "1.1.4.20260928 (Git shallow).Unknown.2026/09/28 13:46:34.(HEAD detached at 4fd3bf320).4fd3bf320d9566a27e60069fc8387448aaa3a094",
+ "execution_result": {
+  "ok": true,
+  "failed": []
+ },
+ "checks_failed_list": [],
+ "inputs": {
+  "model_script_sha256": "d85b7fa6d277ae234b281d921c2c2a3d415604218566b89a29002553f1e2582e",
+  "checker_sha256": "f26ef67987d7118723bbe4fc719782e5125abe20f15ae0395e418971b09485b2",
+  "dims_sha256": "2cf0276d8a3ff06c2ec5e2d5490366dff186d06463eaf4283080a8a616de8eee",
+  "draft_json_sha256": "25d7ad7639187c93528609f0d74d9de55c572155d78f53f1854465e01c06ca16"
+ },
+ "outputs": {
+  "step_sha256::body": "f852a349d47ff678f619334e7d955d635b2b4642cfa1d3f6ea90647c119c61a2",
+  "step_sha256::base": "9eda481494f9c3ca45e0cae4608b472233523a587356b88146890d615c671c42",
+  "step_sha256::carrier": "9930828ae44a247d097a352da08994272b62efc2eaf2c45c0fed1f7845774994",
+  "step_sha256::header-j1": "1cad9e1ece8ca27337fcf051879eedd939f6fb7564722c83f26e92604fa67f8b",
+  "step_sha256::header-j3": "534f25ad00293380c504ca1e3a6a2455e2e8e156d38c81dc0b500937c0409f0b",
+  "step_sha256::devkitc": "f71012ab4a56c74dce3909ca4e1daf5a71e3d5d8de2e97df055dd5bc5cdd1afd",
+  "step_sha256::plate": "198581fa55b04192d56e73f093598bbe24baae82c9b6112733fa0e1716d3829b",
+  "step_sha256::switch-k1": "bcdf2e5b4fafec128278795df20ca2c7c0ad739e95022bdf2c0164a32f3487ab",
+  "step_sha256::switch-k2": "8978b0653c9ff737186fbf21a734f3785dbaa2449e232b91bfa7a3054ef515b5",
+  "step_sha256::switch-k3": "344ce079bd8e7a42aa29c096013fa5595a499e3d3cb80e5494b02ce079b48bd9",
+  "step_sha256::switch-k4": "1a1d51dec77d24bc3adc894556d31025bc4a7eef983954726c01db384fc647ad",
+  "step_sha256::stem-a": "4eafa7e2cf884aef12846681ed4c54216548a240a7ee332095aeefcb872126e8",
+  "step_sha256::stem-b": "75a7a3f79d55d488ce941fd1cb96e4c56675a2230387315a8f014fa5a171a0d8",
+  "step_sha256::stem-c": "ae0acb69de919f30b0f1d6f7c4f30ac50fd279c3c3995d57bce2167b0b57fd29",
+  "step_sha256::stem-d": "78add3457aff5c61c40cf8acc3fe5883352939ad34da446beb19b3f246916dc7",
+  "step_sha256::cap-a": "4cf03661ee99be3e20cd3c90de0d26994c4cf6d03ecbb827f9a91e37a6dc2c9b",
+  "step_sha256::cap-b": "125972a2dfc0c9a25acb0d0b2f4692e8ed219e3fe78b4aea3831762fd2ff9a0e",
+  "step_sha256::cap-c": "af0e252435818db716419767fde694725c8f62873ad14a806f6be39ef4157a7a",
+  "step_sha256::cap-d": "873aba615f77a67dd44a3620c5a17fc2cd545216ac91f61aee9e46125ea9154c",
+  "step_sha256::screw-1": "ae455c51a0f4d51581bc74ddafa84f65f82e814799474f51cc56eefc5cac9fb2",
+  "step_sha256::screw-2": "0e3473d18004478876e14834ab7e234eea35aeba8c3139ac53244b91a3d4e532",
+  "step_sha256::screw-3": "ecebaa9edbfdd7151ddc2874daf50d05bdb51ffd2d924525a906eb7614e83d64",
+  "step_sha256::screw-4": "827a3f52230d7759facdd6f9e665c8c24fb870e4c818e7cc52fdc3cd97c4c4b3",
+  "step_sha256::insert-1": "56959fb9c4502fdc4aa03b4ecd8c586293023d66fa5f83672628fba905fc7307",
+  "step_sha256::insert-2": "8e64692030b3734349a2a86e53e7dec1940e8db751e5d5aa282a28517620d8d0",
+  "step_sha256::insert-3": "f359d4b129ad7613534c9fbb1ecc719b8b20d22c853b6237bc8eacaaec9c7068",
+  "step_sha256::insert-4": "92332a90e4e706916842b6a6f8d5e642c2aae093a7830b446a9a850484acde64",
+  "step_sha256::plug-env-tool": "f7b417a24d79573a59c97587c75089b01ea224c1a593fc3542bf8c56fb8615a4",
+  "step_sha256::cable-env-tool": "9e8323ce3bce9f73ba52debf70610cc60373af1eeb34411c05aa5bcf9087754f",
+  "step_sha256::section": "ccb2c21541ba342b7ce78f3381c03b9dc34d250b6b0ece5edd9d2d5060a052ab",
+  "step_sha256::exploded": "df9acce74b7c026adc0902ece56baf7777fb1f94da37f3cf2e06c9848062c3a1"
+ },
+ "fcstd_sha256": "db65c0d72e73be62201118266c3a565b64c4fddf7e037b44e6b98843e207faf2",
+ "checks_sha256": "b6bb55a0959b14a3ddde42330e7f8f525f0e5839658154eb27865b349ef5da2b",
+ "steps_sha256": "27e57c0134b26c7bacb4e0c363263deb8c3166b7efed2f6eb1a3485bea0c989d"
+}

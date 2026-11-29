@@ -1,0 +1,1294 @@
+{
+ "project": "Space Buddy R1 · 载板 PCB 原生布局 G5",
+ "net_scope": {
+  "schematic_netlist": "J1/J3 + K1–K4（两电气脚开关符号；K1–K4 Convert to PCB=no）：GPIO4–7 各有 1 个开关脚，GND 含 4 个开关脚 + 4 个排针脚",
+  "pcb_imported_nets": "GPIO4/5/6/7 + GND：44 个排针中 8 个入网，K1–K4 的 8 个电气焊盘已入网；其余 36 个排针脚未接",
+  "pcb_final_after_switch_binding": "已绑定 MX 5-pin 库封装（SW-TH_MX1A-11NW）：GPIO4–7 由 J1.4–7 引至 K1–K4 pin1，GND 连 K1–K4 pin2；物理 DRC 0，仅剩 1 条原理图 Footprint 字段同步提示（headless API 限制）"
+ },
+ "generated_at": "2026-11-29",
+ "generator": "pcb/build_pcb_evidence.py",
+ "official_source": {
+  "board_w": 25.4,
+  "board_l": 62.74,
+  "pin_x": {
+   "J1": 1.27,
+   "J3": 24.13
+  },
+  "pin1_y": 61.3,
+  "pin22_y": 7.96,
+  "pitch": 2.54,
+  "src_dxf": "pcb/native/esp32-s3-devkitc-1-v1.1-dimensions.dxf",
+  "src_pdf": "pcb/native/esp32-s3-devkitc-1-v1.1-dimensions.pdf",
+  "src_pinlayout": "pcb/native/esp32-s3-devkitc-1-pinlayout-v1.1.jpg",
+  "src_url": "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
+  "viewed": "2026-11-29"
+ },
+ "coordinate_contract": {
+  "eda_canvas": "mil；画布 +y = 装配 +y（板框 −y 为 USB 前侧）；板中心 (0,0)；原生 STEP 实测 y_eda=y_assembly",
+  "assembly": "FreeCAD mm；+y = 向后；y_eda = −y_assembly / 0.0254",
+  "devkitc_front_edge_y_mm": -36.6,
+  "carrier_front_edge_y_mm": -36.0,
+  "transform": "x_carrier = 25.40 − x_local；y_assembly = y_eda = DEV_Y0 + y_local（y_local 自 USB 端算）",
+  "flip": "DevKitC 绕长轴倒装：x 镜像、y 不变、z 翻转；故 J1（官方左列）出现在载板 +x，pin1 仍在 +y 远端"
+ },
+ "pcb": {
+  "board_mm": [
+   61.98,
+   71.98
+  ],
+  "thickness_mm": 1.6,
+  "layers": {
+   "1": "Top",
+   "2": "Bottom",
+   "3": "TopSilk",
+   "11": "BoardOutline",
+   "12": "Multi-Layer"
+  },
+  "components": [
+   {
+    "id": "b984ea350299afcc",
+    "designator": "J1",
+    "layer": 2,
+    "x": 450,
+    "y": -77.56,
+    "rotation": 270,
+    "addIntoBom": true,
+    "manufacturer": "Bossie(博锡)",
+    "manufacturerId": "BX-PM2.54-1-22PY",
+    "footprint": {
+     "libraryUuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+     "uuid": "876fd4b18d638c4b",
+     "name": "HDR-TH_22P-P2.54-V-F"
+    },
+    "otherProperty": {
+     "Footprint": "HDR-TH_22P-P2.54-V-F",
+     "LCSC Part Name": "1x22P 间距:2.54mm 直插",
+     "Supplier Footprint": "插件,P=2.54mm",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/BX-PM2.54-1-22PY/19218541.html",
+     "3D Model": "0181345c91514c0db21026e917058281",
+     "3D Model Title": "HDR-TH_22P-P2.54-V-F",
+     "3D Model Transform": "2199.99552,98.425,0,0,0,0,0,0,-125.984",
+     "Holes Structure": "1x22P",
+     "Pitch": "2.54mm",
+     "Row Spacing": "-",
+     "Circular Hole / Square Hole": "方孔",
+     "Mounting Type": "直插",
+     "Number of Rows": "单排",
+     "Number of Positions": "22P",
+     "Current Rating": "3A",
+     "Voltage Rating (Max)": "-",
+     "Holes Direction": "顶部",
+     "Insulation Height": "8.5mm",
+     "Contact Material": "黄铜",
+     "Contact Plating": "金",
+     "Operating Temperature": "-40℃~+105℃",
+     "PIN Length": "3.2mm",
+     "Description": "插孔结构:1x22P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:22P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
+     "Reuse Block": "",
+     "Group ID": "",
+     "Channel ID": "$1I5"
+    }
+   },
+   {
+    "id": "8abae3c051db4e3a",
+    "designator": "J3",
+    "layer": 2,
+    "x": -450,
+    "y": -77.56,
+    "rotation": 270,
+    "addIntoBom": true,
+    "manufacturer": "Bossie(博锡)",
+    "manufacturerId": "BX-PM2.54-1-22PY",
+    "footprint": {
+     "libraryUuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+     "uuid": "876fd4b18d638c4b",
+     "name": "HDR-TH_22P-P2.54-V-F"
+    },
+    "otherProperty": {
+     "Footprint": "HDR-TH_22P-P2.54-V-F",
+     "LCSC Part Name": "1x22P 间距:2.54mm 直插",
+     "Supplier Footprint": "插件,P=2.54mm",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/BX-PM2.54-1-22PY/19218541.html",
+     "3D Model": "0181345c91514c0db21026e917058281",
+     "3D Model Title": "HDR-TH_22P-P2.54-V-F",
+     "3D Model Transform": "2199.99552,98.425,0,0,0,0,0,0,-125.984",
+     "Holes Structure": "1x22P",
+     "Pitch": "2.54mm",
+     "Row Spacing": "-",
+     "Circular Hole / Square Hole": "方孔",
+     "Mounting Type": "直插",
+     "Number of Rows": "单排",
+     "Number of Positions": "22P",
+     "Current Rating": "3A",
+     "Voltage Rating (Max)": "-",
+     "Holes Direction": "顶部",
+     "Insulation Height": "8.5mm",
+     "Contact Material": "黄铜",
+     "Contact Plating": "金",
+     "Operating Temperature": "-40℃~+105℃",
+     "PIN Length": "3.2mm",
+     "Description": "插孔结构:1x22P;间距:2.54mm;行距:-;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:22P;额定电流:3A;额定电压:-;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;",
+     "Reuse Block": "",
+     "Group ID": "",
+     "Channel ID": "$1I6"
+    }
+   },
+   {
+    "id": "5cedc2e306d25910",
+    "designator": "K1",
+    "layer": 1,
+    "x": -856,
+    "y": -421,
+    "rotation": 0,
+    "addIntoBom": false,
+    "manufacturer": "TBD",
+    "manufacturerId": "MX-5PIN-SILENT (Boba U4 / Lichicx)",
+    "footprint": {
+     "libraryUuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+     "uuid": "d4db5776ee51acd8",
+     "name": "SW-TH_MX1A-11NW"
+    },
+    "otherProperty": {
+     "Footprint": "SW-TH_MX1A-11NW",
+     "LCSC Part Name": "MX1A-11NW",
+     "Supplier Footprint": "-",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/MX1A-11NW/3881518.html",
+     "3D Model": "82a0b1b0736d4246abdfab1c08b9c459|0819f05c4eef4c71ace90d822a990e87",
+     "3D Model Title": "SW-TH_MX1A-11NW",
+     "3D Model Transform": "614.172,614.172,0,0,0,0,24.409,-150.59,-125.984",
+     "Description": "",
+     "Reuse Block": "",
+     "Group ID": "",
+     "Channel ID": ""
+    }
+   },
+   {
+    "id": "34d78ed8856ffd40",
+    "designator": "K2",
+    "layer": 1,
+    "x": 856,
+    "y": -721,
+    "rotation": 180,
+    "addIntoBom": false,
+    "manufacturer": "TBD",
+    "manufacturerId": "MX-5PIN-SILENT (Boba U4 / Lichicx)",
+    "footprint": {
+     "libraryUuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+     "uuid": "d4db5776ee51acd8",
+     "name": "SW-TH_MX1A-11NW"
+    },
+    "otherProperty": {
+     "Footprint": "SW-TH_MX1A-11NW",
+     "LCSC Part Name": "MX1A-11NW",
+     "Supplier Footprint": "-",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/MX1A-11NW/3881518.html",
+     "3D Model": "82a0b1b0736d4246abdfab1c08b9c459|0819f05c4eef4c71ace90d822a990e87",
+     "3D Model Title": "SW-TH_MX1A-11NW",
+     "3D Model Transform": "614.172,614.172,0,0,0,0,24.409,-150.59,-125.984",
+     "Description": "",
+     "Reuse Block": "",
+     "Group ID": "",
+     "Channel ID": ""
+    }
+   },
+   {
+    "id": "cf3c1a1ad7c888ec",
+    "designator": "K3",
+    "layer": 1,
+    "x": -856,
+    "y": 721,
+    "rotation": 0,
+    "addIntoBom": false,
+    "manufacturer": "TBD",
+    "manufacturerId": "MX-5PIN-SILENT (Boba U4 / Lichicx)",
+    "footprint": {
+     "libraryUuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+     "uuid": "d4db5776ee51acd8",
+     "name": "SW-TH_MX1A-11NW"
+    },
+    "otherProperty": {
+     "Footprint": "SW-TH_MX1A-11NW",
+     "LCSC Part Name": "MX1A-11NW",
+     "Supplier Footprint": "-",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/MX1A-11NW/3881518.html",
+     "3D Model": "82a0b1b0736d4246abdfab1c08b9c459|0819f05c4eef4c71ace90d822a990e87",
+     "3D Model Title": "SW-TH_MX1A-11NW",
+     "3D Model Transform": "614.172,614.172,0,0,0,0,24.409,-150.59,-125.984",
+     "Description": "",
+     "Reuse Block": "",
+     "Group ID": "",
+     "Channel ID": ""
+    }
+   },
+   {
+    "id": "4ab7348780c4b0b0",
+    "designator": "K4",
+    "layer": 1,
+    "x": 856,
+    "y": 421,
+    "rotation": 180,
+    "addIntoBom": false,
+    "manufacturer": "TBD",
+    "manufacturerId": "MX-5PIN-SILENT (Boba U4 / Lichicx)",
+    "footprint": {
+     "libraryUuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+     "uuid": "d4db5776ee51acd8",
+     "name": "SW-TH_MX1A-11NW"
+    },
+    "otherProperty": {
+     "Footprint": "SW-TH_MX1A-11NW",
+     "LCSC Part Name": "MX1A-11NW",
+     "Supplier Footprint": "-",
+     "JLCPCB Part Class": "Extended Part",
+     "Datasheet": "https://item.szlcsc.com/datasheet/MX1A-11NW/3881518.html",
+     "3D Model": "82a0b1b0736d4246abdfab1c08b9c459|0819f05c4eef4c71ace90d822a990e87",
+     "3D Model Title": "SW-TH_MX1A-11NW",
+     "3D Model Transform": "614.172,614.172,0,0,0,0,24.409,-150.59,-125.984",
+     "Description": "",
+     "Reuse Block": "",
+     "Group ID": "",
+     "Channel ID": ""
+    }
+   }
+  ],
+  "traces": [
+   {
+    "net": "GND",
+    "layer": 1,
+    "x1": 450,
+    "y1": -1127.56,
+    "x2": -450,
+    "y2": -1127.56,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 1,
+    "x1": -450,
+    "y1": -1127.56,
+    "x2": -450,
+    "y2": -1000,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 1,
+    "x1": -450,
+    "y1": -1000,
+    "x2": -1150,
+    "y2": -1000,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 1,
+    "x1": -1150,
+    "y1": -1000,
+    "x2": -1150,
+    "y2": -1027.56,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 1,
+    "x1": -1150,
+    "y1": 972.44,
+    "x2": -450,
+    "y2": 972.44,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 1,
+    "x1": -1150,
+    "y1": -371,
+    "x2": -731,
+    "y2": -371,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 1,
+    "x1": -1150,
+    "y1": -1000,
+    "x2": -1150,
+    "y2": -371,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 1,
+    "x1": -1150,
+    "y1": 771,
+    "x2": -731,
+    "y2": 771,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 1,
+    "x1": -1150,
+    "y1": -371,
+    "x2": -1150,
+    "y2": 771,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 1,
+    "x1": -1150,
+    "y1": 771,
+    "x2": -1150,
+    "y2": 972.44,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 2,
+    "x1": 450,
+    "y1": -1127.56,
+    "x2": 560,
+    "y2": -1127.56,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 2,
+    "x1": 560,
+    "y1": 300,
+    "x2": 731,
+    "y2": 300,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 2,
+    "x1": 731,
+    "y1": 300,
+    "x2": 731,
+    "y2": 371,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 2,
+    "x1": 560,
+    "y1": -771,
+    "x2": 731,
+    "y2": -771,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 2,
+    "x1": 560,
+    "y1": -1127.56,
+    "x2": 560,
+    "y2": -771,
+    "width": 20
+   },
+   {
+    "net": "GND",
+    "layer": 2,
+    "x1": 560,
+    "y1": -771,
+    "x2": 560,
+    "y2": 300,
+    "width": 20
+   },
+   {
+    "net": "GPIO6",
+    "layer": 1,
+    "x1": 450,
+    "y1": 472,
+    "x2": 350,
+    "y2": 472,
+    "width": 20
+   },
+   {
+    "net": "GPIO6",
+    "layer": 1,
+    "x1": 350,
+    "y1": 472,
+    "x2": 350,
+    "y2": 622,
+    "width": 20
+   },
+   {
+    "net": "GPIO6",
+    "layer": 1,
+    "x1": 350,
+    "y1": 622,
+    "x2": -500,
+    "y2": 622,
+    "width": 20
+   },
+   {
+    "net": "GPIO6",
+    "layer": 1,
+    "x1": -500,
+    "y1": 622,
+    "x2": -500,
+    "y2": 681,
+    "width": 20
+   },
+   {
+    "net": "GPIO6",
+    "layer": 1,
+    "x1": -500,
+    "y1": 681,
+    "x2": -981,
+    "y2": 681,
+    "width": 20
+   },
+   {
+    "net": "GPIO6",
+    "layer": 1,
+    "x1": -981,
+    "y1": 681,
+    "x2": -981,
+    "y2": 671,
+    "width": 20
+   },
+   {
+    "net": "GPIO5",
+    "layer": 1,
+    "x1": 450,
+    "y1": 572,
+    "x2": 520,
+    "y2": 572,
+    "width": 20
+   },
+   {
+    "net": "GPIO5",
+    "layer": 1,
+    "x1": 520,
+    "y1": 572,
+    "x2": 520,
+    "y2": -691,
+    "width": 20
+   },
+   {
+    "net": "GPIO5",
+    "layer": 1,
+    "x1": 520,
+    "y1": -691,
+    "x2": 981,
+    "y2": -691,
+    "width": 20
+   },
+   {
+    "net": "GPIO5",
+    "layer": 1,
+    "x1": 981,
+    "y1": -691,
+    "x2": 981,
+    "y2": -671,
+    "width": 20
+   },
+   {
+    "net": "GPIO7",
+    "layer": 2,
+    "x1": 450,
+    "y1": 372,
+    "x2": 500,
+    "y2": 372,
+    "width": 20
+   },
+   {
+    "net": "GPIO7",
+    "layer": 2,
+    "x1": 500,
+    "y1": 372,
+    "x2": 500,
+    "y2": 450,
+    "width": 20
+   },
+   {
+    "net": "GPIO7",
+    "layer": 2,
+    "x1": 500,
+    "y1": 450,
+    "x2": 981,
+    "y2": 450,
+    "width": 20
+   },
+   {
+    "net": "GPIO7",
+    "layer": 2,
+    "x1": 981,
+    "y1": 450,
+    "x2": 981,
+    "y2": 471,
+    "width": 20
+   },
+   {
+    "net": "GPIO4",
+    "layer": 2,
+    "x1": 450,
+    "y1": 672,
+    "x2": 400,
+    "y2": 672,
+    "width": 20
+   },
+   {
+    "net": "GPIO4",
+    "layer": 2,
+    "x1": 400,
+    "y1": 672,
+    "x2": 400,
+    "y2": 922,
+    "width": 20
+   },
+   {
+    "net": "GPIO4",
+    "layer": 2,
+    "x1": 400,
+    "y1": 922,
+    "x2": -560,
+    "y2": 922,
+    "width": 20
+   },
+   {
+    "net": "GPIO4",
+    "layer": 2,
+    "x1": -560,
+    "y1": 922,
+    "x2": -560,
+    "y2": -441,
+    "width": 20
+   },
+   {
+    "net": "GPIO4",
+    "layer": 2,
+    "x1": -560,
+    "y1": -441,
+    "x2": -981,
+    "y2": -441,
+    "width": 20
+   },
+   {
+    "net": "GPIO4",
+    "layer": 2,
+    "x1": -981,
+    "y1": -441,
+    "x2": -981,
+    "y2": -471,
+    "width": 20
+   }
+  ],
+  "silk": [
+   {
+    "text": "J1 GPIO4-7",
+    "layer": 3,
+    "x": 450,
+    "y": -1250,
+    "size": 60
+   },
+   {
+    "text": "J3 GND",
+    "layer": 3,
+    "x": -450,
+    "y": -1250,
+    "size": 60
+   },
+   {
+    "text": "1",
+    "layer": 3,
+    "x": 450,
+    "y": 1060,
+    "size": 55
+   },
+   {
+    "text": "1",
+    "layer": 3,
+    "x": -450,
+    "y": 1060,
+    "size": 55
+   },
+   {
+    "text": "TOP=BOTTOM HEADERS SIDE MARK",
+    "layer": 4,
+    "x": 0,
+    "y": 1280,
+    "size": 50
+   },
+   {
+    "text": "USB ↓ FRONT",
+    "layer": 3,
+    "x": 0,
+    "y": -1250,
+    "size": 60
+   }
+  ],
+  "drc": "0 error（pcb_Drc.check(true,false,true) → []）"
+ },
+ "pinmap": [
+  {
+   "header": "J1",
+   "pin": 1,
+   "signal": "3V3",
+   "pad_x_mil": 450,
+   "pad_y_mil": 972.4,
+   "net": "",
+   "expected_y_mil_from_official": 972.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 2,
+   "signal": "3V3",
+   "pad_x_mil": 450,
+   "pad_y_mil": 872.4,
+   "net": "",
+   "expected_y_mil_from_official": 872.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 3,
+   "signal": "EN",
+   "pad_x_mil": 450,
+   "pad_y_mil": 772.4,
+   "net": "",
+   "expected_y_mil_from_official": 772.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 4,
+   "signal": "GPIO4",
+   "pad_x_mil": 450,
+   "pad_y_mil": 672.4,
+   "net": "GPIO4",
+   "expected_y_mil_from_official": 672.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 5,
+   "signal": "GPIO5",
+   "pad_x_mil": 450,
+   "pad_y_mil": 572.4,
+   "net": "GPIO5",
+   "expected_y_mil_from_official": 572.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 6,
+   "signal": "GPIO6",
+   "pad_x_mil": 450,
+   "pad_y_mil": 472.4,
+   "net": "GPIO6",
+   "expected_y_mil_from_official": 472.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 7,
+   "signal": "GPIO7",
+   "pad_x_mil": 450,
+   "pad_y_mil": 372.4,
+   "net": "GPIO7",
+   "expected_y_mil_from_official": 372.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 8,
+   "signal": "GPIO15",
+   "pad_x_mil": 450,
+   "pad_y_mil": 272.4,
+   "net": "",
+   "expected_y_mil_from_official": 272.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 9,
+   "signal": "GPIO16",
+   "pad_x_mil": 450,
+   "pad_y_mil": 172.4,
+   "net": "",
+   "expected_y_mil_from_official": 172.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 10,
+   "signal": "GPIO17",
+   "pad_x_mil": 450,
+   "pad_y_mil": 72.4,
+   "net": "",
+   "expected_y_mil_from_official": 72.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 11,
+   "signal": "GPIO18",
+   "pad_x_mil": 450,
+   "pad_y_mil": -27.6,
+   "net": "",
+   "expected_y_mil_from_official": -27.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 12,
+   "signal": "GPIO8",
+   "pad_x_mil": 450,
+   "pad_y_mil": -127.6,
+   "net": "",
+   "expected_y_mil_from_official": -127.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 13,
+   "signal": "GPIO3",
+   "pad_x_mil": 450,
+   "pad_y_mil": -227.6,
+   "net": "",
+   "expected_y_mil_from_official": -227.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 14,
+   "signal": "GPIO46",
+   "pad_x_mil": 450,
+   "pad_y_mil": -327.6,
+   "net": "",
+   "expected_y_mil_from_official": -327.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 15,
+   "signal": "GPIO9",
+   "pad_x_mil": 450,
+   "pad_y_mil": -427.6,
+   "net": "",
+   "expected_y_mil_from_official": -427.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 16,
+   "signal": "GPIO10",
+   "pad_x_mil": 450,
+   "pad_y_mil": -527.6,
+   "net": "",
+   "expected_y_mil_from_official": -527.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 17,
+   "signal": "GPIO11",
+   "pad_x_mil": 450,
+   "pad_y_mil": -627.6,
+   "net": "",
+   "expected_y_mil_from_official": -627.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 18,
+   "signal": "GPIO12",
+   "pad_x_mil": 450,
+   "pad_y_mil": -727.6,
+   "net": "",
+   "expected_y_mil_from_official": -727.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 19,
+   "signal": "GPIO13",
+   "pad_x_mil": 450,
+   "pad_y_mil": -827.6,
+   "net": "",
+   "expected_y_mil_from_official": -827.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 20,
+   "signal": "GPIO14",
+   "pad_x_mil": 450,
+   "pad_y_mil": -927.6,
+   "net": "",
+   "expected_y_mil_from_official": -927.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 21,
+   "signal": "5V",
+   "pad_x_mil": 450,
+   "pad_y_mil": -1027.6,
+   "net": "",
+   "expected_y_mil_from_official": -1027.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J1",
+   "pin": 22,
+   "signal": "GND",
+   "pad_x_mil": 450,
+   "pad_y_mil": -1127.6,
+   "net": "GND",
+   "expected_y_mil_from_official": -1127.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 1,
+   "signal": "GND",
+   "pad_x_mil": -450,
+   "pad_y_mil": 972.4,
+   "net": "GND",
+   "expected_y_mil_from_official": 972.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 2,
+   "signal": "GPIO43/U0TXD",
+   "pad_x_mil": -450,
+   "pad_y_mil": 872.4,
+   "net": "",
+   "expected_y_mil_from_official": 872.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 3,
+   "signal": "GPIO44/U0RXD",
+   "pad_x_mil": -450,
+   "pad_y_mil": 772.4,
+   "net": "",
+   "expected_y_mil_from_official": 772.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 4,
+   "signal": "GPIO1",
+   "pad_x_mil": -450,
+   "pad_y_mil": 672.4,
+   "net": "",
+   "expected_y_mil_from_official": 672.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 5,
+   "signal": "GPIO2",
+   "pad_x_mil": -450,
+   "pad_y_mil": 572.4,
+   "net": "",
+   "expected_y_mil_from_official": 572.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 6,
+   "signal": "GPIO42",
+   "pad_x_mil": -450,
+   "pad_y_mil": 472.4,
+   "net": "",
+   "expected_y_mil_from_official": 472.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 7,
+   "signal": "GPIO41",
+   "pad_x_mil": -450,
+   "pad_y_mil": 372.4,
+   "net": "",
+   "expected_y_mil_from_official": 372.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 8,
+   "signal": "GPIO40",
+   "pad_x_mil": -450,
+   "pad_y_mil": 272.4,
+   "net": "",
+   "expected_y_mil_from_official": 272.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 9,
+   "signal": "GPIO39",
+   "pad_x_mil": -450,
+   "pad_y_mil": 172.4,
+   "net": "",
+   "expected_y_mil_from_official": 172.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 10,
+   "signal": "GPIO38",
+   "pad_x_mil": -450,
+   "pad_y_mil": 72.4,
+   "net": "",
+   "expected_y_mil_from_official": 72.441,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 11,
+   "signal": "GPIO37",
+   "pad_x_mil": -450,
+   "pad_y_mil": -27.6,
+   "net": "",
+   "expected_y_mil_from_official": -27.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 12,
+   "signal": "GPIO36",
+   "pad_x_mil": -450,
+   "pad_y_mil": -127.6,
+   "net": "",
+   "expected_y_mil_from_official": -127.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 13,
+   "signal": "GPIO35",
+   "pad_x_mil": -450,
+   "pad_y_mil": -227.6,
+   "net": "",
+   "expected_y_mil_from_official": -227.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 14,
+   "signal": "GPIO0",
+   "pad_x_mil": -450,
+   "pad_y_mil": -327.6,
+   "net": "",
+   "expected_y_mil_from_official": -327.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 15,
+   "signal": "GPIO45",
+   "pad_x_mil": -450,
+   "pad_y_mil": -427.6,
+   "net": "",
+   "expected_y_mil_from_official": -427.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 16,
+   "signal": "GPIO48",
+   "pad_x_mil": -450,
+   "pad_y_mil": -527.6,
+   "net": "",
+   "expected_y_mil_from_official": -527.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 17,
+   "signal": "GPIO47",
+   "pad_x_mil": -450,
+   "pad_y_mil": -627.6,
+   "net": "",
+   "expected_y_mil_from_official": -627.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 18,
+   "signal": "GPIO21",
+   "pad_x_mil": -450,
+   "pad_y_mil": -727.6,
+   "net": "",
+   "expected_y_mil_from_official": -727.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 19,
+   "signal": "GPIO20/USB_D+",
+   "pad_x_mil": -450,
+   "pad_y_mil": -827.6,
+   "net": "",
+   "expected_y_mil_from_official": -827.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 20,
+   "signal": "GPIO19/USB_D-",
+   "pad_x_mil": -450,
+   "pad_y_mil": -927.6,
+   "net": "",
+   "expected_y_mil_from_official": -927.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 21,
+   "signal": "GND",
+   "pad_x_mil": -450,
+   "pad_y_mil": -1027.6,
+   "net": "GND",
+   "expected_y_mil_from_official": -1027.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  },
+  {
+   "header": "J3",
+   "pin": 22,
+   "signal": "GND",
+   "pad_x_mil": -450,
+   "pad_y_mil": -1127.6,
+   "net": "GND",
+   "expected_y_mil_from_official": -1127.559,
+   "err_mil": 0.041,
+   "note": "官方 DXF 尺寸 + 倒装镜像推导"
+  }
+ ],
+ "summary": {
+  "ok": true,
+  "checks": [
+   {
+    "name": "board_outline_62x72",
+    "ok": true,
+    "detail": "61.98 × 71.98 mm, bbox x[-1220,1220] y[-1417,1417] mil"
+   },
+   {
+    "name": "board_outline_centered",
+    "ok": true,
+    "detail": "中心 (0,0)"
+   },
+   {
+    "name": "headers_on_bottom",
+    "ok": true,
+    "detail": "J1/J3 layer=2（底面插件）"
+   },
+   {
+    "name": "headers_rot270",
+    "ok": true,
+    "detail": "rotation=270（原生 STEP 核对：pad1 在 +y 后侧，与倒装 DevKitC pin1 一致）"
+   },
+   {
+    "name": "header_pad_count_44",
+    "ok": true,
+    "detail": "44"
+   },
+   {
+    "name": "J1_22_pads",
+    "ok": true,
+    "detail": "22"
+   },
+   {
+    "name": "J1_pin1_y_expected",
+    "ok": true,
+    "detail": "pad1 y=972.4（官方 DXF 推导 972.441）"
+   },
+   {
+    "name": "J1_pitch_100mil",
+    "ok": true,
+    "detail": "2.54mm 连续"
+   },
+   {
+    "name": "J1_pad_geometry",
+    "ok": true,
+    "detail": "pin1 方形 1.60mm，其余圆形 1.60mm；钻孔 1.05mm"
+   },
+   {
+    "name": "J3_22_pads",
+    "ok": true,
+    "detail": "22"
+   },
+   {
+    "name": "J3_pin1_y_expected",
+    "ok": true,
+    "detail": "pad1 y=972.4（官方 DXF 推导 972.441）"
+   },
+   {
+    "name": "J3_pitch_100mil",
+    "ok": true,
+    "detail": "2.54mm 连续"
+   },
+   {
+    "name": "J3_pad_geometry",
+    "ok": true,
+    "detail": "pin1 方形 1.60mm，其余圆形 1.60mm；钻孔 1.05mm"
+   },
+   {
+    "name": "J1_4_GPIO4",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "J1_5_GPIO5",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "J1_6_GPIO6",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "J1_7_GPIO7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "GND_pins",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "nets_only_planned",
+    "ok": true,
+    "detail": "['GND', 'GPIO4', 'GPIO5', 'GPIO6', 'GPIO7']"
+   },
+   {
+    "name": "mount_holes_4",
+    "ok": true,
+    "detail": "4"
+   },
+   {
+    "name": "mount_holes_Ø3.6_at_24x28",
+    "ok": true,
+    "detail": "Ø3.6mm 非金属化，±24/±28mm"
+   },
+   {
+    "name": "trace_count_36",
+    "ok": true,
+    "detail": "36"
+   },
+   {
+    "name": "trace_nets_planned",
+    "ok": true,
+    "detail": "['GND', 'GPIO4', 'GPIO5', 'GPIO6', 'GPIO7']"
+   },
+   {
+    "name": "silk_inside_board",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "physical_drc_zero",
+    "ok": true,
+    "detail": "physical=[]; all=['Netlist Error']"
+   },
+   {
+    "name": "netlist_sync_flag_only",
+    "ok": true,
+    "detail": "['Netlist Error']"
+   },
+   {
+    "name": "switch_components_4",
+    "ok": true,
+    "detail": "['K1', 'K2', 'K3', 'K4']"
+   },
+   {
+    "name": "switch_footprint_mx",
+    "ok": true,
+    "detail": "[{'libraryUuid': '4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8', 'uuid': 'd4db5776ee51acd8', 'name': 'SW-TH_MX1A-11NW'}, {'libraryUuid': '4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8', 'uuid': 'd4db5776ee51acd8', 'name': 'SW-TH_MX1A-11NW'}, {'libraryUuid': '4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8', 'uuid': 'd4db5776ee51acd8', 'name': 'SW-TH_MX1A-11NW'}, {'libraryUuid': '4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8', 'uuid': 'd4db5776ee51acd8', 'name': 'SW-TH_MX1A-11NW'}]"
+   },
+   {
+    "name": "switch_pads_8",
+    "ok": true,
+    "detail": "8"
+   },
+   {
+    "name": "switch_pad_nets",
+    "ok": true,
+    "detail": "['GND', 'GND', 'GND', 'GND', 'GPIO4', 'GPIO5', 'GPIO6', 'GPIO7']"
+   },
+   {
+    "name": "persist_save_close_reopen_identical",
+    "ok": true,
+    "detail": "311e20975586804f == 311e20975586804f"
+   },
+   {
+    "name": "pinmap_44_max_err_0.2mil",
+    "ok": true,
+    "detail": "max |err| = 0.0409 mil"
+   },
+   {
+    "name": "pin1_away_from_usb",
+    "ok": true,
+    "detail": "pad1 y > pad22 y（pin1 在后侧）"
+   },
+   {
+    "name": "usb_edge_is_minus_y",
+    "ok": true,
+    "detail": "板框 −y = -1417mil = USB 前侧"
+   }
+  ],
+  "failed": []
+ },
+ "boundary": "机械轴未定档：四个轴区仅有丝印方框占位，无轴焊盘/走线；不得导出可下单制造包。"
+}

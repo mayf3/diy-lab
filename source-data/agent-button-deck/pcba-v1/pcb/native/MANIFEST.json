@@ -1,0 +1,64 @@
+{
+ "project": "Space Buddy R1 · 载板 PCB 原生工程快照（G5，DRAFT-UNFROZEN）",
+ "generated_at": "2026-11-29",
+ "eda": "嘉立创 EDA 专业版 V4.1.105（headless MCP 会话）",
+ "project_uuid": "4ab9e526…",
+ "pcb_uuid": "9c301e7941e42cc1",
+ "files": [
+  {
+   "path": "space-buddy-carrier-r1.epcb2",
+   "sha256": "ee966faa7ceaa71e78c4f8d069b9198cc82f150342513385de4e283b4c49aa54",
+   "bytes": 68356
+  },
+  {
+   "path": "space-buddy-carrier-r1.step",
+   "sha256": "b82bfcc39bf6cf54d7da846d1853c109cddb030e7c4f92a4f0a86506e72a3d2c",
+   "bytes": 6298733
+  },
+  {
+   "path": "pcb-layout-top.png",
+   "sha256": "f74f6cafcc6d789fa4d629583aaefd9640bd435b2a7c5f9e4e5fd5da31823d51",
+   "bytes": 127196
+  },
+  {
+   "path": "pcb-readback.json",
+   "sha256": "27a2dbb0c6c822c0ee84d2b8119c5bec01c9647e0699747fad755336630b46fd",
+   "bytes": 28615
+  },
+  {
+   "path": "persist-test.json",
+   "sha256": "b769de286a19634179a124a3a875f5c6a737c0b5c52164efc1ba752e8d9833ba",
+   "bytes": 22529
+  },
+  {
+   "path": "components.csv",
+   "sha256": "52e8892fb1fc50ab07018df602ec63d485528dc93672afb019b9579195c7ed08",
+   "bytes": 282
+  },
+  {
+   "path": "pads.csv",
+   "sha256": "67474fda69bcad264f7ed40b7d97ae1e432b95f80d1af12ca38657fa60c2d11c",
+   "bytes": 2813
+  },
+  {
+   "path": "esp32-s3-devkitc-1-v1.1-dimensions.dxf",
+   "sha256": "02c88dea5acf89ef20c8073acd19f1c5fd1ac908fc57a5c0fd005cd021304983",
+   "bytes": 743753
+  },
+  {
+   "path": "esp32-s3-devkitc-1-v1.1-dimensions.pdf",
+   "sha256": "9d092400db6f677b491926a07455bec7874054ec65ef6ccbddb6aa7ed3892a17",
+   "bytes": 124348
+  },
+  {
+   "path": "esp32-s3-devkitc-1-pinlayout-v1.1.jpg",
+   "sha256": "3237fd9183a10d686a5bdd2268e40fb6f5624526a85132e717b8ada8b5cbdf7b",
+   "bytes": 461010
+  }
+ ],
+ "notes": [
+  "epcb2 为原生文档源（DOCHEAD/CANVAS…），可直接导入恢复；STEP 由 pcb_ManufactureData.get3DFile 导出。",
+  "截图由 dmt_EditorControl.getCurrentRenderedAreaImage 获取（非合成）。",
+  "未生成 Gerber/CPL，未冻结，未下单。"
+ ]
+}

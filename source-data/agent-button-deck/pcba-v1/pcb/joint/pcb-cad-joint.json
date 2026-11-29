@@ -1,0 +1,136 @@
+{
+ "project": "Space Buddy R1 · G5 PCB↔CAD 联合检查",
+ "generated_at": "2026-11-29",
+ "engine": "FreeCAD 1.1.4.20260928 (Git shallow).Unknown.2026/09/28 13:46:34.(HEAD detached at 4fd3bf320).4fd3bf320d9566a27e60069fc8387448aaa3a094",
+ "inputs": {
+  "pcb_step": {
+   "path": "pcb/native/space-buddy-carrier-r1.step",
+   "sha256": "b82bfcc39bf6cf54d7da846d1853c109cddb030e7c4f92a4f0a86506e72a3d2c"
+  },
+  "carrier_placeholder": {
+   "path": "assembly/renders/assembly-g4/carrier.step",
+   "sha256": "9930828ae44a247d097a352da08994272b62efc2eaf2c45c0fed1f7845774994"
+  },
+  "dims_sha256": "2cf0276d8a3ff06c2ec5e2d5490366dff186d06463eaf4283080a8a616de8eee"
+ },
+ "checks": [
+  {
+   "name": "step_board_62x72",
+   "ok": true,
+   "detail": "板框 61.951 × 71.959 mm（名义 62×72；1mil 网格取整）"
+  },
+  {
+   "name": "step_board_thickness_1.6",
+   "ok": true,
+   "detail": "z 0.000..1.600 = 1.600 mm"
+  },
+  {
+   "name": "step_board_centered",
+   "ok": true,
+   "detail": "中心 (0.000, 0.000)"
+  },
+  {
+   "name": "44_holes_match_assembly_pins",
+   "ok": true,
+   "detail": "真实孔 44 个；缺失/偏移 0；PIN_Y0=-28.64"
+  },
+  {
+   "name": "real_vs_placeholder_hole_drift",
+   "ok": true,
+   "detail": "占位孔 44 个；真实孔不在占位孔内的 0"
+  },
+  {
+   "name": "4_mount_holes_Ø3.6_at_24x28",
+   "ok": true,
+   "detail": "[(-24.0, -27.99), (-24.0, 27.99), (24.0, -27.99), (24.0, 27.99)]"
+  },
+  {
+   "name": "headers_bottom_side_geometry",
+   "ok": true,
+   "detail": "两个 1×22 母排：塑体 2.5×55.89×8.5（板下），针脚顶 +3.2（板面上 1.6）"
+  },
+  {
+   "name": "4_mx_switch_bodies_at_key_positions",
+   "ok": true,
+   "detail": "[(-21.12, -14.52), (21.12, -14.49), (-21.12, 14.49), (21.12, 14.52)]"
+  },
+  {
+   "name": "header_placement_in_assembly",
+   "ok": true,
+   "detail": "塑体底 10.7 / 针顶 22.4 / 中心 y=−1.975"
+  },
+  {
+   "name": "solder_tail_plate_relief",
+   "ok": true,
+   "detail": "针脚 +1.6 > 支撑板 1.5；Ø2.5 过孔 44/44，缺失 0"
+  },
+  {
+   "name": "joint_fcstd_with_real_pcb",
+   "ok": true,
+   "detail": "assembly/renders/assembly-g5/joint-model.FCStd（872146 B）"
+  }
+ ],
+ "ok": true,
+ "failed": [],
+ "measured": {
+  "board_mm": [
+   61.951,
+   71.959,
+   1.6
+  ],
+  "holes": 44,
+  "mount_holes": 4,
+  "headers": [
+   {
+    "x": [
+     10.18,
+     12.68
+    ],
+    "y": [
+     -29.92,
+     25.97
+    ],
+    "z": [
+     -8.5,
+     3.2
+    ]
+   },
+   {
+    "x": [
+     -12.68,
+     -10.18
+    ],
+    "y": [
+     -29.92,
+     25.97
+    ],
+    "z": [
+     -8.5,
+     3.2
+    ]
+   }
+  ],
+  "switch_bodies": [
+   [
+    -21.12,
+    -14.52
+   ],
+   [
+    21.12,
+    -14.49
+   ],
+   [
+    -21.12,
+    14.49
+   ],
+   [
+    21.12,
+    14.52
+   ]
+  ],
+  "pin_y0": -28.64,
+  "tail_above_pcb": 1.6,
+  "plate_t": 1.5
+ },
+ "boundary": "仅几何配合：机械轴未定档（无轴焊盘/走线），未生成 Gerber/CPL，未冻结、未下单；母排 3D 模型来自嘉立创 EDA 封装库（非 datasheet 原件）。"
+}

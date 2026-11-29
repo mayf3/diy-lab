@@ -1,0 +1,571 @@
+{
+ "schema": "assembly-dims-r1",
+ "rule": "所有装配尺寸在此登记：来源(source)/版本(doc_version)/公差(tol)/可信等级(confidence)/实测状态(measure)。模型脚本读取本文件；placeholder/awaiting 尺寸不得放行制造。",
+ "confidence_levels": {
+  "official": "厂家文档标注值（含版本/哈希）",
+  "standard": "行业标准/通用规格",
+  "drawing-read": "官方图纸比例读数（非标注）",
+  "placeholder": "设计占位（无外部依据）",
+  "assumed": "假设值（待实测/待厂家确认）"
+ },
+ "measure_states": {
+  "confirmed": "已实测/厂家文档确认",
+  "awaiting": "待实物实测",
+  "pending-factory": "待厂家书面确认"
+ },
+ "parts": {
+  "body": {
+   "H": {
+    "v": 30.0,
+    "tol": 0.2,
+    "src": "G4-0 堆叠链推导（草案）；打印公差假设",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "W": {
+    "v": 88.0,
+    "tol": 0.2,
+    "src": "G2-3 外观冻结参数",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "D": {
+    "v": 78.0,
+    "tol": 0.2,
+    "src": "G2-3 外观冻结参数",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "wall": {
+    "v": 2.4,
+    "tol": 0.1,
+    "src": "G2-3",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "top": {
+    "v": 2.4,
+    "tol": 0.1,
+    "src": "G2-3",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "key_hole": {
+    "v": 24.4,
+    "tol": 0.2,
+    "src": "G2-3（键帽 24.0 + 0.2/side 间隙；打印孔径公差假设 ±0.2）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "usb_open_w": {
+    "v": 11.2,
+    "tol": 0.2,
+    "src": "G2-3（微 USB 插头包络 10.6 + 公差）",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "usb_open_h": {
+    "v": 8.5,
+    "tol": 0.2,
+    "src": "G2-3",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "usb_open_z": {
+    "v": 6.9,
+    "tol": 0.3,
+    "src": "G4-0 推导（连接器中心 4.6 + 让位）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "key_layout": {
+    "v": {
+     "x": 21.1,
+     "y": 14.5
+    },
+    "tol": 0.2,
+    "src": "G4-2：x 由 16.5→21.1（MX 针脚避开母排插座体）；y 由 16.5→14.5（针脚焊点包络避开镶件平台）；键距 42.2×29.0（壳体键孔联动，checkbox 未冻结）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "nut_pocket": {
+    "v": {
+     "dia": 3.6,
+     "depth": 7.7,
+     "insert": "M3×4×5（自腔侧压入，法兰朝下）",
+     "xy": [
+      24.0,
+      28.0
+     ]
+    },
+    "tol": 0.1,
+    "src": "G4-2：上壳顶板 underside Ø7×2.7 铆柱 + M3 镶件孔；镶件由工厂压装",
+    "confidence": "placeholder",
+    "measure": "pending-factory",
+    "xy": [
+     24.0,
+     28.0
+    ]
+   }
+  },
+  "base": {
+   "pocket_clearance": {
+    "v": 0.5,
+    "tol": 0.1,
+    "src": "G4-0 公差修正：原 0 间隙不可装配 → 每侧 0.5（草案）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "pillar_d": {
+    "v": 10.0,
+    "tol": 0.2,
+    "src": "G4-0 修正：M3 镶件孔壁 ≥3.0（JLC 规范：孔 Ø3.6 → 壁 (10−3.6)/2=3.2）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "pillar_xy": {
+    "v": [
+     24.0,
+     28.0
+    ],
+    "tol": 0.2,
+    "src": "G4-1 修正：16×16 镶件平台与母排干涉 33mm³ → 柱外移至 (±24,±28)，平台改 14×14（JLC 最小平区）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "insert_pad": {
+    "v": [
+     14.0,
+     14.0,
+     2.0
+    ],
+    "tol": 0.2,
+    "src": "柱顶平台：改为载板垫块（无镶件；镶件移至上壳顶板）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "screw_recess": {
+    "v": [
+     6.0,
+     2.2
+    ],
+    "tol": 0.1,
+    "src": "M3 盘头沉孔（Ø5.5 + 0.25 径向配合；原 5.6 仅 0.05 径向，G4-1 修正）",
+    "confidence": "standard",
+    "measure": "awaiting"
+   },
+   "skirt_usb_notch_w": {
+    "v": 13.6,
+    "tol": 0.2,
+    "src": "G4-0（插头包络 10.6+2×1.5）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "pocket_radius": {
+    "v": 10.5,
+    "tol": 0.2,
+    "src": "= 主体 R10 + 0.5 间隙（消除 6.1mm³ 角部重叠）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "skirt_notch": {
+    "v": {
+     "w": 11.0,
+     "front_only": true,
+     "pillar": 1.5
+    },
+    "tol": 0.2,
+    "src": "G4-1 修复：原 13.6×2 在 12.5 中心距下重叠 1.1（无中柱）→ 11.0×2 留 1.5 中柱；只切前壁不贯穿后壁",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   }
+  },
+  "carrier": {
+   "t": {
+    "v": 1.6,
+    "tol": 0.16,
+    "src": "IPC 标准板厚公差",
+    "confidence": "standard",
+    "measure": "pending-factory"
+   },
+   "outline": {
+    "v": [
+     62.0,
+     72.0
+    ],
+    "tol": 0.2,
+    "src": "G4-1 公差修正：内腔 73.2 深，73.0 只剩 0.2 总余量 → 72.0（每侧 0.6，最坏 0.4 仍正）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "mount_hole": {
+    "v": 3.6,
+    "tol": 0.08,
+    "src": "M3 自由配合 + 位置误差余量（G4-1 建议 Ø3.6）",
+    "confidence": "standard",
+    "measure": "pending-factory"
+   }
+  },
+  "header": {
+   "h": {
+    "v": 8.5,
+    "tol": 0.2,
+    "src": "BX-PM2.54-1-22PY 商品页塑高（待书面确认）",
+    "confidence": "assumed",
+    "measure": "pending-factory"
+   },
+   "pitch": {
+    "v": 2.54,
+    "tol": 0.05,
+    "src": "标准",
+    "confidence": "standard",
+    "measure": "confirmed"
+   },
+   "row_spacing": {
+    "v": 22.86,
+    "tol": 0.1,
+    "src": "官方 PDF 推导 25.40−2×1.27（SHA256 3f6716…）",
+    "confidence": "official",
+    "measure": "awaiting"
+   },
+   "body": {
+    "v": [
+     2.5,
+     55.89,
+     8.5
+    ],
+    "tol": 0.2,
+    "src": "嘉立创 EDA 原生 STEP 导出（9c301e7941e42cc1）solid1/solid2 bbox：宽 2.50、长 55.89、高 8.50；原占位 [8.5,55.0,8.5] 偏保守/偏短。非 datasheet，待工厂书面确认",
+    "confidence": "eda-3d-export",
+    "measure": "step-measured"
+   },
+   "pin": {
+    "v": {
+     "dia": 0.8,
+     "tail_above_pcb": 1.6,
+     "fillet_r": 0.5,
+     "socket_bore": 1.1,
+     "accept_depth": 6.0
+    },
+    "tol": 0.1,
+    "src": "原生 STEP：针脚顶 z=3.2（板厚 1.6 上方 1.6）；方形针≈0.64 取 Ø0.8 包络；锡量仍为占位",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   }
+  },
+  "devkitc": {
+   "board": {
+    "v": [
+     25.4,
+     62.74,
+     1.6
+    ],
+    "tol": [
+     0.2,
+     0.3,
+     0.16
+    ],
+    "src": "官方 PDF 标注",
+    "confidence": "official",
+    "measure": "awaiting"
+   },
+   "bottom_cmp": {
+    "v": 3.2,
+    "tol": 0.3,
+    "src": "连接器含外壳（倒装朝下）假设",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "usb_center_spacing": {
+    "v": 12.5,
+    "tol": 0.5,
+    "src": "图纸丝印估读",
+    "confidence": "drawing-read",
+    "measure": "awaiting"
+   },
+   "usb_conn": {
+    "v": [
+     11.0,
+     7.5,
+     3.2
+    ],
+    "tol": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "src": "Micro-USB 连接器公称外廓假设",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "pin_offset_from_usb_edge": {
+    "v": 7.96,
+    "tol": 0.15,
+    "src": "乐鑫官方尺寸 DXF（DXF_ESP32-S3-DevKitC-1_V1.1_20220429）：44 焊盘 SOLID 中心，pin1 y=61.30、pin22 y=7.96（板 62.74×25.40，自 USB 端计）；2026-11-29 复核",
+    "confidence": "official-drawing",
+    "measure": "drawing-read"
+   }
+  },
+  "switch": {
+   "h": {
+    "v": 11.6,
+    "tol": 0.3,
+    "src": "MX 通称总高（无 datasheet）",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "body": {
+    "v": 15.6,
+    "tol": 0.2,
+    "src": "MX 通称",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "travel": {
+    "v": 4.0,
+    "tol": 0.2,
+    "src": "MX 标准行程 4.0",
+    "confidence": "standard",
+    "measure": "awaiting"
+   },
+   "upper": {
+    "v": [
+     10.2,
+     10.2,
+     8.1
+    ],
+    "tol": 0.2,
+    "src": "MX 上盖通称 10.2 方；下部 15.6×15.6×3.5 为定位/弹片座（键帽行程只与上盖配合——G4-1 检查器发现的模型修正）",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "pins": {
+    "v": {
+     "a": [
+      -3.81,
+      -2.54
+     ],
+     "b": [
+      2.54,
+      -5.08
+     ],
+     "dia": 1.5,
+     "pcb_hole": 1.5
+    },
+    "tol": 0.08,
+    "src": "QMK 通用 MX 封装（Cherry/Kailh datasheet 兼容）；**样轴到货后逐项核对**",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "pegs": {
+    "v": {
+     "center_dia": 4.0,
+     "side": [
+      [
+       5.08,
+       0
+      ],
+      [
+       -5.08,
+       0
+      ]
+     ],
+     "side_dia": 1.7,
+     "pcb_hole_center": 4.2,
+     "pcb_hole_side": 2.0
+    },
+    "tol": 0.1,
+    "src": "MX 五脚定位（中心大脚+两侧小脚）；**待 datasheet**",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "rotation_rule": {
+    "v": "左列 0°，右列 180°",
+    "src": "G4-1 发现：0° 时右列 MX 针落在母排孔径向 0.53 < 焊盘半径和 → 右列旋转 180° 后 2.53 ✓（键盘常用列交替方向）",
+    "confidence": "standard",
+    "measure": "awaiting"
+   },
+   "stem": {
+    "v": {
+     "cross": [
+      4.1,
+      1.1
+     ],
+     "height": 3.0,
+     "rest_protrude": 2.8
+    },
+    "tol": 0.1,
+    "src": "MX 十字轴公称；**待样轴实测**",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   }
+  },
+  "cap": {
+   "w": {
+    "v": 24.0,
+    "tol": 0.2,
+    "src": "G2-3",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "h": {
+    "v": 6.0,
+    "tol": 0.2,
+    "src": "G2-3",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "cavity": {
+    "v": [
+     16.8,
+     16.8,
+     5.0
+    ],
+    "tol": 0.2,
+    "src": "G4-2：空腔自裙底(−1.2)向上 5.0（全压 4mm 时上盖 10.2² 进入 4.2，余 0.8）；帽顶壁 2.2",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "stub": {
+    "v": [
+     11.0,
+     5.6,
+     4.0
+    ],
+    "tol": 0.2,
+    "src": "G2 stub 矩形占位（真实 MX 十字 4.1×1.1 待样轴）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "engage": {
+    "v": 2.0,
+    "tol": 0.5,
+    "src": "stub 进入轴顶深度（假设）",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "cross_hole": {
+    "v": {
+     "w": 4.5,
+     "h": 1.3,
+     "depth": 6.5
+    },
+    "tol": 0.1,
+    "src": "十字孔包络：行程 4.0 + 静态啮合 2.0 < 6.5 不提前触底",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   }
+  },
+  "screw": {
+   "spec": {
+    "v": "M3×30 盘头（头 Ø5.5×2.0，杆 Ø3.0×28）",
+    "tol": 0.1,
+    "src": "G4-2 收敛：贯穿底板+载板+支撑板入上壳镶件 M3×4×5，啮合 2.8mm（> 1×d 判据的下限场景，随询问单请厂家确认）",
+    "confidence": "standard",
+    "measure": "pending-factory"
+   },
+   "engagement_min": {
+    "v": 3.5,
+    "tol": 0.5,
+    "src": "螺纹啮合 ≥1×d 工程经验（M3 ≥3mm）",
+    "confidence": "standard",
+    "measure": "pending-factory"
+   }
+  },
+  "insert": {
+   "spec": {
+    "v": "M3×4×5（JLC 官方 8 类之一：OD4.0/L5.0，孔 Ø3.6×5 深，孔壁 ≥3.0，平台 ≥14×14）",
+    "tol": 0.1,
+    "src": "jlc3dp.com/help/article/threaded-insert-service（2026-11-29 查证）",
+    "confidence": "official",
+    "measure": "pending-factory"
+   },
+   "service": {
+    "v": "嘉立创提供镶件安装服务；M2.5 不在支持列表（仅 M3/M4/M5）；500+ 镶件加 24h",
+    "src": "同上",
+    "confidence": "official",
+    "measure": "pending-factory"
+   }
+  },
+  "cable": {
+   "envelope": {
+    "v": [
+     20.0,
+     34.0,
+     12.0
+    ],
+    "tol": 2.0,
+    "src": "Micro-USB 线缆弯曲包络假设（非实测）",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   }
+  },
+  "tool": {
+   "screwdriver_bit": {
+    "v": [
+     8.0,
+     8.0,
+     25.0
+    ],
+    "src": "PH1 批头包络假设",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "finger_pinch": {
+    "v": [
+     30.0,
+     15.0,
+     20.0
+    ],
+    "src": "双指捏取包络假设",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   }
+  },
+  "print": {
+   "tol_xy": {
+    "v": 0.2,
+    "tol": 0.05,
+    "src": "FDM/SLA 普通精度假设（嘉立创规范页本轮未取得，待取）",
+    "confidence": "assumed",
+    "measure": "pending-factory"
+   },
+   "tol_z": {
+    "v": 0.3,
+    "tol": 0.1,
+    "src": "同上",
+    "confidence": "assumed",
+    "measure": "pending-factory"
+   }
+  },
+  "plate": {
+   "v": {
+    "t": 1.5,
+    "outline": [
+     60.0,
+     70.0
+    ],
+    "key_open": 14.0,
+    "tail_relief_dia": 2.5,
+    "mount_hole": 4.0
+   },
+   "tol": 0.2,
+   "src": "G4-1 新增加固件：母排顶面焊脚(≤1.5)与轴体底面冲突 → 1.5mm 支撑板（键盘标准做法）兼轴体定位板；尾部过孔 Ø2.5 让焊脚穿过",
+   "confidence": "placeholder",
+   "measure": "awaiting",
+   "pin_len_note": {
+    "v": 3.5,
+    "tol": 0.3,
+    "src": "MX 针长假设（awaiting datasheet）：穿 1.5 板 + 1.6 PCB 后尾长 ≈0.4mm → 焊接长度 UNKNOWN 风险",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   }
+  }
+ },
+ "pending_research": [
+  "嘉立创 3D 打印设计规范（jlc.com/portal/q7i27832）与材料公差表：页面需 JS 渲染，本轮未取得 → 公差为假设值",
+  "Kailh CPG151101S11 正式 SKU/焊盘图/兼容性：LCSC 与 Kailh 官网本轮不可达 → 待客服书面确认",
+  "Fusion Contact Sets 官方帮助页本轮不可达：概念参考已记录，不作证据",
+  "Assemble Them All：README 已取（SIGGRAPH Asia 2022 / assembly-by-disassembly / 物理仿真 / 自定义网格支持）；conda/docker 环境过重，按用户指示仅作算法参考不安装"
+ ]
+}
