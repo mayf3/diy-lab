@@ -16,8 +16,8 @@
     "source-data/christmas-buddy/eda/workspace-register.json"
   ],
   "input_files": 4,
-  "input_digest": "d2e55b6ffdcff4b7b9309e5462adac12bdb65958d965908bba505a9d7b3faa49",
-  "post_input_digest": "d2e55b6ffdcff4b7b9309e5462adac12bdb65958d965908bba505a9d7b3faa49",
+  "input_digest": "d399299f08f42c5ff8fd1793bfc6e5cef51f4fc1e1d09f82f95f6b75a2920e3d",
+  "post_input_digest": "d399299f08f42c5ff8fd1793bfc6e5cef51f4fc1e1d09f82f95f6b75a2920e3d",
   "outputs_declared": [
     "source-data/christmas-buddy/eda/exports/"
   ],
@@ -27,13 +27,13 @@
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-11-29T06:41:43+00:00",
-  "duration_s": 4.29,
+  "started_at": "2026-11-29T08:56:36+00:00",
+  "duration_s": 4.39,
   "counts": {
     "passed": 1,
     "failed": 1,
     "total": 2
   },
-  "output_sha256": "b79d82fe4561d5532c5bce1a00d631d95ae05caea29a7ef162210d4c2238a6c9",
-  "output_tail": "[PASS] 真实导出: Netlist_Schematic1_2026-11-29.enet (91328B, sha256=4d1a8a586f9e…) 38 器件 / 150/150 引脚有网\n[FAIL] pin 级比较: EDA 150 vs 模型 152，差异 2 引脚 / 2 网；报告 source-data/christmas-buddy/eda/exports/netlist-compare.json\n  GND: 模型缺 1，EDA 多 0，净不同 0\n  5V_MAIN: 模型缺 1，EDA 多 0，净不同 0"
+  "output_sha256": "4de71118c520a938a1ad89d8843da9d0de987fb4a292297aebcdc083f765ec44",
+  "output_tail": "[PASS] 真实导出: Netlist_Schematic1_2026-11-29.enet (91328B, sha256=4d1a8a586f9e…) 38 器件 / 150/150 引脚有网\n[FAIL] pin 级比较: EDA 150 vs 模型 202，差异 54 引脚 / 13 网；报告 source-data/christmas-buddy/eda/exports/netlist-compare.json\n  3V3_MCU: 模型缺 7，EDA 多 0，净不同 0\n  GND: 模型缺 23，EDA 多 0，净不同 1\n  5V_F: 模型缺 2，EDA 多 0，净不同 0\n  5V_MAIN: 模型缺 6，EDA 多 0，净不同 1\n  BUCK_BOOT: 模型缺 1，EDA 多 0，净不同 0\n  CT_TP: 模型缺 2，EDA 多 0，净不同 0"
 }

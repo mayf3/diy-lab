@@ -3,9 +3,9 @@
   "generated_on": "2026-11-29",
   "method": "以嘉立创云库符号引脚编号 + 封装焊盘编号逐项对齐；引脚名称用于 datasheet 复核，BCM/GPIO 逻辑名不得当作焊盘号。",
   "counts": {
-    "verified": 62,
+    "verified": 61,
     "hold": 0,
-    "devices": 62
+    "devices": 61
   },
   "devices": [
     {
@@ -1083,28 +1083,28 @@
     {
       "ref": "F2",
       "status": "verified",
-      "part": "PTC 1.5A hold / 3.5A trip（6V，1206）",
-      "c_number": "C70083",
+      "part": "PTC 2A hold / 4A trip（6V，1206）",
+      "c_number": "C70167",
       "device": {
-        "uuid": "c52cdfd2068e414880c69d032031a2e5",
-        "name": "nSMD150",
+        "uuid": "7930c3a01ad9405094455662f8c3f832",
+        "name": "SL1206200",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "45d4202f3d1d406b91fb1baa535d49ae",
+        "symbolUuid": "abd030418c174d94b07e8e5f1363e98c",
         "footprintName": "F1206",
         "footprintUuid": "bceff88935294c458669a62ec8559940"
       },
       "symbol_pins": 2,
       "footprint_pads": 2,
       "mapping": {
-        "e7": {
+        "e4": {
           "pinName": "1",
           "padNumber": "1",
           "padIds": [
             "e3"
           ]
         },
-        "e11": {
+        "e8": {
           "pinName": "2",
           "padNumber": "2",
           "padIds": [
@@ -2534,39 +2534,81 @@
     {
       "ref": "U8",
       "status": "verified",
-      "part": "AO3401A",
-      "c_number": "C15127",
+      "part": "TPS22965DSGR（5.7V/6A/16mΩ，受控斜率）",
+      "c_number": "C122837",
       "device": {
-        "uuid": "96dbfcb23d59420482fe6fc2a046d110",
-        "name": "AO3401A_P",
+        "uuid": "8de901d1f2ca47688e5f9f06306ff4f4",
+        "name": "TPS22965DSGR",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "9efd8e56ba804afe99bfdfdb95cc4bad",
-        "footprintName": "AO3401A_SOT-23-3",
-        "footprintUuid": "69e5e1972b49471f803fa0849368e119"
+        "symbolUuid": "d199e9153d9b4ea78db0ab5a3431c034",
+        "footprintName": "UDFN-8_L2.0-W2.0-P0.50-TL-EP",
+        "footprintUuid": "9537ea6875404e9d8308b936bad4d3f0"
       },
-      "symbol_pins": 3,
-      "footprint_pads": 3,
+      "symbol_pins": 9,
+      "footprint_pads": 9,
       "mapping": {
-        "e16": {
-          "pinName": "S",
-          "padNumber": "2",
-          "padIds": [
-            "e1"
-          ]
-        },
-        "e28": {
-          "pinName": "G",
+        "e4": {
+          "pinName": "VIN",
           "padNumber": "1",
           "padIds": [
             "e3"
           ]
         },
-        "e40": {
-          "pinName": "D",
+        "e8": {
+          "pinName": "VIN",
+          "padNumber": "2",
+          "padIds": [
+            "e4"
+          ]
+        },
+        "e12": {
+          "pinName": "ON",
           "padNumber": "3",
           "padIds": [
-            "e2"
+            "e5"
+          ]
+        },
+        "e16": {
+          "pinName": "VBIAS",
+          "padNumber": "4",
+          "padIds": [
+            "e6"
+          ]
+        },
+        "e20": {
+          "pinName": "GND",
+          "padNumber": "5",
+          "padIds": [
+            "e7"
+          ]
+        },
+        "e24": {
+          "pinName": "CT",
+          "padNumber": "6",
+          "padIds": [
+            "e8"
+          ]
+        },
+        "e28": {
+          "pinName": "VOUT",
+          "padNumber": "7",
+          "padIds": [
+            "e9"
+          ]
+        },
+        "e32": {
+          "pinName": "VOUT",
+          "padNumber": "8",
+          "padIds": [
+            "e10"
+          ]
+        },
+        "e36": {
+          "pinName": "EP",
+          "padNumber": "9",
+          "padIds": [
+            "e11"
           ]
         }
       },
@@ -2576,7 +2618,7 @@
       "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
     },
     {
-      "ref": "R_LOAD_PU",
+      "ref": "R_ON_PD",
       "status": "verified",
       "part": "100kΩ ±1% 0402",
       "c_number": "C25741",
@@ -2613,67 +2655,30 @@
       "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
     },
     {
-      "ref": "R_LOAD_SW",
+      "ref": "C_CT",
       "status": "verified",
-      "part": "10kΩ ±1% 0402",
-      "c_number": "C25744",
+      "part": "1nF 50V X7R 0402",
+      "c_number": "C106205",
       "device": {
-        "uuid": "c3b9baa5ef2e4070a4c0f9e9cd04fe6e",
-        "name": "0402WGF1002TCE",
+        "uuid": "8565f13676dc401ca7f22ac471e9e661",
+        "name": "CC0402KRX7R9BB102",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "b4bb0b94f5d04a92a4e5542845335d53",
-        "footprintName": "R0402",
-        "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
-      },
-      "symbol_pins": 2,
-      "footprint_pads": 2,
-      "mapping": {
-        "e3": {
-          "pinName": "2",
-          "padNumber": "2",
-          "padIds": [
-            "e12"
-          ]
-        },
-        "e7": {
-          "pinName": "1",
-          "padNumber": "1",
-          "padIds": [
-            "e13"
-          ]
-        }
-      },
-      "missing_pads_for_pins": [],
-      "pads_without_symbol_pin": [],
-      "reason": null,
-      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
-    },
-    {
-      "ref": "C_LOAD_SS",
-      "status": "verified",
-      "part": "1µF 16V X7R 0402",
-      "c_number": "C49210445",
-      "device": {
-        "uuid": "a9d1be60eb614dcbb2c7a1a32eb1103b",
-        "name": "TCC0402X7R105K160AT",
-        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
-        "symbolName": "",
-        "symbolUuid": "4743290c70314a7db04cd4066431b3c2",
+        "symbolUuid": "26539b0411ff4f19a9ec917c8647654a",
         "footprintName": "C0402",
         "footprintUuid": "14a08379d3874582bdd84020bde81eba"
       },
       "symbol_pins": 2,
       "footprint_pads": 2,
       "mapping": {
-        "e1": {
+        "e5": {
           "pinName": "1",
           "padNumber": "1",
           "padIds": [
             "e8"
           ]
         },
-        "e7": {
+        "e9": {
           "pinName": "2",
           "padNumber": "2",
           "padIds": [
@@ -2687,16 +2692,16 @@
       "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
     },
     {
-      "ref": "R_BLEED",
+      "ref": "S3",
       "status": "verified",
-      "part": "10kΩ ±1% 0402",
-      "c_number": "C25744",
+      "part": "0Ω ±1% 0402（仅方案 B 贴装）",
+      "c_number": "C17168",
       "device": {
-        "uuid": "c3b9baa5ef2e4070a4c0f9e9cd04fe6e",
-        "name": "0402WGF1002TCE",
+        "uuid": "b4609725881a44fab1d65d4001f053a7",
+        "name": "0402WGF0000TCE",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "b4bb0b94f5d04a92a4e5542845335d53",
+        "symbolUuid": "13048fe3791f4b6ea5c5c81b44a8b641",
         "footprintName": "R0402",
         "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
       },

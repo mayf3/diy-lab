@@ -1,7 +1,7 @@
 {
   "schema": "cbu-drc-summary/1.0",
   "generated_on": "2026-11-29",
-  "source": "sch_Drc.check(true,false,true) on formal-candidate-b6",
+  "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
   "errors": 0,
   "warnings": 15,
   "by_rule": {
@@ -10,24 +10,11 @@
     "CHECKFLOATPIN": 2
   },
   "floating_pins": 52,
-  "single_pin_nets": [
-    "I2C_SCL",
-    "I2C_SDA",
-    "JTAG_TP1",
-    "JTAG_TP2",
-    "JTAG_TP3",
-    "JTAG_TP4",
-    "JTAG_TP5",
-    "JTAG_TP6",
-    "KEY_NC",
-    "LED_CHAIN_END",
-    "P_LED_BUF_EN",
-    "SPARE_GPIO"
+  "attrmatchcode_refs": [
+    "C_EN"
   ],
   "notes": [
-    "CHECKFLOATPIN 均为显式 NC：U1 保留针/未用 BCM、U2 N.C.、U3 未用 GPIO、连接器安装脚、SW5 第三掷、J1 SBU。",
-    "SHOWDANDLING 12 组对应 12 个单引脚保留网络（I2C 预留、LED_PI 方案B、JTAG 测试点等），非短路/多驱动。",
-    "ATTRMATCHCODE 1 组列出 C_EN/U8/C_LOAD_SS，需在 GUI 检查器件属性/供应商字段；不影响网表连通性。",
-    "本回执不等于 ERC PASS；GUI 人工复核后才可关闭 eda_erc 门禁。"
+    "SHOWDANDLING=单引脚保留网络（I2C/JTAG/NC 类），CHECKFLOATPIN=显式 NC 焊盘。",
+    "ATTRMATCHCODE=云库元数据版本漂移（实测：C49210445 的 Datasheet 属性 PDF→HTML；工程内 Symbol/Footprint UUID 与云库当前 UUID 不一致）。焊盘/网络已全量比对一致（本文件 verify-state.json）；制造前必须在 GUI 用『更新为库器件』刷新被点名位号，清零后方可出制造回执。"
   ]
 }

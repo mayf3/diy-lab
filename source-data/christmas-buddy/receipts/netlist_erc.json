@@ -15,8 +15,8 @@
     "source-data/christmas-buddy/interfaces/interfaces.json"
   ],
   "input_files": 2,
-  "input_digest": "edb285996f3b17e367833506f2c2702fe0becbfc527b078e05b0f1a770759db2",
-  "post_input_digest": "edb285996f3b17e367833506f2c2702fe0becbfc527b078e05b0f1a770759db2",
+  "input_digest": "9752c07619e3d9b3ecdd33838e8812cb0ef52a4452f5d49945d281f5ad33648b",
+  "post_input_digest": "9752c07619e3d9b3ecdd33838e8812cb0ef52a4452f5d49945d281f5ad33648b",
   "outputs_declared": [
     "source-data/christmas-buddy/eda/netlist.json",
     "source-data/christmas-buddy/eda/erc_report.md"
@@ -25,9 +25,9 @@
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-11-29T02:18:03+00:00",
+  "started_at": "2026-11-29T08:56:45+00:00",
   "duration_s": 0.04,
   "counts": null,
-  "output_sha256": "2790dfce3dba0b3251624a8dee52462556f79a0cde8f215d6a2efb9eede299d0",
-  "output_tail": "netlist v0.3: 38 devices, 54 nets; ERC errors=0 warns=0"
+  "output_sha256": "4e2a775c49d2016aee80f2ae9c4eefc74cc7251ad97ef6dcc1a10eea321a37ab",
+  "output_tail": "netlist v0.5: 61 devices, 56 nets; ERC errors=0 warns=0"
 }

@@ -1,0 +1,67 @@
+{
+  "schema": "cbu-pcb-assembly-preview/1.0",
+  "date": "2026-11-29",
+  "shell": "scheme_a（真实 STEP 导入）",
+  "threshold_mm3": 5.0,
+  "items": [
+    {
+      "part": "pcb",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "pi_module",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "pi_header",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "esp32_module",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "c_bulk",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "l1",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "usb_c",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "speaker",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "key_sat",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "mount_hole x=-6.0",
+      "limit_radius": 34.2,
+      "result": "PASS"
+    },
+    {
+      "part": "mount_hole x=19.0",
+      "limit_radius": 34.2,
+      "result": "PASS"
+    }
+  ],
+  "views": [
+    "iso.svg",
+    "front-section.svg"
+  ]
+}

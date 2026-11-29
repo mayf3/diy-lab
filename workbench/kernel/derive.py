@@ -113,6 +113,8 @@ def _product_evidence_records(root: Path) -> dict:
                                             f"pin-net 差异 {len(formal.get('pin_mismatches') or [])}，"
                                             f"意外网络 {len(formal.get('unexpected_export_nets') or [])}；"
                                             f"真实 ERC {drc.get('errors', '?')} error / {drc.get('warnings', '?')} warning"
+                                            + (f"；ATTRMATCHCODE 待 GUI 刷新：{','.join(drc.get('attrmatchcode_refs') or [])}"
+                                               if drc.get('attrmatchcode_refs') else "")
                                             if formal.get("schema") == "cbu-formal-b6/1.0" else
                                             "replace 路径已证伪（Footprint 未持久化）；"
                                             "add 路径试验 U4/J10 封装已持久化，正式重建待进行"

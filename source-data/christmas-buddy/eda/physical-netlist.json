@@ -3,8 +3,8 @@
   "generated_on": "2026-11-29",
   "rule": "物理网表 = 位号 + 实际焊盘号 + 网络 + 策略；未定义策略/缺焊盘一律拒绝，不以 net 数判完成。",
   "summary": {
-    "model_devices": 62,
-    "physical_devices": 62,
+    "model_devices": 61,
+    "physical_devices": 61,
     "blocked": 0,
     "errors": 0
   },
@@ -972,8 +972,8 @@
     },
     {
       "ref": "F2",
-      "mpn": "PTC 1.5A hold / 3.5A trip（6V，1206）",
-      "c_number": "C70083",
+      "mpn": "PTC 2A hold / 4A trip（6V，1206）",
+      "c_number": "C70167",
       "footprint": "F1206",
       "pins": [
         {
@@ -1046,14 +1046,14 @@
           "logical": "1",
           "lib_pin": "1",
           "pad": "1",
-          "net": "PWR_SW",
+          "net": "5V_F",
           "strategy": "signal"
         },
         {
           "logical": "2",
           "lib_pin": "2",
           "pad": "2",
-          "net": "GND",
+          "net": "MAIN_ON",
           "strategy": "signal"
         },
         {
@@ -1105,7 +1105,7 @@
           "logical": "2",
           "lib_pin": "2",
           "pad": "2",
-          "net": "GND",
+          "net": "3V3_MCU",
           "strategy": "signal"
         }
       ]
@@ -2019,35 +2019,77 @@
     },
     {
       "ref": "U8",
-      "mpn": "AO3401A",
-      "c_number": "C15127",
-      "footprint": "AO3401A_SOT-23-3",
+      "mpn": "TPS22965DSGR（5.7V/6A/16mΩ，受控斜率）",
+      "c_number": "C122837",
+      "footprint": "UDFN-8_L2.0-W2.0-P0.50-TL-EP",
       "pins": [
         {
-          "logical": "G",
-          "lib_pin": "G",
+          "logical": "VIN",
+          "lib_pin": "VIN",
           "pad": "1",
-          "net": "PWR_GATE",
+          "net": "5V_F",
           "strategy": "signal"
         },
         {
-          "logical": "S",
-          "lib_pin": "S",
+          "logical": "VIN",
+          "lib_pin": "VIN",
           "pad": "2",
           "net": "5V_F",
           "strategy": "signal"
         },
         {
-          "logical": "D",
-          "lib_pin": "D",
+          "logical": "ON",
+          "lib_pin": "ON",
           "pad": "3",
+          "net": "MAIN_ON",
+          "strategy": "signal"
+        },
+        {
+          "logical": "VBIAS",
+          "lib_pin": "VBIAS",
+          "pad": "4",
+          "net": "5V_F",
+          "strategy": "signal"
+        },
+        {
+          "logical": "GND",
+          "lib_pin": "GND",
+          "pad": "5",
+          "net": "GND",
+          "strategy": "signal"
+        },
+        {
+          "logical": "CT",
+          "lib_pin": "CT",
+          "pad": "6",
+          "net": "CT_TP",
+          "strategy": "signal"
+        },
+        {
+          "logical": "VOUT",
+          "lib_pin": "VOUT",
+          "pad": "7",
           "net": "5V_MAIN",
+          "strategy": "signal"
+        },
+        {
+          "logical": "VOUT",
+          "lib_pin": "VOUT",
+          "pad": "8",
+          "net": "5V_MAIN",
+          "strategy": "signal"
+        },
+        {
+          "logical": "EP",
+          "lib_pin": "EP",
+          "pad": "9",
+          "net": "GND",
           "strategy": "signal"
         }
       ]
     },
     {
-      "ref": "R_LOAD_PU",
+      "ref": "R_ON_PD",
       "mpn": "100kΩ ±1% 0402",
       "c_number": "C25741",
       "footprint": "R0402",
@@ -2056,73 +2098,51 @@
           "logical": "1",
           "lib_pin": "1",
           "pad": "1",
-          "net": "5V_F",
+          "net": "GND",
           "strategy": "signal"
         },
         {
           "logical": "2",
           "lib_pin": "2",
           "pad": "2",
-          "net": "PWR_GATE",
+          "net": "MAIN_ON",
           "strategy": "signal"
         }
       ]
     },
     {
-      "ref": "R_LOAD_SW",
-      "mpn": "10kΩ ±1% 0402",
-      "c_number": "C25744",
-      "footprint": "R0402",
-      "pins": [
-        {
-          "logical": "1",
-          "lib_pin": "1",
-          "pad": "1",
-          "net": "PWR_GATE",
-          "strategy": "signal"
-        },
-        {
-          "logical": "2",
-          "lib_pin": "2",
-          "pad": "2",
-          "net": "PWR_SW",
-          "strategy": "signal"
-        }
-      ]
-    },
-    {
-      "ref": "C_LOAD_SS",
-      "mpn": "1µF 16V X7R 0402",
-      "c_number": "C49210445",
+      "ref": "C_CT",
+      "mpn": "1nF 50V X7R 0402",
+      "c_number": "C106205",
       "footprint": "C0402",
       "pins": [
         {
           "logical": "1",
           "lib_pin": "1",
           "pad": "1",
-          "net": "5V_F",
+          "net": "CT_TP",
           "strategy": "signal"
         },
         {
           "logical": "2",
           "lib_pin": "2",
           "pad": "2",
-          "net": "PWR_GATE",
+          "net": "GND",
           "strategy": "signal"
         }
       ]
     },
     {
-      "ref": "R_BLEED",
-      "mpn": "10kΩ ±1% 0402",
-      "c_number": "C25744",
+      "ref": "S3",
+      "mpn": "0Ω ±1% 0402（仅方案 B 贴装）",
+      "c_number": "C17168",
       "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
           "lib_pin": "1",
           "pad": "1",
-          "net": "5V_MAIN",
+          "net": "AMP_FORCE_GATE",
           "strategy": "signal"
         },
         {

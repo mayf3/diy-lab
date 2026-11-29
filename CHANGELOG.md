@@ -1,5 +1,33 @@
 # 版本记录
 
+## Christmas Buddy Phase 5 B7：电源收口 + 默认静音 + 机械协同（2026-11-29 第七轮）
+
+- **电路修订（61 器件/202 引脚，netlist.py v0.5，两次生成同哈希）**：
+  - U8：AO3401A → **TPS22965DSGR**（C122837，16mΩ/6A，CT 受控斜率，QOD 225Ω）——解决
+    "3A 输入 4.47V<4.5V"（现 4.51V）与"栅极 RC 被当浪涌依据"；浪涌改用官方 tR=1869µs × C_bulk(min) = **1049mA（计算）**。
+  - R_LOAD_SW/R_BLEED 删除（QOD 官方放电）；R_LOAD_PU→R_ON_PD；C_LOAD_SS→C_CT 1nF/50V（C106205）。
+  - F2：nSMD150（50°C 1.17A）→ **SL1206200**（C70167，50°C 1.5A ≥ LED 全白 1.32A）——用户指定冲突硬件解决。
+  - **默认静音（方案 A）**：R_G 改 3V3 上拉 → Q1 默认导通 → shutdown；**新增 S3**（仅方案 B 贴装，ERC 强制校验与 U3 DNP 一致，防 IO17 对地直通）。
+  - **修正 B6 错误结论**：Pi 悬空/死机 ≠ shutdown（实际 V_SD≈0.458V 使能态）；静音由"I2S 停钟 → standby"拓扑保证；
+    BCM2711 Table 94：GPIO25 复位默认下拉，50k 时 V_SD≈0.168V 边缘使能——不可依赖。
+- **电源预算 v2**（power-budget/2.0）：逐场景压降链（适配器 4.75V 低线 → F1 → 开关 → 连接/走线 → buck）；
+  常规最坏 1438mA（×1.5≤3A）、全白并发 2276mA；唯一超限组合"全白+扩展+功放满功率+Pi 峰值=3562mA"登记为不支持（固件帽义务）；
+  未证义务 7 项（CC 广告 3A 实测、浪涌示波器、毫欧、DC-bias 曲线等）。
+- **失效安全合同**（报告 15 §3）：10 个状态逐条标注 拓扑/硬件/固件 层级 + 7 项实物测试计划（全部未执行，如实登记）。
+- **正式候选重建**：61 器件/235 焊盘/52 NC/0 pin-net 差异；finalize 全量读回 + 逐器件身份 61/61；
+  ERC 0 error/15 warning；**ATTRMATCHCODE 根因查明**=云库元数据漂移（C49210445 Datasheet PDF→HTML），
+  纯 API 重放无法清零 → 登记为制造前 GUI『更新为库器件』门禁（1 分钟）。
+- **机械协同**：安装契约统一——底边插槽 + 顶边 2×M2.5 沉头柱（局部 (23,63)/(48,63)），B6 四角螺丝假设作废；
+  mech_params 增加 mount_holes；参数化布局规划图 `pcb-floorplan.svg`（12 区块坐标表）。
+- **3D 装配预览（真实几何）**：PCB+Pi+排母+ESP32+470µF+L1+USB-C+喇叭+按键板 vs scheme_a 真实 STEP
+  布尔求交——11 项干涉全 0，iso/剖视 SVG 入 `mech/outputs/pcb-assembly/`。
+- **PCB 工具链**：`pcb_readback.py`（.epcb2 解析读回，GUI 更新后即比对）、`formal_finalize.py`（真实导出+身份+ERC 摘要）、
+  `formal_resync_attrs.py`（有界属性重同步，结论如实：需 GUI）。
+- **最小 GUI 操作单**：4 步约 5 分钟（报告 16）——ERC+刷新 C_EN、更新 PCB、保存；自动布局失败则按 12 区块摆放。
+- 门禁：component_selection 修复（B12 链接、B24→HOLD）；m5 重建（release_hash e188eae5…，UNAPPROVED）；
+  139 测试 OK；站点 62 页。`eda_netlist_consistency` 维持诚实 FAIL（旧注册工程 150 vs 模型 202，待 GUI 更新后换正式候选）。
+- 未采购/下单/通电/代签/合并 main；制造授权 HOLD。
+
 ## Christmas Buddy Phase 5 B6：完整电路设计与正式候选（2026-11-29 第六轮）
 
 - **唯一权威源**：`eda/netlist.py` 成为唯一设计输入；C_BULK、分压值不再只存在于生成 JSON。连续两次生成哈希一致：62 器件 / 56 网络 / 200 引脚，ERC 脚本 0 error。

@@ -1,6 +1,25 @@
 #!/usr/bin/env python3
 """Christmas Buddy V1 原理图 · 网表级设计 v0.4 + ERC v2（B6：数据手册参考电路补齐）。
 
+v0.5 变更（Phase 5 B7，2026-11-29）：
+  B（静音失效安全）：
+  - 修正 B6 的错误结论："Pi 悬空/死机 → 内部 100k 下拉 → shutdown"不成立。R_MODE 上拉
+    经分压使 V_SD≈0.458V（使能态），静音实际由"I2S 无时钟 → 功放 standby（官方 340µA）"
+    拓扑保证；BCM2711 Table 94：GPIO25 复位默认下拉，50k 内部下拉时 V_SD≈0.168V，
+    恰好越过 B0=0.16V——边缘使能，不可依赖。
+  - 默认静音改为硬件保证（方案 A）：R_G 由下拉改为 3V3_MCU 上拉 → Q1 默认导通 →
+    SD=0 → shutdown（官方 0.6–2µA）。ESP32 必须主动驱动 IO17 低才允许发声；
+    ESP32 复位/死机 → IO17 高阻 → 硬件静音。方案 B（U3 DNP）经 S3 0Ω 把栅极拉到 GND
+    （S3 仅方案 B 贴装，ERC 校验与 U3 DNP 一致）。
+  A（电源）：
+  - U8 由 AO3401A（60mΩ，无受控斜率、无 SOA 数据）改为 TPS22965DSGR（16mΩ/6A，
+    CT 可编程斜率 SR=0.39×CT+13.4 µs/V@VBIAS 5V，QOD 225Ω）。
+    CT=1nF/50V → tR≈1.87ms@5V（官方 Table 1）→ 470µF+45µF 充电峰值 ≈1.38A（计算）。
+  - R_LOAD_SW、R_BLEED 删除（QOD 225Ω 官方保证放电，τ≈106ms；不再用 10k 常态漏电）。
+  - R_LOAD_PU→R_ON_PD（ON 下拉，默认关断）；C_LOAD_SS→C_CT（1nF 50V 0402，官方要求 CT 电容 ≥25V）。
+  - SW5 改为把 ON 拉到 5V_F（官方 VIH 1.2–5.7V），不再串任何功率路径。
+  - F2 1.5A→SL1206200 2A hold（50°C 1.5A ≥ LED 全白 1.32A——旧 F2@50°C 1.17A 不足）。
+
 v0.4 变更（Phase 5 B6，2026-11-29）：
   - 以本文件为唯一权威设计输入；netlist.json / BOM / 选型表 / 焊盘映射 / 物理网表全部再生。
   - TPS563201：补 C_BST 0.1µF（VBST–SW）、C_IN 10µF + C_INHF 0.1µF、C_OUT 22µF×2；
@@ -81,15 +100,23 @@ FACTS = {
     "esp32s3": "Espressif ESP32-S3-WROOM-1 + HW Design Guidelines: 3.3V 轨建议 10µF，"
                 "数字电源脚旁 0.1µF；CHIP_PU 不得悬空，推荐 10kΩ+1µF RC；"
                 "GPIO0 建议外部上拉，禁止大电容；模组天线端 Keepout Zone 禁铜/禁器件",
-    "ptc": "TECHFUSE SL1206400: 6V/4A hold/8A trip，50°C hold=3.0A；"
-            "nSMD150: 6V/1.5A，50°C=1.17A；nSMD100: 6V/1A，50°C=0.77A；"
-            "PTC 必须按壳内 50°C 降额，不得用 25°C 额定值当工作电流",
+    "ptc": "TECHFUSE SL1206400: 6V/4A hold/8A trip，50°C=3.0A；"
+            "SL1206200: 6V/2A hold/4A trip，50°C=1.5A（覆盖 LED 全白 1.32A）；"
+            "nSMD100: 6V/1A，50°C=0.77A（≥扩展 0.6A）。"
+            "PTC 必须按壳内 50°C 降额；过流主保护=适配器限流，PTC 是后备",
     "usbc": "USB Type-C sink: CC1/CC2 各 5.1kΩ Rd；16P 5A 母座；"
              "VBUS 入口 10µF；大 bulk 放在软启动之后，避免热插拔浪涌",
     "sw5": "SOFNG SS-12D00-G3: 500mA/24V。不得串在 5V 主轨；"
-            "本设计只把它当 AO3401A 栅极信号开关（电流 <0.1mA）",
-    "pmos": "AOS AO3401A: -30V/-4A，RDS(on)<60mΩ@VGS=-4.5V，VGS ±12V；"
-             "SOT-23 在 2.3A 时约 0.26W，布局需铺铜散热",
+            "本设计只切换 TPS22965 ON 脚（VIH 1.2–5.7V，µA 级）",
+    "tps22965": "TI TPS22965DSGR（ZHCSA62B）: VIN/VOUT/VON/VBIAS ≤6V（推荐 5.7）；"
+                 "6A 连续/8A 脉冲(<300µs,2%)；RON=16mΩ typ/25mΩ max@5V；"
+                 "SR(µs/V)=0.39×CT(pF)+13.4（VBIAS 5V，10–90%），tR=VIN×SR；"
+                 "CT=1nF → tR≈1.87ms@5V（Table 1=1869µs）；CT 电容耐压 ≥25V；"
+                 "QOD=225Ω typ（关断时 VOUT 对地放电）；ISD 0.2–8µA；"
+                 "ON 不得悬空（VIH 1.2V min/VIL 0.5V max）；EP 接 GND",
+    "rpi_gpio": "BCM2711 ARM Peripherals Table 94：复位后 GPIO 默认上/下拉——"
+                 "GPIO0–8=High(上拉)，GPIO9–27=Low(下拉)；BCM25 默认下拉。"
+                 "Zero 2 W 用 BCM2710A1，按同族假设处理（待复核标记）",
 }
 
 DEVICES = [
@@ -165,7 +192,7 @@ DEVICES = [
         P("IO12", "JTAG_TP4", "IN", "3V3", flag="预留"),
         P("IO13", "JTAG_TP5", "IN", "3V3", flag="预留"),
         P("IO14", "JTAG_TP6", "IN", "3V3", flag="预留"),
-    ], kind="module", note="方案 B：本器件 DNP"),
+    ], kind="module", note="方案 B：本器件 DNP", attrs={"dnp_in": "B"}),
     # ---- 电平转换 ----
     D("U6", "SN74LVC1T45", "SN74LVC1T45DBVR（C7843）", [
         P("VCCA", "3V3_MCU", "PWR", "3V3"),
@@ -192,18 +219,18 @@ DEVICES = [
     D("F1", "PTC 4A hold（50°C 3.0A）", "SL1206400（C70173，6V/4A/8A，Rmax 16mΩ）", [
         P("1", "5V_IN", "PWR", "5V"), P("2", "5V_F", "PWR", "5V"),
     ], kind="protect", attrs={"ptc_hold_a": 4.0}),
-    D("F2", "PTC 1.5A hold（50°C 1.17A）", "nSMD150（C70083，6V/1.5A/3.5A）", [
+    D("F2", "PTC 2A hold（50°C 1.5A ≥ LED 全白 1.32A）", "SL1206200（C70167，6V/2A/4A）", [
         P("1", "5V_MAIN", "PWR", "5V"), P("2", "5V_LED", "PWR", "5V"),
-    ], kind="protect", attrs={"ptc_hold_a": 1.5}),
+    ], kind="protect", attrs={"ptc_hold_a": 2.0}),
     D("F3", "PTC 1.0A hold（50°C 0.77A）", "nSMD100（C66453，6V/1A/1.8A）", [
         P("1", "5V_LED", "PWR", "5V"), P("2", "5V_LED_EXT", "PWR", "5V"),
     ], kind="protect", attrs={"ptc_hold_a": 1.0}),
     D("D1", "TVS SMAJ5.0A", "SMAJ5.0A（C10758）", [
         P("K", "5V_IN", "PWR", "5V"), P("A", "GND", "PWR", "0V"),
     ], kind="protect", attrs={"tvs_standoff_v": 5.0, "tvs_vbr_min": 6.4, "tvs_vc_5a": 9.2}),
-    D("SW5", "电源侧键（栅极信号）", "SS-12D00-G3（C22355741，500mA/24V）", [
-        P("1", "PWR_SW", "OUT", "5V"), P("2", "GND", "PWR", "0V"),
-    ], kind="mech", note="只切换 AO3401A 栅极（<0.1mA）；不得串 5V 主轨（额定仅 500mA）"),
+    D("SW5", "电源侧键（TPS22965 ON）", "SS-12D00-G3（C22355741，500mA/24V）", [
+        P("1", "5V_F", "PWR", "5V"), P("2", "MAIN_ON", "OUT", "5V"),
+    ], kind="mech", note="闭合=ON 高（官方 VIH 1.2–5.7V）；只切 µA 级信号，不串功率路径"),
     # ---- AMP_SD 仲裁网络（P0-2）----
     D("R_MODE", "620kΩ ±1% ((L+R)/2 模式电阻)", "620kΩ ±1% 0402（C137952）", [
         P("1", "AMP_EN_PI", "PAS", "3V3"), P("2", "AMP_SD", "PAS", "5V", tol5=True),
@@ -211,9 +238,11 @@ DEVICES = [
         note="官方公式 RLARGE=222.2×VDDIO−100=633.3kΩ@3.3V → 620k 实值；"
              "BCM25 高时 V_SD=3.3×100/(620+100)=0.458V∈(0.16,0.77)→(L+R)/2 单声道；"
              "BCM25 低/悬空→内部 100k 下拉→shutdown；Q1 强制拉低时 Pi 高仅灌 5.3µA"),
-    D("R_G", "100kΩ 下拉", "100kΩ ±1% 0402（C25741）", [
-        P("1", "AMP_FORCE_GATE", "IN", "3V3"), P("2", "GND", "PWR", "0V"),
-    ], kind="passive"),
+    D("R_G", "100kΩ 静音门上拉（默认静音）", "100kΩ ±1% 0402（C25741）", [
+        P("1", "AMP_FORCE_GATE", "IN", "3V3"), P("2", "3V3_MCU", "PWR", "3V3"),
+    ], kind="passive",
+        note="上拉使 Q1 默认导通=SD 强制 0=shutdown（官方 0.6–2µA）；ESP32 必须驱动 IO17 低才允许发声；"
+             "方案 B 经 S3 把栅极拉到 GND（U3 DNP 时）"),
     D("Q1", "2N7002", "2N7002（C8545）", [
         P("G", "AMP_FORCE_GATE", "IN", "3V3"),
         P("D", "AMP_SD", "IN", "5V", note="漏极把 AMP_SD 拉到地=强制静音（与 Pi 隔离经 R_MODE）"),
@@ -296,25 +325,32 @@ DEVICES = [
         P("3", "BTN_K3", "IN", "3V3"), P("4", "BTN_K4", "IN", "3V3"),
         P("5", "GND", "PWR", "0V"), P("6", "KEY_NC", "NC", "-", flag="dnp")], kind="conn",
         note="卫星板上的 4 键与此并联（SW1-4 在主板上，二者取其一装配——装配轮决定）"),
-    # ---- B6：数据手册参考电路必要外围（真实位号/网络/参数，不再把 BOM 组合阻容当已实现）----
-    # 5V 主轨软启动：SS-12D00 只切栅极，AO3401A 承担电流；C_LOAD_SS 限制 470µF 浪涌
-    D("U8", "AO3401A P-MOS 负载开关", "AO3401A（C15127，-30V/-4A，RDS<60mΩ@-4.5V）", [
-        P("G", "PWR_GATE", "IN", "5V"),
-        P("S", "5V_F", "PWR", "5V", note="源极接 PTC 后 5V_F"),
-        P("D", "5V_MAIN", "PWR", "5V", note="漏极接主轨；体二极管在关断时反向"),
-    ], kind="discrete", note="替代 500mA 侧键直接串主轨；2.3A 时约 0.26W，布局铺铜"),
-    D("R_LOAD_PU", "100kΩ 栅极上拉（默认关断）", "100kΩ ±1% 0402（C25741）", [
-        P("1", "5V_F", "PWR", "5V"), P("2", "PWR_GATE", "PAS", "5V"),
-    ], kind="passive", note="开关断开时 Vgs=0，U8 关断"),
-    D("R_LOAD_SW", "10kΩ 栅极开关电阻", "10kΩ ±1% 0402（C25744）", [
-        P("1", "PWR_GATE", "PAS", "5V"), P("2", "PWR_SW", "PAS", "5V"),
-    ], kind="passive", note="SW5 闭合时栅极 5V×10/110=0.45V，Vgs=-4.55V"),
-    D("C_LOAD_SS", "1µF 软启动电容", "1µF 16V X7R 0402（C49210445）", [
-        P("1", "5V_F", "PWR", "5V"), P("2", "PWR_GATE", "PAS", "5V"),
-    ], kind="passive", note="τ≈10ms，限制 470µF 上电浪涌"),
-    D("R_BLEED", "10kΩ 主轨泄放", "10kΩ ±1% 0402（C25744）", [
-        P("1", "5V_MAIN", "PWR", "5V"), P("2", "GND", "PWR", "0V"),
-    ], kind="passive", note="断电后泄放 C_BULK，0.5mA"),
+    # ---- B6/B7：数据手册参考电路必要外围（真实位号/网络/参数）----
+    # 5V 主轨受控上电：TPS22965 16mΩ/6A，CT 可编程斜率；QOD=225Ω 关断放电（官方）
+    D("U8", "TPS22965 负载开关（受控斜率）", "TPS22965DSGR（C122837，5.7V/6A/16mΩ）", [
+        P("VIN", "5V_F", "PWR", "5V", note="官方：两脚 VIN(1,2) 必须都接；CIN 紧贴"),
+        P("ON", "MAIN_ON", "IN", "5V", note="官方：不得悬空；VIH 1.2V min/VIL 0.5V max"),
+        P("VBIAS", "5V_F", "PWR", "5V", note="偏置电源，推荐 2.5–5.7V，接 VIN"),
+        P("GND", "GND", "PWR", "0V"),
+        P("CT", "CT_TP", "PAS", "5V", note="斜率控制；电容耐压 ≥25V（官方）"),
+        P("VOUT", "5V_MAIN", "PWR", "5V", note="官方：两脚 VOUT(7,8) 必须都接；关断时内部 QOD 225Ω 放电"),
+        P("EP", "GND", "PWR", "0V", note="UDFN 散热焊盘接 GND"),
+    ], kind="power",
+        note="替代 AO3401A：16mΩ → 2.62A 压降 66mV max（vs 60mΩ 157mV）；CT=1nF → tR≈1.87ms@5V（官方 Table 1）；"
+             "470µF+45µF 充电峰值 ≈ C×V/tR = 1.38A（计算，非实测）"),
+    D("R_ON_PD", "100kΩ ON 下拉（默认关断）", "100kΩ ±1% 0402（C25741）", [
+        P("1", "GND", "PWR", "0V"), P("2", "MAIN_ON", "IN", "5V"),
+    ], kind="passive", note="SW5 断开时 ON=低 → 关断；官方要求 ON 不得悬空"),
+    D("C_CT", "1nF 斜率电容（≥25V）", "1nF 50V X7R 0402（C106205）", [
+        P("1", "CT_TP", "PAS", "5V"), P("2", "GND", "PWR", "0V"),
+    ], kind="passive", note="官方公式 SR=0.39×CT+13.4=403.4µs/V（CT=1000pF）→ tR≈5V×403.4=2.02ms；"
+         "官方 Table 1 实测 1.87ms typ——取 Table 值做浪涌计算"),
+    # ---- B7：方案 A 默认静音（Q1 默认导通），S3 仅方案 B 贴装 ----
+    D("S3", "静音门方案选择（方案 B 贴装）", "0Ω ±1% 0402（C17168，仅方案 B）", [
+        P("1", "AMP_FORCE_GATE", "PAS", "3V3"), P("2", "GND", "PWR", "0V"),
+    ], kind="bridge", note="方案 B（U3 DNP）闭合：栅极被拉到 GND → Q1 截止 → Pi 全权控制；"
+         "方案 A 不贴装（与 U3 同时在板会形成 IO17 对地直通）",
+        attrs={"bridge_group": "MUTE_GATE", "closed_in": "B"}),
     # TPS563201 参考电路
     D("C_BST", "0.1µF 自举电容", "0.1µF 16V X7R 0402（C1525）", [
         P("1", "BUCK_BOOT", "PAS", "5V"), P("2", "BUCK_SW", "PAS", "5V"),
@@ -384,12 +420,13 @@ NET_ATTR = {
     "3V3_MCU": {"kind": "power", "vdom": "3V3"}, "3V3_PI": {"kind": "power", "vdom": "3V3"},
     "5V_AUDIO": {"kind": "power", "vdom": "5V_AUDIO", "note": "Class-D 输出，差分对"},
     "AMP_EN_PI": {"kind": "logic", "note": "BCM25 经 R_MODE 隔离进 AMP_SD（驱动隔离规则的被隔离侧）"},
-    "AMP_SD": {"kind": "analog", "note": "MAX98357A SD_MODE：内部 100k 下拉；Q1 拉低=强制静音；"
-              "R_MODE 隔离 Pi 驱动——任何推挽 OUT 不得直连本网（P0-2 规则）"},
+    "AMP_SD": {"kind": "analog", "note": "MAX98357A SD_MODE：内部 100k 下拉；方案 A 默认由 Q1（R_G 上拉）拉到 0=shutdown；"
+              "R_MODE 隔离 Pi 驱动——任何推挽 OUT 不得直连本网（P0-2 规则）；"
+              "注意：无 Q1 时 Pi 悬空态 V_SD≈0.458V=使能态，静音靠 I2S 无时钟 standby（B7 修正）"},
     "GAIN_STRAP": {"kind": "analog", "note": "经 U7 接地=+12dB（官方）"},
     "BUF_A": {"kind": "analog", "note": "S1/S2 0Ω 方案选择互斥（V1 贴 S1，S2 DNP）"},
-    "PWR_GATE": {"kind": "analog", "note": "AO3401A 栅极：100k 上拉默认关断，SW5+10k 拉低导通，1µF 软启动"},
-    "PWR_SW": {"kind": "analog", "note": "SW5 只切栅极信号，不承载主轨电流"},
+    "MAIN_ON": {"kind": "logic", "note": "TPS22965 ON：R_ON_PD 下拉默认关断；SW5 闭合拉到 5V_F=开（官方不得悬空）"},
+    "CT_TP": {"kind": "analog", "note": "TPS22965 CT 斜率控制；CT 电容 ≥25V 耐压（官方）"},
     "BUCK_FB": {"kind": "analog"}, "BUCK_BOOT": {"kind": "analog"}, "BUCK_SW": {"note": "开关节点"},
     "MCU_EN": {"kind": "analog", "note": "RC 复位节点 10ms"},
     "BUCK_EN": {"kind": "logic", "note": "buck EN 5V 域合法（宽输入）"},
@@ -529,6 +566,18 @@ def run_erc(nets=None, attrs=None, devices=None):
         schemes = [d.get("attrs", {}).get("closed_in") for d in devs]
         if len(schemes) != len(set(schemes)):
             errors.append(f"焊桥组 {g}: 归属冲突")
+    # B7：静音门桥必须在“U3 DNP 的方案”侧闭合，否则 U3 在板时 IO17 对地直通
+    u3 = next((d for d in devices if d["ref"] == "U3"), None)
+    mute = groups.get("MUTE_GATE") or []
+    if mute:
+        if u3 is None:
+            errors.append("MUTE_GATE 桥存在但找不到 U3（方案归属无法校验）")
+        else:
+            dnp_in = (u3.get("attrs") or {}).get("dnp_in")
+            for d in mute:
+                if d.get("attrs", {}).get("closed_in") != dnp_in:
+                    errors.append(f"{d['ref']}: MUTE_GATE 桥的 closed_in 必须等于 U3.dnp_in（{dnp_in}），"
+                                  f"否则方案 A 下 IO17 与 GND 直通")
 
     if "UART_PI_TX" not in nets or "UART_ESP_TX" not in nets:
         errors.append("调试 UART 网络缺失")
@@ -566,7 +615,7 @@ def run_erc(nets=None, attrs=None, devices=None):
 def main() -> None:
     nets, errors, warns = run_erc()
     netlist = {
-        "schema": "cbu-netlist/0.4", "product": "christmas-buddy-v1",
+        "schema": "cbu-netlist/0.5", "product": "christmas-buddy-v1",
         "date": date.today().isoformat(),
         "architecture": "A（Pi Zero 2 W + ESP32-S3 协处理器；方案 B 变化点以 flag 标注）",
         "datasheet_facts": FACTS,
@@ -575,14 +624,24 @@ def main() -> None:
                       "refresh_ms": round((LED_COUNT_MAX * 24 * 1.25 + 50) / 1000, 2),
                       "note": "WS2812/SK6812 位时长 1.25µs×24bit=30µs/颗 @800kHz"},
         "amp_sd_arbitration": {
-            "design": "BCM25 → R_MODE 620k → SD 节点；Q1（ESP32 IO17 门控）拉低强制静音；"
-                      "SD 内部 100k 下拉提供默认 shutdown（官方）",
+            "design": "方案 A 默认静音：R_G 100k 上拉 → Q1 默认导通 → SD=0=shutdown（官方 0.6–2µA）；"
+                      "ESP32 固件必须驱动 IO17 低（<0.5V）才允许发声；BCM25 → R_MODE 620k → SD 编码 (L+R)/2；"
+                      "方案 B（U3 DNP）S3 0Ω 把栅极拉到 GND → Q1 截止 → Pi 全权控制",
             "cases": {
-                "Pi 高": "V_SD=3.3×100/720=0.458V ∈ (0.16,0.77) → (L+R)/2 模式，输出开",
+                "Pi 高（ESP32 放行）": "V_SD=3.3×100/720=0.458V ∈ (0.16,0.77) → (L+R)/2 模式，输出开",
                 "Pi 低": "节点 0V → shutdown",
-                "Pi 悬空/死机": "内部 100k 下拉 → 0V → shutdown（安全默认）",
-                "ESP32 强制（K4）": "Q1 导通 → 0V；Pi 高仅灌 3.3/620k=5.3µA，无争用应力",
-                "ESP32 死机": "R_G 下拉 → Q1 截止 → Pi 正常控制",
+                "Pi 悬空未配置 GPIO": "V_SD≈0.458V=使能态（B6 的『内部下拉→shutdown』说法错误）；"
+                          "静音由 I2S 无时钟 → 功放 standby（官方 ISTNDBY 340µA）保证；"
+                          "BCM2711 Table 94 GPIO25 复位默认下拉（50k）时 V_SD≈0.168V，恰越 B0=0.16V——边缘不可依赖",
+                "Pi 死机": "GPIO 保持最后驱动值（不保证变低）；I2S 时钟由 Pi 唯一提供 → 停钟 → standby 静音（拓扑）；"
+                        "ESP32 固件心跳超时可主动 IO17 高 → 真正 shutdown（固件层）",
+                "ESP32 复位/死机（方案 A）": "IO17 高阻 → R_G 上拉 → Q1 导通 → SD=0 → shutdown（硬件默认静音）",
+                "ESP32 固件挂起未复位": "IO17 保持最后电平（寄存器态）→ 不自动静音；需 ESP32 看门狗复位（固件义务）",
+                "两个处理器同时失效（方案 A）": "ESP32 失效触发默认静音；若两者同时挂起且未复位，"
+                                "功放处于最后状态但 Pi 不再产流 → 无声；唯一硬保证是成人断电",
+                "晚安键（K4）": "ESP32 IO17 高 → Q1 导通 → SD=0 → shutdown（硬件路径，Pi 在播也立即静音）",
+                "成人物理断电": "SW5 → TPS22965 OFF；QOD 225Ω 官方放电 470µF（τ≈106ms，<0.5V 约 0.32s，计算）",
+                "方案 B（无 ESP32）": "S3 闭合 → Q1 截止；静音仅靠 Pi 低/停钟/拔电，无默认静音（如实登记）",
             },
         },
         "devices": [{**d, "pin_list": list(d["pins"].keys())} for d in DEVICES],
@@ -611,7 +670,7 @@ def main() -> None:
         md.append("- 全部通过（0 error, 0 warning）")
     (BASE / "erc_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
-    print(f"netlist v0.4: {len(DEVICES)} devices, {len(nets)} nets; ERC errors={len(errors)} warns={len(warns)}")
+    print(f"netlist v0.5: {len(DEVICES)} devices, {len(nets)} nets; ERC errors={len(errors)} warns={len(warns)}")
     for e in errors:
         print("  ERROR:", e)
     for w in warns:

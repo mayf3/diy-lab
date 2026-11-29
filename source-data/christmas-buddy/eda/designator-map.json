@@ -62,9 +62,9 @@
     "F2": {
       "bom": "B12",
       "class": "onboard_smt",
-      "mpn": "PTC 1.5A hold / 3.5A trip（6V，1206）",
-      "c_override": "C70083",
-      "note": "nSMD150：50°C 1.17A；LED 预算 1.0A"
+      "mpn": "PTC 2A hold / 4A trip（6V，1206）",
+      "c_override": "C70167",
+      "note": "SL1206200：50°C hold=1.5A ≥ LED 全白 1.32A（旧 nSMD150@50°C 1.17A 不足，B7 修正）"
     },
     "F3": {
       "bom": "B12",
@@ -252,34 +252,10 @@
     },
     "U8": {
       "bom": "B29",
-      "class_": "onboard_smt",
-      "mpn": "AO3401A",
-      "c_override": "C15127",
-      "note": "P-MOS 主轨负载开关；SW5 只切栅极；SOT-23"
-    },
-    "R_LOAD_PU": {
-      "bom": "B20-R0402-100K",
-      "class_": "onboard_smt",
-      "mpn": "100kΩ ±1% 0402",
-      "c_override": "C25741"
-    },
-    "R_LOAD_SW": {
-      "bom": "B20-R0402-10K",
-      "class_": "onboard_smt",
-      "mpn": "10kΩ ±1% 0402",
-      "c_override": "C25744"
-    },
-    "C_LOAD_SS": {
-      "bom": "B20-C0402-1U",
-      "class_": "onboard_smt",
-      "mpn": "1µF 16V X7R 0402",
-      "c_override": "C49210445"
-    },
-    "R_BLEED": {
-      "bom": "B20-R0402-10K",
-      "class_": "onboard_smt",
-      "mpn": "10kΩ ±1% 0402",
-      "c_override": "C25744"
+      "class": "onboard_smt",
+      "mpn": "TPS22965DSGR（5.7V/6A/16mΩ，受控斜率）",
+      "c_override": "C122837",
+      "note": "AO3401A→TPS22965：16mΩ 低压差 + CT 可编程斜率 + QOD 225Ω；stock 7335（2026-11-29）"
     },
     "C_BST": {
       "bom": "B20-C0402-100N",
@@ -388,6 +364,28 @@
       "class_": "onboard_smt",
       "mpn": "0.1µF 16V X7R 0402",
       "c_override": "C1525"
+    },
+    "R_ON_PD": {
+      "bom": "B20-R0402-100K",
+      "class": "onboard_smt",
+      "mpn": "100kΩ ±1% 0402",
+      "c_override": "C25741",
+      "note": "TPS22965 ON 下拉（默认关断）；官方要求 ON 不得悬空"
+    },
+    "C_CT": {
+      "bom": "B20-C0402-1N",
+      "class": "onboard_smt",
+      "mpn": "1nF 50V X7R 0402",
+      "c_override": "C106205",
+      "note": "CT=1nF → tR≈1.87ms@5V（官方 Table 1）；CT 电容 ≥25V（官方要求）"
+    },
+    "S3": {
+      "bom": "B20-R0402-0R",
+      "class": "onboard_smt",
+      "mpn": "0Ω ±1% 0402（仅方案 B 贴装）",
+      "c_override": "C17168",
+      "dnp": true,
+      "note": "方案 B（U3 DNP）闭合：静音门拉到 GND；方案 A 不贴装，否则 IO17 对地直通（ERC 校验）"
     }
   },
   "bom_only": {

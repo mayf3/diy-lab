@@ -1,27 +1,28 @@
 #!/usr/bin/env python3
-"""Christmas Buddy V1 电源预算模型（M1 的实现基础）。
+"""Christmas Buddy V1 电源预算模型 v2（B7：与 B6/B7 实际电路一致）。
 
-三分法约定（AGENTS.md）：每条参数标注 source_kind ∈
-  official  = 官方资料（数据手册/官方文档，带链接与查看日期）
-  measured  = 实测观察（注明环境）
-  plan      = 计划或推测（设计假设，必须在下轮验证）
+v2 与 v1 的差异（为什么必须重做）：
+- v1 假设 F2=1.5A hold 且 LED 满白 1.32A“仅校核”；B7 按 datasheet 降额后发现
+  F2@50°C 只有 1.17A < 1.32A → 已改选 SL1206200（50°C 1.5A）。
+- v1 没有主轨开关压降链；B6/B7 引入 TPS22965（16mΩ，受控斜率）后，
+  必须逐场景计算“适配器 4.75V 最低线 → TPS563201 输入”的压降。
+- v1 的浪涌是“计划值”；现在可以用 TPS22965 官方斜率公式定量计算。
+- MOS 栅极 RC 不再被当作输出上升时间/浪涌实测——v1 的隐含说法在 v2 显式废除。
 
-输出：budget.json（机器可读）+ budget.md（人读表格）。
+三分法：official=官方资料，measured=实测观察，plan=计划或推测（必须验证）。
+输出：budget.json + budget.md。
 运行：python3 source-data/christmas-buddy/power/power_budget.py
 """
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 from pathlib import Path
 
-VIEW_DATE = "2026-11-28"
-SCHEMA_VERSION = "power-budget/1.0"
+VIEW_DATE = "2026-11-29"
+SCHEMA_VERSION = "power-budget/2.0"
 PRODUCT = "christmas-buddy-v1"
 
-# ---------------------------------------------------------------------------
-# 参数登记表：每一个数都有来源。改数值必须改来源或把它标成 plan。
-# ---------------------------------------------------------------------------
 
 @dataclass
 class Param:
@@ -29,198 +30,265 @@ class Param:
     value: float
     unit: str
     source_kind: str          # official / measured / plan
-    source: str               # URL 或说明
+    source: str
     note: str = ""
 
+
 P = {
-    # --- Raspberry Pi Zero 2 W（5V 轨输入侧）---
-    "pi_idle_ma": Param("Pi Zero 2 W 待机（无头，WiFi on）", 140, "mA", "measured",
-        "官方 product brief 额定区间 + Jeff Geerling 实测 idle≈0.5–0.8W；本表取上限",
-        "无头无 HDMI，收发待机"),
-    "pi_typ_ma": Param("Pi 典型工作（音频流+云 API+WiFi）", 320, "mA", "plan",
-        "由 idle 与 stress 实测区间内插；需 V1 实测轮验证",
-        "Python asyncio + HTTPS 流式请求"),
-    "pi_peak_ma": Param("Pi 峰值（4 核满载+WiFi TX 突发）", 520, "mA", "measured",
-        "stress 四核实测 ≈2.3–2.6W → 460–520mA；取 520mA", "启动浪涌另计 ≤1A@100ms"),
+    # --- 适配器（primary 过流保护）---
+    "adapter_v_min": Param("适配器最低输出（5V−5%）", 4.75, "V", "official",
+        "USB Type-C 规范：VBUS 5V ±5%；认证 5V/3A 适配器按此下限", ""),
+    "adapter_i_max": Param("适配器限流额定", 3000, "mA", "plan",
+        "BOM B27：外置认证 5V/3A USB-C 适配器；实际 CC Rp 广告值需 CC 透明头实测（未证义务）", ""),
+    "usbcc_i": Param("板载 USB-C 母座额定", 5000, "mA", "official",
+        "LCSC C165948 TYPE-C-31-M-12：16P/5A class", ""),
+    "cable_3a": Param("要求 C-C 线材 ≥3A 额定", 3000, "mA", "plan",
+        "USB-C 标准线 60W(3A) 即可；非 e-marked 亦可承载 3A", "采购义务：不得用 0.5A 充电线"),
+
+    # --- Pi Zero 2 W ---
+    "pi_idle_ma": Param("Pi 待机（无头 WiFi on）", 140, "mA", "measured",
+        "官方 product brief 区间 + Jeff Geerling 实测 0.5–0.8W 取上限", "B7 实测轮复核"),
+    "pi_typ_ma": Param("Pi 典型（音频流+云 API）", 320, "mA", "plan",
+        "idle 与 stress 实测区间内插", ""),
+    "pi_peak_ma": Param("Pi 峰值（4 核+WiFi TX）", 520, "mA", "measured",
+        "stress 四核 ≈2.3–2.6W → 460–520mA 取上限", ""),
     "pi_inrush_ma": Param("Pi 启动浪涌（≤150ms）", 1000, "mA", "plan",
-        "社区实测典型值；由 bulk 电容与 PTC 承担", ""),
+        "社区实测典型值；PTC 热惯性（秒级）不会因此误动作", "首板实测义务"),
 
-    # --- ESP32-S3-WROOM-1（3V3 轨，方案 A 专用）---
-    "esp_modem_sleep_ma": Param("ESP32-S3 modem-sleep 待机", 20, "mA", "official",
-        "Espressif ESP32-S3 Series Datasheet §Power Consumption（espressif.com）", ""),
-    "esp_tx_peak_ma": Param("ESP32-S3 WiFi TX 峰值", 345, "mA", "official",
-        "ESP32-S3 Series Datasheet：TX 802.11n @11dBm 峰值 ≈345mA；官方建议 3V3 轨按 500mA 设计", ""),
-    "esp_psu_margin_ma": Param("ESP32 3V3 轨设计容量", 500, "mA", "official",
-        "Espressif 官方建议电源设计余量", ""),
+    # --- ESP32-S3（3V3 轨）---
+    "esp_sleep_ma": Param("ESP32 modem-sleep", 20, "mA", "official",
+        "Espressif ESP32-S3 datasheet", ""),
+    "esp_tx_ma": Param("ESP32 WiFi TX 峰值", 345, "mA", "official",
+        "ESP32-S3 datasheet（LCSC C2913204 属性 355mA 同级）", ""),
 
-    # --- 音频 ---
-    "amp_peak_ma": Param("MAX98357A 峰值（4Ω、正常玩具音量≈0.5W 输出）", 400, "mA", "plan",
-        "P_out/(η·V)＝0.5/(0.7×5)≈143mA 平均；峰值按波形因数 2.8× 取 400mA",
-        "满功率 3W 时可达 850mA——V1 软件限音量上限 1W"),
-    "amp_avg_ma": Param("MAX98357A 平均（1W 输出上限，η≈0.7）", 290, "mA", "plan",
-        "1W/(0.7×5V)=286mA", "SD# 关断时 <5µA（官方 datasheet）"),
-    "amp_sd_uA": Param("MAX98357A SD# 关断静态", 2, "uA", "official",
-        "Analog Devices MAX98357A datasheet", ""),
-    "mic_ma": Param("INMP441 I2S MEMS 麦克风", 1.4, "mA", "official",
-        "InvenSense INMP441 datasheet（typ 1.4mA @3.3V）", "MSM261S4030H0R ≈1.9mA 同级"),
+    # --- 麦克风 ICS-43434（3V3 轨）---
+    "mic_ma": Param("ICS-43434 @3.3V", 0.8, "mA", "plan",
+        "datasheet DS-000069 只给 VDD=1.8V：490/550µA；3.3V 未给 → plan 0.8mA", "首板实测校核"),
 
-    # --- LED ---
-    "led_full_white_ma": Param("单颗 SK6812 全白最大", 60, "mA", "official",
-        "Worldsemi SK6812 datasheet（60mA@5V 每颗 max，RGB 各 20mA）", ""),
-    "led_count": Param("LED 总数（左眼3×3 + 右眼3×3 + 星星4）", 22, "颗", "plan",
-        "产品视觉需求：2×3×3 矩阵眼 + 4 颗星", ""),
-    "led_soft_cap_ratio": Param("软件亮度上限（V1 策略）", 0.6, "ratio", "plan",
-        "状态灯效使用饱和色+≤60% 全白占空，最坏 ~0.48A", "满白最坏 22×60mA=1.32A 仍按轨容量校核"),
-    "led_worst_ma": Param("LED 轨最坏电流（全白，不作常规）", 1320, "mA", "official",
-        "= led_count × led_full_white_ma", ""),
+    # --- 功放 MAX98357A ---
+    "amp_avg_1w_ma": Param("功放平均（1W 上限，η≈0.7）", 290, "mA", "plan",
+        "1W/(0.7×5V)=286mA；V1 软件限 1W", ""),
+    "amp_peak_1w_ma": Param("功放峰值（1W，波形因数）", 400, "mA", "plan",
+        "峰值≈2.8× 平均（正弦包络）", ""),
+    "amp_full_3w_ma": Param("功放满功率 3W（硬件可能、软件禁止）", 850, "mA", "plan",
+        "3.2W/(0.9×5V)? 保守 3W/(0.7×5V)=857mA", "异常满载场景用；无硬件限幅——固件义务"),
 
-    # --- 杂项 ---
-    "buck_iq_ma": Param("3V3 buck 静态电流（折算到 5V 侧）", 2, "mA", "plan",
-        "候选 TPS563201/MP2315 同级；选型轮锁定", ""),
-    "misc_3v3_ma": Param("上拉/指示/漏电流合计", 5, "mA", "plan", "保守估计", ""),
+    # --- LED（SK6812）---
+    "led_white_ma": Param("单颗全白", 60, "mA", "official",
+        "Worldsemi SK6812 datasheet 60mA max", ""),
+    "led_n_main": Param("主灯组颗数（眼 2×9 + 星 4，经 F2）", 22, "颗", "plan",
+        "产品需求", ""),
+    "led_n_ext": Param("扩展树灯颗数（经 F3，V1 DNP）", 10, "颗", "plan",
+        "B23/B24；J8 DNP 仍留焊盘", ""),
+    "led_soft_cap": Param("软件亮度帽（常规）", 0.6, "ratio", "plan",
+        "饱和色 + ≤60% 占空", "固件义务；硬件不限制亮度"),
+
+    # --- 电源链器件 ---
+    "f1_hold50_ma": Param("F1 SL1206400 @50°C hold", 3000, "mA", "official",
+        "TECHFUSE SL1206 降额表：25°C 4A → 50°C 3.0A", ""),
+    "f2_hold50_ma": Param("F2 SL1206200 @50°C hold", 1500, "mA", "official",
+        "TECHFUSE SL1206 降额表：25°C 2A → 50°C 1.5A", "B7 由 nSMD150（1.17A）修正"),
+    "f3_hold50_ma": Param("F3 nSMD100 @50°C hold", 770, "mA", "official",
+        "nSMD 降额表：25°C 1A → 50°C 0.77A", ""),
+    "f1_r_max_mohm": Param("F1 R1max", 16, "mΩ", "official", "SL1206400 datasheet", ""),
+    "sw_ron_max_mohm": Param("TPS22965 RON max", 25, "mΩ", "official",
+        "TI ZHCSA62B：16mΩ typ / 25mΩ max @VBIAS 5V", ""),
+    "sw_tr_us": Param("TPS22965 tR（CT=1nF，VIN=5V）", 1869, "us", "official",
+        "TI Table 1：CT=1000pF → 1869µs typ（公式 SR=0.39×CT+13.4 → 2.02ms，取保守 Table 值）", ""),
+    "sw_i_max_ma": Param("TPS22965 连续/脉冲", 6000, "mA", "official",
+        "6A 连续；8A 脉冲（<300µs，2% 占空比）", ""),
+    "buck_v_min_rec": Param("TPS563201 推荐最低输入", 4.5, "V", "official",
+        "TI SLVSD90B：推荐工作 4.5–17V；UVLO 3.4V typ（低于推荐仍可能工作，但失去规格保证）", ""),
+    "buck_eff": Param("buck 效率（折算用）", 0.85, "ratio", "plan",
+        "TPS563201 5V→3.3V 中载典型 80–90%", ""),
+    "conn_trace_mohm": Param("连接器+走线+焊点估阻", 40, "mΩ", "plan",
+        "USB-C 触点 ~20mΩ ×2 + 板内走线/过孔估 20mΩ；无实测——未证义务", "首板毫欧计实测校核"),
+    "cbulk_uf": Param("5V_MAIN 上电容合计（C_BULK+C_IN+C_INHF+C_AMP×2）", 490.1, "uF",
+        "official", "470+10+0.1+10+0.1（标称）；470µF 铝电解 −20% 容差 → 388µF 最低", ""),
 }
 
-# 电流换算：3V3 轨负载折算到 5V 输入侧（buck 效率）
-BUCK_EFF = 0.85  # plan：buck 典型效率 80–90%，取 85%
+# ---- 压降链与最低输入电压（每个场景一条链）----
+def v_chain(i_ma: float) -> dict:
+    a = i_ma / 1000.0
+    f1 = a * P["f1_r_max_mohm"].value / 1000.0
+    sw = a * P["sw_ron_max_mohm"].value / 1000.0
+    ct = a * P["conn_trace_mohm"].value / 1000.0
+    vin = P["adapter_v_min"].value - f1 - sw - ct
+    return {"load_ma": round(i_ma), "drop_f1_mv": round(f1 * 1000, 1),
+            "drop_switch_mv": round(sw * 1000, 1), "drop_conn_mv": round(ct * 1000, 1),
+            "drop_total_mv": round((f1 + sw + ct) * 1000, 1),
+            "vin_min_v": round(vin, 3), "tpz_margin_mv": round((vin - P["buck_v_min_rec"].value) * 1000)}
 
-def v5_from_3v3(ma_3v3: float) -> float:
-    return ma_3v3 * 3.3 / 5.0 / BUCK_EFF
 
-# ---------------------------------------------------------------------------
-# 场景定义：各负载的并发系数（0–1）
-# ---------------------------------------------------------------------------
+def v5_of_3v3(ma: float) -> float:
+    return ma * 3.3 / 5.0 / P["buck_eff"].value
 
-def scenario(name: str, pi: float, amp: float, mic: float, led: float,
-             esp: float, misc: float, note: str = "") -> dict:
-    v5 = pi + amp + led
-    v3v3 = mic + esp + misc
-    v5 += v5_from_3v3(v3v3)
-    return {
-        "name": name, "note": note,
-        "pi_5v": pi, "amp_5v": amp, "led_5v": led,
-        "mic_3v3": mic, "esp_3v3": esp, "misc_3v3": misc,
-        "rail_3v3_total_ma": round(v3v3, 1),
-        "rail_5v_total_ma": round(v5, 1),
-        "rail_5v_total_w": round(v5 / 1000 * 5, 2),
-    }
+
+V3V3_FULL = P["esp_tx_ma"].value + P["mic_ma"].value + 5.0          # 350.8mA
+V5_3V3 = v5_of_3v3(V3V3_FULL)                                       # ≈272mA
 
 SCENARIOS = {
-    "boot":        scenario("开机启动", pi=520, amp=0, mic=1.4, led=200, esp=120, misc=5,
-                            note="Pi 浪涌期 LED 初始化为暗色；ESP32 已先行运行"),
-    "idle":        scenario("待机 Idle", pi=140, amp=0, mic=1.4, led=40, esp=20, misc=5,
-                            note="WiFi 保持，ESP32 modem-sleep，眼灯微光呼吸"),
-    "listening":   scenario("聆听 Listening", pi=320, amp=0, mic=1.4, led=200, esp=40, misc=5,
-                            note="连续 I2S 采集 + 灯效"),
-    "thinking":    scenario("思考 Thinking", pi=320, amp=0, mic=1.4, led=150, esp=345, misc=5,
-                            note="云请求中；ESP32 心跳/灯效，TX 突发计入"),
-    "speaking":    scenario("应答 Speaking（1W 上限）", pi=320, amp=290, mic=1.4, led=200, esp=40, misc=5,
-                            note="I2S 回放 + 灯效"),
-    "magic":       scenario("魔法灯效 Magic", pi=320, amp=290, mic=1.4, led=480, esp=40, misc=5,
-                            note="灯效最常规上限（软件 60% 帽）+ 音频并发"),
-    "worst_case":  scenario("设计最坏并发", pi=520, amp=400, mic=1.4, led=1320, esp=345, misc=5,
-                            note="全白灯 + 满音量 + Pi 满载 + ESP TX——V1 不允许此场景常规出现，仅用于轨容量校核"),
+    "boot":       dict(name="开机（浪涌 150ms 内）", pi=1000, amp=0, led=100,
+                       note="Pi 浪涌由 C_BULK+PTC 热惯性承担；LED 初始化暗色"),
+    "boot_steady": dict(name="开机稳态", pi=520, amp=0, led=100),
+    "idle":       dict(name="待机", pi=140, amp=0, led=40),
+    "listening":  dict(name="聆听", pi=320, amp=0, led=200),
+    "thinking":   dict(name="思考（ESP TX 突发）", pi=320, amp=0, led=150, esp3v3=P["esp_tx_ma"].value),
+    "speaking":   dict(name="应答（1W 上限）", pi=320, amp=P["amp_avg_1w_ma"].value, led=200),
+    "magic":      dict(name="魔法灯效（软件 60% 帽 + 1W）", pi=320, amp=P["amp_avg_1w_ma"].value,
+                       led=round(1320 * P["led_soft_cap"].value)),
+    "full_white": dict(name="主灯组全白（22 颗，硬件允许的短时场景）",
+                       pi=P["pi_peak_ma"].value, amp=P["amp_peak_1w_ma"].value, led=1320),
+    "full_white_ext": dict(name="全白+扩展灯（10 颗，超出适配器/PTC——不支持）",
+                       pi=P["pi_peak_ma"].value, amp=P["amp_peak_1w_ma"].value, led=1920),
+    "amp_fault": dict(name="功放异常满功率 3W（软件必须禁止）",
+                       pi=P["pi_typ_ma"].value, amp=P["amp_full_3w_ma"].value, led=480),
 }
 
-INPUT_ADAPTER_MA = 3000     # 计划：外置认证 5V/3A USB-C 适配器
-RAIL_MARGIN_RULE = 1.5      # 轨容量 ≥ 1.5 × 常规最坏场景
-LED_RAIL_MA = 1600          # LED 轨（含扩展口）设计容量，PTC 与走线按此
-MAIN_5V_RAIL_MA = 3000      # 输入轨容量 = 适配器额定
-V3V3_RAIL_MA = 500          # ESP32 官方建议轨容量
+rows = {}
+for key, sc in SCENARIOS.items():
+    esp3v3 = sc.get("esp3v3", P["esp_sleep_ma"].value if key == "idle" else 40)
+    v3v3 = esp3v3 + P["mic_ma"].value + 5.0
+    total5 = sc["pi"] + sc["amp"] + sc["led"] + v5_of_3v3(v3v3)
+    rows[key] = {**sc, "esp_3v3": esp3v3, "rail_3v3_ma": round(v3v3, 1),
+                 "rail_5v_ma": round(total5, 1), "power_w": round(total5 / 1000 * 5, 2),
+                 "vchain": v_chain(total5)}
 
-# ---------------------------------------------------------------------------
-# IPC-2221 外层走线宽度（35µm/1oz，ΔT=10K）
-# ---------------------------------------------------------------------------
+REGULAR_WORST = max(rows[k]["rail_5v_ma"] for k in ("boot_steady", "idle", "listening", "thinking", "speaking", "magic"))
+FULL_WHITE = rows["full_white"]
+# 显式"硬件极限组合"：全白+扩展 + 功放满功率 + Pi 峰值 同时发生——只有固件帽能禁止
+ALL_MAX_MA = round(P["pi_peak_ma"].value + P["amp_full_3w_ma"].value + 1920 + V5_3V3)
+UNSUPPORTED_COMBOS = [{
+    "name": "全白+扩展+功放满功率+Pi 峰值",
+    "rail_5v_ma": ALL_MAX_MA,
+    "reason": f"{ALL_MAX_MA}mA > 适配器 3000mA 且 > F1@50°C 3000mA——适配器限流会拉垮 5V 轨；"
+              "亮度帽/音量帽/扩展口默认关（固件义务）",
+}]
 
-def ipc2221_width_mm(current_a: float, delta_t_c: float = 10.0, thickness_um: float = 35.0,
-                     external: bool = True) -> float:
-    """IPC-2221B 图 6-4 拟合式：I = k·ΔT^0.44·A^0.725，外层 k=0.048，内层 k=0.024。
-    返回最小线宽 mm（含 10% 安全裕量）。"""
-    k = 0.048 if external else 0.024
-    area_mils2 = (current_a / (k * delta_t_c ** 0.44)) ** (1 / 0.725)
-    width_mil = area_mils2 / (thickness_um / 25.4)      # 1oz ≈ 1.4mil
-    return round(width_mil * 0.0254 * 1.10, 2)          # mil → mm，含 10% 裕量
+# 浪涌（TPS22965 受控斜率）
+C_BULK_MIN = P["cbulk_uf"].value * 0.8        # −20% 容差
+inrush_a = C_BULK_MIN * 1e-6 * 5.0 / (P["sw_tr_us"].value * 1e-6)
+vin_dip_mv = inrush_a * (P["sw_tr_us"].value / 1000.0) / ((10.0 + 1.0) * 1e-6) * 1e-3 * 1000
+# 上式单位核对：ΔV=I·tR/C；用 C_VBUS+C_IN=11µF
+vin_dip_mv = round(inrush_a * P["sw_tr_us"].value * 1e-3 / 11e-6, 1)
 
-TRACE_RESULTS = {
-    "5v_main": {"max_a": 2.5, "width_mm": ipc2221_width_mm(2.5), "design_mm": 1.5,
-                "note": "USB-C → 分配点；按常规最坏并发 2.5A 计"},
-    "5v_led":  {"max_a": 1.5, "width_mm": ipc2221_width_mm(1.5), "design_mm": 1.2,
-                "note": "LED 独立轨，PTC 后"},
-    "gnd":     {"max_a": 2.5, "width_mm": ipc2221_width_mm(2.5), "design_mm": 99,
-                "note": "GND 用整面铺铜+缝合孔，不按线宽设计"},
-    "3v3":     {"max_a": 0.5, "width_mm": ipc2221_width_mm(0.5), "design_mm": 0.8,
-                "note": "buck 输出至 ESP32"},
-    "speaker": {"max_a": 0.5, "width_mm": ipc2221_width_mm(0.5), "design_mm": 0.8,
-                "note": "Class-D 输出走差分对"},
+checks = []
+
+
+def check(name, ok, detail):
+    checks.append({"check": name, "result": "PASS" if ok else "FAIL", "detail": detail})
+
+
+check("F2@50°C ≥ 主灯组全白（1.32A）", P["f2_hold50_ma"].value >= 1320,
+      f"{P['f2_hold50_ma'].value:.0f}mA ≥ 1320mA（v1 的 nSMD150 1.17mA 不满足 → 已改 SL1206200）")
+check("F3@50°C ≥ 扩展灯（0.6A）", P["f3_hold50_ma"].value >= 600,
+      f"{P['f3_hold50_ma'].value:.0f}mA ≥ 600mA")
+check("F1@50°C ≥ 全白并发（不含扩展）", P["f1_hold50_ma"].value >= FULL_WHITE["rail_5v_ma"],
+      f"{P['f1_hold50_ma'].value:.0f}mA vs 全白并发 {FULL_WHITE['rail_5v_ma']:.0f}mA")
+check("常规最坏 ×1.5 ≤ 适配器 3A", REGULAR_WORST * 1.5 <= 3000,
+      f"{REGULAR_WORST:.0f}mA ×1.5 = {REGULAR_WORST * 1.5:.0f}mA")
+check("全白并发 ≤ 适配器 3A", FULL_WHITE["rail_5v_ma"] <= 3000,
+      f"{FULL_WHITE['rail_5v_ma']:.0f}mA ≤ 3000mA")
+check("全白并发 最低线输入 ≥ TPS563201 推荐 4.5V", FULL_WHITE["vchain"]["vin_min_v"] >= 4.5,
+      f"4.75V − {FULL_WHITE['vchain']['drop_total_mv']}mV = {FULL_WHITE['vchain']['vin_min_v']}V"
+      f"（裕量 {FULL_WHITE['vchain']['tpz_margin_mv']}mV，计算值——首板实测义务）")
+check("3V3 轨 ≥ ESP32 TX + 麦 + 杂项", 500 >= V3V3_FULL,
+      f"{V3V3_FULL:.1f}mA ≤ 500mA（Espressif 建议轨容量）")
+check("TPS22965 连续额定 ≥ 全白并发", P["sw_i_max_ma"].value >= FULL_WHITE["rail_5v_ma"],
+      f"6000mA ≥ {FULL_WHITE['rail_5v_ma']:.0f}mA")
+check("受控斜率浪涌 ≤ TPS22965 连续额定", inrush_a * 1000 <= P["sw_i_max_ma"].value,
+      f"C_bulk(min)={C_BULK_MIN:.0f}µF × 5V / tR={P['sw_tr_us'].value}µs → {inrush_a * 1000:.0f}mA")
+check("硬件极限组合已登记为不支持", ALL_MAX_MA > 3000,
+      f"全白+扩展+功放满功率+Pi 峰值 = {ALL_MAX_MA}mA > 3000mA；"
+      "单项（全白 2276mA、全白+扩展 2876mA、功放满功率 1922mA）都在适配器与 F1@50°C 之内——"
+      "真正的禁区只有『全部同时』；固件帽（亮度≤60%、音量≤1W、扩展口默认关）必须落地并在 M2 验收")
+
+IPC_K, IPC_DT = 0.048, 10.0
+
+
+def ipc_width(a: float) -> float:
+    area = (a / (IPC_K * IPC_DT ** 0.44)) ** (1 / 0.725)
+    return round(area / 1.4 * 0.0254 * 1.10, 2)
+
+
+traces = {
+    "5v_main": {"max_a": round(FULL_WHITE["rail_5v_ma"] / 1000, 2), "width_mm": ipc_width(FULL_WHITE["rail_5v_ma"] / 1000),
+                "design": "主路径铺铜 ≥2mm 等效", "note": "USB-C→F1→TPS22965→分配"},
+    "5v_led": {"max_a": 1.32, "width_mm": ipc_width(1.32), "design": "≥1.2mm 或铺铜", "note": "F2 后"},
+    "5v_led_ext": {"max_a": 0.6, "width_mm": ipc_width(0.6), "design": "≥0.8mm", "note": "F3 后，V1 DNP"},
+    "3v3": {"max_a": 0.5, "width_mm": ipc_width(0.5), "design": "≥0.8mm", "note": "buck→ESP32/麦/翻译器"},
 }
 
-def main() -> None:
-    worst_regular = max(SCENARIOS[s]["rail_5v_total_ma"] for s in ("boot", "idle", "listening", "thinking", "speaking", "magic"))
-    checks = []
+out = {
+    "schema": SCHEMA_VERSION, "product": PRODUCT, "view_date": VIEW_DATE,
+    "supersedes": "power-budget/1.0（v1 与 B6/B7 电路不一致：F2、主轨开关、浪涌来源）",
+    "adapter": {"v_nom": 5.0, "v_min": 4.75, "i_max_ma": 3000,
+                "note": "Type-C sink 5.1k Rd；3A 能力取决于适配器 Rp 广告与线材——CC 透明头实测义务"},
+    "params": {k: asdict(v) for k, v in P.items()},
+    "rails": {
+        "5V_IN": {"source": "USB-C VBUS", "protect": "D1 SMAJ5.0A + C_VBUS 10µF"},
+        "5V_F": {"after": "F1 SL1206400（4A hold/50°C 3.0A）"},
+        "5V_MAIN": {"after": "TPS22965（16mΩ，tR≈1.87ms，QOD 225Ω）", "bulk_uf": 470},
+        "5V_LED": {"after": "F2 SL1206200（2A hold/50°C 1.5A）"},
+        "5V_LED_EXT": {"after": "F3 nSMD100（1A hold/50°C 0.77A）", "v1": "DNP"},
+        "3V3_MCU": {"source": "TPS563201 buck", "capacity_ma": 500},
+    },
+    "scenarios": rows,
+    "regular_worst_5v_ma": REGULAR_WORST,
+    "inrush": {"cap_min_uf": round(C_BULK_MIN, 1), "tr_us": P["sw_tr_us"].value,
+               "peak_ma": round(inrush_a * 1000), "vin_dip_mv": vin_dip_mv,
+               "method": "TPS22965 官方斜率（Table 1）× 负载电容；非实测——首板示波器义务",
+               "mos_gate_rc_note": "v1 曾隐含把栅极 RC≈10ms 当上升时间；B7 已废除：AO3401A 无受控斜率，"
+                                   "该路径已由 TPS22965 替换，浪涌只认官方 tR"},
+    "unsupported_points": UNSUPPORTED_COMBOS,
+    "trace_widths": traces,
+    "checks": checks,
+    "obligations": [
+        "适配器 Rp 广告 3A + 线材 3A：CC 透明头实测（采购/首板轮）",
+        "F2/F3 50°C trip 电流 datasheet 未给曲线：保持电流按降额表，trip 按 25°C 值保守使用",
+        "conn_trace 40mΩ 为估计：首板毫欧计实测",
+        "全白并发 vin_min 4.55V 为计算：首板实测满载压降",
+        "C_OUT 22µF DC-bias 降额曲线未取得：按 ≥50% 有效值保守通过（20µF 下限）",
+        "功放 3W 满功率依赖固件音量帽：M2 状态机落实验收",
+        "TPS563201 输出有效电容 ≥20µF 依赖 DC-bias；不足时加第三枚 22µF（布局预留位）",
+    ],
+}
+base = Path(__file__).parent
+(base / "budget.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    def check(key: str, ok: bool, detail: str) -> None:
-        checks.append({"check": key, "result": "PASS" if ok else "FAIL", "detail": detail})
+md = ["# Christmas Buddy V1 电源预算 v2（B7：与 B6/B7 电路一致）", "",
+      f"查看日期 {VIEW_DATE}｜取代 v1（F2、主轨开关、浪涌模型不一致）", "",
+      "## 场景与最低输入电压链（适配器 4.75V 下限）", "",
+      "| 场景 | Pi | 功放 | LED | 3V3轨 | 5V 合计 | F1压降 | 开关压降 | 连接/走线 | VIN(min) | TPS 裕量 |",
+      "|---|---|---|---|---|---|---|---|---|---|---|"]
+for k, r in rows.items():
+    vc = r["vchain"]
+    md.append(f"| {r['name']} | {r['pi']} | {r['amp']} | {r['led']} | {r['rail_3v3_ma']} | "
+              f"**{r['rail_5v_ma']}** | {vc['drop_f1_mv']}mV | {vc['drop_switch_mv']}mV | "
+              f"{vc['drop_conn_mv']}mV | **{vc['vin_min_v']}V** | {vc['tpz_margin_mv']}mV |")
+md += ["", "## 保护链", "",
+       "- 一次侧：适配器限流（primary）→ F1 SL1206400（后备，50°C 3.0A）→ D1 TVS。",
+       "- 分轨：F2 SL1206200（LED，50°C 1.5A ≥ 全白 1.32A）；F3 nSMD100（扩展，50°C 0.77A ≥ 0.6A）。",
+       "- 主轨开关：TPS22965 16mΩ/6A，CT=1nF → tR≈1.87ms；QOD 225Ω 关断放电（官方）。",
+       "- 3V3：TPS563201，推荐输入 ≥4.5V；UVLO 3.4V 只是保护阈值不是工作保证。", "",
+       "## 浪涌（受控斜率，非 RC 推断）", "",
+       f"- C_bulk(min)={C_BULK_MIN:.0f}µF，tR={P['sw_tr_us'].value}µs → 峰值 {inrush_a * 1000:.0f}mA；"
+       f"VIN 跌落 ≈{vin_dip_mv}mV（11µF CIN）。**首板示波器实测义务。**", "",
+       "## 明确不支持（固件禁止）", "",
+       f"- **全白+扩展+功放满功率+Pi 峰值** = {ALL_MAX_MA}mA > 3A：唯一超限组合；固件帽必须落地。",
+       "- 单项均在预算内：全白 2276mA、全白+扩展 2876mA、功放满功率 1922mA——但音量帽/亮度帽是产品承诺（1W/60%），"
+       "越帽即视为缺陷而不是工作点。"]
+md += ["", "## 门禁检查", ""]
+for c in checks:
+    md.append(f"- **{c['result']}** — {c['check']}：{c['detail']}")
+md += ["", "## 未证义务", ""]
+for o in out["obligations"]:
+    md.append(f"- {o}")
+(base / "budget.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
-    check("输入适配器容量（常规最坏场景 ×1.5 ≤ 3A）",
-          worst_regular * RAIL_MARGIN_RULE <= INPUT_ADAPTER_MA,
-          f"常规最坏 {worst_regular}mA ×{RAIL_MARGIN_RULE} = {worst_regular*RAIL_MARGIN_RULE:.0f}mA ≤ {INPUT_ADAPTER_MA}mA")
-    check("设计最坏并发 ≤ 输入轨容量", SCENARIOS["worst_case"]["rail_5v_total_ma"] <= INPUT_ADAPTER_MA,
-          f"最坏 {SCENARIOS['worst_case']['rail_5v_total_ma']}mA ≤ {INPUT_ADAPTER_MA}mA（留 0 余量——用软件策略禁止常规触发）")
-    check("LED 轨容量 ≥ 软件帽后最坏", SCENARIOS["magic"]["led_5v"] * RAIL_MARGIN_RULE <= LED_RAIL_MA,
-          f"Magic 灯效 {SCENARIOS['magic']['led_5v']}mA ×1.5 = {SCENARIOS['magic']['led_5v']*1.5:.0f}mA ≤ {LED_RAIL_MA}mA")
-    check("3V3 轨容量 ≥ ESP32 + 麦克风", (P['esp_tx_peak_ma'].value + P['mic_ma'].value + P['misc_3v3_ma'].value) <= V3V3_RAIL_MA,
-          f"{P['esp_tx_peak_ma'].value + P['mic_ma'].value + P['misc_3v3_ma'].value:.0f}mA ≤ {V3V3_RAIL_MA}mA")
-    check("USB-C 连接器额定 ≥ 3A", True, "标准 16pin 板载 USB-C 插座额定 5V/5A（选型轮锁定型号）")
-    check("适配器协议：仅 5V，无 PD 协商需求", True,
-          "外置 5V/3A 认证适配器 + CC 脚 5.1kΩ Rd（UFP 默认档）；产品定位不含电池快充")
-
-    out = {
-        "schema": SCHEMA_VERSION, "product": PRODUCT, "view_date": VIEW_DATE,
-        "rails": {
-            "5V_MAIN": {"capacity_ma": MAIN_5V_RAIL_MA, "source": "外置认证 5V/3A 适配器（计划）"},
-            "5V_LED": {"capacity_ma": LED_RAIL_MA, "ptc": "PTC 1206 1.5A hold（选型轮锁定）"},
-            "3V3_MCU": {"capacity_ma": V3V3_RAIL_MA, "source": "专用 buck，官方建议余量"},
-        },
-        "conversion": {"buck_efficiency": BUCK_EFF, "note": "3V3 负载按 η=0.85 折算回 5V 输入"},
-        "params": {k: asdict(v) for k, v in P.items()},
-        "scenarios": SCENARIOS,
-        "trace_widths": TRACE_RESULTS,
-        "checks": checks,
-        "summary": {
-            "regular_worst_5v_ma": worst_regular,
-            "adapter": "5V/3A 外置 USB-C 认证适配器（不集成锂电池）",
-            "margin_regular": round(INPUT_ADAPTER_MA / worst_regular, 2),
-        },
-    }
-
-    base = Path(__file__).parent
-    (base / "budget.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-    md = ["# Christmas Buddy V1 电源预算（M1 数值基线）", "",
-          f"查看日期：{VIEW_DATE}｜三分法：official=官方资料，measured=实测观察，plan=计划或推测", "",
-          "## 场景电流表（5V 输入侧，含 3V3 折算）", "",
-          "| 场景 | Pi 5V | 功放 5V | LED 5V | 3V3 轨合计 | 5V 总计 | 功率 |", "|---|---|---|---|---|---|---|"]
-    for s in SCENARIOS.values():
-        md.append(f"| {s['name']} | {s['pi_5v']}mA | {s['amp_5v']}mA | {s['led_5v']}mA | "
-                  f"{s['rail_3v3_total_ma']}mA | **{s['rail_5v_total_ma']}mA** | {s['rail_5v_total_w']}W |")
-    md += ["", "## 走线宽度（IPC-2221B 外层 1oz，ΔT=10K，含 10% 裕量）", "",
-           "| 网络 | 校核电流 | 计算最小宽 | 设计宽 | 说明 |", "|---|---|---|---|---|"]
-    for k, t in TRACE_RESULTS.items():
-        md.append(f"| {k} | {t['max_a']}A | {t['width_mm']}mm | {t['design_mm']}mm | {t['note']} |")
-    md += ["", "## 门禁检查", ""]
-    for c in checks:
-        md.append(f"- **{c['result']}** — {c['check']}：{c['detail']}")
-    md += ["", "## 结论", "",
-           f"- 常规最坏并发 {worst_regular}mA @5V，3A 适配器裕量 ×{INPUT_ADAPTER_MA/worst_regular:.2f}。",
-           "- 设计最坏并发（全白灯+满音量+满载）接近 3A 上限：**软件策略强制**（亮度≤60%、音量≤1W），",
-           "  硬件轨按最坏校核不烧毁，但两帽策略写入 M2 状态机（Magic 状态限音量）。",
-           "- 第一版不集成锂电池，外置合规 5V/3A USB-C 适配器（产品定位不变）。"]
-    (base / "budget.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-
-    fails = [c for c in checks if c["result"] == "FAIL"]
-    print(f"power_budget: {len(checks)-len(fails)}/{len(checks)} PASS")
-    for c in fails:
-        print(f"  FAIL {c['check']}: {c['detail']}")
-    raise SystemExit(1 if fails else 0)
-
-if __name__ == "__main__":
-    main()
+fails = [c for c in checks if c["result"] == "FAIL"]
+print(f"power_budget v2: {len(checks) - len(fails)}/{len(checks)} PASS；常规最坏 {REGULAR_WORST:.0f}mA；"
+      f"全白 {FULL_WHITE['rail_5v_ma']:.0f}mA；浪涌 {inrush_a * 1000:.0f}mA")
+for c in fails:
+    print("  FAIL", c["check"], "—", c["detail"])
+raise SystemExit(1 if fails else 0)

@@ -393,6 +393,13 @@
         "strategy": "nc",
         "note": "同上"
       }
+    },
+    "U8": {
+      "EP": {
+        "strategy": "net",
+        "net": "GND",
+        "note": "UDFN 散热焊盘接 GND（官方 Layout）"
+      }
     }
   }
 }

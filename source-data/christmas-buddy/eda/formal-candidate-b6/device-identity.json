@@ -4,436 +4,429 @@
   "source": "formal-candidate-b6/formal-netlist.enet（真实导出）",
   "devices": {
     "U1": {
-      "device_uuid": "2571a64cdb0bc327",
+      "device_uuid": "48af2d343e9565ed",
       "device_name": "2.54-2*20P",
-      "footprint_uuid": "1c1eb18022dc993e",
+      "footprint_uuid": "8c5baa85d838e30a",
       "footprint_name": "HDR-TH_40P-P2.54-V-F-R2-C20-S2.54-2",
       "pins": 40
     },
     "U2": {
-      "device_uuid": "c30f73a27c6b221b",
+      "device_uuid": "d24b43acbffb55ee",
       "device_name": "MAX98357AETE+T",
-      "footprint_uuid": "a15101818c5d1b97",
+      "footprint_uuid": "051786a93b5f3d11",
       "footprint_name": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5",
       "pins": 17
     },
     "U7": {
-      "device_uuid": "58365fda442218d7",
+      "device_uuid": "44d4e9d63c329e9c",
       "device_name": "0402WGF0000TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "U5": {
-      "device_uuid": "21f12d03f91bc101",
+      "device_uuid": "872526c5a5cd4e1d",
       "device_name": "ICS-43434_C5656610",
-      "footprint_uuid": "9a5ea5f5360ca793",
+      "footprint_uuid": "ad9f9c2808e2c328",
       "footprint_name": "MIC-SMD_6P-L3.5-W2.7-P0.90-BL",
       "pins": 6
     },
     "U3": {
-      "device_uuid": "1bf67e6a410c8555",
+      "device_uuid": "3b420700452386c0",
       "device_name": "ESP32-S3-WROOM-1-N8R2",
-      "footprint_uuid": "e6508d7418f242fd",
+      "footprint_uuid": "60ab6f6b319d716b",
       "footprint_name": "WIRELM-SMD_ESP32-S3-WROOM-1",
       "pins": 41
     },
     "U6": {
-      "device_uuid": "184db3e2800b38f6",
+      "device_uuid": "14537d85b7be96ed",
       "device_name": "SN74LVC1T45DBVR",
-      "footprint_uuid": "059069c7f1bc898b",
+      "footprint_uuid": "997e3740bcd2499d",
       "footprint_name": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
       "pins": 6
     },
     "U4": {
-      "device_uuid": "63671fcd1932b920",
+      "device_uuid": "bbb3e1bd3a9deb4d",
       "device_name": "TPS563201DDCR",
-      "footprint_uuid": "059069c7f1bc898b",
+      "footprint_uuid": "997e3740bcd2499d",
       "footprint_name": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
       "pins": 6
     },
     "L1": {
-      "device_uuid": "bfb4c63f073afc45",
+      "device_uuid": "2bff394044f8a4ad",
       "device_name": "CR6045-4R7N",
-      "footprint_uuid": "b68d3a63c67e43bf",
+      "footprint_uuid": "cc3681139c1744fa",
       "footprint_name": "IND-SMD_L6.0-W6.0",
       "pins": 2
     },
     "F1": {
-      "device_uuid": "f09b5a89ff2fc5f4",
+      "device_uuid": "211bce5c2f7df635",
       "device_name": "SL1206400",
-      "footprint_uuid": "5021bd3002b56213",
+      "footprint_uuid": "bcc4ab44ab2fe455",
       "footprint_name": "F1206",
       "pins": 2
     },
     "F2": {
-      "device_uuid": "1c60aa1fc23c3d3d",
-      "device_name": "nSMD150",
-      "footprint_uuid": "5021bd3002b56213",
+      "device_uuid": "0c42832702e6006a",
+      "device_name": "SL1206200",
+      "footprint_uuid": "bcc4ab44ab2fe455",
       "footprint_name": "F1206",
       "pins": 2
     },
     "F3": {
-      "device_uuid": "ba257a9828271868",
+      "device_uuid": "3f141719b266ad99",
       "device_name": "nSMD100",
-      "footprint_uuid": "5021bd3002b56213",
+      "footprint_uuid": "bcc4ab44ab2fe455",
       "footprint_name": "F1206",
       "pins": 2
     },
     "D1": {
-      "device_uuid": "bd751999c7b2226f",
+      "device_uuid": "3f4822523c851804",
       "device_name": "SMAJ5.0A_C10758",
-      "footprint_uuid": "52d16cb64c784281",
+      "footprint_uuid": "c95bbee5b1441df6",
       "footprint_name": "SMA_L4.3-W2.6-LS5.2-RD",
       "pins": 2
     },
     "SW5": {
-      "device_uuid": "ef97c185ab6b889d",
+      "device_uuid": "8a890ce460f9c225",
       "device_name": "SS-12D00-G3",
-      "footprint_uuid": "20c917ac2a28e5d0",
+      "footprint_uuid": "90d7ad6a72ac3154",
       "footprint_name": "SW-TH_3P-L8.8-W3.9-P2.50_SS12D00G3",
       "pins": 3
     },
     "R_MODE": {
-      "device_uuid": "026d9ed5bc59db12",
+      "device_uuid": "e142d6cc3f3a6bd1",
       "device_name": "RC0402FR-07620KL",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "R_G": {
-      "device_uuid": "977df40683271bb3",
+      "device_uuid": "8b4ac2ddd4c1e951",
       "device_name": "0402WGF1003TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "Q1": {
-      "device_uuid": "0c8bfc00d827c623",
+      "device_uuid": "289c6f18dbb849a4",
       "device_name": "2N7002_C8545",
-      "footprint_uuid": "1bf705c4f6323f2c",
+      "footprint_uuid": "a5a202dca5d569ee",
       "footprint_name": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
       "pins": 3
     },
     "R_EN": {
-      "device_uuid": "1ec3332c16c7ee38",
+      "device_uuid": "bc28515bdf83099b",
       "device_name": "0402WGF1002TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
-    "C_EN": {
-      "device_uuid": "982316135ebdf70c",
-      "device_name": "TCC0402X7R105K160AT",
-      "footprint_uuid": "0c5b5b3e396d597d",
-      "footprint_name": "C0402",
-      "pins": 2
-    },
     "R_EN2": {
-      "device_uuid": "977df40683271bb3",
+      "device_uuid": "8b4ac2ddd4c1e951",
       "device_name": "0402WGF1003TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "R_CC1": {
-      "device_uuid": "17b98d5ffbf61b77",
+      "device_uuid": "27b0b60910c61ca4",
       "device_name": "0402WGF5101TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "R_CC2": {
-      "device_uuid": "17b98d5ffbf61b77",
+      "device_uuid": "27b0b60910c61ca4",
       "device_name": "0402WGF5101TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "J1": {
-      "device_uuid": "d0b4c9a00b026697",
+      "device_uuid": "26e9729e49fdedc5",
       "device_name": "TYPE-C-31-M-12",
-      "footprint_uuid": "78b4ec7a50ea2d98",
+      "footprint_uuid": "2385d8f76a59c58a",
       "footprint_name": "USB-C_SMD-TYPE-C-31-M-12_1",
       "pins": 16
     },
     "R_FBH": {
-      "device_uuid": "fdeef633b4b5c616",
+      "device_uuid": "f9e7f3b122cb7140",
       "device_name": "0402WGF3302TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "R_FBL": {
-      "device_uuid": "1ec3332c16c7ee38",
+      "device_uuid": "bc28515bdf83099b",
       "device_name": "0402WGF1002TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "S1": {
-      "device_uuid": "58365fda442218d7",
+      "device_uuid": "44d4e9d63c329e9c",
       "device_name": "0402WGF0000TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "S2": {
-      "device_uuid": "58365fda442218d7",
+      "device_uuid": "44d4e9d63c329e9c",
       "device_name": "0402WGF0000TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "SW1": {
-      "device_uuid": "1889d50f227d7ec0",
+      "device_uuid": "4beade3eb82cb5c3",
       "device_name": "TS-1187A-B-A-B",
-      "footprint_uuid": "f3c5a0147effa88b",
+      "footprint_uuid": "06f81ae2362e14fa",
       "footprint_name": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
       "pins": 4
     },
     "SW2": {
-      "device_uuid": "1889d50f227d7ec0",
+      "device_uuid": "4beade3eb82cb5c3",
       "device_name": "TS-1187A-B-A-B",
-      "footprint_uuid": "f3c5a0147effa88b",
+      "footprint_uuid": "06f81ae2362e14fa",
       "footprint_name": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
       "pins": 4
     },
     "SW3": {
-      "device_uuid": "1889d50f227d7ec0",
+      "device_uuid": "4beade3eb82cb5c3",
       "device_name": "TS-1187A-B-A-B",
-      "footprint_uuid": "f3c5a0147effa88b",
+      "footprint_uuid": "06f81ae2362e14fa",
       "footprint_name": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
       "pins": 4
     },
     "SW4": {
-      "device_uuid": "1889d50f227d7ec0",
+      "device_uuid": "4beade3eb82cb5c3",
       "device_name": "TS-1187A-B-A-B",
-      "footprint_uuid": "f3c5a0147effa88b",
+      "footprint_uuid": "06f81ae2362e14fa",
       "footprint_name": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
       "pins": 4
     },
     "SW6": {
-      "device_uuid": "1889d50f227d7ec0",
+      "device_uuid": "4beade3eb82cb5c3",
       "device_name": "TS-1187A-B-A-B",
-      "footprint_uuid": "f3c5a0147effa88b",
+      "footprint_uuid": "06f81ae2362e14fa",
       "footprint_name": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
       "pins": 4
     },
     "J4": {
-      "device_uuid": "dec45de30f002900",
+      "device_uuid": "9ddb18945f5e2153",
       "device_name": "WAFER-PH2.0-2PWB",
-      "footprint_uuid": "7ac7dbf637cba688",
+      "footprint_uuid": "b7dc61349ec793db",
       "footprint_name": "CONN-SMD_2P-P2.00_XUNPU_WAFER-PH2.0-2PWB",
       "pins": 4
     },
     "J5": {
-      "device_uuid": "07723ae7d23ee934",
+      "device_uuid": "421ddbddbb9fcc2a",
       "device_name": "PH2.0-4PWB-WT",
-      "footprint_uuid": "aea4dca8b6548c2c",
+      "footprint_uuid": "004a2858a9ff16a8",
       "footprint_name": "CONN-SMD_2.0-4PWB-WT",
       "pins": 6
     },
     "J6": {
-      "device_uuid": "07723ae7d23ee934",
+      "device_uuid": "421ddbddbb9fcc2a",
       "device_name": "PH2.0-4PWB-WT",
-      "footprint_uuid": "aea4dca8b6548c2c",
+      "footprint_uuid": "004a2858a9ff16a8",
       "footprint_name": "CONN-SMD_2.0-4PWB-WT",
       "pins": 6
     },
     "J7": {
-      "device_uuid": "07723ae7d23ee934",
+      "device_uuid": "421ddbddbb9fcc2a",
       "device_name": "PH2.0-4PWB-WT",
-      "footprint_uuid": "aea4dca8b6548c2c",
+      "footprint_uuid": "004a2858a9ff16a8",
       "footprint_name": "CONN-SMD_2.0-4PWB-WT",
       "pins": 6
     },
     "J8": {
-      "device_uuid": "07723ae7d23ee934",
+      "device_uuid": "421ddbddbb9fcc2a",
       "device_name": "PH2.0-4PWB-WT",
-      "footprint_uuid": "aea4dca8b6548c2c",
+      "footprint_uuid": "004a2858a9ff16a8",
       "footprint_name": "CONN-SMD_2.0-4PWB-WT",
       "pins": 6
     },
     "J9": {
-      "device_uuid": "92224ac587bcf4e0",
+      "device_uuid": "d989404d73098f65",
       "device_name": "ZX-SH1.0-4PWT",
-      "footprint_uuid": "8fc930e9b573e1c8",
+      "footprint_uuid": "4eee85f862fb0c36",
       "footprint_name": "CONN-SMD_4P-P1.00_MEGASTAR_ZX-SH1.0-4PWT",
       "pins": 6
     },
     "J10": {
-      "device_uuid": "9e8a7c5830ae5a02",
+      "device_uuid": "bfe318b59c564344",
       "device_name": "WAFER-PH2.0-6PWT-W1-P",
-      "footprint_uuid": "bee9e7d387fad9c1",
+      "footprint_uuid": "b7fa527a8f3606c6",
       "footprint_name": "CONN-SMD_6P-P2.00_WAFER-PH2.0-6PWT-W1-P",
       "pins": 8
     },
     "U8": {
-      "device_uuid": "da61259b08e67dd8",
-      "device_name": "AO3401A_P",
-      "footprint_uuid": "4a972620f2c33413",
-      "footprint_name": "AO3401A_SOT-23-3",
-      "pins": 3
+      "device_uuid": "ec0713fd13ebf53c",
+      "device_name": "TPS22965DSGR",
+      "footprint_uuid": "02ff498bcfdb3574",
+      "footprint_name": "UDFN-8_L2.0-W2.0-P0.50-TL-EP",
+      "pins": 9
     },
-    "R_LOAD_PU": {
-      "device_uuid": "977df40683271bb3",
+    "R_ON_PD": {
+      "device_uuid": "8b4ac2ddd4c1e951",
       "device_name": "0402WGF1003TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
-    "R_LOAD_SW": {
-      "device_uuid": "1ec3332c16c7ee38",
-      "device_name": "0402WGF1002TCE",
-      "footprint_uuid": "116719785d58ceaf",
-      "footprint_name": "R0402",
-      "pins": 2
-    },
-    "C_LOAD_SS": {
-      "device_uuid": "982316135ebdf70c",
-      "device_name": "TCC0402X7R105K160AT",
-      "footprint_uuid": "0c5b5b3e396d597d",
+    "C_CT": {
+      "device_uuid": "33fc0e7a7e1001c3",
+      "device_name": "CC0402KRX7R9BB102",
+      "footprint_uuid": "368557632cec65a2",
       "footprint_name": "C0402",
       "pins": 2
     },
-    "R_BLEED": {
-      "device_uuid": "1ec3332c16c7ee38",
-      "device_name": "0402WGF1002TCE",
-      "footprint_uuid": "116719785d58ceaf",
+    "S3": {
+      "device_uuid": "44d4e9d63c329e9c",
+      "device_name": "0402WGF0000TCE",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "C_BST": {
-      "device_uuid": "d792320429eebe4b",
+      "device_uuid": "6e4f951e6d582e2b",
       "device_name": "CL05B104KO5NNNC",
-      "footprint_uuid": "0c5b5b3e396d597d",
+      "footprint_uuid": "368557632cec65a2",
       "footprint_name": "C0402",
       "pins": 2
     },
     "C_IN": {
-      "device_uuid": "9874e0bcb6f99949",
+      "device_uuid": "43f65dc94ff1617c",
       "device_name": "CC0805KKX7R7BB106",
-      "footprint_uuid": "a63f7119f1ba7d77",
+      "footprint_uuid": "1a0ca6f6b15c36ab",
       "footprint_name": "C0805",
       "pins": 2
     },
     "C_INHF": {
-      "device_uuid": "d792320429eebe4b",
+      "device_uuid": "6e4f951e6d582e2b",
       "device_name": "CL05B104KO5NNNC",
-      "footprint_uuid": "0c5b5b3e396d597d",
+      "footprint_uuid": "368557632cec65a2",
       "footprint_name": "C0402",
       "pins": 2
     },
     "C_OUT1": {
-      "device_uuid": "c79cb251f21c93a7",
+      "device_uuid": "79b9d3891e9e4db3",
       "device_name": "TCC1206X7R226M100HT",
-      "footprint_uuid": "1507204a953f6c5f",
+      "footprint_uuid": "7d4e22a6dcd39518",
       "footprint_name": "C1206",
       "pins": 2
     },
     "C_OUT2": {
-      "device_uuid": "c79cb251f21c93a7",
+      "device_uuid": "79b9d3891e9e4db3",
       "device_name": "TCC1206X7R226M100HT",
-      "footprint_uuid": "1507204a953f6c5f",
+      "footprint_uuid": "7d4e22a6dcd39518",
       "footprint_name": "C1206",
       "pins": 2
     },
     "C_BULK": {
-      "device_uuid": "022d267e4b89cbf3",
+      "device_uuid": "7b4085ca1f68b528",
       "device_name": "MA10V470M6X8",
-      "footprint_uuid": "2e0748f3bd59b156",
+      "footprint_uuid": "762c7cdcd8a62815",
       "footprint_name": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.3-FD-H7.7",
       "pins": 2
     },
     "C_AMP1": {
-      "device_uuid": "9874e0bcb6f99949",
+      "device_uuid": "43f65dc94ff1617c",
       "device_name": "CC0805KKX7R7BB106",
-      "footprint_uuid": "a63f7119f1ba7d77",
+      "footprint_uuid": "1a0ca6f6b15c36ab",
       "footprint_name": "C0805",
       "pins": 2
     },
     "C_AMP2": {
-      "device_uuid": "d792320429eebe4b",
+      "device_uuid": "6e4f951e6d582e2b",
       "device_name": "CL05B104KO5NNNC",
-      "footprint_uuid": "0c5b5b3e396d597d",
+      "footprint_uuid": "368557632cec65a2",
       "footprint_name": "C0402",
       "pins": 2
     },
     "C_MIC": {
-      "device_uuid": "d792320429eebe4b",
+      "device_uuid": "6e4f951e6d582e2b",
       "device_name": "CL05B104KO5NNNC",
-      "footprint_uuid": "0c5b5b3e396d597d",
+      "footprint_uuid": "368557632cec65a2",
       "footprint_name": "C0402",
       "pins": 2
     },
     "R_MIC_SD": {
-      "device_uuid": "977df40683271bb3",
+      "device_uuid": "8b4ac2ddd4c1e951",
       "device_name": "0402WGF1003TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "C_ESP1": {
-      "device_uuid": "9874e0bcb6f99949",
+      "device_uuid": "43f65dc94ff1617c",
       "device_name": "CC0805KKX7R7BB106",
-      "footprint_uuid": "a63f7119f1ba7d77",
+      "footprint_uuid": "1a0ca6f6b15c36ab",
       "footprint_name": "C0805",
       "pins": 2
     },
     "C_ESP2": {
-      "device_uuid": "d792320429eebe4b",
+      "device_uuid": "6e4f951e6d582e2b",
       "device_name": "CL05B104KO5NNNC",
-      "footprint_uuid": "0c5b5b3e396d597d",
+      "footprint_uuid": "368557632cec65a2",
       "footprint_name": "C0402",
       "pins": 2
     },
     "R_BOOT": {
-      "device_uuid": "1ec3332c16c7ee38",
+      "device_uuid": "bc28515bdf83099b",
       "device_name": "0402WGF1002TCE",
-      "footprint_uuid": "116719785d58ceaf",
+      "footprint_uuid": "ea0fc9590c031aa6",
       "footprint_name": "R0402",
       "pins": 2
     },
     "C_U6A": {
-      "device_uuid": "d792320429eebe4b",
+      "device_uuid": "6e4f951e6d582e2b",
       "device_name": "CL05B104KO5NNNC",
-      "footprint_uuid": "0c5b5b3e396d597d",
+      "footprint_uuid": "368557632cec65a2",
       "footprint_name": "C0402",
       "pins": 2
     },
     "C_U6B": {
-      "device_uuid": "d792320429eebe4b",
+      "device_uuid": "6e4f951e6d582e2b",
       "device_name": "CL05B104KO5NNNC",
-      "footprint_uuid": "0c5b5b3e396d597d",
+      "footprint_uuid": "368557632cec65a2",
       "footprint_name": "C0402",
       "pins": 2
     },
     "C_LED1": {
-      "device_uuid": "d792320429eebe4b",
+      "device_uuid": "6e4f951e6d582e2b",
       "device_name": "CL05B104KO5NNNC",
-      "footprint_uuid": "0c5b5b3e396d597d",
+      "footprint_uuid": "368557632cec65a2",
       "footprint_name": "C0402",
       "pins": 2
     },
     "C_LED2": {
-      "device_uuid": "d792320429eebe4b",
+      "device_uuid": "6e4f951e6d582e2b",
       "device_name": "CL05B104KO5NNNC",
-      "footprint_uuid": "0c5b5b3e396d597d",
+      "footprint_uuid": "368557632cec65a2",
       "footprint_name": "C0402",
       "pins": 2
     },
     "C_LED3": {
-      "device_uuid": "d792320429eebe4b",
+      "device_uuid": "6e4f951e6d582e2b",
       "device_name": "CL05B104KO5NNNC",
-      "footprint_uuid": "0c5b5b3e396d597d",
+      "footprint_uuid": "368557632cec65a2",
       "footprint_name": "C0402",
       "pins": 2
     },
     "C_LED4": {
-      "device_uuid": "d792320429eebe4b",
+      "device_uuid": "6e4f951e6d582e2b",
       "device_name": "CL05B104KO5NNNC",
-      "footprint_uuid": "0c5b5b3e396d597d",
+      "footprint_uuid": "368557632cec65a2",
+      "footprint_name": "C0402",
+      "pins": 2
+    },
+    "C_EN": {
+      "device_uuid": "3e36ea0447c2f457",
+      "device_name": "TCC0402X7R105K160AT",
+      "footprint_uuid": "368557632cec65a2",
       "footprint_name": "C0402",
       "pins": 2
     }

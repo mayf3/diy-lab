@@ -1,0 +1,19 @@
+{
+  "schema": "cbu-formal-verify/1.0",
+  "generated_at": "2026-11-29T08:37:06+00:00",
+  "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "model_devices": 61,
+  "exported_refs": 61,
+  "pin_mismatches": [],
+  "unexpected_export_nets": [],
+  "identity_missing": [],
+  "drc": {
+    "errors": 0,
+    "warnings": 15,
+    "by_rule": {
+      "SHOWDANDLING": 12,
+      "ATTRMATCHCODE": 1,
+      "CHECKFLOATPIN": 2
+    }
+  }
+}
