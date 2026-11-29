@@ -3,34 +3,20 @@
   "generated_on": "2026-11-29",
   "rule": "物理网表 = 位号 + 实际焊盘号 + 网络 + 策略；未定义策略/缺焊盘一律拒绝，不以 net 数判完成。",
   "summary": {
-    "model_devices": 39,
-    "physical_devices": 36,
-    "blocked": 9,
+    "model_devices": 62,
+    "physical_devices": 62,
+    "blocked": 0,
     "errors": 0
   },
   "devices": [
     {
       "ref": "U1",
       "mpn": "2×20P 2.54 排母（Pi 载板接口）",
-      "c_number": "C19679440",
-      "footprint": null,
+      "c_number": "C5124634",
+      "footprint": "HDR-TH_40P-P2.54-V-F-R2-C20-S2.54-2",
       "pins": [
         {
           "logical": "P5V1",
-          "lib_pin": "2",
-          "pad": "2",
-          "net": "5V_MAIN",
-          "strategy": "signal"
-        },
-        {
-          "logical": "P5V1",
-          "lib_pin": "4",
-          "pad": "4",
-          "net": "5V_MAIN",
-          "strategy": "signal"
-        },
-        {
-          "logical": "P5V2",
           "lib_pin": "2",
           "pad": "2",
           "net": "5V_MAIN",
@@ -234,75 +220,11 @@
         },
         {
           "logical": null,
-          "lib_pin": "33",
-          "pad": "33",
+          "lib_pin": "36",
+          "pad": "36",
           "net": null,
           "strategy": "nc",
-          "note": "BCM13 未使用"
-        },
-        {
-          "logical": null,
-          "lib_pin": "27",
-          "pad": "27",
-          "net": null,
-          "strategy": "nc",
-          "note": "ID_SD 保留针，禁止占用"
-        },
-        {
-          "logical": null,
-          "lib_pin": "23",
-          "pad": "23",
-          "net": null,
-          "strategy": "nc",
-          "note": "BCM11 未使用"
-        },
-        {
-          "logical": null,
-          "lib_pin": "21",
-          "pad": "21",
-          "net": null,
-          "strategy": "nc",
-          "note": "BCM9 未使用"
-        },
-        {
-          "logical": null,
-          "lib_pin": "15",
-          "pad": "15",
-          "net": null,
-          "strategy": "nc",
-          "note": "BCM22 未使用"
-        },
-        {
-          "logical": null,
-          "lib_pin": "28",
-          "pad": "28",
-          "net": null,
-          "strategy": "nc",
-          "note": "ID_SC 保留针，禁止占用"
-        },
-        {
-          "logical": null,
-          "lib_pin": "13",
-          "pad": "13",
-          "net": null,
-          "strategy": "nc",
-          "note": "BCM27 未使用"
-        },
-        {
-          "logical": null,
-          "lib_pin": "11",
-          "pad": "11",
-          "net": null,
-          "strategy": "nc",
-          "note": "BCM17 未使用"
-        },
-        {
-          "logical": null,
-          "lib_pin": "32",
-          "pad": "32",
-          "net": null,
-          "strategy": "nc",
-          "note": "BCM12 未使用"
+          "note": "BCM16 未使用"
         },
         {
           "logical": null,
@@ -314,19 +236,83 @@
         },
         {
           "logical": null,
-          "lib_pin": "36",
-          "pad": "36",
+          "lib_pin": "32",
+          "pad": "32",
           "net": null,
           "strategy": "nc",
-          "note": "BCM16 未使用"
+          "note": "BCM12 未使用"
+        },
+        {
+          "logical": null,
+          "lib_pin": "11",
+          "pad": "11",
+          "net": null,
+          "strategy": "nc",
+          "note": "BCM17 未使用"
+        },
+        {
+          "logical": null,
+          "lib_pin": "13",
+          "pad": "13",
+          "net": null,
+          "strategy": "nc",
+          "note": "BCM27 未使用"
+        },
+        {
+          "logical": null,
+          "lib_pin": "28",
+          "pad": "28",
+          "net": null,
+          "strategy": "nc",
+          "note": "ID_SC 保留针，禁止占用"
+        },
+        {
+          "logical": null,
+          "lib_pin": "15",
+          "pad": "15",
+          "net": null,
+          "strategy": "nc",
+          "note": "BCM22 未使用"
+        },
+        {
+          "logical": null,
+          "lib_pin": "21",
+          "pad": "21",
+          "net": null,
+          "strategy": "nc",
+          "note": "BCM9 未使用"
+        },
+        {
+          "logical": null,
+          "lib_pin": "23",
+          "pad": "23",
+          "net": null,
+          "strategy": "nc",
+          "note": "BCM11 未使用"
+        },
+        {
+          "logical": null,
+          "lib_pin": "27",
+          "pad": "27",
+          "net": null,
+          "strategy": "nc",
+          "note": "ID_SD 保留针，禁止占用"
+        },
+        {
+          "logical": null,
+          "lib_pin": "33",
+          "pad": "33",
+          "net": null,
+          "strategy": "nc",
+          "note": "BCM13 未使用"
         }
       ]
     },
     {
       "ref": "U2",
-      "mpn": "MAX98357AETE",
-      "c_number": "C20745475",
-      "footprint": null,
+      "mpn": "MAX98357AETE+T",
+      "c_number": "C910544",
+      "footprint": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5",
       "pins": [
         {
           "logical": "VDD",
@@ -413,6 +399,13 @@
           "strategy": "signal"
         },
         {
+          "logical": "EP",
+          "lib_pin": "EP",
+          "pad": "17",
+          "net": "GND",
+          "strategy": "signal"
+        },
+        {
           "logical": null,
           "lib_pin": "N.C.",
           "pad": "5",
@@ -443,22 +436,14 @@
           "net": null,
           "strategy": "nc",
           "note": "datasheet 标注 N.C.，悬空"
-        },
-        {
-          "logical": null,
-          "lib_pin": "EP",
-          "pad": "17",
-          "net": "GND",
-          "strategy": "net",
-          "note": "TQFN 裸露散热焊盘接 GND"
         }
       ]
     },
     {
       "ref": "U7",
-      "mpn": "GAIN 脚接地带",
-      "c_number": null,
-      "footprint": "SMD-2P bridge (custom footprint)",
+      "mpn": "0Ω ±1% 0402",
+      "c_number": "C17168",
+      "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
@@ -478,73 +463,51 @@
     },
     {
       "ref": "U5",
-      "mpn": "INMP441",
-      "c_number": "C5438445",
-      "footprint": null,
+      "mpn": "ICS-43434",
+      "c_number": "C5656610",
+      "footprint": "MIC-SMD_6P-L3.5-W2.7-P0.90-BL",
       "pins": [
         {
           "logical": "VDD",
           "lib_pin": "VDD",
-          "pad": "7",
+          "pad": "5",
           "net": "3V3_MCU",
           "strategy": "signal"
         },
         {
           "logical": "GND",
           "lib_pin": "GND",
-          "pad": "5",
-          "net": "GND",
-          "strategy": "signal"
-        },
-        {
-          "logical": "GND",
-          "lib_pin": "GND",
-          "pad": "6",
-          "net": "GND",
-          "strategy": "signal"
-        },
-        {
-          "logical": "GND",
-          "lib_pin": "GND",
-          "pad": "9",
+          "pad": "3",
           "net": "GND",
           "strategy": "signal"
         },
         {
           "logical": "SCK",
           "lib_pin": "SCK",
-          "pad": "1",
+          "pad": "4",
           "net": "I2S_PCM_CLK",
           "strategy": "signal"
         },
         {
           "logical": "WS",
           "lib_pin": "WS",
-          "pad": "3",
+          "pad": "1",
           "net": "I2S_PCM_FS",
           "strategy": "signal"
         },
         {
           "logical": "SD",
           "lib_pin": "SD",
-          "pad": "2",
+          "pad": "6",
           "net": "I2S_PCM_DIN",
           "strategy": "signal"
         },
         {
           "logical": "LRSL",
-          "lib_pin": "L/R",
-          "pad": "4",
+          "lib_pin": "LR",
+          "pad": "2",
           "net": "GND",
           "strategy": "signal"
-        },
-        {
-          "logical": null,
-          "lib_pin": "CHIPEN",
-          "pad": "8",
-          "net": "3V3_MCU",
-          "strategy": "net",
-          "note": "使能脚；接高电平，待 datasheet 复核阈值"
         }
       ]
     },
@@ -552,7 +515,7 @@
       "ref": "U3",
       "mpn": "ESP32-S3-WROOM-1-N8R2",
       "c_number": "C2913204",
-      "footprint": null,
+      "footprint": "WIRELM-SMD_ESP32-S3-WROOM-1",
       "pins": [
         {
           "logical": "3V3",
@@ -867,7 +830,7 @@
       "ref": "U6",
       "mpn": "SN74LVC1T45DBVR",
       "c_number": "C7843",
-      "footprint": null,
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
       "pins": [
         {
           "logical": "VCCA",
@@ -917,7 +880,7 @@
       "ref": "U4",
       "mpn": "TPS563201DDCR",
       "c_number": "C116592",
-      "footprint": null,
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
       "pins": [
         {
           "logical": "VIN",
@@ -965,9 +928,9 @@
     },
     {
       "ref": "L1",
-      "mpn": "4.7µH/3A 一体成型（7.3×7.3mm）",
-      "c_number": "C9900003590",
-      "footprint": null,
+      "mpn": "4.7µH/4.5A 一体成型（6×6mm）",
+      "c_number": "C520360",
+      "footprint": "IND-SMD_L6.0-W6.0",
       "pins": [
         {
           "logical": "1",
@@ -986,10 +949,76 @@
       ]
     },
     {
+      "ref": "F1",
+      "mpn": "PTC 4A hold / 8A trip（6V，1206）",
+      "c_number": "C70173",
+      "footprint": "F1206",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_IN",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "5V_F",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "F2",
+      "mpn": "PTC 1.5A hold / 3.5A trip（6V，1206）",
+      "c_number": "C70083",
+      "footprint": "F1206",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_MAIN",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "5V_LED",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "F3",
+      "mpn": "PTC 1.0A hold / 1.8A trip（6V，1206）",
+      "c_number": "C66453",
+      "footprint": "F1206",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_LED",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "5V_LED_EXT",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
       "ref": "D1",
       "mpn": "SMAJ5.0A",
       "c_number": "C10758",
-      "footprint": null,
+      "footprint": "SMA_L4.3-W2.6-LS5.2-RD",
       "pins": [
         {
           "logical": "K",
@@ -1009,31 +1038,31 @@
     },
     {
       "ref": "SW5",
-      "mpn": "SS-12D00-G3",
+      "mpn": "SS-12D00-G3（500mA/24V）",
       "c_number": "C22355741",
-      "footprint": null,
+      "footprint": "SW-TH_3P-L8.8-W3.9-P2.50_SS12D00G3",
       "pins": [
         {
           "logical": "1",
           "lib_pin": "1",
           "pad": "1",
-          "net": "5V_F",
+          "net": "PWR_SW",
           "strategy": "signal"
         },
         {
           "logical": "2",
           "lib_pin": "2",
           "pad": "2",
-          "net": "5V_MAIN",
+          "net": "GND",
           "strategy": "signal"
         },
         {
           "logical": null,
           "lib_pin": "3",
           "pad": "3",
-          "net": "5V_F",
-          "strategy": "pair_with",
-          "note": "SS-12D00 固定脚/第三脚；按同侧同网"
+          "net": null,
+          "strategy": "nc",
+          "note": "SPDT 第三掷未用；悬空（不得与 pin1 并联，否则两档都导通）"
         }
       ]
     },
@@ -1041,7 +1070,7 @@
       "ref": "R_MODE",
       "mpn": "620kΩ ±1% 0402",
       "c_number": "C137952",
-      "footprint": null,
+      "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
@@ -1061,9 +1090,9 @@
     },
     {
       "ref": "R_G",
-      "mpn": "100kΩ 0402",
+      "mpn": "100kΩ ±1% 0402",
       "c_number": "C25741",
-      "footprint": null,
+      "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
@@ -1085,7 +1114,7 @@
       "ref": "Q1",
       "mpn": "2N7002",
       "c_number": "C8545",
-      "footprint": null,
+      "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
       "pins": [
         {
           "logical": "G",
@@ -1112,9 +1141,9 @@
     },
     {
       "ref": "R_EN",
-      "mpn": "10kΩ 0402",
+      "mpn": "10kΩ ±1% 0402",
       "c_number": "C25744",
-      "footprint": null,
+      "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
@@ -1134,9 +1163,9 @@
     },
     {
       "ref": "C_EN",
-      "mpn": "1µF 0402",
-      "c_number": "C14445",
-      "footprint": null,
+      "mpn": "1µF 16V X7R 0402",
+      "c_number": "C49210445",
+      "footprint": "C0402",
       "pins": [
         {
           "logical": "1",
@@ -1156,9 +1185,9 @@
     },
     {
       "ref": "R_EN2",
-      "mpn": "100kΩ 0402",
+      "mpn": "100kΩ ±1% 0402",
       "c_number": "C25741",
-      "footprint": null,
+      "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
@@ -1178,9 +1207,9 @@
     },
     {
       "ref": "R_CC1",
-      "mpn": "5.1kΩ 0402",
+      "mpn": "5.1kΩ ±1% 0402",
       "c_number": "C25905",
-      "footprint": null,
+      "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
@@ -1200,9 +1229,9 @@
     },
     {
       "ref": "R_CC2",
-      "mpn": "5.1kΩ 0402",
+      "mpn": "5.1kΩ ±1% 0402",
       "c_number": "C25905",
-      "footprint": null,
+      "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
@@ -1222,9 +1251,9 @@
     },
     {
       "ref": "J1",
-      "mpn": "USB-C 16P 卧贴",
+      "mpn": "TYPE-C-31-M-12（16P/5A）",
       "c_number": "C165948",
-      "footprint": null,
+      "footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
       "pins": [
         {
           "logical": "VBUS",
@@ -1348,9 +1377,9 @@
     },
     {
       "ref": "R_FBH",
-      "mpn": "TPS563201 反馈分压上臂（值待计算）",
-      "c_number": "C325521",
-      "footprint": null,
+      "mpn": "33kΩ ±1% 0402",
+      "c_number": "C25779",
+      "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
@@ -1370,9 +1399,9 @@
     },
     {
       "ref": "R_FBL",
-      "mpn": "TPS563201 反馈分压下臂（值待计算）",
-      "c_number": "C325521",
-      "footprint": null,
+      "mpn": "10kΩ ±1% 0402",
+      "c_number": "C25744",
+      "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
@@ -1392,9 +1421,9 @@
     },
     {
       "ref": "S1",
-      "mpn": "焊桥 方案A",
-      "c_number": null,
-      "footprint": "SMD-2P bridge (custom footprint)",
+      "mpn": "0Ω ±1% 0402（方案 A 贴装）",
+      "c_number": "C17168",
+      "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
@@ -1414,9 +1443,9 @@
     },
     {
       "ref": "S2",
-      "mpn": "焊桥 方案B",
-      "c_number": null,
-      "footprint": "SMD-2P bridge (custom footprint)",
+      "mpn": "0Ω ±1% 0402（方案 B，DNP）",
+      "c_number": "C17168",
+      "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
@@ -1436,9 +1465,9 @@
     },
     {
       "ref": "SW1",
-      "mpn": "TS-1187A-B-E-B",
-      "c_number": "C2885180",
-      "footprint": null,
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_number": "C318884",
+      "footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
       "pins": [
         {
           "logical": "1",
@@ -1456,27 +1485,27 @@
         },
         {
           "logical": null,
-          "lib_pin": "D",
-          "pad": "4",
-          "net": "GND",
-          "strategy": "pair_with",
-          "note": "同上"
-        },
-        {
-          "logical": null,
           "lib_pin": "B",
           "pad": "2",
           "net": "BTN_K1",
           "strategy": "pair_with",
           "note": "4 脚轻触内部成对（A-B/C-D），按标准封装；datasheet 复核"
+        },
+        {
+          "logical": null,
+          "lib_pin": "D",
+          "pad": "4",
+          "net": "GND",
+          "strategy": "pair_with",
+          "note": "同上"
         }
       ]
     },
     {
       "ref": "SW2",
-      "mpn": "TS-1187A-B-E-B",
-      "c_number": "C2885180",
-      "footprint": null,
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_number": "C318884",
+      "footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
       "pins": [
         {
           "logical": "1",
@@ -1494,27 +1523,27 @@
         },
         {
           "logical": null,
-          "lib_pin": "D",
-          "pad": "4",
-          "net": "GND",
-          "strategy": "pair_with",
-          "note": "同上"
-        },
-        {
-          "logical": null,
           "lib_pin": "B",
           "pad": "2",
           "net": "BTN_K2",
           "strategy": "pair_with",
           "note": "4 脚轻触内部成对（A-B/C-D），按标准封装；datasheet 复核"
+        },
+        {
+          "logical": null,
+          "lib_pin": "D",
+          "pad": "4",
+          "net": "GND",
+          "strategy": "pair_with",
+          "note": "同上"
         }
       ]
     },
     {
       "ref": "SW3",
-      "mpn": "TS-1187A-B-E-B",
-      "c_number": "C2885180",
-      "footprint": null,
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_number": "C318884",
+      "footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
       "pins": [
         {
           "logical": "1",
@@ -1532,27 +1561,27 @@
         },
         {
           "logical": null,
-          "lib_pin": "D",
-          "pad": "4",
-          "net": "GND",
-          "strategy": "pair_with",
-          "note": "同上"
-        },
-        {
-          "logical": null,
           "lib_pin": "B",
           "pad": "2",
           "net": "BTN_K3",
           "strategy": "pair_with",
           "note": "4 脚轻触内部成对（A-B/C-D），按标准封装；datasheet 复核"
+        },
+        {
+          "logical": null,
+          "lib_pin": "D",
+          "pad": "4",
+          "net": "GND",
+          "strategy": "pair_with",
+          "note": "同上"
         }
       ]
     },
     {
       "ref": "SW4",
-      "mpn": "TS-1187A-B-E-B",
-      "c_number": "C2885180",
-      "footprint": null,
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_number": "C318884",
+      "footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
       "pins": [
         {
           "logical": "1",
@@ -1570,27 +1599,27 @@
         },
         {
           "logical": null,
-          "lib_pin": "D",
-          "pad": "4",
-          "net": "GND",
-          "strategy": "pair_with",
-          "note": "同上"
-        },
-        {
-          "logical": null,
           "lib_pin": "B",
           "pad": "2",
           "net": "BTN_K4",
           "strategy": "pair_with",
           "note": "4 脚轻触内部成对（A-B/C-D），按标准封装；datasheet 复核"
+        },
+        {
+          "logical": null,
+          "lib_pin": "D",
+          "pad": "4",
+          "net": "GND",
+          "strategy": "pair_with",
+          "note": "同上"
         }
       ]
     },
     {
       "ref": "SW6",
-      "mpn": "TS-1187A-B-E-B",
-      "c_number": "C2885180",
-      "footprint": null,
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_number": "C318884",
+      "footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
       "pins": [
         {
           "logical": "1",
@@ -1608,27 +1637,27 @@
         },
         {
           "logical": null,
-          "lib_pin": "D",
-          "pad": "4",
-          "net": "GND",
-          "strategy": "pair_with",
-          "note": "同上"
-        },
-        {
-          "logical": null,
           "lib_pin": "B",
           "pad": "2",
           "net": "BOOT_BTN",
           "strategy": "pair_with",
           "note": "4 脚轻触内部成对（A-B/C-D），按标准封装；datasheet 复核"
+        },
+        {
+          "logical": null,
+          "lib_pin": "D",
+          "pad": "4",
+          "net": "GND",
+          "strategy": "pair_with",
+          "note": "同上"
         }
       ]
     },
     {
       "ref": "J4",
-      "mpn": "PH2.0-2P 卧贴",
-      "c_number": "C3029431",
-      "footprint": null,
+      "mpn": "WAFER-PH2.0-2PWB（2P 卧贴）",
+      "c_number": "C3029440",
+      "footprint": "CONN-SMD_2P-P2.00_XUNPU_WAFER-PH2.0-2PWB",
       "pins": [
         {
           "logical": "1",
@@ -1646,27 +1675,27 @@
         },
         {
           "logical": null,
-          "lib_pin": "3",
-          "pad": "3",
-          "net": null,
-          "strategy": "pending_datasheet",
-          "note": "PH2.0-2P 的固定/安装脚；待 datasheet 确认"
-        },
-        {
-          "logical": null,
           "lib_pin": "4",
           "pad": "4",
           "net": null,
-          "strategy": "pending_datasheet",
+          "strategy": "nc",
           "note": "同上"
+        },
+        {
+          "logical": null,
+          "lib_pin": "3",
+          "pad": "3",
+          "net": null,
+          "strategy": "nc",
+          "note": "PH2.0-2P 固定/安装脚；datasheet 仅尺寸图，不接电气网络"
         }
       ]
     },
     {
       "ref": "J5",
-      "mpn": "PH2.0-4P 卧贴",
-      "c_number": "C722763",
-      "footprint": null,
+      "mpn": "PH2.0-4PWB-WT（4P 卧贴）",
+      "c_number": "C722764",
+      "footprint": "CONN-SMD_2.0-4PWB-WT",
       "pins": [
         {
           "logical": "1",
@@ -1695,14 +1724,30 @@
           "pad": "4",
           "net": "LED_CHAIN1",
           "strategy": "signal"
+        },
+        {
+          "logical": null,
+          "lib_pin": "5",
+          "pad": "5",
+          "net": null,
+          "strategy": "nc",
+          "note": "PH2.0-4P 固定/安装脚；datasheet 仅尺寸图，不接电气网络"
+        },
+        {
+          "logical": null,
+          "lib_pin": "6",
+          "pad": "6",
+          "net": null,
+          "strategy": "nc",
+          "note": "同上"
         }
       ]
     },
     {
       "ref": "J6",
-      "mpn": "PH2.0-4P 卧贴",
-      "c_number": "C722763",
-      "footprint": null,
+      "mpn": "PH2.0-4PWB-WT（4P 卧贴）",
+      "c_number": "C722764",
+      "footprint": "CONN-SMD_2.0-4PWB-WT",
       "pins": [
         {
           "logical": "1",
@@ -1731,14 +1776,30 @@
           "pad": "4",
           "net": "LED_CHAIN2",
           "strategy": "signal"
+        },
+        {
+          "logical": null,
+          "lib_pin": "5",
+          "pad": "5",
+          "net": null,
+          "strategy": "nc",
+          "note": "PH2.0-4P 固定/安装脚；datasheet 仅尺寸图，不接电气网络"
+        },
+        {
+          "logical": null,
+          "lib_pin": "6",
+          "pad": "6",
+          "net": null,
+          "strategy": "nc",
+          "note": "同上"
         }
       ]
     },
     {
       "ref": "J7",
-      "mpn": "PH2.0-4P 卧贴",
-      "c_number": "C722763",
-      "footprint": null,
+      "mpn": "PH2.0-4PWB-WT（4P 卧贴）",
+      "c_number": "C722764",
+      "footprint": "CONN-SMD_2.0-4PWB-WT",
       "pins": [
         {
           "logical": "1",
@@ -1767,14 +1828,30 @@
           "pad": "4",
           "net": "LED_CHAIN3",
           "strategy": "signal"
+        },
+        {
+          "logical": null,
+          "lib_pin": "5",
+          "pad": "5",
+          "net": null,
+          "strategy": "nc",
+          "note": "PH2.0-4P 固定/安装脚；datasheet 仅尺寸图，不接电气网络"
+        },
+        {
+          "logical": null,
+          "lib_pin": "6",
+          "pad": "6",
+          "net": null,
+          "strategy": "nc",
+          "note": "同上"
         }
       ]
     },
     {
       "ref": "J8",
-      "mpn": "PH2.0-4P 卧贴（V1 不装配）",
-      "c_number": "C722763",
-      "footprint": null,
+      "mpn": "PH2.0-4PWB-WT（4P 卧贴）",
+      "c_number": "C722764",
+      "footprint": "CONN-SMD_2.0-4PWB-WT",
       "pins": [
         {
           "logical": "1",
@@ -1803,14 +1880,30 @@
           "pad": "4",
           "net": "LED_CHAIN_END",
           "strategy": "signal"
+        },
+        {
+          "logical": null,
+          "lib_pin": "5",
+          "pad": "5",
+          "net": null,
+          "strategy": "nc",
+          "note": "PH2.0-4P 固定/安装脚；datasheet 仅尺寸图，不接电气网络"
+        },
+        {
+          "logical": null,
+          "lib_pin": "6",
+          "pad": "6",
+          "net": null,
+          "strategy": "nc",
+          "note": "同上"
         }
       ]
     },
     {
       "ref": "J9",
-      "mpn": "SH1.0-4P 卧贴",
-      "c_number": "C22448318",
-      "footprint": null,
+      "mpn": "ZX-SH1.0-4PWT（4P 卧贴）",
+      "c_number": "C7430446",
+      "footprint": "CONN-SMD_4P-P1.00_MEGASTAR_ZX-SH1.0-4PWT",
       "pins": [
         {
           "logical": "1",
@@ -1842,19 +1935,19 @@
         },
         {
           "logical": null,
-          "lib_pin": "5",
-          "pad": "5",
-          "net": null,
-          "strategy": "pending_datasheet",
-          "note": "SH1.0-4P 固定脚；待 datasheet 确认"
-        },
-        {
-          "logical": null,
           "lib_pin": "6",
           "pad": "6",
           "net": null,
-          "strategy": "pending_datasheet",
+          "strategy": "nc",
           "note": "同上"
+        },
+        {
+          "logical": null,
+          "lib_pin": "5",
+          "pad": "5",
+          "net": null,
+          "strategy": "nc",
+          "note": "SH1.0-4P 固定脚；datasheet 仅尺寸图，不接电气网络"
         }
       ]
     },
@@ -1862,7 +1955,7 @@
       "ref": "J10",
       "mpn": "WAFER-PH2.0-6PWT-W1-P（6P 卧贴）",
       "c_number": "C22448402",
-      "footprint": null,
+      "footprint": "CONN-SMD_6P-P2.00_WAFER-PH2.0-6PWT-W1-P",
       "pins": [
         {
           "logical": "1",
@@ -1911,24 +2004,119 @@
           "lib_pin": "7",
           "pad": "7",
           "net": null,
-          "strategy": "pending_datasheet",
-          "note": "6P 卧贴安装/固定脚；连接方式待官方 datasheet 确认，不擅自接 GND"
+          "strategy": "nc",
+          "note": "6P 卧贴安装/固定脚；datasheet 仅尺寸图，不接电气网络"
         },
         {
           "logical": null,
           "lib_pin": "8",
           "pad": "8",
           "net": null,
-          "strategy": "pending_datasheet",
+          "strategy": "nc",
           "note": "同上"
         }
       ]
     },
     {
-      "ref": "C_BULK",
-      "mpn": "470µF/6.3V 固态或铝电解",
-      "c_number": "C970704",
-      "footprint": null,
+      "ref": "U8",
+      "mpn": "AO3401A",
+      "c_number": "C15127",
+      "footprint": "AO3401A_SOT-23-3",
+      "pins": [
+        {
+          "logical": "G",
+          "lib_pin": "G",
+          "pad": "1",
+          "net": "PWR_GATE",
+          "strategy": "signal"
+        },
+        {
+          "logical": "S",
+          "lib_pin": "S",
+          "pad": "2",
+          "net": "5V_F",
+          "strategy": "signal"
+        },
+        {
+          "logical": "D",
+          "lib_pin": "D",
+          "pad": "3",
+          "net": "5V_MAIN",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "R_LOAD_PU",
+      "mpn": "100kΩ ±1% 0402",
+      "c_number": "C25741",
+      "footprint": "R0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_F",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "PWR_GATE",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "R_LOAD_SW",
+      "mpn": "10kΩ ±1% 0402",
+      "c_number": "C25744",
+      "footprint": "R0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "PWR_GATE",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "PWR_SW",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_LOAD_SS",
+      "mpn": "1µF 16V X7R 0402",
+      "c_number": "C49210445",
+      "footprint": "C0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_F",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "PWR_GATE",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "R_BLEED",
+      "mpn": "10kΩ ±1% 0402",
+      "c_number": "C25744",
+      "footprint": "R0402",
       "pins": [
         {
           "logical": "1",
@@ -1945,66 +2133,426 @@
           "strategy": "signal"
         }
       ]
+    },
+    {
+      "ref": "C_BST",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "footprint": "C0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "BUCK_BOOT",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "BUCK_SW",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_IN",
+      "mpn": "10µF 16V X7R 0805",
+      "c_number": "C326595",
+      "footprint": "C0805",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_MAIN",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_INHF",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "footprint": "C0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_MAIN",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_OUT1",
+      "mpn": "22µF 10V X7R 1206",
+      "c_number": "C7393991",
+      "footprint": "C1206",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "3V3_MCU",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_OUT2",
+      "mpn": "22µF 10V X7R 1206",
+      "c_number": "C7393991",
+      "footprint": "C1206",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "3V3_MCU",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_BULK",
+      "mpn": "470µF/10V 铝电解",
+      "c_number": "C46550459",
+      "footprint": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.3-FD-H7.7",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_MAIN",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_AMP1",
+      "mpn": "10µF 16V X7R 0805",
+      "c_number": "C326595",
+      "footprint": "C0805",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_MAIN",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_AMP2",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "footprint": "C0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_MAIN",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_MIC",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "footprint": "C0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "3V3_MCU",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "R_MIC_SD",
+      "mpn": "100kΩ ±1% 0402",
+      "c_number": "C25741",
+      "footprint": "R0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "I2S_PCM_DIN",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_ESP1",
+      "mpn": "10µF 16V X7R 0805",
+      "c_number": "C326595",
+      "footprint": "C0805",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "3V3_MCU",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_ESP2",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "footprint": "C0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "3V3_MCU",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "R_BOOT",
+      "mpn": "10kΩ ±1% 0402",
+      "c_number": "C25744",
+      "footprint": "R0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "3V3_MCU",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "BOOT_BTN",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_U6A",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "footprint": "C0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "3V3_MCU",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_U6B",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "footprint": "C0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_LED",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_LED1",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "footprint": "C0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_LED",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_LED2",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "footprint": "C0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_LED",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_LED3",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "footprint": "C0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_LED",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
+    },
+    {
+      "ref": "C_LED4",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "footprint": "C0402",
+      "pins": [
+        {
+          "logical": "1",
+          "lib_pin": "1",
+          "pad": "1",
+          "net": "5V_LED_EXT",
+          "strategy": "signal"
+        },
+        {
+          "logical": "2",
+          "lib_pin": "2",
+          "pad": "2",
+          "net": "GND",
+          "strategy": "signal"
+        }
+      ]
     }
   ],
-  "blocked": [
-    {
-      "ref": "F1",
-      "stage": "mapping",
-      "reason": "无已验证 C 号"
-    },
-    {
-      "ref": "F2",
-      "stage": "mapping",
-      "reason": "无已验证 C 号"
-    },
-    {
-      "ref": "F3",
-      "stage": "mapping",
-      "reason": "无已验证 C 号"
-    },
-    {
-      "ref": "J4",
-      "stage": "strategy",
-      "pin": "3",
-      "pad": "3",
-      "reason": "PH2.0-2P 的固定/安装脚；待 datasheet 确认"
-    },
-    {
-      "ref": "J4",
-      "stage": "strategy",
-      "pin": "4",
-      "pad": "4",
-      "reason": "同上"
-    },
-    {
-      "ref": "J9",
-      "stage": "strategy",
-      "pin": "5",
-      "pad": "5",
-      "reason": "SH1.0-4P 固定脚；待 datasheet 确认"
-    },
-    {
-      "ref": "J9",
-      "stage": "strategy",
-      "pin": "6",
-      "pad": "6",
-      "reason": "同上"
-    },
-    {
-      "ref": "J10",
-      "stage": "strategy",
-      "pin": "7",
-      "pad": "7",
-      "reason": "6P 卧贴安装/固定脚；连接方式待官方 datasheet 确认，不擅自接 GND"
-    },
-    {
-      "ref": "J10",
-      "stage": "strategy",
-      "pin": "8",
-      "pad": "8",
-      "reason": "同上"
-    }
-  ],
+  "blocked": [],
   "errors": []
 }

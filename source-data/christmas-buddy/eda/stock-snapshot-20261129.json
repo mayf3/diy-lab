@@ -1,0 +1,243 @@
+{
+  "schema": "cbu-stock-snapshot/1.0",
+  "queried_on": "2026-11-29",
+  "source": "LCSC product pages + JLCPCB SMT selectSmtComponentList（查询日 2026-11-29）",
+  "rule": "库存为查询日快照，不是实时库存；未采购/未下单；C 号与页面一致才登记。",
+  "parts": {
+    "C910544": {
+      "mpn": "MAX98357AETE+T",
+      "package": "TQFN-16-EP(3x3)",
+      "stock": 19770,
+      "url": "https://www.lcsc.com/product-detail/C910544.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/9dd365a93d191d8d6f09766b0e3ea172.pdf?productCode=C910544",
+      "ratings": "VDD 2.5–5.5V; 3.2W@4Ω; EP"
+    },
+    "C5124634": {
+      "mpn": "2.54-2*20P",
+      "package": "THT 2×20P 2.54mm",
+      "stock": 6085,
+      "url": "https://www.lcsc.com/product-detail/C5124634.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0d896bd5467e9ba0b8083551187b82d9.pdf?productCode=C5124634",
+      "ratings": "40P; 2.5A; gold"
+    },
+    "C165948": {
+      "mpn": "TYPE-C-31-M-12",
+      "package": "SMD 16P right-angle",
+      "stock": 370340,
+      "url": "https://www.lcsc.com/product-detail/C165948.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf?productCode=C165948",
+      "ratings": "16P; 20V; 5A class"
+    },
+    "C520360": {
+      "mpn": "CR6045-4R7N",
+      "package": "SMD 6×6mm",
+      "stock": 7460,
+      "url": "https://www.lcsc.com/product-detail/C520360.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/1d417c98c543d3c5b231d56428a59204.pdf?productCode=C520360",
+      "ratings": "4.7µH; 3A; Isat 4.5A; DCR 24mΩ"
+    },
+    "C22448402": {
+      "mpn": "WAFER-PH2.0-6PWT-W1-P",
+      "package": "SMD 6P 2.0mm right-angle",
+      "stock": 690,
+      "url": "https://www.lcsc.com/product-detail/C22448402.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/5e0b4442cf7926f6796384a5ada329da.pdf?productCode=C22448402",
+      "ratings": "6P; 2A; auxiliary solder pins 7/8"
+    },
+    "C3029440": {
+      "mpn": "WAFER-PH2.0-2PWB",
+      "package": "SMD 2P 2.0mm right-angle",
+      "stock": 140430,
+      "url": "https://www.lcsc.com/product-detail/C3029440.html",
+      "ratings": "2P; 2A",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/b0101c2a639809a747923fd20c981bad.pdf?productCode=C3029440"
+    },
+    "C722764": {
+      "mpn": "PH2.0-4PWB-WT",
+      "package": "SMD 4P 2.0mm right-angle",
+      "stock": 11532,
+      "url": "https://www.lcsc.com/product-detail/C722764.html",
+      "ratings": "4P",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/a90d4c5c37d2919b4c53f0d64e6710c0.pdf?productCode=C722764"
+    },
+    "C7430446": {
+      "mpn": "ZX-SH1.0-4PWT",
+      "package": "SMD 4P 1.0mm right-angle",
+      "stock": 213640,
+      "url": "https://www.lcsc.com/product-detail/C7430446.html",
+      "ratings": "4P; 1A",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/af14ea09a440f8ce0f3837294226d426.pdf?productCode=C7430446"
+    },
+    "C318884": {
+      "mpn": "TS-1187A-B-A-B",
+      "package": "SMD-4P 5.1×5.1",
+      "stock": 314880,
+      "url": "https://www.lcsc.com/product-detail/C318884.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
+      "ratings": "12V; 50mA; 1.6N"
+    },
+    "C22355741": {
+      "mpn": "SS-12D00-G3",
+      "package": "THT 3P 8.8×3.9",
+      "stock": 20587,
+      "url": "https://www.lcsc.com/product-detail/C22355741.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/7357551f1ab94cd5763cc9d7033faef8.pdf?productCode=C22355741",
+      "ratings": "500mA/24V — only gate signal"
+    },
+    "C2913204": {
+      "mpn": "ESP32-S3-WROOM-1-N8R2",
+      "package": "SMD 25.5×18",
+      "stock": 4278,
+      "url": "https://www.lcsc.com/product-detail/C2913204.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/24a44651a4767a6582addcdaa9cab2ca.pdf?productCode=C2913204",
+      "ratings": "3.0–3.6V; 355mA TX"
+    },
+    "C116592": {
+      "mpn": "TPS563201DDCR",
+      "package": "SOT-23-THIN-6",
+      "stock": 113730,
+      "url": "https://www.lcsc.com/product-detail/C116592.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/011482f3226d434d8b6476947a806782.pdf?productCode=C116592",
+      "ratings": "4.5–17V; 3A; 580kHz"
+    },
+    "C7843": {
+      "mpn": "SN74LVC1T45DBVR",
+      "package": "SOT-23-6",
+      "stock": 245200,
+      "url": "https://www.lcsc.com/product-detail/C7843.html",
+      "ratings": "1.65–5.5V dual supply"
+    },
+    "C10758": {
+      "mpn": "SMAJ5.0A",
+      "package": "SMA",
+      "stock": 9380,
+      "url": "https://www.lcsc.com/product-detail/C10758.html",
+      "ratings": "5V standoff; 9.2V clamp"
+    },
+    "C5656610": {
+      "mpn": "ICS-43434",
+      "package": "LGA-6 3.5×2.7",
+      "stock": 9312,
+      "url": "https://www.lcsc.com/product-detail/C5656610.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/71ad5077f354aad3d252d8bdaf2401d5.pdf?productCode=C5656610",
+      "ratings": "1.65–3.63V; 0.1µF; SD 100k pulldown"
+    },
+    "C70173": {
+      "mpn": "SL1206400",
+      "package": "1206",
+      "stock": 1315,
+      "url": "https://www.lcsc.com/product-detail/C70173.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/ffdf7c415b0d2193734fa083b4e63df7.pdf?productCode=C70173",
+      "ratings": "6V; 4A hold; 8A trip; 50°C 3.0A"
+    },
+    "C70083": {
+      "mpn": "nSMD150",
+      "package": "1206",
+      "stock": 3990,
+      "url": "https://www.lcsc.com/product-detail/C70083.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f635f8e6eef84c3fbd82883b9e6c8a6f.pdf?productCode=C70083",
+      "ratings": "6V; 1.5A hold; 3A trip; 50°C 1.17A"
+    },
+    "C66453": {
+      "mpn": "nSMD100",
+      "package": "1206",
+      "stock": 4440,
+      "url": "https://www.lcsc.com/product-detail/C66453.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f635f8e6eef84c3fbd82883b9e6c8a6f.pdf?productCode=C66453",
+      "ratings": "6V; 1A hold; 1.8A trip; 50°C 0.77A"
+    },
+    "C1525": {
+      "mpn": "CL05B104KO5NNNC",
+      "package": "0402",
+      "stock": 1964900,
+      "url": "https://www.lcsc.com/product-detail/C1525.html",
+      "ratings": "0.1µF; 16V; X7R"
+    },
+    "C49210445": {
+      "mpn": "TCC0402X7R105K160AT",
+      "package": "0402",
+      "stock": 107800,
+      "url": "https://www.lcsc.com/product-detail/C49210445.html",
+      "ratings": "1µF; 16V; X7R"
+    },
+    "C326595": {
+      "mpn": "CC0805KKX7R7BB106",
+      "package": "0805",
+      "stock": 179420,
+      "url": "https://www.lcsc.com/product-detail/C326595.html",
+      "ratings": "10µF; 16V; X7R"
+    },
+    "C46550459": {
+      "mpn": "MA10V470M6X8",
+      "package": "SMD 6.3×7.7",
+      "stock": 58110,
+      "url": "https://www.lcsc.com/product-detail/C46550459.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/3f7d3c65a6b7cb0d54b3964c549a0a12.pdf?productCode=C46550459",
+      "ratings": "470µF; 10V; ESR 20mΩ; ripple 3.1A"
+    },
+    "C25779": {
+      "mpn": "0402WGF3302TCE",
+      "package": "0402",
+      "stock": 1202700,
+      "url": "https://www.lcsc.com/product-detail/C25779.html",
+      "ratings": "33kΩ; 1%"
+    },
+    "C25744": {
+      "mpn": "0402WGF1002TCE",
+      "package": "0402",
+      "stock": 7804900,
+      "url": "https://www.lcsc.com/product-detail/C25744.html",
+      "ratings": "10kΩ; 1%"
+    },
+    "C25741": {
+      "mpn": "0402WGF1003TCE",
+      "package": "0402",
+      "stock": 2749400,
+      "url": "https://www.lcsc.com/product-detail/C25741.html",
+      "ratings": "100kΩ; 1%"
+    },
+    "C25905": {
+      "mpn": "0402WGF5101TCE",
+      "package": "0402",
+      "stock": 1634900,
+      "url": "https://www.lcsc.com/product-detail/C25905.html",
+      "ratings": "5.1kΩ; 1%"
+    },
+    "C137952": {
+      "mpn": "RC0402FR-07620KL",
+      "package": "0402",
+      "stock": 193300,
+      "url": "https://www.lcsc.com/product-detail/C137952.html",
+      "ratings": "620kΩ; 1%"
+    },
+    "C17168": {
+      "mpn": "0402WGF0000TCE",
+      "package": "0402",
+      "stock": 3424800,
+      "url": "https://www.lcsc.com/product-detail/C17168.html",
+      "ratings": "0Ω; 1%"
+    },
+    "C15127": {
+      "mpn": "AO3401A",
+      "package": "SOT-23",
+      "stock": 291870,
+      "url": "https://www.lcsc.com/product-detail/C15127.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b295f14f381aa4c.pdf?productCode=C15127",
+      "ratings": "-30V/-4A; RDS 60mΩ@-4.5V"
+    },
+    "C7393991": {
+      "mpn": "TCC1206X7R226M100HT",
+      "package": "1206",
+      "stock": 7345,
+      "url": "https://www.lcsc.com/product-detail/C7393991.html",
+      "ratings": "22µF; 10V; X7R; ±20%"
+    },
+    "C8545": {
+      "mpn": "2N7002",
+      "package": "SOT-23",
+      "stock": 4965700,
+      "url": "https://www.lcsc.com/product-detail/C8545.html",
+      "ratings": "60V; 115mA; Vgs ±20V"
+    }
+  }
+}

@@ -131,6 +131,7 @@ CHECKS: dict[str, dict[str, dict]] = {
             "description": "选型表/焊盘映射/正式替换/双路径/切片/语音证据一致性",
             "inputs": ["scripts/check_product_evidence.py", f"{B}/eda/selection-table-v2.json",
                        f"{B}/eda/pad-map-v2.json", f"{B}/eda/formal-candidate/",
+                       f"{B}/eda/formal-candidate-b6/", f"{B}/eda/physical-netlist.json",
                        f"{B}/eda/dual-path-receipt.json", f"{B}/eda/netlist.json",
                        f"{B}/mech/outputs/print-coupon/sliced/",
                        f"{B}/ai/demo-output/"],

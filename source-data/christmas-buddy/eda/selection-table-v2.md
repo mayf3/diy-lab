@@ -1,48 +1,71 @@
 # Christmas Buddy 逐位号选型表 v2（生成文件，勿手改）
 
-生成于 2026-11-29；位号 39；状态统计：{"blocked_stock": 4, "custom_jumper": 3, "ready": 19, "blocked_value": 3, "blocked_c": 3, "ready_stock_unverified": 7}
+生成于 2026-11-29；位号 62；状态统计：{"ready": 60, "dnp": 2}
 
-| 位号 | 型号 | 类别 | C 号 | 库存 | 封装 | 焊盘映射 | 状态 | 阻塞 |
-|---|---|---|---|---|---|---|---|---|
-| U1 | 2×20P 2.54 排母（Pi 载板接口） | onboard_tht | C19679440 | — | — | verified | blocked_stock | #47 SMT 库存=0：2×20P 排母：检索项库存 0 → HOLD |
-| U2 | MAX98357AETE | onboard_smt | C20745475 | — | TQFN-16_L3.0-W3.0-P0.50-BL-E | verified | blocked_stock | #47 SMT 库存=0：MAX98357AETE：检索到同型号但库存 0/无 C 链接 → HOLD（需替代来源或改版 |
-| U7 | GAIN 脚接地带 | custom_jumper | — | — | — | HOLD | custom_jumper | 自绘桥接/接地带：由 PCB 焊盘与走线实现，不采购 |
-| U5 | INMP441 | onboard_smt | C5438445 | — | MIC-SMD_INMP441 | verified | blocked_stock | #47 SMT 库存=0：INMP441：库存 0 → HOLD（考虑 ICS-43434 替代评估） |
-| U3 | ESP32-S3-WROOM-1-N8R2 | onboard_smt | C2913204 | 8282 | WIRELM-SMD_ESP32-S3-WROOM-1 | verified | ready | — |
-| U6 | SN74LVC1T45DBVR | onboard_smt | C7843 | 248643 | SOT-23-6_L2.9-W1.6-P0.95-LS2 | verified | ready | — |
-| U4 | TPS563201DDCR | onboard_smt | C116592 | 116970 | SOT-23-6_L2.9-W1.6-P0.95-LS2 | verified | ready | — |
-| L1 | 4.7µH/3A 一体成型（7.3×7.3mm） | onboard_smt | C9900003590 | — | — | HOLD | blocked_value | 电感值/饱和电流待 datasheet 公式核定 |
-| F1 | PTC 3A hold | onboard_smt | — | — | — | HOLD | blocked_c | 无已验证 C 号（不得编造） |
-| F2 | PTC 1.6A hold | onboard_smt | — | — | — | HOLD | blocked_c | 无已验证 C 号（不得编造） |
-| F3 | PTC 0.75A hold | onboard_smt | — | — | — | HOLD | blocked_c | 无已验证 C 号（不得编造） |
-| D1 | SMAJ5.0A | onboard_smt | C10758 | 10844 | SMA_L4.4-W2.6-LS5.0-RD | verified | ready | — |
-| SW5 | SS-12D00-G3 | onboard_tht | C22355741 | 21345 | SW-TH_SS12D00G2 | verified | ready | — |
-| R_MODE | 620kΩ ±1% 0402 | onboard_smt | C137952 | 206650 | R0402 | verified | ready | — |
-| R_G | 100kΩ 0402 | onboard_smt | C25741 | 10787559 | R0402 | verified | ready | — |
-| Q1 | 2N7002 | onboard_smt | C8545 | 5598173 | SOT-23-3_L2.9-W1.3-P1.90-LS2 | verified | ready | — |
-| R_EN | 10kΩ 0402 | onboard_smt | C25744 | 30734561 | R0402 | verified | ready | — |
-| C_EN | 1µF 0402 | onboard_smt | C14445 | 7758854 | R0402 | verified | ready | — |
-| R_EN2 | 100kΩ 0402 | onboard_smt | C25741 | 10787559 | R0402 | verified | ready | — |
-| R_CC1 | 5.1kΩ 0402 | onboard_smt | C25905 | 5130239 | R0402 | verified | ready | — |
-| R_CC2 | 5.1kΩ 0402 | onboard_smt | C25905 | 5130239 | R0402 | verified | ready | — |
-| J1 | USB-C 16P 卧贴 | onboard_smd_conn | C165948 | — | USB-C_SMD-TYPE-C-31-M-12_1 | verified | blocked_stock | #47 SMT 库存=0：USB-C 16P 母座：检索项库存 0 → HOLD（选型轮锁定） |
-| R_FBH | TPS563201 反馈分压上臂（值待计算） | onboard_smt | C325521 | — | R0402 | verified | blocked_value | 反馈分压值待计算，封装可先占位 |
-| R_FBL | TPS563201 反馈分压下臂（值待计算） | onboard_smt | C325521 | — | R0402 | verified | blocked_value | 反馈分压值待计算，封装可先占位 |
-| S1 | 焊桥 方案A | custom_jumper | — | — | — | HOLD | custom_jumper | 自绘桥接/接地带：由 PCB 焊盘与走线实现，不采购 |
-| S2 | 焊桥 方案B | custom_jumper | — | — | — | HOLD | custom_jumper | 自绘桥接/接地带：由 PCB 焊盘与走线实现，不采购 |
-| SW1 | TS-1187A-B-E-B | onboard_smt | C2885180 | — | SW-SMD_TS-1187A-B-E-B | verified | ready_stock_unverified | C 号来自云库；真实库存/价格未核 |
-| SW2 | TS-1187A-B-E-B | onboard_smt | C2885180 | — | SW-SMD_TS-1187A-B-E-B | verified | ready_stock_unverified | C 号来自云库；真实库存/价格未核 |
-| SW3 | TS-1187A-B-E-B | onboard_smt | C2885180 | — | SW-SMD_TS-1187A-B-E-B | verified | ready_stock_unverified | C 号来自云库；真实库存/价格未核 |
-| SW4 | TS-1187A-B-E-B | onboard_smt | C2885180 | — | SW-SMD_TS-1187A-B-E-B | verified | ready_stock_unverified | C 号来自云库；真实库存/价格未核 |
-| SW6 | TS-1187A-B-E-B | onboard_smt | C2885180 | — | SW-SMD_TS-1187A-B-E-B | verified | ready_stock_unverified | C 号来自云库；真实库存/价格未核 |
-| J4 | PH2.0-2P 卧贴 | onboard_smd_conn | C3029431 | 20718 | CONN-TH_2P-P2.00_BOSSIE_BX-P | verified | ready | — |
-| J5 | PH2.0-4P 卧贴 | onboard_smd_conn | C722763 | 58000 | CONN-TH_2P-P2.00_BOSSIE_BX-P | verified | ready | — |
-| J6 | PH2.0-4P 卧贴 | onboard_smd_conn | C722763 | 58000 | CONN-TH_2P-P2.00_BOSSIE_BX-P | verified | ready | — |
-| J7 | PH2.0-4P 卧贴 | onboard_smd_conn | C722763 | 58000 | CONN-TH_2P-P2.00_BOSSIE_BX-P | verified | ready | — |
-| J8 | PH2.0-4P 卧贴（V1 不装配） | onboard_smd_conn_dnp | C722763 | 58000 | CONN-TH_2P-P2.00_BOSSIE_BX-P | verified | ready | — |
-| J9 | SH1.0-4P 卧贴 | onboard_smd_conn | C22448318 | — | CONN-SMD_4P-P1.00_WAFER-SH1. | verified | ready_stock_unverified | C 号来自云库；真实库存/价格未核 |
-| J10 | WAFER-PH2.0-6PWT-W1-P（6P 卧贴） | onboard_smd_conn | C22448402 | — | CONN-TH_2P-P2.00_BOSSIE_BX-P | verified | ready_stock_unverified | 位号级覆盖 C 号；真实库存/价格未核 |
-| C_BULK | 470µF/6.3V 固态或铝电解 | onboard_smt | C970704 | 2546 | CAP-TH_BD6.3-P2.50-D1.0-FD | verified | ready | — |
+| 位号 | 型号 | 类别 | C 号 | 库存 | 封装 | 焊盘映射 | 状态 | 数据手册 | 阻塞 |
+|---|---|---|---|---|---|---|---|---|---|
+| U1 | 2×20P 2.54 排母（Pi 载板接口） | onboard_tht | C5124634 | 6085 | THT 2×20P 2.54mm | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/0d896bd5467e9ba0b80 | — |
+| U2 | MAX98357AETE+T | onboard_smt | C910544 | 19770 | TQFN-16-EP(3x3) | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/9dd365a93d191d8d6f0 | — |
+| U7 | 0Ω ±1% 0402 | onboard_smt | C17168 | 3424800 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C17168.html | — |
+| U5 | ICS-43434 | onboard_smt | C5656610 | 9312 | LGA-6 3.5×2.7 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/71ad5077f354aad3d25 | — |
+| U3 | ESP32-S3-WROOM-1-N8R2 | onboard_smt | C2913204 | 4278 | WIRELM-SMD_ESP32-S3-WROOM-1 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/24a44651a4767a6582a | — |
+| U6 | SN74LVC1T45DBVR | onboard_smt | C7843 | 245200 | SOT-23-6_L2.9-W1.6-P0.95-LS2 | verified | ready | https://www.lcsc.com/product-detail/C7843.html | — |
+| U4 | TPS563201DDCR | onboard_smt | C116592 | 113730 | SOT-23-6_L2.9-W1.6-P0.95-LS2 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/011482f3226d434d8b6 | — |
+| L1 | 4.7µH/4.5A 一体成型（6×6mm） | onboard_smt | C520360 | 7460 | SMD 6×6mm | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/1d417c98c543d3c5b23 | — |
+| F1 | PTC 4A hold / 8A trip（6V，1206） | onboard_smt | C70173 | 1315 | 1206 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/ffdf7c415b0d2193734 | — |
+| F2 | PTC 1.5A hold / 3.5A trip（6V，1206） | onboard_smt | C70083 | 3990 | 1206 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/f635f8e6eef84c3fbd8 | — |
+| F3 | PTC 1.0A hold / 1.8A trip（6V，1206） | onboard_smt | C66453 | 4440 | 1206 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/f635f8e6eef84c3fbd8 | — |
+| D1 | SMAJ5.0A | onboard_smt | C10758 | 9380 | SMA | verified | ready | https://www.lcsc.com/product-detail/C10758.html | — |
+| SW5 | SS-12D00-G3（500mA/24V） | onboard_tht | C22355741 | 20587 | THT 3P 8.8×3.9 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/7357551f1ab94cd5763 | — |
+| R_MODE | 620kΩ ±1% 0402 | onboard_smt | C137952 | 193300 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C137952.html | — |
+| R_G | 100kΩ ±1% 0402 | onboard_smt | C25741 | 2749400 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25741.html | — |
+| Q1 | 2N7002 | onboard_smt | C8545 | 4965700 | SOT-23 | verified | ready | https://www.lcsc.com/product-detail/C8545.html | — |
+| R_EN | 10kΩ ±1% 0402 | onboard_smt | C25744 | 7804900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25744.html | — |
+| C_EN | 1µF 16V X7R 0402 | onboard_smt | C49210445 | 107800 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C49210445.html | — |
+| R_EN2 | 100kΩ ±1% 0402 | onboard_smt | C25741 | 2749400 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25741.html | — |
+| R_CC1 | 5.1kΩ ±1% 0402 | onboard_smt | C25905 | 1634900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25905.html | — |
+| R_CC2 | 5.1kΩ ±1% 0402 | onboard_smt | C25905 | 1634900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25905.html | — |
+| J1 | TYPE-C-31-M-12（16P/5A） | onboard_smd_conn | C165948 | 370340 | SMD 16P right-angle | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce | — |
+| R_FBH | 33kΩ ±1% 0402 | onboard_smt | C25779 | 1202700 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25779.html | — |
+| R_FBL | 10kΩ ±1% 0402 | onboard_smt | C25744 | 7804900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25744.html | — |
+| S1 | 0Ω ±1% 0402（方案 A 贴装） | onboard_smt | C17168 | 3424800 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C17168.html | — |
+| S2 | 0Ω ±1% 0402（方案 B，DNP） | onboard_smt | C17168 | 3424800 | 0402 | verified | dnp | https://www.lcsc.com/product-detail/C17168.html | V1 不贴装（DNP），保留焊盘/方案 |
+| SW1 | TS-1187A-B-A-B（SMD-4P 5.1×5.1） | onboard_smt | C318884 | 314880 | SMD-4P 5.1×5.1 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16 | — |
+| SW2 | TS-1187A-B-A-B（SMD-4P 5.1×5.1） | onboard_smt | C318884 | 314880 | SMD-4P 5.1×5.1 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16 | — |
+| SW3 | TS-1187A-B-A-B（SMD-4P 5.1×5.1） | onboard_smt | C318884 | 314880 | SMD-4P 5.1×5.1 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16 | — |
+| SW4 | TS-1187A-B-A-B（SMD-4P 5.1×5.1） | onboard_smt | C318884 | 314880 | SMD-4P 5.1×5.1 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16 | — |
+| SW6 | TS-1187A-B-A-B（SMD-4P 5.1×5.1） | onboard_smt | C318884 | 314880 | SMD-4P 5.1×5.1 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16 | — |
+| J4 | WAFER-PH2.0-2PWB（2P 卧贴） | onboard_smd_conn | C3029440 | 140430 | SMD 2P 2.0mm right-angle | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/b0101c2a639809a7479 | — |
+| J5 | PH2.0-4PWB-WT（4P 卧贴） | onboard_smd_conn | C722764 | 11532 | SMD 4P 2.0mm right-angle | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/a90d4c5c37d2919b4c5 | — |
+| J6 | PH2.0-4PWB-WT（4P 卧贴） | onboard_smd_conn | C722764 | 11532 | SMD 4P 2.0mm right-angle | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/a90d4c5c37d2919b4c5 | — |
+| J7 | PH2.0-4PWB-WT（4P 卧贴） | onboard_smd_conn | C722764 | 11532 | SMD 4P 2.0mm right-angle | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/a90d4c5c37d2919b4c5 | — |
+| J8 | PH2.0-4PWB-WT（4P 卧贴） | onboard_smd_conn_dnp | C722764 | 11532 | SMD 4P 2.0mm right-angle | verified | dnp | https://datasheet.lcsc.com/datasheet/pdf/a90d4c5c37d2919b4c5 | V1 不贴装（DNP），保留焊盘/方案 |
+| J9 | ZX-SH1.0-4PWT（4P 卧贴） | onboard_smd_conn | C7430446 | 213640 | SMD 4P 1.0mm right-angle | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/af14ea09a440f8ce0f3 | — |
+| J10 | WAFER-PH2.0-6PWT-W1-P（6P 卧贴） | onboard_smd_conn | C22448402 | 690 | CONN-SMD_6P-P2.00_WAFER-PH2. | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/5e0b4442cf7926f6796 | — |
+| U8 | AO3401A | unknown | C15127 | 291870 | SOT-23 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b2 | — |
+| R_LOAD_PU | 100kΩ ±1% 0402 | unknown | C25741 | 2749400 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25741.html | — |
+| R_LOAD_SW | 10kΩ ±1% 0402 | unknown | C25744 | 7804900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25744.html | — |
+| C_LOAD_SS | 1µF 16V X7R 0402 | unknown | C49210445 | 107800 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C49210445.html | — |
+| R_BLEED | 10kΩ ±1% 0402 | unknown | C25744 | 7804900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25744.html | — |
+| C_BST | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |
+| C_IN | 10µF 16V X7R 0805 | unknown | C326595 | 179420 | 0805 | verified | ready | https://www.lcsc.com/product-detail/C326595.html | — |
+| C_INHF | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |
+| C_OUT1 | 22µF 10V X7R 1206 | unknown | C7393991 | 7345 | 1206 | verified | ready | https://www.lcsc.com/product-detail/C7393991.html | — |
+| C_OUT2 | 22µF 10V X7R 1206 | unknown | C7393991 | 7345 | 1206 | verified | ready | https://www.lcsc.com/product-detail/C7393991.html | — |
+| C_BULK | 470µF/10V 铝电解 | onboard_smt | C46550459 | 58110 | SMD 6.3×7.7 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/3f7d3c65a6b7cb0d54b | — |
+| C_AMP1 | 10µF 16V X7R 0805 | unknown | C326595 | 179420 | 0805 | verified | ready | https://www.lcsc.com/product-detail/C326595.html | — |
+| C_AMP2 | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |
+| C_MIC | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |
+| R_MIC_SD | 100kΩ ±1% 0402 | unknown | C25741 | 2749400 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25741.html | — |
+| C_ESP1 | 10µF 16V X7R 0805 | unknown | C326595 | 179420 | 0805 | verified | ready | https://www.lcsc.com/product-detail/C326595.html | — |
+| C_ESP2 | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |
+| R_BOOT | 10kΩ ±1% 0402 | unknown | C25744 | 7804900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25744.html | — |
+| C_U6A | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |
+| C_U6B | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |
+| C_LED1 | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |
+| C_LED2 | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |
+| C_LED3 | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |
+| C_LED4 | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |
 
 ## BOM 项无对应位号/分类
 

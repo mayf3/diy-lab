@@ -1,5 +1,18 @@
 # 版本记录
 
+## Christmas Buddy Phase 5 B6：完整电路设计与正式候选（2026-11-29 第六轮）
+
+- **唯一权威源**：`eda/netlist.py` 成为唯一设计输入；C_BULK、分压值不再只存在于生成 JSON。连续两次生成哈希一致：62 器件 / 56 网络 / 200 引脚，ERC 脚本 0 error。
+- **逐芯片 datasheet 复核**：TPS563201 补 C_BST 0.1µF、C_IN 10µF+0.1µF、C_OUT 22µF×2；MAX98357A 补 10µF+0.1µF、EP 接 GND；ESP32-S3 补 10µF+0.1µF、GPIO0 10k 上拉；U6/LED 链接口补去耦。
+- **5V 主轨 P0 修正**：SS-12D00 实测额定仅 500mA，不能串 5V 主轨；改为只驱动 AO3401A P-MOS 栅极，新增 100k/10k/1µF 软启动与 10k 泄放；470µF 改 10V；PTC 改为 F1 4A、F2 1.5A、F3 1A，并按 50°C 降额（3.0A/1.17A/0.77A）。
+- **麦克风替换**：INMP441 库存 0；按 datasheet 电气复核改用 ICS-43434（C5656610，1.65–3.63V，SD 需 100k 下拉，L/R 低=左），C_MIC 0.1µF；封装不同，不可直接互换。
+- **J10/焊盘/映射**：J10 正式网络 5=GND、6=KEY_NC；旧 2P 描述不再显示；33 个空 footprint 清零（`lib_Footprint.get` 读真实封装名）；Pi 重复电源映射改为 P5V1→2/P5V2→4；新增同焊盘冲突拒绝与去重；安装脚/EP/NC 全部显式策略，物理网表 blocked 0/errors 0。
+- **选型/BOM**：B20 组合阻容拆成真实 BOM 行；62 位号 60 ready + 2 DNP + 0 blocked；C 号/库存快照/封装/数据手册链接入 `stock-snapshot-20261129.json`。
+- **正式 add 候选**：`CB-Formal-B6-20261129-073149`，62 器件、231 焊盘连线、52 NC、0 add 失败、0 pin-net 差异、0 意外网络；真实导出 `formal-netlist.enet` 与快照入仓。
+- **真实 ERC**：0 error / 15 warning（12 组单引脚保留网络、2 组显式 NC 浮空、1 组属性匹配提示）；不宣称 ERC PASS，待 GUI 复核。
+- **集中 GUI 操作单**：`reports/14-phase5-b6-gui.md`；首块 PCB 布局约束 `mech/pcb-layout-prep.json`。
+- 仍 HOLD：制造授权、ERC 人工复核、PCB 更新/58×66 板框、热/浪涌/3A 低压实测、USB-C 3A 适配器/线、天线 Keepout/声学结构。未采购/下单/通电/代签/合并 main。
+
 ## Christmas Buddy Phase 5 B5：真实封装落地前置（2026-11-29 第五轮）
 
 - **证伪 replace**：`sch_SourcePrimitiveComponent.replace` 空操作（U4 身份/封装不变，导出 Footprint 空）；旧 30 次替换回执标 INVALID，保留失败历史。

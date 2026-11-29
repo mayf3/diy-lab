@@ -12,7 +12,7 @@
       "LRC": "LRCLK"
     },
     "U5": {
-      "LRSL": "L/R"
+      "LRSL": "LR"
     },
     "J1": {
       "VBUS": "VBUS",
@@ -47,14 +47,8 @@
       "2": "C"
     },
     "U1": {
-      "P5V1": [
-        "2",
-        "4"
-      ],
-      "P5V2": [
-        "2",
-        "4"
-      ],
+      "P5V1": "2",
+      "P5V2": "4",
       "GND1": [
         "6",
         "9",
@@ -118,11 +112,6 @@
       "VDD": {
         "strategy": "net",
         "net": "3V3_MCU"
-      },
-      "CHIPEN": {
-        "strategy": "net",
-        "net": "3V3_MCU",
-        "note": "使能脚；接高电平，待 datasheet 复核阈值"
       }
     },
     "U3": {
@@ -225,11 +214,11 @@
     },
     "J10": {
       "7": {
-        "strategy": "pending_datasheet",
-        "note": "6P 卧贴安装/固定脚；连接方式待官方 datasheet 确认，不擅自接 GND"
+        "strategy": "nc",
+        "note": "6P 卧贴安装/固定脚；datasheet 仅尺寸图，不接电气网络"
       },
       "8": {
-        "strategy": "pending_datasheet",
+        "strategy": "nc",
         "note": "同上"
       }
     },
@@ -295,28 +284,27 @@
     },
     "SW5": {
       "3": {
-        "strategy": "pair_with",
-        "with": "1",
-        "note": "SS-12D00 固定脚/第三脚；按同侧同网"
+        "strategy": "nc",
+        "note": "SPDT 第三掷未用；悬空（不得与 pin1 并联，否则两档都导通）"
       }
     },
     "J4": {
       "3": {
-        "strategy": "pending_datasheet",
-        "note": "PH2.0-2P 的固定/安装脚；待 datasheet 确认"
+        "strategy": "nc",
+        "note": "PH2.0-2P 固定/安装脚；datasheet 仅尺寸图，不接电气网络"
       },
       "4": {
-        "strategy": "pending_datasheet",
+        "strategy": "nc",
         "note": "同上"
       }
     },
     "J9": {
       "5": {
-        "strategy": "pending_datasheet",
-        "note": "SH1.0-4P 固定脚；待 datasheet 确认"
+        "strategy": "nc",
+        "note": "SH1.0-4P 固定脚；datasheet 仅尺寸图，不接电气网络"
       },
       "6": {
-        "strategy": "pending_datasheet",
+        "strategy": "nc",
         "note": "同上"
       }
     },
@@ -364,6 +352,46 @@
       "36": {
         "strategy": "nc",
         "note": "BCM16 未使用"
+      }
+    },
+    "J5": {
+      "5": {
+        "strategy": "nc",
+        "note": "PH2.0-4P 固定/安装脚；datasheet 仅尺寸图，不接电气网络"
+      },
+      "6": {
+        "strategy": "nc",
+        "note": "同上"
+      }
+    },
+    "J6": {
+      "5": {
+        "strategy": "nc",
+        "note": "PH2.0-4P 固定/安装脚；datasheet 仅尺寸图，不接电气网络"
+      },
+      "6": {
+        "strategy": "nc",
+        "note": "同上"
+      }
+    },
+    "J7": {
+      "5": {
+        "strategy": "nc",
+        "note": "PH2.0-4P 固定/安装脚；datasheet 仅尺寸图，不接电气网络"
+      },
+      "6": {
+        "strategy": "nc",
+        "note": "同上"
+      }
+    },
+    "J8": {
+      "5": {
+        "strategy": "nc",
+        "note": "PH2.0-4P 固定/安装脚；datasheet 仅尺寸图，不接电气网络"
+      },
+      "6": {
+        "strategy": "nc",
+        "note": "同上"
       }
     }
   }

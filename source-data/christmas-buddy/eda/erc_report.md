@@ -1,12 +1,20 @@
-# Christmas Buddy V1 · 网表级原理图 ERC v2 报告
+# Christmas Buddy V1 · 网表级原理图 ERC v2 报告（v0.4）
 
-日期：2026-11-29｜器件 38，网络 54
+日期：2026-11-29｜器件 62，网络 56
 
 ## 数据手册事实（官方 PDF 本地提取，2026-11-28）
 
 - **esp32_en**：ESP32-S3 WROOM-1 Datasheet §Pin Definitions: EN High=on/Low=off，不得悬空；§DC Characteristics: VIH=0.75×VDD1，绝对上限 VDD1+0.3V；§Strapping: tSU=0ms/tH=3ms
 - **max98357_sd**：MAX98357A Datasheet §SD_MODE and shutdown operation: 内部 RPD 92–108kΩ；RLARGE(kΩ)=222.2×VDDIO−100 → (L+R)/2 模式，VDDIO=3.3V → 633.3kΩ；比较点 B0=0.16V/B1=0.77V/B2=1.4V (typ)；GAIN_SLOT=GND→+12dB（官方正文）
 - **lvc1t45**：TI SCES515N: DIR=L: B→A / DIR=H: A→B；DIR 参考 VCCA，VIH(DIR)=2V@3–3.6V；VCC isolation：任一 VCC=GND 两端口高阻
+- **tps563201**：TI SLVSD90B (Rev. 2024-09): VIN 4.5–17V, UVLO 3.4V typ；VBST–SW 必须 0.1µF 陶瓷；VIN 去耦 >10µF + 可选 0.1µF；VOUT 滤波 20–68µF，L1 推荐 1.5/2.2/4.7µH；VFB=0.768V，VOUT=0.768×(1+R1/R2)；软启动 1ms
+- **max98357**：ADI MAX98357A: VDD 2.5–5.5V；VDD 旁路 10µF + 0.1µF（单旁路电容即可工作）；SD_MODE 内部 92–108kΩ 下拉，上电/复位默认 shutdown；GAIN_SLOT=GND → 12dB；TQFN EP 必须接 GND
+- **ics43434**：TDK ICS-43434 DS-000069 Rev1.2: VDD 1.65–3.63V；VDD–GND 0.1µF；SD 输出需 100kΩ 下拉泄放；L/R 低=左声道（内部 100k 下拉）；SCK 低进入 standby；底部拾音孔
+- **esp32s3**：Espressif ESP32-S3-WROOM-1 + HW Design Guidelines: 3.3V 轨建议 10µF，数字电源脚旁 0.1µF；CHIP_PU 不得悬空，推荐 10kΩ+1µF RC；GPIO0 建议外部上拉，禁止大电容；模组天线端 Keepout Zone 禁铜/禁器件
+- **ptc**：TECHFUSE SL1206400: 6V/4A hold/8A trip，50°C hold=3.0A；nSMD150: 6V/1.5A，50°C=1.17A；nSMD100: 6V/1A，50°C=0.77A；PTC 必须按壳内 50°C 降额，不得用 25°C 额定值当工作电流
+- **usbc**：USB Type-C sink: CC1/CC2 各 5.1kΩ Rd；16P 5A 母座；VBUS 入口 10µF；大 bulk 放在软启动之后，避免热插拔浪涌
+- **sw5**：SOFNG SS-12D00-G3: 500mA/24V。不得串在 5V 主轨；本设计只把它当 AO3401A 栅极信号开关（电流 <0.1mA）
+- **pmos**：AOS AO3401A: -30V/-4A，RDS(on)<60mΩ@VGS=-4.5V，VGS ±12V；SOT-23 在 2.3A 时约 0.26W，布局需铺铜散热
 
 ## P0 修复摘要
 

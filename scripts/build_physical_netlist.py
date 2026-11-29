@@ -105,6 +105,22 @@ def main(argv):
             rows.append({"logical": None, "lib_pin": lib_name, "pad": pad_number,
                          "net": net, "strategy": strategy.get("strategy"),
                          "note": strategy.get("note")})
+        # 同一焊盘不得承载矛盾网络；同网重复行归并为唯一物理焊盘记录
+        by_pad = {}
+        deduped = []
+        for row in rows:
+            prev = by_pad.get(row["pad"])
+            if prev is None:
+                by_pad[row["pad"]] = row
+                deduped.append(row)
+                continue
+            if (prev.get("net") or None) != (row.get("net") or None):
+                errors.append({"ref": ref, "stage": "pad_conflict", "pad": row["pad"],
+                               "reason": f"焊盘 {row['pad']} 同时承载 {prev.get('net')!r} 与 {row.get('net')!r}"})
+                continue
+            if row.get("logical") and row["logical"] not in str(prev.get("logical")):
+                prev["logical"] = f"{prev.get('logical')},{row['logical']}"
+        rows = deduped
         # 必要供电/接地
         nets = {r["net"] for r in rows if r.get("net")}
         has_gnd = "GND" in nets

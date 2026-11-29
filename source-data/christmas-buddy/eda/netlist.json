@@ -1,12 +1,20 @@
 {
-  "schema": "cbu-netlist/0.3",
+  "schema": "cbu-netlist/0.4",
   "product": "christmas-buddy-v1",
   "date": "2026-11-29",
   "architecture": "A（Pi Zero 2 W + ESP32-S3 协处理器；方案 B 变化点以 flag 标注）",
   "datasheet_facts": {
     "esp32_en": "ESP32-S3 WROOM-1 Datasheet §Pin Definitions: EN High=on/Low=off，不得悬空；§DC Characteristics: VIH=0.75×VDD1，绝对上限 VDD1+0.3V；§Strapping: tSU=0ms/tH=3ms",
     "max98357_sd": "MAX98357A Datasheet §SD_MODE and shutdown operation: 内部 RPD 92–108kΩ；RLARGE(kΩ)=222.2×VDDIO−100 → (L+R)/2 模式，VDDIO=3.3V → 633.3kΩ；比较点 B0=0.16V/B1=0.77V/B2=1.4V (typ)；GAIN_SLOT=GND→+12dB（官方正文）",
-    "lvc1t45": "TI SCES515N: DIR=L: B→A / DIR=H: A→B；DIR 参考 VCCA，VIH(DIR)=2V@3–3.6V；VCC isolation：任一 VCC=GND 两端口高阻"
+    "lvc1t45": "TI SCES515N: DIR=L: B→A / DIR=H: A→B；DIR 参考 VCCA，VIH(DIR)=2V@3–3.6V；VCC isolation：任一 VCC=GND 两端口高阻",
+    "tps563201": "TI SLVSD90B (Rev. 2024-09): VIN 4.5–17V, UVLO 3.4V typ；VBST–SW 必须 0.1µF 陶瓷；VIN 去耦 >10µF + 可选 0.1µF；VOUT 滤波 20–68µF，L1 推荐 1.5/2.2/4.7µH；VFB=0.768V，VOUT=0.768×(1+R1/R2)；软启动 1ms",
+    "max98357": "ADI MAX98357A: VDD 2.5–5.5V；VDD 旁路 10µF + 0.1µF（单旁路电容即可工作）；SD_MODE 内部 92–108kΩ 下拉，上电/复位默认 shutdown；GAIN_SLOT=GND → 12dB；TQFN EP 必须接 GND",
+    "ics43434": "TDK ICS-43434 DS-000069 Rev1.2: VDD 1.65–3.63V；VDD–GND 0.1µF；SD 输出需 100kΩ 下拉泄放；L/R 低=左声道（内部 100k 下拉）；SCK 低进入 standby；底部拾音孔",
+    "esp32s3": "Espressif ESP32-S3-WROOM-1 + HW Design Guidelines: 3.3V 轨建议 10µF，数字电源脚旁 0.1µF；CHIP_PU 不得悬空，推荐 10kΩ+1µF RC；GPIO0 建议外部上拉，禁止大电容；模组天线端 Keepout Zone 禁铜/禁器件",
+    "ptc": "TECHFUSE SL1206400: 6V/4A hold/8A trip，50°C hold=3.0A；nSMD150: 6V/1.5A，50°C=1.17A；nSMD100: 6V/1A，50°C=0.77A；PTC 必须按壳内 50°C 降额，不得用 25°C 额定值当工作电流",
+    "usbc": "USB Type-C sink: CC1/CC2 各 5.1kΩ Rd；16P 5A 母座；VBUS 入口 10µF；大 bulk 放在软启动之后，避免热插拔浪涌",
+    "sw5": "SOFNG SS-12D00-G3: 500mA/24V。不得串在 5V 主轨；本设计只把它当 AO3401A 栅极信号开关（电流 <0.1mA）",
+    "pmos": "AOS AO3401A: -30V/-4A，RDS(on)<60mΩ@VGS=-4.5V，VGS ±12V；SOT-23 在 2.3A 时约 0.26W，布局需铺铜散热"
   },
   "led_chain": {
     "stages": [
@@ -304,7 +312,7 @@
     {
       "ref": "U2",
       "part": "MAX98357A",
-      "mpn": "MAX98357AETE+（C 编号待核）",
+      "mpn": "MAX98357AETE+T（C910544）",
       "kind": "ic",
       "note": "I2S Class-D，3W@4Ω 上限，V1 软件限 1W",
       "attrs": {},
@@ -398,6 +406,16 @@
           "pull": null,
           "note": "",
           "flag": null
+        },
+        "EP": {
+          "pin": "EP",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "TQFN-16 裸露散热焊盘，datasheet 要求接 GND",
+          "flag": null
         }
       },
       "pin_list": [
@@ -409,15 +427,16 @@
         "BCLK",
         "LRC",
         "OUTP",
-        "OUTN"
+        "OUTN",
+        "EP"
       ]
     },
     {
       "ref": "U7",
-      "part": "GAIN 脚接地带",
-      "mpn": "0Ω 跨接（或直接铺铜）",
+      "part": "0Ω 增益选择",
+      "mpn": "0Ω ±1% 0402（C17168）",
       "kind": "passive",
-      "note": "12dB 固定增益（官方接法），音量由软件控制",
+      "note": "GAIN_SLOT 接 GND=12dB（官方 Table 8）；音量由软件控制",
       "attrs": {},
       "pins": {
         "1": {
@@ -448,10 +467,10 @@
     },
     {
       "ref": "U5",
-      "part": "INMP441",
-      "mpn": "INMP441（C 编号待核）",
+      "part": "ICS-43434",
+      "mpn": "ICS-43434（C5656610）",
       "kind": "ic",
-      "note": "底端口 MEMS 麦，声学密封垫 + 前壳 Ø2.2 孔",
+      "note": "底端口 MEMS 麦，声学密封垫 + 前壳 Ø2.2 孔；INMP441 库存 0，经电气复核替换",
       "attrs": {},
       "pins": {
         "VDD": {
@@ -501,7 +520,7 @@
           "vdom": "3V3",
           "tol5v": false,
           "pull": null,
-          "note": "",
+          "note": "三态输出；datasheet 要求 100k 下拉泄放",
           "flag": null
         },
         "LRSL": {
@@ -511,7 +530,7 @@
           "vdom": "0V",
           "tol5v": false,
           "pull": null,
-          "note": "左声道帧输出",
+          "note": "L/R 低=左声道（内部 100k 下拉）",
           "flag": null
         }
       },
@@ -527,7 +546,7 @@
     {
       "ref": "U3",
       "part": "ESP32-S3-WROOM-1-N8R2",
-      "mpn": "C 编号待核（扩展库）",
+      "mpn": "ESP32-S3-WROOM-1-N8R2（C2913204）",
       "kind": "module",
       "note": "方案 B：本器件 DNP",
       "attrs": {},
@@ -748,7 +767,7 @@
     {
       "ref": "U6",
       "part": "SN74LVC1T45",
-      "mpn": "SN74LVC1T45DBVR（C 编号待核）",
+      "mpn": "SN74LVC1T45DBVR（C7843）",
       "kind": "ic",
       "note": "3.3→5V LED 数据缓冲（A→B 方向）",
       "attrs": {
@@ -829,8 +848,8 @@
     },
     {
       "ref": "U4",
-      "part": "TPS563201（候选主选）",
-      "mpn": "TPS563201DRLR（C 编号待核）",
+      "part": "TPS563201",
+      "mpn": "TPS563201DDCR（C116592）",
       "kind": "power",
       "note": "5V→3.3V buck；备选 AMS1117-3.3（DNP，发热需实测）",
       "attrs": {},
@@ -907,10 +926,10 @@
     },
     {
       "ref": "L1",
-      "part": "4.7µH/2A 一体成型（计算值 4.7µH，Isat≥2.5A）",
-      "mpn": "（选型轮按 datasheet 公式核定）",
+      "part": "功率电感 4.7µH/4.5A",
+      "mpn": "CR6045-4R7N（C520360，4.7µH/3A/Isat 4.5A/24mΩ）",
       "kind": "passive",
-      "note": "CHECK：数值为候选",
+      "note": "TPS563201 3.3V 行推荐 4.7µH；峰值按 3A 负载核算 <3.3A，Isat 4.5A",
       "attrs": {},
       "pins": {
         "1": {
@@ -941,12 +960,12 @@
     },
     {
       "ref": "F1",
-      "part": "PTC 3A hold",
-      "mpn": "（1206 PTC，C 编号待核）",
+      "part": "PTC 4A hold（50°C 3.0A）",
+      "mpn": "SL1206400（C70173，6V/4A/8A，Rmax 16mΩ）",
       "kind": "protect",
       "note": "",
       "attrs": {
-        "ptc_hold_a": 3.0
+        "ptc_hold_a": 4.0
       },
       "pins": {
         "1": {
@@ -977,12 +996,12 @@
     },
     {
       "ref": "F2",
-      "part": "PTC 1.6A hold",
-      "mpn": "（1206 PTC，C 编号待核）",
+      "part": "PTC 1.5A hold（50°C 1.17A）",
+      "mpn": "nSMD150（C70083，6V/1.5A/3.5A）",
       "kind": "protect",
       "note": "",
       "attrs": {
-        "ptc_hold_a": 1.6
+        "ptc_hold_a": 1.5
       },
       "pins": {
         "1": {
@@ -1013,12 +1032,12 @@
     },
     {
       "ref": "F3",
-      "part": "PTC 0.75A hold",
-      "mpn": "（0805 PTC，C 编号待核）",
+      "part": "PTC 1.0A hold（50°C 0.77A）",
+      "mpn": "nSMD100（C66453，6V/1A/1.8A）",
       "kind": "protect",
       "note": "",
       "attrs": {
-        "ptc_hold_a": 0.75
+        "ptc_hold_a": 1.0
       },
       "pins": {
         "1": {
@@ -1050,7 +1069,7 @@
     {
       "ref": "D1",
       "part": "TVS SMAJ5.0A",
-      "mpn": "（C 编号待核）",
+      "mpn": "SMAJ5.0A（C10758）",
       "kind": "protect",
       "note": "",
       "attrs": {
@@ -1087,16 +1106,16 @@
     },
     {
       "ref": "SW5",
-      "part": "电源侧键",
-      "mpn": "（SS-12D00 拨动，C 编号待核）",
+      "part": "电源侧键（栅极信号）",
+      "mpn": "SS-12D00-G3（C22355741，500mA/24V）",
       "kind": "mech",
-      "note": "硬断电开关（后壳）",
+      "note": "只切换 AO3401A 栅极（<0.1mA）；不得串 5V 主轨（额定仅 500mA）",
       "attrs": {},
       "pins": {
         "1": {
           "pin": "1",
-          "net": "5V_F",
-          "dir": "PWR",
+          "net": "PWR_SW",
+          "dir": "OUT",
           "vdom": "5V",
           "tol5v": false,
           "pull": null,
@@ -1105,9 +1124,9 @@
         },
         "2": {
           "pin": "2",
-          "net": "5V_MAIN",
+          "net": "GND",
           "dir": "PWR",
-          "vdom": "5V",
+          "vdom": "0V",
           "tol5v": false,
           "pull": null,
           "note": "",
@@ -1122,7 +1141,7 @@
     {
       "ref": "R_MODE",
       "part": "620kΩ ±1% ((L+R)/2 模式电阻)",
-      "mpn": "0402（C 编号待核）",
+      "mpn": "620kΩ ±1% 0402（C137952）",
       "kind": "passive",
       "note": "官方公式 RLARGE=222.2×VDDIO−100=633.3kΩ@3.3V → 620k 实值；BCM25 高时 V_SD=3.3×100/(620+100)=0.458V∈(0.16,0.77)→(L+R)/2 单声道；BCM25 低/悬空→内部 100k 下拉→shutdown；Q1 强制拉低时 Pi 高仅灌 5.3µA",
       "attrs": {},
@@ -1156,7 +1175,7 @@
     {
       "ref": "R_G",
       "part": "100kΩ 下拉",
-      "mpn": "0402（C 编号待核）",
+      "mpn": "100kΩ ±1% 0402（C25741）",
       "kind": "passive",
       "note": "",
       "attrs": {},
@@ -1190,7 +1209,7 @@
     {
       "ref": "Q1",
       "part": "2N7002",
-      "mpn": "（C 编号待核）",
+      "mpn": "2N7002（C8545）",
       "kind": "discrete",
       "note": "ESP32 硬件静音路径；官方 SD_MODE 内部下拉提供默认 shutdown",
       "attrs": {},
@@ -1235,7 +1254,7 @@
     {
       "ref": "R_EN",
       "part": "10kΩ 上拉",
-      "mpn": "0402（C 编号待核）",
+      "mpn": "10kΩ ±1% 0402（C25744）",
       "kind": "passive",
       "note": "官方：EN 不得悬空；上拉必须在 3.3V 域（VIH=0.75×VDD1，5V 违规）",
       "attrs": {},
@@ -1269,7 +1288,7 @@
     {
       "ref": "C_EN",
       "part": "1µF",
-      "mpn": "0402（C 编号待核）",
+      "mpn": "1µF 16V X7R 0402（C49210445）",
       "kind": "passive",
       "note": "RC 复位：τ=10ms > 官方 strapping tH=3ms",
       "attrs": {},
@@ -1303,7 +1322,7 @@
     {
       "ref": "R_EN2",
       "part": "100kΩ",
-      "mpn": "0402（C 编号待核）",
+      "mpn": "100kΩ ±1% 0402（C25741）",
       "kind": "passive",
       "note": "buck EN（宽输入器件，5V 域合法）",
       "attrs": {},
@@ -1337,7 +1356,7 @@
     {
       "ref": "R_CC1",
       "part": "5.1kΩ Rd",
-      "mpn": "0402（C 编号待核）",
+      "mpn": "5.1kΩ ±1% 0402（C25905）",
       "kind": "passive",
       "note": "",
       "attrs": {},
@@ -1371,7 +1390,7 @@
     {
       "ref": "R_CC2",
       "part": "5.1kΩ Rd",
-      "mpn": "0402（C 编号待核）",
+      "mpn": "5.1kΩ ±1% 0402（C25905）",
       "kind": "passive",
       "note": "",
       "attrs": {},
@@ -1405,7 +1424,7 @@
     {
       "ref": "J1",
       "part": "USB-C 16pin 母座",
-      "mpn": "（板载 5A，C 编号待核）",
+      "mpn": "TYPE-C-31-M-12（C165948，16P/5A）",
       "kind": "conn",
       "note": "仅 5V 供电，不接数据（隐私边界）",
       "attrs": {},
@@ -1482,8 +1501,8 @@
     },
     {
       "ref": "R_FBH",
-      "part": "33kΩ ±1% 0402（TPS563201 反馈上臂，Vout=3.30V）",
-      "mpn": "0402（C 编号待核）",
+      "part": "33kΩ ±1% 分压上臂",
+      "mpn": "33kΩ ±1% 0402（C25779）",
       "kind": "passive",
       "note": "",
       "attrs": {},
@@ -1516,8 +1535,8 @@
     },
     {
       "ref": "R_FBL",
-      "part": "10kΩ ±1% 0402（反馈下臂）",
-      "mpn": "0402（C 编号待核）",
+      "part": "10kΩ ±1% 分压下臂",
+      "mpn": "10kΩ ±1% 0402（C25744）",
       "kind": "passive",
       "note": "",
       "attrs": {},
@@ -1550,10 +1569,10 @@
     },
     {
       "ref": "S1",
-      "part": "焊桥（方案A：ESP32 驱动 LED）",
-      "mpn": "PCB 焊桥",
+      "part": "方案 A 选择 0Ω（ESP32 驱动 LED）",
+      "mpn": "0Ω ±1% 0402（C17168）",
       "kind": "bridge",
-      "note": "方案A 闭合",
+      "note": "方案 A 贴装；与 S2 互斥",
       "attrs": {
         "bridge_group": "LED_SRC",
         "closed_in": "A"
@@ -1587,13 +1606,14 @@
     },
     {
       "ref": "S2",
-      "part": "焊桥（方案B：Pi 驱动 LED）",
-      "mpn": "PCB 焊桥",
+      "part": "方案 B 选择 0Ω（Pi 驱动 LED，V1 DNP）",
+      "mpn": "0Ω ±1% 0402（C17168，DNP）",
       "kind": "bridge",
-      "note": "方案B 闭合（与 S1 互斥）",
+      "note": "方案 B 才贴装；V1 DNP",
       "attrs": {
         "bridge_group": "LED_SRC",
-        "closed_in": "B"
+        "closed_in": "B",
+        "dnp": true
       },
       "pins": {
         "1": {
@@ -1625,7 +1645,7 @@
     {
       "ref": "SW1",
       "part": "轻触开关 K1 说话",
-      "mpn": "TS-1187A（C 编号待核）",
+      "mpn": "TS-1187A-B-A-B（C318884）",
       "kind": "mech",
       "note": "",
       "attrs": {},
@@ -1659,7 +1679,7 @@
     {
       "ref": "SW2",
       "part": "轻触开关 K2 重复",
-      "mpn": "TS-1187A",
+      "mpn": "TS-1187A-B-A-B（C318884）",
       "kind": "mech",
       "note": "",
       "attrs": {},
@@ -1693,7 +1713,7 @@
     {
       "ref": "SW3",
       "part": "轻触开关 K3 魔法灯效",
-      "mpn": "TS-1187A",
+      "mpn": "TS-1187A-B-A-B（C318884）",
       "kind": "mech",
       "note": "",
       "attrs": {},
@@ -1727,7 +1747,7 @@
     {
       "ref": "SW4",
       "part": "轻触开关 K4 晚安",
-      "mpn": "TS-1187A",
+      "mpn": "TS-1187A-B-A-B（C318884）",
       "kind": "mech",
       "note": "",
       "attrs": {},
@@ -1761,7 +1781,7 @@
     {
       "ref": "SW6",
       "part": "BOOT 轻触",
-      "mpn": "侧键 2 脚",
+      "mpn": "TS-1187A-B-A-B（C318884）",
       "kind": "mech",
       "note": "",
       "attrs": {},
@@ -1795,7 +1815,7 @@
     {
       "ref": "J4",
       "part": "PH2.0-2P 扬声器座",
-      "mpn": "PH2.0 卧贴",
+      "mpn": "WAFER-PH2.0-2PWB（C3029440）",
       "kind": "conn",
       "note": "",
       "attrs": {},
@@ -1829,7 +1849,7 @@
     {
       "ref": "J5",
       "part": "PH2.0-4P 左眼模组（链级1）",
-      "mpn": "PH2.0 卧贴",
+      "mpn": "PH2.0-4PWB-WT（C722764）",
       "kind": "conn",
       "note": "模组 LED0–8；DOUT 返回板内进链级2",
       "attrs": {},
@@ -1885,7 +1905,7 @@
     {
       "ref": "J6",
       "part": "PH2.0-4P 右眼模组（链级2）",
-      "mpn": "PH2.0 卧贴",
+      "mpn": "PH2.0-4PWB-WT（C722764）",
       "kind": "conn",
       "note": "模组 LED9–17",
       "attrs": {},
@@ -1941,7 +1961,7 @@
     {
       "ref": "J7",
       "part": "PH2.0-4P 星星灯（链级3）",
-      "mpn": "PH2.0 卧贴",
+      "mpn": "PH2.0-4PWB-WT（C722764）",
       "kind": "conn",
       "note": "模组 LED18–21",
       "attrs": {},
@@ -1996,8 +2016,8 @@
     },
     {
       "ref": "J8",
-      "part": "PH2.0-4P 树灯扩展（链级4，V1 不装配）",
-      "mpn": "PH2.0 卧贴",
+      "part": "PH2.0-4P 树灯扩展（链级4，DNP）",
+      "mpn": "PH2.0-4PWB-WT（C722764，DNP）",
       "kind": "conn",
       "note": "LED22–31（上限 10 颗）；末级 DOUT 悬空盲盖",
       "attrs": {},
@@ -2053,7 +2073,7 @@
     {
       "ref": "J9",
       "part": "SH1.0-4P 调试座",
-      "mpn": "SH1.0 卧贴",
+      "mpn": "ZX-SH1.0-4PWT（C7430446）",
       "kind": "conn",
       "note": "",
       "attrs": {},
@@ -2109,7 +2129,7 @@
     {
       "ref": "J10",
       "part": "PH2.0-6P 按键卫星板座",
-      "mpn": "PH2.0 卧贴",
+      "mpn": "WAFER-PH2.0-6PWT-W1-P（C22448402，6P 卧贴）",
       "kind": "conn",
       "note": "卫星板上的 4 键与此并联（SW1-4 在主板上，二者取其一装配——装配轮决定）",
       "attrs": {},
@@ -2185,11 +2205,158 @@
       ]
     },
     {
-      "ref": "C_BULK",
-      "part": "470µF/6.3V 固态或铝电解（5V 主轨 bulk）",
-      "mpn": "RVT0J471M0607",
+      "ref": "U8",
+      "part": "AO3401A P-MOS 负载开关",
+      "mpn": "AO3401A（C15127，-30V/-4A，RDS<60mΩ@-4.5V）",
+      "kind": "discrete",
+      "note": "替代 500mA 侧键直接串主轨；2.3A 时约 0.26W，布局铺铜",
+      "attrs": {},
+      "pins": {
+        "G": {
+          "pin": "G",
+          "net": "PWR_GATE",
+          "dir": "IN",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "S": {
+          "pin": "S",
+          "net": "5V_F",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "源极接 PTC 后 5V_F",
+          "flag": null
+        },
+        "D": {
+          "pin": "D",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "漏极接主轨；体二极管在关断时反向",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "G",
+        "S",
+        "D"
+      ]
+    },
+    {
+      "ref": "R_LOAD_PU",
+      "part": "100kΩ 栅极上拉（默认关断）",
+      "mpn": "100kΩ ±1% 0402（C25741）",
       "kind": "passive",
-      "note": "上电浪涌/负载瞬变缓冲；靠近 U4 VIN",
+      "note": "开关断开时 Vgs=0，U8 关断",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_F",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "PWR_GATE",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "R_LOAD_SW",
+      "part": "10kΩ 栅极开关电阻",
+      "mpn": "10kΩ ±1% 0402（C25744）",
+      "kind": "passive",
+      "note": "SW5 闭合时栅极 5V×10/110=0.45V，Vgs=-4.55V",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "PWR_GATE",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "PWR_SW",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_LOAD_SS",
+      "part": "1µF 软启动电容",
+      "mpn": "1µF 16V X7R 0402（C49210445）",
+      "kind": "passive",
+      "note": "τ≈10ms，限制 470µF 上电浪涌",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_F",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "PWR_GATE",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "R_BLEED",
+      "part": "10kΩ 主轨泄放",
+      "mpn": "10kΩ ±1% 0402（C25744）",
+      "kind": "passive",
+      "note": "断电后泄放 C_BULK，0.5mA",
       "attrs": {},
       "pins": {
         "1": {
@@ -2197,9 +2364,9 @@
           "net": "5V_MAIN",
           "dir": "PWR",
           "vdom": "5V",
-          "tol5v": true,
+          "tol5v": false,
           "pull": null,
-          "note": "+",
+          "note": "",
           "flag": null
         },
         "2": {
@@ -2209,14 +2376,718 @@
           "vdom": "0V",
           "tol5v": false,
           "pull": null,
-          "note": "-",
+          "note": "",
           "flag": null
         }
-      }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_BST",
+      "part": "0.1µF 自举电容",
+      "mpn": "0.1µF 16V X7R 0402（C1525）",
+      "kind": "passive",
+      "note": "TI SLVSD90B：VBST–SW 必须 0.1µF 陶瓷",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "BUCK_BOOT",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "BUCK_SW",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_IN",
+      "part": "10µF 输入去耦",
+      "mpn": "10µF 16V X7R 0805（C326595）",
+      "kind": "passive",
+      "note": "TI：输入陶瓷去耦 >10µF，耐压 > 最大输入",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_INHF",
+      "part": "0.1µF 输入高频去耦",
+      "mpn": "0.1µF 16V X7R 0402（C1525）",
+      "kind": "passive",
+      "note": "TI：可选 0.1µF 高频滤波，布局紧贴 VIN/GND",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_OUT1",
+      "part": "22µF 输出去耦 1",
+      "mpn": "22µF 10V X7R 1206（C7393991）",
+      "kind": "passive",
+      "note": "TI 推荐 20–68µF；两枚并联并计入直流偏压降额",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_OUT2",
+      "part": "22µF 输出去耦 2",
+      "mpn": "22µF 10V X7R 1206（C7393991）",
+      "kind": "passive",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_BULK",
+      "part": "470µF/10V 主轨 bulk",
+      "mpn": "MA10V470M6X8（C46550459，470µF/10V）",
+      "kind": "passive",
+      "note": "软启动之后；6.3V 额定改为 10V，避免 5V 轨电压裕量不足",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_AMP1",
+      "part": "10µF 功放电源 bulk",
+      "mpn": "10µF 16V X7R 0805（C326595）",
+      "kind": "passive",
+      "note": "ADI 参考电路 10µF + 0.1µF，靠近 U2 VDD",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_AMP2",
+      "part": "0.1µF 功放高频去耦",
+      "mpn": "0.1µF 16V X7R 0402（C1525）",
+      "kind": "passive",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_MIC",
+      "part": "0.1µF 麦克风去耦",
+      "mpn": "0.1µF 16V X7R 0402（C1525）",
+      "kind": "passive",
+      "note": "datasheet：VDD–GND 0.1µF，紧贴 pin5/pin3",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "R_MIC_SD",
+      "part": "100kΩ 麦克风 SD 下拉",
+      "mpn": "100kΩ ±1% 0402（C25741）",
+      "kind": "passive",
+      "note": "ICS-43434 datasheet：SD 三态时需 100k 下拉泄放",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "I2S_PCM_DIN",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_ESP1",
+      "part": "10µF ESP32 电源 bulk",
+      "mpn": "10µF 16V X7R 0805（C326595）",
+      "kind": "passive",
+      "note": "Espressif：3.3V 轨 10µF，WiFi 突发电流",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_ESP2",
+      "part": "0.1µF ESP32 引脚去耦",
+      "mpn": "0.1µF 16V X7R 0402（C1525）",
+      "kind": "passive",
+      "note": "紧贴模组 3V3 pin2",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "R_BOOT",
+      "part": "10kΩ GPIO0 上拉",
+      "mpn": "10kΩ ±1% 0402（C25744）",
+      "kind": "passive",
+      "note": "Espressif：GPIO0 建议外部上拉，禁止大电容",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "BOOT_BTN",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_U6A",
+      "part": "0.1µF VCCA 去耦",
+      "mpn": "0.1µF 16V X7R 0402（C1525）",
+      "kind": "passive",
+      "note": "SN74LVC1T45 双电源各 0.1µF",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_U6B",
+      "part": "0.1µF VCCB 去耦",
+      "mpn": "0.1µF 16V X7R 0402（C1525）",
+      "kind": "passive",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_LED1",
+      "part": "0.1µF 左眼接口去耦",
+      "mpn": "0.1µF 16V X7R 0402（C1525）",
+      "kind": "passive",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_LED2",
+      "part": "0.1µF 右眼接口去耦",
+      "mpn": "0.1µF 16V X7R 0402（C1525）",
+      "kind": "passive",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_LED3",
+      "part": "0.1µF 星灯接口去耦",
+      "mpn": "0.1µF 16V X7R 0402（C1525）",
+      "kind": "passive",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_LED4",
+      "part": "0.1µF 树灯扩展接口去耦",
+      "mpn": "0.1µF 16V X7R 0402（C1525）",
+      "kind": "passive",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED_EXT",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
     }
   ],
   "nets": {
     "3V3_MCU": [
+      {
+        "ref": "C_ESP1",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_ESP2",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_MIC",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_OUT1",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_OUT2",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U6A",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
       {
         "ref": "J9",
         "pin": "1",
@@ -2229,6 +3100,15 @@
       {
         "ref": "L1",
         "pin": "2",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_BOOT",
+        "pin": "1",
         "dir": "PWR",
         "vdom": "3V3",
         "tol5v": false,
@@ -2303,6 +3183,15 @@
     ],
     "5V_F": [
       {
+        "ref": "C_LOAD_SS",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
         "ref": "F1",
         "pin": "2",
         "dir": "PWR",
@@ -2312,8 +3201,17 @@
         "flag": null
       },
       {
-        "ref": "SW5",
+        "ref": "R_LOAD_PU",
         "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U8",
+        "pin": "S",
         "dir": "PWR",
         "vdom": "5V",
         "tol5v": false,
@@ -2351,6 +3249,42 @@
       }
     ],
     "5V_LED": [
+      {
+        "ref": "C_LED1",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_LED2",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_LED3",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U6B",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
       {
         "ref": "F2",
         "pin": "2",
@@ -2408,6 +3342,15 @@
     ],
     "5V_LED_EXT": [
       {
+        "ref": "C_LED4",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
         "ref": "F3",
         "pin": "2",
         "dir": "PWR",
@@ -2428,7 +3371,61 @@
     ],
     "5V_MAIN": [
       {
+        "ref": "C_AMP1",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_AMP2",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_BULK",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_IN",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_INHF",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
         "ref": "F2",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_BLEED",
         "pin": "1",
         "dir": "PWR",
         "vdom": "5V",
@@ -2439,15 +3436,6 @@
       {
         "ref": "R_EN2",
         "pin": "1",
-        "dir": "PWR",
-        "vdom": "5V",
-        "tol5v": false,
-        "pull": null,
-        "flag": null
-      },
-      {
-        "ref": "SW5",
-        "pin": "2",
         "dir": "PWR",
         "vdom": "5V",
         "tol5v": false,
@@ -2491,11 +3479,11 @@
         "flag": null
       },
       {
-        "ref": "C_BULK",
-        "pin": "1",
+        "ref": "U8",
+        "pin": "D",
         "dir": "PWR",
         "vdom": "5V",
-        "tol5v": true,
+        "tol5v": false,
         "pull": null,
         "flag": null
       }
@@ -2579,6 +3567,15 @@
       }
     ],
     "BOOT_BTN": [
+      {
+        "ref": "R_BOOT",
+        "pin": "2",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
       {
         "ref": "SW6",
         "pin": "1",
@@ -2752,6 +3749,15 @@
     ],
     "BUCK_BOOT": [
       {
+        "ref": "C_BST",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
         "ref": "U4",
         "pin": "BOOT",
         "dir": "IN",
@@ -2811,6 +3817,15 @@
       }
     ],
     "BUCK_SW": [
+      {
+        "ref": "C_BST",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
       {
         "ref": "L1",
         "pin": "1",
@@ -2921,7 +3936,151 @@
     ],
     "GND": [
       {
+        "ref": "C_AMP1",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_AMP2",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_BULK",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
         "ref": "C_EN",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_ESP1",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_ESP2",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_IN",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_INHF",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_LED1",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_LED2",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_LED3",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_LED4",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_MIC",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_OUT1",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_OUT2",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U6A",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U6B",
         "pin": "2",
         "dir": "PWR",
         "vdom": "0V",
@@ -3011,6 +4170,15 @@
         "flag": null
       },
       {
+        "ref": "R_BLEED",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
         "ref": "R_CC1",
         "pin": "2",
         "dir": "PWR",
@@ -3039,6 +4207,15 @@
       },
       {
         "ref": "R_G",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_MIC_SD",
         "pin": "2",
         "dir": "PWR",
         "vdom": "0V",
@@ -3083,6 +4260,15 @@
         "flag": null
       },
       {
+        "ref": "SW5",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
         "ref": "SW6",
         "pin": "2",
         "dir": "PWR",
@@ -3094,6 +4280,15 @@
       {
         "ref": "U1",
         "pin": "GND1",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U2",
+        "pin": "EP",
         "dir": "PWR",
         "vdom": "0V",
         "tol5v": false,
@@ -3162,15 +4357,6 @@
         "tol5v": false,
         "pull": null,
         "flag": null
-      },
-      {
-        "ref": "C_BULK",
-        "pin": "2",
-        "dir": "PWR",
-        "vdom": "0V",
-        "tol5v": false,
-        "pull": null,
-        "flag": null
       }
     ],
     "I2C_SCL": [
@@ -3225,6 +4411,15 @@
       }
     ],
     "I2S_PCM_DIN": [
+      {
+        "ref": "R_MIC_SD",
+        "pin": "1",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
       {
         "ref": "U1",
         "pin": "BCM20",
@@ -3550,6 +4745,64 @@
         "flag": null
       }
     ],
+    "PWR_GATE": [
+      {
+        "ref": "C_LOAD_SS",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_LOAD_PU",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_LOAD_SW",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U8",
+        "pin": "G",
+        "dir": "IN",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "PWR_SW": [
+      {
+        "ref": "R_LOAD_SW",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "SW5",
+        "pin": "1",
+        "dir": "OUT",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
     "P_LED_BUF_EN": [
       {
         "ref": "U1",
@@ -3745,7 +4998,15 @@
     },
     "BUF_A": {
       "kind": "analog",
-      "note": "S1/S2 焊桥互斥"
+      "note": "S1/S2 0Ω 方案选择互斥（V1 贴 S1，S2 DNP）"
+    },
+    "PWR_GATE": {
+      "kind": "analog",
+      "note": "AO3401A 栅极：100k 上拉默认关断，SW5+10k 拉低导通，1µF 软启动"
+    },
+    "PWR_SW": {
+      "kind": "analog",
+      "note": "SW5 只切栅极信号，不承载主轨电流"
     },
     "BUCK_FB": {
       "kind": "analog"

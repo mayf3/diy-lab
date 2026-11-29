@@ -1,29 +1,39 @@
 id,类别,材料,型号或规格,数量,采购状态,采购链接或来源
 B01,PCB,载板打样,2层 1.6mm 1oz FR-4 外形58×66mm（板框随机械冻结轮定稿）,5,HOLD,https://www.jlc.com/（架构冻结后下单；本预研不下单）
 B02,SMT,贴片加工,载板双面贴片（方案A 含 U3 模块贴装）,5,HOLD,https://www.jlc.com/portal/smt.html（BOM 冻结后报价）
-B03,主控,单板机,Raspberry Pi Zero 2 W（512MB 无线）,1,HOLD,https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/（官方产品页 2026-11-28 curl 403 反爬，浏览器可达）；云库未精确匹配 → HOLD（2026-11-29，不得编造编号）
-B04,音频,功放,MAX98357A（I2S Class-D 3W@4Ω）,1,CHECK,https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf（已核验 200）；立创编号 C20745475（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B05,协处理器,WiFi/BLE 模块,ESP32-S3-WROOM-1-N8R2,1,CHECK,https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1-u_datasheet_en.pdf（302 重定向可达；）；立创编号 C2913204（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B06,电源,buck 转换器,TPS563201（5V→3.3V 主选）,1,CHECK,https://www.ti.com/lit/ds/symlink/tps563201.pdf（已核验 200）；立创编号 C9900089303（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B07,电源,LDO 备选,AMS1117-3.3（方案 B 低负载路径备选 DNP）,1,CHECK,立创商城搜索 AMS1117-3.3；立创编号 C2891839（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B08,传感,MEMS 麦克风,INMP441（I2S 底端口）,1,CHECK,https://invensense.tdk.com/wp-content/uploads/2015/02/INMP441.pdf（已核验 301，2026-11-29）；立创编号 C5438445（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B09,逻辑,电平转换,SN74LVC1T45DBVR,1,CHECK,https://www.ti.com/lit/ds/symlink/sn74lvc1t45.pdf（已核验 200）；立创编号 C7843（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B10,逻辑,N-MOSFET,2N7002（强制静音门）,1,CHECK,立创商城搜索 2N7002；立创编号 C727149（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）；立创编号 C9900124607（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B11,保护,TVS,SMAJ5.0A（5V 输入浪涌）,1,CHECK,立创商城搜索 SMAJ5.0A；立创编号 C143135（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B12,保护,PTC 自恢复保险,F1 3A hold / F2 1.6A hold / F3 0.75A hold,3,HOLD,立创商城 1206/0805 PTC（C 编号待核）；云库未精确匹配 → HOLD（2026-11-29，不得编造编号）
-B13,机电,电源拨动开关,SS-12D00 或同级（后壳硬断电）,1,CHECK,立创商城搜索 SS-12D00；立创编号 C50377146（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B14,机电,轻触按键,TS-1187A 6×6（K1-K4 主板 + BOOT 侧键）,5,CHECK,立创商城搜索 TS-1187A；立创编号 C2885180（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B15,连接,USB-C 母座,板载 16pin 5A 额定,1,CHECK,立创商城搜索 板载 USB-C 16P；立创编号 C165948（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B16,连接,排母,2×20P 2.54mm（Pi 载板接口）,1,HOLD,立创商城搜索 2x20 排母 2.54；立创编号 C19679440（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）；云库未精确匹配 → HOLD（2026-11-29，不得编造编号）
-B17,连接,PH2.0 卧贴座,2P×1 + 3P×4（喇叭/眼×2/星/树灯扩展）,5,CHECK,立创商城搜索 PH2.0 卧贴；立创编号 C9900095162（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B18,连接,SH1.0 卧贴座,SH1.0-4P（调试 UART）,1,CHECK,立创商城搜索 SH1.0 4P 卧贴；立创编号 C22448318（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B19,电源,功率电感,4.7µH/2A 一体成型（候选值，按 datasheet 公式核定）,1,HOLD,立创商城搜索 4.7uH 一体成型电感（数值待核）；云库未精确匹配 → HOLD（2026-11-29，不得编造编号）
-B20,被动,阻容组,0402 电阻（5.1k×2、100k×5）+ 电容（100nF×6、10µF×2、22µF×2、1µF×1）,1,CHECK,立创商城基本库（阻容按基本库最低增量成本）；立创编号 C325521（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B21,被动,储能电容,470µF/6.3V 固态或铝电解（5V 主轨缓冲）,1,CHECK,立创商城搜索 470uF 6.3V；立创编号 C494546（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）；立创编号 C3148160（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B22,执行器,喇叭,28mm 4Ω 3W 内腔喇叭（声学轮定腔体）,1,HOLD,立创商城/淘宝 28mm 4Ω 喇叭（接口按 4Ω 设计）；云库未精确匹配 → HOLD（2026-11-29，不得编造编号）
-B23,灯效,眼灯模组,3×3 SK6812 模组（带飞线级联）,2,HOLD,https://www.world-semi.com/（SK6812 官方；模组采购链接待核）；云库未精确匹配 → HOLD（2026-11-29，不得编造编号）
-B24,灯效,星灯模组,4 颗 SK6812 星形模组,1,CHECK,待采购轮核（自定义 FPC 或成品）；立创编号 C9900014122（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）
-B25,结构,装配紧固件,M2.5 自攻 ×4 + M2.5 沉头 ×2 + 橡胶脚垫 ×4,1,HOLD,淘宝标准件；立创编号 C9900011663（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）；云库未精确匹配 → HOLD（2026-11-29，不得编造编号）
-B26,可选,树灯扩展线,PH2.0-3P 级联线（上限 10 颗 SK6812）,1,HOLD,V1 不装配；接口已预留（J8 + F3）
-B27,电源,USB-C 适配器,5V/3A 认证外置电源（不得用劣质无认证充电头）,1,HOLD,待采购轮核（需 CCC/CE 认证标识）；云库未精确匹配 → HOLD（2026-11-29，不得编造编号）
-B28,结构,打印材料,奶油白/森林绿/圣诞红/星光金 PLA 各 1 卷（或嘉立创代打印）,4,HOLD,Bambu PLA 或代工报价；云库未精确匹配 → HOLD（2026-11-29，不得编造编号）
+B03,模块,主控模块,Raspberry Pi Zero 2 W（512MB 无线）,1,HOLD,官方/代理渠道；非立创 SMT
+B04,SMT,音频功放,MAX98357AETE+T（C910544，TQFN-16 EP）,1,CHECK,https://www.lcsc.com/product-detail/C910544.html
+B05,SMT,协处理器模块,ESP32-S3-WROOM-1-N8R2（C2913204）,1,CHECK,https://www.lcsc.com/product-detail/C2913204.html
+B06,SMT,降压 IC,TPS563201DDCR（C116592）,1,CHECK,https://www.lcsc.com/product-detail/C116592.html
+B07,DNP,备选 LDO,AMS1117-3.3（方案 B 备选，V1 DNP）,0,HOLD,不贴装；仅记录备选
+B08,SMT,MEMS 麦克风,ICS-43434（C5656610，LGA-6 3.5×2.7）,1,CHECK,https://www.lcsc.com/product-detail/C5656610.html（INMP441 库存 0，已电气复核替换）
+B09,SMT,电平转换,SN74LVC1T45DBVR（C7843）,1,CHECK,https://www.lcsc.com/product-detail/C7843.html
+B10,SMT,N-MOS,2N7002（C8545，SOT-23）,1,CHECK,https://www.lcsc.com/product-detail/C8545.html
+B11,SMT,TVS,SMAJ5.0A（C10758）,1,CHECK,https://www.lcsc.com/product-detail/C10758.html
+B12,SMT,自恢复保险丝,F1 SL1206400 C70173 / F2 nSMD150 C70083 / F3 nSMD100 C66453（均 1206）,3,CHECK,LCSC C70173 / C70083 / C66453；按 50°C 降额
+B13,THT,电源侧键,SS-12D00-G3（C22355741，500mA/24V；只切栅极）,1,CHECK,https://www.lcsc.com/product-detail/C22355741.html
+B14,SMT,轻触开关,TS-1187A-B-A-B（C318884，5.1×5.1）,5,CHECK,https://www.lcsc.com/product-detail/C318884.html
+B15,SMT,USB-C 母座,TYPE-C-31-M-12（C165948，16P/5A）,1,CHECK,https://www.lcsc.com/product-detail/C165948.html
+B16,THT,Pi 排母,2×20P 2.54mm 排母（C5124634，40P/2.5A）,1,CHECK,https://www.lcsc.com/product-detail/C5124634.html
+B17,SMT,PH2.0 连接器,2P 卧贴 C3029440 ×1；4P 卧贴 C722764 ×3（J8 DNP 仍留焊盘）,4,CHECK,LCSC C3029440 / C722764
+B18,SMT,调试座,SH1.0-4P 卧贴（C7430446）,1,CHECK,https://www.lcsc.com/product-detail/C7430446.html
+B19,SMT,功率电感,CR6045-4R7N（C520360，4.7µH/3A/Isat 4.5A/24mΩ，6×6mm）,1,CHECK,https://www.lcsc.com/product-detail/C520360.html
+B20-R0402-0R,SMT,0Ω 0402,0Ω ±1% 0402（C17168）：U7、S1、S2（DNP）,3,CHECK,https://www.lcsc.com/product-detail/C17168.html
+B20-R0402-10K,SMT,10kΩ 0402,10kΩ ±1% 0402（C25744）：R_EN/R_FBL/R_BOOT/R_LOAD_SW/R_BLEED,5,CHECK,https://www.lcsc.com/product-detail/C25744.html
+B20-R0402-33K,SMT,33kΩ 0402,33kΩ ±1% 0402（C25779）：R_FBH,1,CHECK,https://www.lcsc.com/product-detail/C25779.html
+B20-R0402-100K,SMT,100kΩ 0402,100kΩ ±1% 0402（C25741）：R_G/R_EN2/R_MIC_SD/R_LOAD_PU,4,CHECK,https://www.lcsc.com/product-detail/C25741.html
+B20-R0402-5K1,SMT,5.1kΩ 0402,5.1kΩ ±1% 0402（C25905）：R_CC1/R_CC2,2,CHECK,https://www.lcsc.com/product-detail/C25905.html
+B20-R0402-620K,SMT,620kΩ 0402,620kΩ ±1% 0402（C137952）：R_MODE,1,CHECK,https://www.lcsc.com/product-detail/C137952.html
+B20-C0402-100N,SMT,0.1µF 0402,0.1µF 16V X7R 0402（C1525）：C_BST/C_INHF/C_AMP2/C_MIC/C_ESP2/C_U6A/C_U6B/C_LED1-4,11,CHECK,https://www.lcsc.com/product-detail/C1525.html
+B20-C0402-1U,SMT,1µF 0402,1µF 16V X7R 0402（C49210445）：C_EN/C_LOAD_SS,2,CHECK,https://www.lcsc.com/product-detail/C49210445.html
+B20-C0805-10U,SMT,10µF 0805,10µF 16V X7R 0805（C326595）：C_IN/C_AMP1/C_ESP1/C_VBUS,4,CHECK,https://www.lcsc.com/product-detail/C326595.html
+B20-C1206-22U,SMT,22µF 1206,22µF 10V X7R 1206（C7393991）：C_OUT1/C_OUT2,2,CHECK,https://www.lcsc.com/product-detail/C7393991.html
+B21,SMT,主轨 bulk,470µF/10V 铝电解（C46550459，6.3×7.7mm）,1,CHECK,https://www.lcsc.com/product-detail/C46550459.html
+B22,外购,喇叭,28mm 4Ω 3W 内腔喇叭（声学轮定腔体）,1,HOLD,非贴片件；声学轮定
+B23,外购,眼灯模组,3×3 SK6812 模组（带飞线级联）,2,HOLD,外购模组
+B24,外购,星灯模组,4 颗 SK6812 星形模组,1,CHECK,外购模组
+B25,结构,螺钉/脚垫,M2.5 自攻 ×4 + M2.5 沉头 ×2 + 橡胶脚垫 ×4,1,HOLD,结构件
+B26,线材,级联线,PH2.0-3P 级联线（可选）,1,HOLD,线材
+B27,外购,电源,5V/3A 认证外置电源（USB-C，3A 线）,1,HOLD,认证电源；不得用劣质充电头
+B28,耗材,PLA,奶油白/森林绿/圣诞红/星光金 PLA 各 1 卷,4,HOLD,打印耗材
+B29,SMT,P-MOS 负载开关,AO3401A（C15127，SOT-23，-30V/-4A）,1,CHECK,https://www.lcsc.com/product-detail/C15127.html
