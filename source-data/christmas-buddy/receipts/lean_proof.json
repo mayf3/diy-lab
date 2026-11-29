@@ -19,8 +19,8 @@
     "source-data/christmas-buddy/proof/lean-toolchain"
   ],
   "input_files": 10,
-  "input_digest": "14e766b8b856dc1caf9d3e96e8b88be4b0e174d28cfedcd5271eef303b9a9aff",
-  "post_input_digest": "14e766b8b856dc1caf9d3e96e8b88be4b0e174d28cfedcd5271eef303b9a9aff",
+  "input_digest": "32f0a3012e720312bc37a963adbcd54daacd2ce6dac6ed39d757343d40a6cc97",
+  "post_input_digest": "32f0a3012e720312bc37a963adbcd54daacd2ce6dac6ed39d757343d40a6cc97",
   "outputs_declared": [
     "source-data/christmas-buddy/proof/verification.json"
   ],
@@ -29,8 +29,8 @@
     "python": "/opt/homebrew/bin/python3.14@3.14.7",
     "lean": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)"
   },
-  "started_at": "2026-11-29T03:04:25+00:00",
-  "duration_s": 0.74,
+  "started_at": "2026-11-29T04:34:40+00:00",
+  "duration_s": 0.34,
   "counts": null,
   "output_sha256": "c07a8ae0ceed2cc72500cd7f0c19ca5e1eb5496f684e806d5f87c0c056ce36fd",
   "output_tail": "lean verification: PASS — 52 theorems, 0 violations"

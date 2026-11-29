@@ -1,0 +1,24 @@
+{
+  "schema": "eda-netlist-compare/1.0",
+  "generated_at": "2026-11-29T04:29:41+00:00",
+  "export": {
+    "file": "source-data/christmas-buddy/eda/exports/Netlist_Schematic1_2026-11-29.enet",
+    "sha256": "4d1a8a586f9ee4b9d41178fe2d2f0baeab3cb45490e83219aaf848c11d727fa3",
+    "bytes": 91328
+  },
+  "eda_stats": {
+    "components": 38,
+    "pins": 150,
+    "pins_with_net": 150
+  },
+  "designators": {
+    "in_model_not_eda": [],
+    "in_eda_not_model": []
+  },
+  "eda_pin_nets": 150,
+  "model_pin_nets": 150,
+  "mismatched_pins": 0,
+  "mismatched_nets": 0,
+  "detail": {},
+  "note": "以真实编辑器导出的 pinInfoMap.net 为准；不以 net 数>0 作为完成判据。差异明细见 detail：in_model_not_eda / in_eda_not_model / both_different_net。"
+}

@@ -46,5 +46,22 @@
     "holder": null,
     "last_release": "2026-11-29T02:5x 本轮会话（netflag×2 后停止写入）",
     "incident_20261129": "检测到并行会话在同一工程写入（ticket 5295–5302/5342 与本会话 5345/5348 交错）；已停止写入并登记本协议"
+  },
+  "connectivity_probe": {
+    "name": "CB-Connectivity-Probe",
+    "path": "~/Documents/LCEDA-Pro/projects/CB-Connectivity-Probe/CB-Connectivity-Probe.eprj3",
+    "format": "folder (.eprj3)",
+    "purpose": "EDA 连接机制最小实验：真实库器件（0402 10K，C2889342 ×2）+ 页面级导线 + 网络符号；不进入产品制造",
+    "devices": {
+      "R1": "0402 ±1% 10K / C2889342 / R0402",
+      "R2": "0402 ±1% 10K / C2889342 / R0402"
+    },
+    "expected_connectivity": {
+      "R1.1": "GND",
+      "R1.2": "$WIRE",
+      "R2.1": "$WIRE",
+      "R2.2": "3V3_MCU"
+    },
+    "acceptance": "关闭/重开后导出 .enet 的 pinInfoMap.net 与 expected_connectivity 完全一致（$WIRE 表示两引脚同一自动网名）"
   }
 }

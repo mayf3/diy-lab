@@ -441,6 +441,70 @@
       "primitive_candidate": false,
       "primitive_rationale": "客户端版本相关，属领域适配器。",
       "prevention_rule": "写外部工程前必须持 writer_lock；分析 API 不可用时不得用写入侧数据冒充导出。"
+    },
+    {
+      "id": "LES-EDA-03",
+      "topic": "EDA 导出 API 用错导致假结论（0 net）",
+      "original_problem": "上一轮用 sch_Netlist.getNetlist 判定原理图未连接（0 net），据此把 T-ELEC-2 标 failed。",
+      "root_cause": "该 API 读取未编译的网表文档；真实导出是 sch_ManufactureData.getNetlistFile() 的 .enet（components[*].pinInfoMap[*].net）。",
+      "counterexample": "同一工程：getNetlist→0 网；getNetlistFile→150/150 引脚有网，且与模型 0 差异。",
+      "fix": "新增 scripts/check_eda_netlist.py（真实导出+逐引脚比较）与 scripts/check_eda_probe.py（最小工程验收）；eda_probe 改用制造数据导出。",
+      "fix_refs": [
+        {
+          "commit": "671b1fc",
+          "files": [
+            "scripts/check_eda_netlist.py",
+            "scripts/check_eda_probe.py",
+            "scripts/eda_probe.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "scripts/check_eda_probe.py",
+          "workbench/run_check.py christmas-buddy eda_netlist_consistency"
+        ],
+        "negative_cases": 1,
+        "assertion": "不以 net 数判完成；逐引脚差异必须为 0 才 PASS"
+      },
+      "applies_to": [
+        "EDA 自动化",
+        "验收判据"
+      ],
+      "primitive_candidate": false,
+      "primitive_rationale": "客户端版本相关。",
+      "prevention_rule": "导出与读取必须区分“编辑态文档”和“制造数据导出”；验收只认后者并保留导出哈希。"
+    },
+    {
+      "id": "LES-LEASE-01",
+      "topic": "外部工程写锁：realpath 身份 + 租约 + 安全恢复",
+      "original_problem": "两个 Agent 会话在同一 EDA 工程交错写入（ticket 5295–5302 vs 5345/5348），无锁可查。",
+      "root_cause": "外部工程（~/Documents/LCEDA-Pro）不受 git 分支隔离；工作树不同也能同时写同一真实路径。",
+      "counterexample": "同一工程路径 A/B 两会话同时 addNetFlag，均 ok:true，记录交错。",
+      "fix": "workbench/kernel/eda_lease.py：realpath→sha256 身份、flock 临界区、O(1) 租约文件、token/scope/pid/心跳校验、死进程与超时可 reclaim（保留事件审计）；scripts/eda_connect.py 写入前必须 verify。",
+      "fix_refs": [
+        {
+          "commit": "671b1fc",
+          "files": [
+            "workbench/kernel/eda_lease.py",
+            "scripts/eda_connect.py",
+            "workbench/test_eda_lease.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "workbench/test_eda_lease.py"
+        ],
+        "negative_cases": 7,
+        "assertion": "8 并发仅 1 成功；token/scope/身份/过期全部拒绝；reclaim 留痕"
+      },
+      "applies_to": [
+        "任何外部共享资源写入"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "外部资源租约可抽象为通用原语（当前先做 EDA 领域最小实现）。",
+      "prevention_rule": "写外部工程前必须持有可验证租约；不同工作树不构成隔离。"
     }
   ]
 }

@@ -87,10 +87,11 @@ def build_tasks(slug: str) -> list[dict]:
         _task("T-ELEC-2", "ELEC", "原理图与 EDA 工程（可逆候选）", env="local-eda",
               depends=["T-ELEC-1"],
               inputs=[f"{b}/eda/netlist.json", f"{b}/interfaces/interfaces.json"],
-              outputs=["本地 .eprj3 工程 + 原理图 DRC + 导出网表"],
-              acceptance="EDA 工程含原理图；sch DRC 通过；导出网表与仓内网表语义一致",
-              check="eda_schematic", artifacts=["eda/eda-project.json"],
-              note="不依赖 T-ARC-1：按候选 A 准备可逆设计，A/B 决策不阻塞共用电路准备",
+              outputs=["本地 .eprj3 工程 + 真实导出网表 + ERC 报告"],
+              acceptance="真实导出（.enet）与设计模型逐引脚一致；真实 ERC 已由人执行并留存报告",
+              check="eda_netlist_consistency", artifacts=["eda/eda-project.json"],
+              authorization="human-evidence", gate="eda_erc",
+              note="不依赖 T-ARC-1；DRC/ERC 无法由 API 执行（SourceDrc 未实现），由人在编辑器执行",
               risk="无账号/元件库不可用时不得伪造工程",
               invalidation=[f"{b}/eda/netlist.json", f"{b}/interfaces/interfaces.json"],
               reqs=["REQ-002", "REQ-005", "REQ-006", "REQ-009", "REQ-011", "REQ-012"]),
@@ -259,9 +260,10 @@ def validate(tasks: list[dict], spec: dict) -> dict:
         for dep in task["depends_on"]:
             if dep not in ids:
                 issues.append(f"{task['id']}: unknown dependency {dep}")
-        if task["gate"] and task["owner"] != "human":
-            issues.append(f"{task['id']}: gate task must be owned by human")
-        if task["authorization"] != "none" and task["owner"] != "human":
+        # 门禁任务=由人签字/执行 → 必须 human；human-evidence 是“Agent 工作 + 人提供证据”，允许 agent 持有
+        if task["gate"] and not task["acceptance_check"] and task["owner"] != "human":
+            issues.append(f"{task['id']}: gate-only task must be owned by human")
+        if task["authorization"] in {"human-decision", "human-manufacturing", "human-power"}                 and task["owner"] != "human":
             issues.append(f"{task['id']}: authorization task must be owned by human")
         if not task["acceptance_check"] and not task["acceptance_artifacts"] and not task["gate"]:
             issues.append(f"{task['id']}: no machine-checkable acceptance")

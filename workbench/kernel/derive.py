@@ -61,6 +61,18 @@ def _lean_currency(receipt_map: dict) -> tuple[bool, str | None]:
     return True, None
 
 
+def _eda_lease_status(workspace: dict | None):
+    """A3：当前工程写入责任人（租约状态）；只读查询，无锁时 state=free。"""
+    try:
+        from .eda_lease import EdaLease
+        path = Path((workspace or {}).get("project", {}).get("path", "")).expanduser()
+        if not path.exists():
+            return {"state": "unknown", "detail": "工程路径不可用"}
+        return EdaLease().status(path)
+    except Exception as exc:  # noqa: BLE001
+        return {"state": "error", "detail": f"{type(exc).__name__}: {exc}"[:160]}
+
+
 def _product_records(root: Path, src: ProjectSources) -> dict:
     """PR #44 带入的产品侧记录：EDA 工程登记 / AI 语音 / 打印入口（作者记录=DECLARED）。"""
     register = src.get("register") or {}
@@ -94,6 +106,12 @@ def _product_records(root: Path, src: ProjectSources) -> dict:
                                src.fact("register", None, evidence="DECLARED"),
                                detail=(phase5.get("print_entry") or {}).get("status")
                                or "打印入口未登记"),
+        "eda_lease": (lambda st: derived(
+            st, None, evidence="TESTED",
+            detail=(f"持锁者 {st.get('holder')}（scope={st.get('scope')}, "
+                    f"start={st.get('started_at')}）" if st.get("state") == "held"
+                    else f"state={st.get('state')}（无 Agent 正在写工程）")))(
+            _eda_lease_status(workspace)),
     }
 
 

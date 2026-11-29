@@ -2,7 +2,7 @@
   "schema": "m5-release-manifest/3.0",
   "product": "christmas-buddy-v1",
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T03:04:26Z",
+  "generated_at": "2026-11-29T04:34:40Z",
   "release_candidate": {
     "product": "christmas-buddy-v1",
     "tuple": {
@@ -13,8 +13,8 @@
     },
     "tuple_state": "preresearch（版本由 release-spec.json 控制；冻结须 GATE 门禁人工批准）",
     "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
-    "release_hash": "cc6fde64c66ab7a900345b20cec38854e1cd5d723669abb2c0314cdc8532abb2",
-    "manifest_hash": "3bb336219893f8be8736d55287e178c93dcea9689b3db041d2da471908909aad",
+    "release_hash": "34b8ec43d934f974545a253c37fec33c25c505d417a3373eda754630cd6a8f56",
+    "manifest_hash": "03b21148ad64c3e788de4f9382fafe3f0916d13c47151a1d237a8c0ca1475dfe",
     "approval_state": "UNAPPROVED",
     "approver": null,
     "approval_records": [],
@@ -36,8 +36,8 @@
     {
       "path": "bom.csv",
       "logical_name": "采购 BOM",
-      "sha256": "31efb54198969e103efbd40fd372353f98291e518e6cd23d1eda9781bc250437",
-      "bytes": 6247,
+      "sha256": "178273adc358ea055f12c137e5f5c6ec0875c1a8a5dde434c6a277846e921e43",
+      "bytes": 6308,
       "version_slot": "bom",
       "tool": "采购执行轮",
       "tool_version": "采购执行轮",
@@ -683,8 +683,8 @@
     {
       "path": "tasks/christmas-buddy-v1.tasks.json",
       "logical_name": "工程任务书",
-      "sha256": "a9665e180a904c4465368be0e4a4a1c3d2a566fa201efefaabc5df1722c9fc98",
-      "bytes": 23622,
+      "sha256": "b681631e0feb22cf7ab52e59823ebfc5aa95e52ef821ac6b13071406f27dc045",
+      "bytes": 23676,
       "version_slot": "design",
       "tool": "gen_eng_tasks.py",
       "tool_version": "gen_eng_tasks.py",

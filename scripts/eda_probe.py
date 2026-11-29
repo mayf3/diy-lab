@@ -52,9 +52,24 @@ for (const c of comps) {
     netFlags.push({name: c.name, x: c.x, y: c.y});
   }
 }
-const rawNetlist = await eda.sch_Netlist.getNetlist();
+// 真实导出：sch_ManufactureData.getNetlistFile()（sch_Netlist 读的是未编译文档，恒为空）
+const netlistFile = await eda.sch_ManufactureData.getNetlistFile();
+const rawNetlist = await netlistFile.text();
 let netlist = null;
 try { netlist = JSON.parse(rawNetlist); } catch (e) { netlist = null; }
+const nets = {};
+if (netlist) {
+  for (const c of Object.values(netlist.components || {})) {
+    const des = (c.props || {}).Designator;
+    if (!des) continue;
+    for (const pin of Object.values(c.pinInfoMap || {})) {
+      const name = (pin.net || "").trim();
+      if (!name) continue;
+      const num = pin.number || pin.name;
+      (nets[name] = nets[name] || []).push(des + "." + num);
+    }
+  }
+}
 const drc = await eda.sch_Drc.check();
 const pcbs = await eda.dmt_Pcb.getAllPcbsInfo();
 return {
@@ -65,7 +80,9 @@ return {
   wireCount: wires.length,
   pageWires: pageWires,
   netFlags: netFlags,
-  netlist: netlist,
+  nets: nets,
+  exportFileName: netlistFile.name,
+  exportBytes: rawNetlist.length,
   drcReturn: drc,
   pcbs: pcbs.map(p => ({uuid: p.uuid, name: p.name}))
 };
@@ -124,8 +141,7 @@ def probe(project: Path, timeout: float = 180.0) -> dict:
         except Exception:  # noqa: BLE001
             pass
 
-    netlist = payload.get("netlist") or {}
-    nets = netlist.get("nets") or {}
+    nets = payload.get("nets") or {}
     components = payload.get("components") or []
     net_names = sorted(nets.keys())
     status = "empty" if not components else ("connected" if net_names else "partial")
@@ -149,7 +165,9 @@ def probe(project: Path, timeout: float = 180.0) -> dict:
             "net_flags": payload.get("netFlags") or [],
             "nets": len(net_names),
             "net_names": net_names[:200],
-            "netlist_sha256": sha256_text(json.dumps(netlist, ensure_ascii=False, sort_keys=True)),
+            "netlist_sha256": sha256_text(json.dumps(nets, ensure_ascii=False, sort_keys=True)),
+            "export_file": payload.get("exportFileName"),
+            "export_bytes": payload.get("exportBytes"),
             "designators": designs,
             "components_without_footprint": sum(1 for c in components if not c.get("footprint")),
         },
@@ -163,8 +181,8 @@ def probe(project: Path, timeout: float = 180.0) -> dict:
             "primitives": None,
         },
         "status": status,
-        "summary": ("原理图已连接" if status == "connected" else
-                    "仅放置器件、未连接（导出网表 net=0）" if status == "partial" else
+        "summary": (f"真实导出 {len(net_names)} 网 / 引脚级连接已导出" if status == "connected" else
+                    "仅放置器件、未连接（真实导出 0 网）" if status == "partial" else
                     "工程为空"),
         "boundary": "本探针只读；不放置器件、不连线、不导出制造文件、不改板框。",
     }

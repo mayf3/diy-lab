@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29T03:19:12+00:00",
+  "generated_at": "2026-11-29T04:34:46+00:00",
   "generated_by": "workbench/build_data.py",
   "notice": "派生视图：请勿手工编辑；状态由 kernel 从工件/回执/决策推导。",
   "today": "2026-11-29",
@@ -16,7 +16,7 @@
       "editor_round_trip": "passed"
     },
     "probe": {
-      "checked_at": "2026-11-29T03:19:12+00:00",
+      "checked_at": "2026-11-29T04:34:46+00:00",
       "contract": "workbench/env-contract.json",
       "components": [
         {
@@ -201,7 +201,7 @@
           "source": "source-data/christmas-buddy/m5_manifest.json",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
-          "sha256": "4eb3c5c9e89f80eb924c53af693cccefeeb7723663769c17d5b0bbca247c65ff",
+          "sha256": "c578838c3e045653eec0ef887ff6c1b2de09624022380c0126313ea1bf9085a7",
           "note": null
         },
         "release_spec": {
@@ -225,7 +225,7 @@
           "source": "source-data/christmas-buddy/tasks/christmas-buddy-v1.tasks.json",
           "as_of": "2026-11-28",
           "evidence": "ARTIFACT",
-          "sha256": "a9665e180a904c4465368be0e4a4a1c3d2a566fa201efefaabc5df1722c9fc98",
+          "sha256": "b681631e0feb22cf7ab52e59823ebfc5aa95e52ef821ac6b13071406f27dc045",
           "note": null
         },
         "netlist": {
@@ -281,8 +281,8 @@
           "stale": false,
           "detail": "精确匹配=False"
         },
-        "release_hash": "cc6fde64c66ab7a900345b20cec38854e1cd5d723669abb2c0314cdc8532abb2",
-        "manifest_hash": "3bb336219893f8be8736d55287e178c93dcea9689b3db041d2da471908909aad",
+        "release_hash": "34b8ec43d934f974545a253c37fec33c25c505d417a3373eda754630cd6a8f56",
+        "manifest_hash": "03b21148ad64c3e788de4f9382fafe3f0916d13c47151a1d237a8c0ca1475dfe",
         "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
         "drift": [],
         "manifest_stale": false,
@@ -296,13 +296,46 @@
             "exit_code": 0,
             "pass": true,
             "cmd": "python3 source-data/christmas-buddy/m5_manifest.py check",
-            "tail": "m5_manifest check: PASS — 26 BOUND / 10 NOT_YET，release_hash=cc6fde64c66a… manifest_hash=3bb336219893… UNAPPROVED"
+            "tail": "m5_manifest check: PASS — 26 BOUND / 10 NOT_YET，release_hash=34b8ec43d934… manifest_hash=03b21148ad64… UNAPPROVED"
           },
           "reasons": [
             "frozen: 四元组完整=False，在册=False",
             "approved: state=UNAPPROVED",
             "order_allowed: 制造包缺件: manufacturing/gerber/, manufacturing/bom.xlsx, manufacturing/cpl.xlsx, manufacturing/pcb.step"
           ],
+          "power_on_preconditions": [
+            {
+              "id": "board_arrived",
+              "label": "实物板卡已到货",
+              "met": false,
+              "evidence": "无 board_arrival 回执"
+            },
+            {
+              "id": "version_match",
+              "label": "实物版本=已批准版本",
+              "met": false,
+              "evidence": "无 version_match 回执"
+            },
+            {
+              "id": "assembly_check",
+              "label": "装配检查通过",
+              "met": false,
+              "evidence": "T-MEC-3 联合装配未完成（无回执）"
+            },
+            {
+              "id": "pre_power_check",
+              "label": "通电前电气检查通过",
+              "met": false,
+              "evidence": "无 pre_power_check 回执"
+            },
+            {
+              "id": "current_limit_plan",
+              "label": "限流测试方案存在",
+              "met": true,
+              "evidence": "source-data/christmas-buddy/power/current-limit-plan.md"
+            }
+          ],
+          "power_on_preconditions_met": false,
           "order_entry": false
         }
       },
@@ -337,7 +370,7 @@
         "power_on_allowed": {
           "value": false,
           "basis": "order_allowed AND 制造授权回执（绑定当前 release_hash）",
-          "detail": "order_structural=False, fabrication_gate_closed=False"
+          "detail": "未满足: 实物板卡已到货；实物版本=已批准版本；装配检查通过；通电前电气检查通过"
         },
         "power_on_observed": {
           "value": false,
@@ -386,7 +419,7 @@
         "bound": {
           "value": 26,
           "source": "source-data/christmas-buddy/m5_manifest.json",
-          "source_sha256": "4eb3c5c9e89f80eb924c53af693cccefeeb7723663769c17d5b0bbca247c65ff",
+          "source_sha256": "c578838c3e045653eec0ef887ff6c1b2de09624022380c0126313ea1bf9085a7",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
           "stale": false,
@@ -395,7 +428,7 @@
         "not_yet": {
           "value": 10,
           "source": "source-data/christmas-buddy/m5_manifest.json",
-          "source_sha256": "4eb3c5c9e89f80eb924c53af693cccefeeb7723663769c17d5b0bbca247c65ff",
+          "source_sha256": "c578838c3e045653eec0ef887ff6c1b2de09624022380c0126313ea1bf9085a7",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
           "stale": false,
@@ -404,7 +437,7 @@
         "drift_count": {
           "value": 0,
           "source": "source-data/christmas-buddy/m5_manifest.json",
-          "source_sha256": "4eb3c5c9e89f80eb924c53af693cccefeeb7723663769c17d5b0bbca247c65ff",
+          "source_sha256": "c578838c3e045653eec0ef887ff6c1b2de09624022380c0126313ea1bf9085a7",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
           "stale": false,
@@ -422,25 +455,25 @@
         "total": {
           "value": 28,
           "source": "source-data/christmas-buddy/bom.csv",
-          "source_sha256": "31efb54198969e103efbd40fd372353f98291e518e6cd23d1eda9781bc250437",
+          "source_sha256": "178273adc358ea055f12c137e5f5c6ec0875c1a8a5dde434c6a277846e921e43",
           "as_of": null,
           "evidence": "ARTIFACT",
           "stale": false,
           "detail": null
         },
         "check": {
-          "value": 14,
+          "value": 16,
           "source": "source-data/christmas-buddy/bom.csv",
-          "source_sha256": "31efb54198969e103efbd40fd372353f98291e518e6cd23d1eda9781bc250437",
+          "source_sha256": "178273adc358ea055f12c137e5f5c6ec0875c1a8a5dde434c6a277846e921e43",
           "as_of": null,
           "evidence": "DECLARED",
           "stale": false,
           "detail": "数据手册已核，立创编号未定"
         },
         "hold": {
-          "value": 14,
+          "value": 12,
           "source": "source-data/christmas-buddy/bom.csv",
-          "source_sha256": "31efb54198969e103efbd40fd372353f98291e518e6cd23d1eda9781bc250437",
+          "source_sha256": "178273adc358ea055f12c137e5f5c6ec0875c1a8a5dde434c6a277846e921e43",
           "as_of": null,
           "evidence": "DECLARED",
           "stale": false,
@@ -534,18 +567,18 @@
         "project": {
           "value": null,
           "source": "source-data/christmas-buddy/eda/eda-project.json",
-          "source_sha256": "21cf56cbc899e04b47ae2757a5b0f8b58a577cae0724f92af1d33e5358a4ed93",
+          "source_sha256": "e60e107bcd3a518f7d90831c10b68031bc440f28fda8f553e8a29b4b9f02f453",
           "as_of": null,
           "evidence": "RUNTIME",
           "stale": false,
-          "detail": "仅放置器件、未连接（导出网表 net=0）"
+          "detail": "真实导出 54 网 / 引脚级连接已导出"
         }
       },
       "product_records": {
         "eda_workspace": {
           "value": true,
           "source": "source-data/christmas-buddy/eda/workspace-register.json",
-          "source_sha256": "5452b4bc03c40f9f36d9941bf748bc71999fdf9696dfa30e0a8872cafc5bfa06",
+          "source_sha256": "a88cd702c518685467b98346ec6ba063090078f1502d6335bf1d9344f21b54d2",
           "as_of": "2026-11-29",
           "evidence": "DECLARED",
           "stale": false,
@@ -581,54 +614,83 @@
           "evidence": "DECLARED",
           "stale": false,
           "detail": "待人工打印实测（C1/C2/C3 STL + 切片设置 + 材料≈12g + 测量说明）"
+        },
+        "eda_lease": {
+          "value": {
+            "state": "free",
+            "identity": "ee0d88b67e3ff66b0ed7cd69938d8f26",
+            "canonical_path": "/Users/yanfenma/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3"
+          },
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": "state=free（无 Agent 正在写工程）"
         }
       },
       "checks": {
         "summary": {
-          "checks_total": 13,
-          "checks_pass": 12,
+          "checks_total": 15,
+          "checks_pass": 15,
           "checks_stale": [],
-          "checks_failed": [
-            "eda_schematic"
-          ],
-          "derived_cases": 89
+          "checks_failed": [],
+          "derived_cases": 93
         },
         "receipts": {
           "adversarial": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/adversarial.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T02:48:51+00:00",
+            "as_of": "2026-11-29T04:31:40+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "61 用例; 114.85s"
+            "detail": "61 用例; 18.46s"
           },
           "component_selection": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/component_selection.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T02:48:48+00:00",
+            "as_of": "2026-11-29T04:31:39+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "1 用例; 0.29s"
+            "detail": "1 用例; 0.04s"
           },
           "conformance": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/conformance.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T03:04:28+00:00",
+            "as_of": "2026-11-29T04:34:41+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.19s"
+            "detail": "0.06s"
+          },
+          "eda_connectivity_probe": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/eda_connectivity_probe.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T04:29:42+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "1 用例; 5.65s"
+          },
+          "eda_netlist_consistency": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/eda_netlist_consistency.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T04:29:36+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "2 用例; 5.87s"
           },
           "eda_schematic": {
-            "value": "FAIL",
+            "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/eda_schematic.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T03:03:15+00:00",
+            "as_of": "2026-11-29T04:29:29+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "1 用例; 12.07s"
+            "detail": "1 用例; 6.03s"
           },
           "firmware_smoke": {
             "value": "PASS",
@@ -643,19 +705,19 @@
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/lean_proof.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T03:04:25+00:00",
+            "as_of": "2026-11-29T04:34:40+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.74s"
+            "detail": "0.34s"
           },
           "m5_check": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/m5_check.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T03:04:27+00:00",
+            "as_of": "2026-11-29T04:34:40+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "1.27s"
+            "detail": "0.1s"
           },
           "mech_assembly": {
             "value": "PASS",
@@ -697,10 +759,10 @@
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/task_book.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T02:18:03+00:00",
+            "as_of": "2026-11-29T04:29:29+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.04s"
+            "detail": "0.06s"
           },
           "visual_specs": {
             "value": "PASS",
@@ -959,8 +1021,10 @@
       "checks": {
         "summary": {
           "checks_total": 1,
-          "checks_pass": 1,
-          "checks_stale": [],
+          "checks_pass": 0,
+          "checks_stale": [
+            "space_buddy_check"
+          ],
           "checks_failed": [],
           "derived_cases": 0
         },
@@ -971,8 +1035,8 @@
             "source_sha256": null,
             "as_of": "2026-11-29T03:19:03+00:00",
             "evidence": "TESTED",
-            "stale": false,
-            "detail": "0.33s"
+            "stale": true,
+            "detail": "输入内容身份变化"
           }
         },
         "register": [
@@ -1155,7 +1219,7 @@
           "status": "done",
           "reasons": [],
           "evidence": [
-            "TESTED:component_selection@2026-11-29T02:48:48+00:00"
+            "TESTED:component_selection@2026-11-29T04:31:39+00:00"
           ],
           "risk": "凭概率下单 → 封装/极性错误；不确定即 HOLD"
         },
@@ -1172,12 +1236,12 @@
             "T-ELEC-3",
             "T-SW-2"
           ],
-          "acceptance": "EDA 工程含原理图；sch DRC 通过；导出网表与仓内网表语义一致",
-          "acceptance_check": "eda_schematic",
-          "authorization": "none",
-          "status": "failed",
+          "acceptance": "真实导出（.enet）与设计模型逐引脚一致；真实 ERC 已由人执行并留存报告",
+          "acceptance_check": "eda_netlist_consistency",
+          "authorization": "human-evidence",
+          "status": "gated",
           "reasons": [
-            "eda_schematic 回执为 FAIL"
+            "尚无回执"
           ],
           "evidence": [],
           "risk": "无账号/元件库不可用时不得伪造工程"
@@ -1382,7 +1446,7 @@
           "status": "done",
           "reasons": [],
           "evidence": [
-            "TESTED:lean_proof@2026-11-29T03:04:25+00:00"
+            "TESTED:lean_proof@2026-11-29T04:34:40+00:00"
           ],
           "risk": "证明通过 ≠ 制造通过（三层分工）"
         },
@@ -1402,7 +1466,7 @@
           "status": "done",
           "reasons": [],
           "evidence": [
-            "TESTED:conformance@2026-11-29T03:04:28+00:00"
+            "TESTED:conformance@2026-11-29T04:34:41+00:00"
           ],
           "risk": "只改一侧语义 → conformance 抓住"
         },
@@ -1494,7 +1558,7 @@
           "authorization": "human-power",
           "status": "gated",
           "reasons": [
-            "制造尚未授权：不得先通电"
+            "尚无回执"
           ],
           "evidence": [],
           "risk": "短路/过热；按官方保护与限流步骤"
@@ -1942,7 +2006,7 @@
               "receipt": "m5_check",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T03:04:27+00:00",
+              "as_of": "2026-11-29T04:34:40+00:00",
               "reason": null,
               "note": "Python 层真实文件绑定"
             },
@@ -2011,7 +2075,7 @@
               "receipt": "adversarial",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T02:48:51+00:00",
+              "as_of": "2026-11-29T04:31:40+00:00",
               "reason": null,
               "note": null
             },
@@ -2067,7 +2131,7 @@
               "receipt": "adversarial",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T02:48:51+00:00",
+              "as_of": "2026-11-29T04:31:40+00:00",
               "reason": null,
               "note": null
             },
@@ -2547,7 +2611,7 @@
               "receipt": "task_book",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T02:18:03+00:00",
+              "as_of": "2026-11-29T04:29:29+00:00",
               "reason": null,
               "note": "任务 DAG 生成一致性；工作台派生视图另由单测逐字段重建比对"
             },
@@ -2556,8 +2620,8 @@
         },
         {
           "id": "TR-015",
-          "claim": "真实嘉立创 EDA 工程存在，网表/DRC 可被机器探针采集",
-          "conclusion": "not-yet",
+          "claim": "真实嘉立创 EDA 工程的导出网表与设计模型逐引脚一致；连接机制在独立探测工程复现并通过重开验收",
+          "conclusion": "script-verified",
           "layers": {
             "spec": [
               {
@@ -2582,6 +2646,14 @@
               {
                 "path": "scripts/eda_probe.py",
                 "status": "ok"
+              },
+              {
+                "path": "scripts/check_eda_netlist.py",
+                "status": "ok"
+              },
+              {
+                "path": "scripts/check_eda_probe.py",
+                "status": "ok"
               }
             ],
             "artifact": [
@@ -2591,30 +2663,41 @@
                 "manifest": null
               },
               {
-                "path": "eda/netlist.json",
+                "path": "eda/exports/netlist-compare.json",
                 "status": "ok",
-                "manifest": "BOUND"
+                "manifest": null
+              },
+              {
+                "path": "eda/probe/connectivity-result.json",
+                "status": "ok",
+                "manifest": null
               }
             ],
             "runtime": {
-              "status": "NOT_YET",
-              "kind": null,
-              "receipt": null,
-              "receipt_status": null,
-              "receipt_stale": null,
-              "as_of": null,
-              "reason": "机制已验证：netflag 写入落盘（GND/3V3_MCU）；但 4.1.105 的网表编译 API 未实现，机读导出仍 0 net，需 GUI 更新网表；详见 reports/08",
-              "note": null
+              "status": "TESTED",
+              "kind": "script",
+              "receipt": "eda_netlist_consistency",
+              "receipt_status": "PASS",
+              "receipt_stale": false,
+              "as_of": "2026-11-29T04:29:36+00:00",
+              "reason": null,
+              "note": "真实导出 38 器件/150 引脚，与模型 0 差异；ERC 未执行（人工门禁 eda_erc）"
             },
-            "human": null
+            "human": {
+              "gate": "eda_erc",
+              "title": "真实 ERC 执行",
+              "closed": false,
+              "reason": "尚无回执",
+              "note": "ERC 需人在编辑器执行；API SourceDrc 未实现"
+            }
           }
         }
       ],
       "summary": {
         "total": 15,
-        "not_yet": 6,
+        "not_yet": 5,
         "simulation_only": 2,
-        "script_verified": 7,
+        "script_verified": 8,
         "human_accepted": 0,
         "runtime_verified": 0
       }
@@ -3063,6 +3146,70 @@
         "primitive_candidate": false,
         "primitive_rationale": "客户端版本相关，属领域适配器。",
         "prevention_rule": "写外部工程前必须持 writer_lock；分析 API 不可用时不得用写入侧数据冒充导出。"
+      },
+      {
+        "id": "LES-EDA-03",
+        "topic": "EDA 导出 API 用错导致假结论（0 net）",
+        "original_problem": "上一轮用 sch_Netlist.getNetlist 判定原理图未连接（0 net），据此把 T-ELEC-2 标 failed。",
+        "root_cause": "该 API 读取未编译的网表文档；真实导出是 sch_ManufactureData.getNetlistFile() 的 .enet（components[*].pinInfoMap[*].net）。",
+        "counterexample": "同一工程：getNetlist→0 网；getNetlistFile→150/150 引脚有网，且与模型 0 差异。",
+        "fix": "新增 scripts/check_eda_netlist.py（真实导出+逐引脚比较）与 scripts/check_eda_probe.py（最小工程验收）；eda_probe 改用制造数据导出。",
+        "fix_refs": [
+          {
+            "commit": "671b1fc",
+            "files": [
+              "scripts/check_eda_netlist.py",
+              "scripts/check_eda_probe.py",
+              "scripts/eda_probe.py"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "scripts/check_eda_probe.py",
+            "workbench/run_check.py christmas-buddy eda_netlist_consistency"
+          ],
+          "negative_cases": 1,
+          "assertion": "不以 net 数判完成；逐引脚差异必须为 0 才 PASS"
+        },
+        "applies_to": [
+          "EDA 自动化",
+          "验收判据"
+        ],
+        "primitive_candidate": false,
+        "primitive_rationale": "客户端版本相关。",
+        "prevention_rule": "导出与读取必须区分“编辑态文档”和“制造数据导出”；验收只认后者并保留导出哈希。"
+      },
+      {
+        "id": "LES-LEASE-01",
+        "topic": "外部工程写锁：realpath 身份 + 租约 + 安全恢复",
+        "original_problem": "两个 Agent 会话在同一 EDA 工程交错写入（ticket 5295–5302 vs 5345/5348），无锁可查。",
+        "root_cause": "外部工程（~/Documents/LCEDA-Pro）不受 git 分支隔离；工作树不同也能同时写同一真实路径。",
+        "counterexample": "同一工程路径 A/B 两会话同时 addNetFlag，均 ok:true，记录交错。",
+        "fix": "workbench/kernel/eda_lease.py：realpath→sha256 身份、flock 临界区、O(1) 租约文件、token/scope/pid/心跳校验、死进程与超时可 reclaim（保留事件审计）；scripts/eda_connect.py 写入前必须 verify。",
+        "fix_refs": [
+          {
+            "commit": "671b1fc",
+            "files": [
+              "workbench/kernel/eda_lease.py",
+              "scripts/eda_connect.py",
+              "workbench/test_eda_lease.py"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "workbench/test_eda_lease.py"
+          ],
+          "negative_cases": 7,
+          "assertion": "8 并发仅 1 成功；token/scope/身份/过期全部拒绝；reclaim 留痕"
+        },
+        "applies_to": [
+          "任何外部共享资源写入"
+        ],
+        "primitive_candidate": true,
+        "primitive_rationale": "外部资源租约可抽象为通用原语（当前先做 EDA 领域最小实现）。",
+        "prevention_rule": "写外部工程前必须持有可验证租约；不同工作树不构成隔离。"
       }
     ]
   },
@@ -3183,6 +3330,166 @@
         "decided_at": null,
         "choice": null
       },
+      "eda_erc": {
+        "project": "christmas-buddy",
+        "title": "真实 ERC 执行",
+        "why": "API 的 SourceDrc 在本版本未实现；ERC 必须由人在编辑器中执行并留存报告，不能用“网表一致”代替。",
+        "options": [
+          {
+            "id": "executed",
+            "label": "已在编辑器执行 ERC 并留存报告",
+            "recommended": false,
+            "detail": "在嘉立创 EDA 打开工程 → 设计 → 检查 DRC/ERC → 导出报告文件。"
+          },
+          {
+            "id": "not_run",
+            "label": "暂不执行",
+            "recommended": true,
+            "detail": "保持 HOLD。"
+          }
+        ],
+        "closing_options": [
+          "executed"
+        ],
+        "scope": "physical-evidence",
+        "impact": [
+          "T-ELEC-2"
+        ],
+        "reversible": "ERC 可重复执行，不产生制造后果。",
+        "closed": false,
+        "reason": "尚无回执",
+        "receipt_id": null,
+        "decided_at": null,
+        "choice": null
+      },
+      "eda_pcb_outline": {
+        "project": "christmas-buddy",
+        "title": "最小 PCB 板框实验（GUI）",
+        "why": "本版本 pcb_PrimitiveLine.create 内部报错；板框必须由人在编辑器画并保存，Agent 负责回读验收。",
+        "options": [
+          {
+            "id": "drawn",
+            "label": "已在 CB-Connectivity-Probe 画好 58×66 板框并保存",
+            "recommended": false,
+            "detail": "Board Outline 层，四角 (-29,-33)(29,-33)(29,33)(-29,33)，保存并重开。"
+          },
+          {
+            "id": "pending",
+            "label": "尚未执行",
+            "recommended": true,
+            "detail": "保持 HOLD。"
+          }
+        ],
+        "closing_options": [
+          "drawn"
+        ],
+        "scope": "physical-evidence",
+        "impact": [
+          "T-ELEC-3"
+        ],
+        "reversible": "板框可重画，不产生制造后果。",
+        "closed": false,
+        "reason": "尚无回执",
+        "receipt_id": null,
+        "decided_at": null,
+        "choice": null
+      },
+      "board_arrival": {
+        "project": "christmas-buddy",
+        "title": "实物板卡到货确认",
+        "why": "通电前必须确认实物已到货且与订单一致；Agent 不代替开箱核对。",
+        "options": [
+          {
+            "id": "arrived",
+            "label": "已到货并核对数量/型号",
+            "recommended": false,
+            "detail": "记录到货时间、板卡版本号、外观检查结果。"
+          },
+          {
+            "id": "not_arrived",
+            "label": "未到货",
+            "recommended": true,
+            "detail": "保持 HOLD。"
+          }
+        ],
+        "closing_options": [
+          "arrived"
+        ],
+        "scope": "physical-evidence",
+        "impact": [
+          "T-BLD-1"
+        ],
+        "reversible": "到货事实不可伪造。",
+        "closed": false,
+        "reason": "尚无回执",
+        "receipt_id": null,
+        "decided_at": null,
+        "choice": null
+      },
+      "version_match": {
+        "project": "christmas-buddy",
+        "title": "实物版本与批准版本一致",
+        "why": "丝印/版本号必须对应已批准的 release 候选，否则批准不覆盖这块板。",
+        "options": [
+          {
+            "id": "matched",
+            "label": "实物版本 = 已批准候选",
+            "recommended": false,
+            "detail": "回执绑定当前 release_hash；候选变化后旧回执自动失效。"
+          },
+          {
+            "id": "mismatch",
+            "label": "不一致/无法确认",
+            "recommended": true,
+            "detail": "保持 HOLD。"
+          }
+        ],
+        "closing_options": [
+          "matched"
+        ],
+        "scope": "physical-evidence",
+        "impact": [
+          "T-BLD-1"
+        ],
+        "reversible": "版本事实不可伪造。",
+        "closed": false,
+        "reason": "尚无回执",
+        "receipt_id": null,
+        "decided_at": null,
+        "choice": null
+      },
+      "pre_power_check": {
+        "project": "christmas-buddy",
+        "title": "通电前电气检查",
+        "why": "短路、极性、保险与限流设置必须在通电前由人检查并记录。",
+        "options": [
+          {
+            "id": "passed",
+            "label": "检查通过（记录项目）",
+            "recommended": false,
+            "detail": "万用表通断/极性/保险位/限流电源设定。"
+          },
+          {
+            "id": "failed",
+            "label": "未通过或未检查",
+            "recommended": true,
+            "detail": "保持 HOLD。"
+          }
+        ],
+        "closing_options": [
+          "passed"
+        ],
+        "scope": "physical-evidence",
+        "impact": [
+          "T-BLD-1"
+        ],
+        "reversible": "检查可重复。",
+        "closed": false,
+        "reason": "尚无回执",
+        "receipt_id": null,
+        "decided_at": null,
+        "choice": null
+      },
       "fabrication": {
         "project": "christmas-buddy",
         "title": "制造授权（不可逆）",
@@ -3230,7 +3537,7 @@
         ],
         "reversible": "通电不可逆，异常须立即断电。",
         "closed": false,
-        "reason": "制造尚未授权：不得先通电",
+        "reason": "尚无回执",
         "receipt_id": null,
         "decided_at": null,
         "choice": null
@@ -3240,30 +3547,67 @@
   },
   "home": {
     "milestone": {
-      "kind": "task",
-      "id": "T-ELEC-2",
-      "lane": "ELEC",
-      "title": "原理图与 EDA 工程（可逆候选）",
-      "owner": "agent",
-      "environment": "local-eda",
-      "depends_on": [
-        "T-ELEC-1"
-      ],
-      "invalidates_downstream": [
-        "T-ELEC-3",
-        "T-SW-2"
-      ],
-      "acceptance": "EDA 工程含原理图；sch DRC 通过；导出网表与仓内网表语义一致",
-      "acceptance_check": "eda_schematic",
-      "authorization": "none",
-      "status": "failed",
-      "reasons": [
-        "eda_schematic 回执为 FAIL"
-      ],
-      "evidence": [],
-      "risk": "无账号/元件库不可用时不得伪造工程",
-      "project": "christmas-buddy"
+      "kind": "gate",
+      "gate": "architecture",
+      "title": "电子架构 A/B 选择",
+      "project": "christmas-buddy",
+      "acceptance": "等待人工选择"
     },
+    "human_actions": [
+      {
+        "project": "christmas-buddy",
+        "gate": "eda_erc",
+        "title": "在嘉立创 EDA 执行一次真实 ERC（约 2 分钟）",
+        "why": "API 的 SourceDrc 在本版本未实现；ERC 只能由人在编辑器里跑。",
+        "steps": [
+          "打开 嘉立创EDA(专业版) → 工程 ChristmasBuddy-V1（路径见项目页 EDA 行）",
+          "顶部菜单「设计」→「检查 DRC」（切到 ERC/电气规则页签）",
+          "点「检查」等待完成；把报告导出/截图存到 ~/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/reports/",
+          "回到本工作台 → 决策页「真实 ERC 执行」→ 选“已在编辑器执行 ERC 并留存报告”"
+        ],
+        "expected": "reports/ 下出现 ERC 报告文件（.json/.pdf/.png 任一）",
+        "acceptance": "决策页出现 eda_erc 回执；项目页 T-ELEC-2 从 gated 变为 done"
+      },
+      {
+        "project": "christmas-buddy",
+        "gate": "eda_pcb_outline",
+        "title": "在最小探测工程里画一次 58×66 板框（约 3 分钟）",
+        "why": "本版本 PCB 图元 API 内部报错；先用最小工程验证 GUI 板框持久性，再应用到正式工程。",
+        "steps": [
+          "打开 嘉立创EDA(专业版) → 工程 CB-Connectivity-Probe（路径见项目页 EDA 行下方）",
+          "打开 PCB1 → 左侧图层选 Board Outline Layer",
+          "用「放置 → 线条/折线」画闭合矩形，四角: (-29,-33) (29,-33) (29,33) (-29,33) mm",
+          "Ctrl+S 保存 → 关闭 PCB 页 → 重新打开确认板框仍在",
+          "回到本工作台 → 决策页「最小 PCB 板框实验」→ 选“已画好并保存”"
+        ],
+        "expected": "PCB1 文档在 Board Outline 层有 4 条闭合线；重开后仍在",
+        "acceptance": "决策页出现 eda_pcb_outline 回执；Agent 用 pcb_PrimitiveLine.getAll 回读 4 条线"
+      },
+      {
+        "project": "christmas-buddy",
+        "gate": "print_measure",
+        "title": "打印 C1/C2/C3 测件并回填实测（约 40 分钟）",
+        "why": "打印公差与装配间隙必须由实物测量，模型不能代替。",
+        "steps": [
+          "用 P1S 打印 mech/outputs/print-coupon/ 下 C1/C2/C3 STL（切片参数见 slicing-settings.md）",
+          "按 measurement-record.csv 的列名逐项用卡尺测量并填写（未测项留空）",
+          "回到决策页「试打印与公差实测」→ 选“已打印并回填实测”"
+        ],
+        "expected": "measurement-record.csv 有实测数值（非空）",
+        "acceptance": "决策页出现 print_measure 回执；机械公差从 ASSUMPTION 变为实测"
+      },
+      {
+        "project": "christmas-buddy",
+        "gate": "fabrication",
+        "title": "制造授权（当前 HOLD，不需要现在操作）",
+        "why": "元件未全部核实、PCB/制造包未完成；本轮明确保持 HOLD。",
+        "steps": [
+          "无需操作；完成前面事项后到决策页处理"
+        ],
+        "expected": "不产生订单",
+        "acceptance": "fabrication 门禁仍为开启"
+      }
+    ],
     "pending_decisions": [
       {
         "project": "christmas-buddy",
@@ -3375,6 +3719,141 @@
       {
         "project": "christmas-buddy",
         "project_title": "Christmas Buddy 圣诞精灵机器人",
+        "gate": "eda_erc",
+        "title": "真实 ERC 执行",
+        "why": "API 的 SourceDrc 在本版本未实现；ERC 必须由人在编辑器中执行并留存报告，不能用“网表一致”代替。",
+        "options": [
+          {
+            "id": "executed",
+            "label": "已在编辑器执行 ERC 并留存报告",
+            "recommended": false,
+            "detail": "在嘉立创 EDA 打开工程 → 设计 → 检查 DRC/ERC → 导出报告文件。"
+          },
+          {
+            "id": "not_run",
+            "label": "暂不执行",
+            "recommended": true,
+            "detail": "保持 HOLD。"
+          }
+        ],
+        "impact": [
+          "T-ELEC-2"
+        ],
+        "scope": "physical-evidence",
+        "reversible": "ERC 可重复执行，不产生制造后果。",
+        "reason": "尚无回执"
+      },
+      {
+        "project": "christmas-buddy",
+        "project_title": "Christmas Buddy 圣诞精灵机器人",
+        "gate": "eda_pcb_outline",
+        "title": "最小 PCB 板框实验（GUI）",
+        "why": "本版本 pcb_PrimitiveLine.create 内部报错；板框必须由人在编辑器画并保存，Agent 负责回读验收。",
+        "options": [
+          {
+            "id": "drawn",
+            "label": "已在 CB-Connectivity-Probe 画好 58×66 板框并保存",
+            "recommended": false,
+            "detail": "Board Outline 层，四角 (-29,-33)(29,-33)(29,33)(-29,33)，保存并重开。"
+          },
+          {
+            "id": "pending",
+            "label": "尚未执行",
+            "recommended": true,
+            "detail": "保持 HOLD。"
+          }
+        ],
+        "impact": [
+          "T-ELEC-3"
+        ],
+        "scope": "physical-evidence",
+        "reversible": "板框可重画，不产生制造后果。",
+        "reason": "尚无回执"
+      },
+      {
+        "project": "christmas-buddy",
+        "project_title": "Christmas Buddy 圣诞精灵机器人",
+        "gate": "board_arrival",
+        "title": "实物板卡到货确认",
+        "why": "通电前必须确认实物已到货且与订单一致；Agent 不代替开箱核对。",
+        "options": [
+          {
+            "id": "arrived",
+            "label": "已到货并核对数量/型号",
+            "recommended": false,
+            "detail": "记录到货时间、板卡版本号、外观检查结果。"
+          },
+          {
+            "id": "not_arrived",
+            "label": "未到货",
+            "recommended": true,
+            "detail": "保持 HOLD。"
+          }
+        ],
+        "impact": [
+          "T-BLD-1"
+        ],
+        "scope": "physical-evidence",
+        "reversible": "到货事实不可伪造。",
+        "reason": "尚无回执"
+      },
+      {
+        "project": "christmas-buddy",
+        "project_title": "Christmas Buddy 圣诞精灵机器人",
+        "gate": "version_match",
+        "title": "实物版本与批准版本一致",
+        "why": "丝印/版本号必须对应已批准的 release 候选，否则批准不覆盖这块板。",
+        "options": [
+          {
+            "id": "matched",
+            "label": "实物版本 = 已批准候选",
+            "recommended": false,
+            "detail": "回执绑定当前 release_hash；候选变化后旧回执自动失效。"
+          },
+          {
+            "id": "mismatch",
+            "label": "不一致/无法确认",
+            "recommended": true,
+            "detail": "保持 HOLD。"
+          }
+        ],
+        "impact": [
+          "T-BLD-1"
+        ],
+        "scope": "physical-evidence",
+        "reversible": "版本事实不可伪造。",
+        "reason": "尚无回执"
+      },
+      {
+        "project": "christmas-buddy",
+        "project_title": "Christmas Buddy 圣诞精灵机器人",
+        "gate": "pre_power_check",
+        "title": "通电前电气检查",
+        "why": "短路、极性、保险与限流设置必须在通电前由人检查并记录。",
+        "options": [
+          {
+            "id": "passed",
+            "label": "检查通过（记录项目）",
+            "recommended": false,
+            "detail": "万用表通断/极性/保险位/限流电源设定。"
+          },
+          {
+            "id": "failed",
+            "label": "未通过或未检查",
+            "recommended": true,
+            "detail": "保持 HOLD。"
+          }
+        ],
+        "impact": [
+          "T-BLD-1"
+        ],
+        "scope": "physical-evidence",
+        "reversible": "检查可重复。",
+        "reason": "尚无回执"
+      },
+      {
+        "project": "christmas-buddy",
+        "project_title": "Christmas Buddy 圣诞精灵机器人",
         "gate": "fabrication",
         "title": "制造授权（不可逆）",
         "why": "打样、贴片与付款不可撤销；必须绑定当前候选身份与完整制造包。",
@@ -3418,25 +3897,10 @@
         ],
         "scope": "physical-evidence",
         "reversible": "通电不可逆，异常须立即断电。",
-        "reason": "制造尚未授权：不得先通电"
+        "reason": "尚无回执"
       }
     ],
-    "agent_tasks": [
-      {
-        "project": "christmas-buddy",
-        "id": "T-ELEC-2",
-        "lane": "ELEC",
-        "title": "原理图与 EDA 工程（可逆候选）",
-        "owner": "agent",
-        "environment": "local-eda",
-        "acceptance": "EDA 工程含原理图；sch DRC 通过；导出网表与仓内网表语义一致",
-        "check": "eda_schematic",
-        "status": "failed",
-        "reasons": [
-          "eda_schematic 回执为 FAIL"
-        ]
-      }
-    ],
+    "agent_tasks": [],
     "blockers": [
       {
         "project": "christmas-buddy",
@@ -3479,12 +3943,6 @@
         "kind": "manufacturing",
         "reason": "制造包缺件：EDA 原生工程、Gerber、BOM（LCSC 编号）、CPL、PCB STEP、外壳 STEP、分件 STL、外壳 3MF、装配说明、零件清单、版本清单",
         "evidence": "derived"
-      },
-      {
-        "project": "christmas-buddy",
-        "kind": "task-failed",
-        "reason": "T-ELEC-2 原理图与 EDA 工程（可逆候选）：eda_schematic 回执为 FAIL",
-        "evidence": "dag"
       },
       {
         "project": "christmas-buddy",
