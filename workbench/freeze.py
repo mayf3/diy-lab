@@ -25,6 +25,24 @@ PROJECTS = {
 }
 
 
+def build_approval_record(proposed: dict, m5, artifacts: list, not_yet: list,
+                         approver: str, decision: str, note: str | None) -> dict:
+    """构造与 m5_manifest.build 兼容的批准记录：release=完整四元组字典，
+    releaseHash=该候选（proposed tuple/source_commit）的 release_hash——
+    同一 m5.release_hash 函数计算，build 后逐位一致（Review #4729587874）。"""
+    staged = {"artifacts": artifacts, "not_yet": not_yet,
+              "release_candidate": {"product": proposed.get("product"),
+                                    "tuple": proposed.get("tuple"),
+                                    "source_commit": proposed.get("source_commit")}}
+    return {
+        "release": proposed.get("tuple"),
+        "releaseHash": m5.release_hash(staged),
+        "approver": approver.strip(),
+        "decisionReceipt": decision,
+        "note": note,
+    }
+
+
 def parse_tuple(text: str | None) -> dict | None:
     if not text:
         return None
@@ -79,13 +97,28 @@ def main(argv: list[str]) -> int:
             return 2
         proposed["approval_state"] = "APPROVED"
         proposed["approver"] = approver.strip()
-        record = {
-            "release": proposed.get("product"),
-            "releaseHash": None,  # 由 build 生成后回填；freeze 不伪造哈希
-            "approver": approver.strip(),
-            "decisionReceipt": args.decision,
-            "note": args.note,
-        }
+        # Review #4729587874：批准记录必须绑定完整四元组与内容哈希，
+        # 且与 m5_manifest.build 的 release_hash 计算完全一致（同一函数）。
+        # release_hash 只依赖 (product, tuple, source_commit, artifacts, not_yet)
+        # 与批准元数据无关，因此 freeze 时刻可先算得，build 后仍逐位一致。
+        import importlib.util
+        m5_path = ROOT / "source-data/christmas-buddy/m5_manifest.py"
+        spec_mod = importlib.util.spec_from_file_location("cb_m5_freeze", m5_path)
+        m5 = importlib.util.module_from_spec(spec_mod)
+        spec_mod.loader.exec_module(m5)
+        base = ROOT / "source-data/christmas-buddy"
+        artifacts, not_yet = m5.scan_artifacts(base)
+        if proposed.get("source_commit") is None:
+            import subprocess
+            commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                     capture_output=True, text=True).stdout.strip()
+            proposed["source_commit"] = commit or None
+        staged = {"artifacts": artifacts, "not_yet": not_yet,
+                  "release_candidate": {"product": proposed.get("product"),
+                                        "tuple": proposed.get("tuple"),
+                                        "source_commit": proposed.get("source_commit")}}
+        record = build_approval_record(proposed, m5, artifacts, not_yet,
+                                       approver, args.decision, args.note)
         proposed.setdefault("approval_records", []).append(record)
     else:
         proposed["approval_state"] = "UNAPPROVED"

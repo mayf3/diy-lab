@@ -41,7 +41,7 @@ def build(*, probe_env: bool = True) -> dict:
     cb_receipts = receipts.load_receipts(ROOT, "christmas-buddy")
     cb_state = derive.derive_christmas(ROOT, cb_src, cb_receipts)
     cb_decisions = gates.DecisionStore().for_project("christmas-buddy")
-    cb_gates = gates.evaluate_gates("christmas-buddy", cb_decisions, cb_state)
+    cb_gates = gates.evaluate_gates("christmas-buddy", cb_decisions, cb_state, root=ROOT)
     book = cb_src.get("tasks") or {"tasks": []}
     cb_dag = evaluate(book, ROOT, "christmas-buddy", cb_receipts, cb_gates)
     cb_verify = verify.build(

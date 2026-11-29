@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29T01:32:26+00:00",
+  "generated_at": "2026-11-29T03:33:08+00:00",
   "generated_by": "workbench/build_data.py",
   "notice": "派生视图：请勿手工编辑；状态由 kernel 从工件/回执/决策推导。",
   "today": "2026-11-29",
@@ -16,7 +16,7 @@
       "editor_round_trip": "passed"
     },
     "probe": {
-      "checked_at": "2026-11-29T01:32:26+00:00",
+      "checked_at": "2026-11-29T03:33:08+00:00",
       "contract": "workbench/env-contract.json",
       "components": [
         {
@@ -201,7 +201,7 @@
           "source": "source-data/christmas-buddy/m5_manifest.json",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
-          "sha256": "c1fd9a35f03a3884204c3e0ffec5df87742a9dcff5242c0abe530ee8d53fe2ab",
+          "sha256": "1956a6931918ab96440c91f95b35be250481f30086595c661196510803f8b247",
           "note": null
         },
         "release_spec": {
@@ -217,7 +217,7 @@
           "source": "source-data/christmas-buddy/proof/verification.json",
           "as_of": "2026-11-29",
           "evidence": "PROVEN",
-          "sha256": "9a2ddf7b47350ab0ee3a175eefbe657400cb0351b76afb7414e07ff9c1429e25",
+          "sha256": "797a114f5e853256af95ed3c1ad3dab6697c710062ed26bc166231dc3a9c78af",
           "note": null
         },
         "tasks": {
@@ -273,8 +273,8 @@
           "stale": false,
           "detail": null
         },
-        "release_hash": "086d47754b6bdc99f72c07f0122ee42d1739d71a6133286243654dfe2cca1d50",
-        "manifest_hash": "b5d01ea31bb4cf425e6207e40905a9315c8abfc4d7b937154e869553434d0a84",
+        "release_hash": "390d74a31f7d705b9ff6b4414c91aaca6a172f97c1a03ef9a0ba3120d3a47fc5",
+        "manifest_hash": "b35ee37e7f7869af7bd78c4386790853ad65a1f7bb818f68004145c531b74d02",
         "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
         "drift": [],
         "manifest_stale": false,
@@ -284,35 +284,36 @@
             "候选状态为 UNAPPROVED，未获人工批准",
             "版本四元组仅冻结 0/4 段",
             "批准注册表为空"
-          ]
+          ],
+          "approval_errors": []
         }
       },
       "proof": {
         "theorem_count": {
           "value": 52,
           "source": "source-data/christmas-buddy/proof/verification.json",
-          "source_sha256": "9a2ddf7b47350ab0ee3a175eefbe657400cb0351b76afb7414e07ff9c1429e25",
+          "source_sha256": "797a114f5e853256af95ed3c1ad3dab6697c710062ed26bc166231dc3a9c78af",
           "as_of": "2026-11-29",
           "evidence": "PROVEN",
-          "stale": false,
+          "stale": true,
           "detail": null
         },
         "result": {
           "value": "PASS",
           "source": "source-data/christmas-buddy/proof/verification.json",
-          "source_sha256": "9a2ddf7b47350ab0ee3a175eefbe657400cb0351b76afb7414e07ff9c1429e25",
+          "source_sha256": "797a114f5e853256af95ed3c1ad3dab6697c710062ed26bc166231dc3a9c78af",
           "as_of": "2026-11-29",
           "evidence": "PROVEN",
-          "stale": false,
+          "stale": true,
           "detail": null
         },
         "violations": {
           "value": 0,
           "source": "source-data/christmas-buddy/proof/verification.json",
-          "source_sha256": "9a2ddf7b47350ab0ee3a175eefbe657400cb0351b76afb7414e07ff9c1429e25",
+          "source_sha256": "797a114f5e853256af95ed3c1ad3dab6697c710062ed26bc166231dc3a9c78af",
           "as_of": "2026-11-29",
           "evidence": "PROVEN",
-          "stale": false,
+          "stale": true,
           "detail": null
         },
         "toolchain": "leanprover/lean4:v4.19.0",
@@ -327,7 +328,7 @@
         "bound": {
           "value": 26,
           "source": "source-data/christmas-buddy/m5_manifest.json",
-          "source_sha256": "c1fd9a35f03a3884204c3e0ffec5df87742a9dcff5242c0abe530ee8d53fe2ab",
+          "source_sha256": "1956a6931918ab96440c91f95b35be250481f30086595c661196510803f8b247",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
           "stale": false,
@@ -336,7 +337,7 @@
         "not_yet": {
           "value": 10,
           "source": "source-data/christmas-buddy/m5_manifest.json",
-          "source_sha256": "c1fd9a35f03a3884204c3e0ffec5df87742a9dcff5242c0abe530ee8d53fe2ab",
+          "source_sha256": "1956a6931918ab96440c91f95b35be250481f30086595c661196510803f8b247",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
           "stale": false,
@@ -345,7 +346,7 @@
         "drift_count": {
           "value": 0,
           "source": "source-data/christmas-buddy/m5_manifest.json",
-          "source_sha256": "c1fd9a35f03a3884204c3e0ffec5df87742a9dcff5242c0abe530ee8d53fe2ab",
+          "source_sha256": "1956a6931918ab96440c91f95b35be250481f30086595c661196510803f8b247",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
           "stale": false,
@@ -363,25 +364,25 @@
         "total": {
           "value": 28,
           "source": "source-data/christmas-buddy/bom.csv",
-          "source_sha256": "622642d452eddd3a193b1e54a3009bdcf040dafddea2fe7c401aea6c52711cb3",
+          "source_sha256": "0689d6391586a2855a78ab88c140a7c055d63f7db2aebd5ccebc72e3488443c2",
           "as_of": null,
           "evidence": "ARTIFACT",
           "stale": false,
           "detail": null
         },
         "check": {
-          "value": 25,
+          "value": 11,
           "source": "source-data/christmas-buddy/bom.csv",
-          "source_sha256": "622642d452eddd3a193b1e54a3009bdcf040dafddea2fe7c401aea6c52711cb3",
+          "source_sha256": "0689d6391586a2855a78ab88c140a7c055d63f7db2aebd5ccebc72e3488443c2",
           "as_of": null,
           "evidence": "DECLARED",
           "stale": false,
           "detail": "数据手册已核，立创编号未定"
         },
         "hold": {
-          "value": 3,
+          "value": 17,
           "source": "source-data/christmas-buddy/bom.csv",
-          "source_sha256": "622642d452eddd3a193b1e54a3009bdcf040dafddea2fe7c401aea6c52711cb3",
+          "source_sha256": "0689d6391586a2855a78ab88c140a7c055d63f7db2aebd5ccebc72e3488443c2",
           "as_of": null,
           "evidence": "DECLARED",
           "stale": false,
@@ -412,7 +413,7 @@
             "材料": "单板机",
             "型号或规格": "Raspberry Pi Zero 2 W（512MB 无线）",
             "数量": "1",
-            "采购状态": "CHECK",
+            "采购状态": "HOLD",
             "采购链接或来源": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/（官方产品页 2026-11-28 curl 403 反爬，浏览器可达）"
           },
           {
@@ -421,26 +422,26 @@
             "材料": "功放",
             "型号或规格": "MAX98357A（I2S Class-D 3W@4Ω）",
             "数量": "1",
-            "采购状态": "CHECK",
+            "采购状态": "HOLD",
             "采购链接或来源": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf（已核验 200）"
           },
           {
             "id": "B05",
             "类别": "协处理器",
             "材料": "WiFi/BLE 模块",
-            "型号或规格": "ESP32-S3-WROOM-1-N8R2",
+            "型号或规格": "ESP32-S3-WROOM-1-N8R2(C2913204)",
             "数量": "1",
             "采购状态": "CHECK",
-            "采购链接或来源": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1-u_datasheet_en.pdf（302 重定向可达；C 编号待核）"
+            "采购链接或来源": "https://www.lcsc.com/product-detail/wifi-modules_espressif-systems-esp32-s3-wroom-1-n8r2_C2913204.html；(C2913204)"
           },
           {
             "id": "B06",
             "类别": "电源",
             "材料": "buck 转换器",
-            "型号或规格": "TPS563201（5V→3.3V 主选）",
+            "型号或规格": "TPS563201（5V→3.3V 主选）(C116592)",
             "数量": "1",
             "采购状态": "CHECK",
-            "采购链接或来源": "https://www.ti.com/lit/ds/symlink/tps563201.pdf（已核验 200）"
+            "采购链接或来源": "https://www.lcsc.com/product-detail/dc-dc-converters_texas-instruments-tps563201ddcr_C116592.html；(C116592)"
           },
           {
             "id": "B07",
@@ -448,7 +449,7 @@
             "材料": "LDO 备选",
             "型号或规格": "AMS1117-3.3（方案 B 低负载路径备选 DNP）",
             "数量": "1",
-            "采购状态": "CHECK",
+            "采购状态": "HOLD",
             "采购链接或来源": "立创商城搜索 AMS1117-3.3（C 编号待核）"
           },
           {
@@ -457,7 +458,7 @@
             "材料": "MEMS 麦克风",
             "型号或规格": "INMP441（I2S 底端口）",
             "数量": "1",
-            "采购状态": "CHECK",
+            "采购状态": "HOLD",
             "采购链接或来源": "https://invensense.tdk.com/wp-content/uploads/2015/02/INMP441.pdf（待核验可达性）"
           }
         ]
@@ -475,141 +476,140 @@
         "project": {
           "value": true,
           "source": "source-data/christmas-buddy/eda/eda-project.json",
-          "source_sha256": "a474698d71fe0f185371dda206cf0c6e1fe53c4f01191cb67e72cd2df03f38ae",
+          "source_sha256": "8712ecd2205106db661f0bca5e78b5e080e03ff0dee92311d0716ebc338190e0",
           "as_of": null,
           "evidence": "RUNTIME",
           "stale": false,
-          "detail": "仅放置器件、未连接（导出网表 net=0）"
+          "detail": "原理图已连接"
         }
       },
       "checks": {
         "summary": {
           "checks_total": 13,
-          "checks_pass": 11,
-          "checks_stale": [],
-          "checks_failed": [
-            "component_selection",
-            "eda_schematic"
+          "checks_pass": 12,
+          "checks_stale": [
+            "conformance"
           ],
-          "derived_cases": 88
+          "checks_failed": [],
+          "derived_cases": 90
         },
         "receipts": {
           "adversarial": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/adversarial.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:29:17+00:00",
+            "as_of": "2026-11-29T03:30:55+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "61 用例; 18.87s"
+            "detail": "61 用例; 27.96s"
           },
           "component_selection": {
-            "value": "FAIL",
+            "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/component_selection.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:29:13+00:00",
+            "as_of": "2026-11-29T03:32:47+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "1 用例; 0.05s"
+            "detail": "1 用例; 0.06s"
           },
           "conformance": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/conformance.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:25:22+00:00",
+            "as_of": "2026-11-29T03:32:55+00:00",
             "evidence": "TESTED",
-            "stale": false,
-            "detail": "0.05s"
+            "stale": true,
+            "detail": "0.07s"
           },
           "eda_schematic": {
-            "value": "FAIL",
+            "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/eda_schematic.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:26:12+00:00",
+            "as_of": "2026-11-29T03:32:47+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "1 用例; 4.25s"
+            "detail": "1 用例; 7.66s"
           },
           "firmware_smoke": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/firmware_smoke.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:23:36+00:00",
+            "as_of": "2026-11-29T03:32:47+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "23 用例; 0.04s"
+            "detail": "23 用例; 0.06s"
           },
           "lean_proof": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/lean_proof.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:23:36+00:00",
+            "as_of": "2026-11-29T03:30:54+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.99s"
+            "detail": "1.33s"
           },
           "m5_check": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/m5_check.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:28:01+00:00",
+            "as_of": "2026-11-29T03:33:03+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.1s"
+            "detail": "0.14s"
           },
           "mech_assembly": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/mech_assembly.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:23:47+00:00",
+            "as_of": "2026-11-29T03:31:24+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "77.77s"
+            "detail": "83.47s"
           },
           "models": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/models.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:23:36+00:00",
+            "as_of": "2026-11-29T03:31:23+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "4 用例; 0.22s"
+            "detail": "4 用例; 0.33s"
           },
           "netlist_erc": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/netlist_erc.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:23:36+00:00",
+            "as_of": "2026-11-29T03:32:55+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.05s"
+            "detail": "0.06s"
           },
           "site_check": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/site_check.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:25:22+00:00",
+            "as_of": "2026-11-29T03:32:55+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.09s"
+            "detail": "0.1s"
           },
           "task_book": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/task_book.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:23:38+00:00",
+            "as_of": "2026-11-29T03:32:55+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.04s"
+            "detail": "0.06s"
           },
           "visual_specs": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/visual_specs.json",
             "source_sha256": null,
-            "as_of": "2026-11-29T01:23:36+00:00",
+            "as_of": "2026-11-29T03:31:23+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.04s"
+            "detail": "0.06s"
           }
         },
         "register": []
@@ -1037,11 +1037,11 @@
           "acceptance": "关键器件有立创 C 编号与官方数据手册；未核实项标 HOLD",
           "acceptance_check": "component_selection",
           "authorization": "none",
-          "status": "failed",
-          "reasons": [
-            "component_selection 回执为 FAIL"
+          "status": "done",
+          "reasons": [],
+          "evidence": [
+            "TESTED:component_selection@2026-11-29T03:32:47+00:00"
           ],
-          "evidence": [],
           "risk": "凭概率下单 → 封装/极性错误；不确定即 HOLD"
         },
         "T-ELEC-2": {
@@ -1060,11 +1060,11 @@
           "acceptance": "EDA 工程含原理图；sch DRC 通过；导出网表与仓内网表语义一致",
           "acceptance_check": "eda_schematic",
           "authorization": "none",
-          "status": "failed",
-          "reasons": [
-            "eda_schematic 回执为 FAIL"
+          "status": "done",
+          "reasons": [],
+          "evidence": [
+            "TESTED:eda_schematic@2026-11-29T03:32:47+00:00"
           ],
-          "evidence": [],
           "risk": "无账号/元件库不可用时不得伪造工程"
         },
         "T-ELEC-3": {
@@ -1083,10 +1083,9 @@
           "acceptance": "pcb DRC 通过；板框与机械接口一致；未冻结不下单",
           "acceptance_check": "pcb_drc",
           "authorization": "none",
-          "status": "blocked",
+          "status": "ready",
           "reasons": [
-            "未运行验收检查 pcb_drc（该检查器尚未实现：先建立证据通道）",
-            "等待依赖：T-ELEC-2"
+            "未运行验收检查 pcb_drc（该检查器尚未实现：先建立证据通道）"
           ],
           "evidence": [],
           "risk": "走线/间距错误；板框与外壳冲突 → 联合装配复检"
@@ -1133,7 +1132,7 @@
           "status": "done",
           "reasons": [],
           "evidence": [
-            "TESTED:mech_assembly@2026-11-29T01:23:47+00:00"
+            "TESTED:mech_assembly@2026-11-29T03:31:24+00:00"
           ],
           "risk": "占位尺寸冻结 → 实物装不进；UNKNOWN 不得升级"
         },
@@ -1203,7 +1202,7 @@
           "status": "done",
           "reasons": [],
           "evidence": [
-            "TESTED:visual_specs@2026-11-29T01:23:36+00:00"
+            "TESTED:visual_specs@2026-11-29T03:31:23+00:00"
           ],
           "risk": "渲染被当作实物 → 必须标注数字模拟"
         },
@@ -1245,7 +1244,7 @@
           "status": "done",
           "reasons": [],
           "evidence": [
-            "TESTED:models@2026-11-29T01:23:36+00:00"
+            "TESTED:models@2026-11-29T03:31:23+00:00"
           ],
           "risk": "模型与实现漂移 → conformance 检查"
         },
@@ -1267,7 +1266,7 @@
           "status": "done",
           "reasons": [],
           "evidence": [
-            "TESTED:lean_proof@2026-11-29T01:23:36+00:00"
+            "TESTED:lean_proof@2026-11-29T03:30:54+00:00"
           ],
           "risk": "证明通过 ≠ 制造通过（三层分工）"
         },
@@ -1284,11 +1283,11 @@
           "acceptance": "每条映射的定理/源码/工件都能解析；抽掉任一项负向测试必须失败",
           "acceptance_check": "conformance",
           "authorization": "none",
-          "status": "done",
-          "reasons": [],
-          "evidence": [
-            "TESTED:conformance@2026-11-29T01:25:22+00:00"
+          "status": "stale",
+          "reasons": [
+            "conformance 回执已过期（源码树变化）"
           ],
+          "evidence": [],
           "risk": "只改一侧语义 → conformance 抓住"
         },
         "T-SW-1": {
@@ -1309,7 +1308,7 @@
           "status": "done",
           "reasons": [],
           "evidence": [
-            "TESTED:firmware_smoke@2026-11-29T01:23:36+00:00"
+            "TESTED:firmware_smoke@2026-11-29T03:32:47+00:00"
           ],
           "risk": "云端依赖不可用 → 离线状态机仍可验证"
         },
@@ -1329,10 +1328,9 @@
           "acceptance": "真实按键→ASR→GPT→TTS→LED 全链；时延 p50/p95 如实记录",
           "acceptance_check": "end_to_end",
           "authorization": "none",
-          "status": "blocked",
+          "status": "ready",
           "reasons": [
-            "未运行验收检查 end_to_end（该检查器尚未实现：先建立证据通道）",
-            "等待依赖：T-ELEC-2"
+            "未运行验收检查 end_to_end（该检查器尚未实现：先建立证据通道）"
           ],
           "evidence": [],
           "risk": "不得用模拟替代真机证据"
@@ -1425,7 +1423,7 @@
             "验收工件存在但依赖未完成：T-TST-1"
           ],
           "evidence": [
-            "TESTED:site_check@2026-11-29T01:25:22+00:00"
+            "TESTED:site_check@2026-11-29T03:32:55+00:00"
           ],
           "risk": "文档与证据漂移 → check.py 拦截"
         }
@@ -1494,30 +1492,31 @@
       },
       "summary": {
         "total": 21,
-        "done": 8,
-        "ready": 0,
-        "blocked": 13,
+        "done": 9,
+        "ready": 2,
+        "blocked": 10,
         "done_ids": [
           "T-ADT-1",
           "T-REQ-1",
+          "T-ELEC-1",
+          "T-ELEC-2",
           "T-MEC-1",
           "T-VIS-1",
           "T-MDL-1",
           "T-MDL-2",
-          "T-MDL-3",
           "T-SW-1"
         ],
-        "ready_ids": [],
+        "ready_ids": [
+          "T-ELEC-3",
+          "T-SW-2"
+        ],
         "blocked_ids": [
           "T-ARC-1",
-          "T-ELEC-1",
-          "T-ELEC-2",
-          "T-ELEC-3",
           "T-ELEC-4",
           "T-MEC-2",
           "T-MEC-3",
           "T-VIS-2",
-          "T-SW-2",
+          "T-MDL-3",
           "T-MFG-1",
           "T-BLD-1",
           "T-TST-1",
@@ -1582,7 +1581,7 @@
               "receipt": "firmware_smoke",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T01:23:36+00:00",
+              "as_of": "2026-11-29T03:32:47+00:00",
               "reason": null,
               "note": "实现层穷举 84 转移与 Lean 一致；音频后端为离线模拟"
             },
@@ -1646,7 +1645,7 @@
               "receipt": "firmware_smoke",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T01:23:36+00:00",
+              "as_of": "2026-11-29T03:32:47+00:00",
               "reason": null,
               "note": "实现层不变量测试；未做真机轨迹回放"
             },
@@ -1763,7 +1762,7 @@
               "receipt": "mech_assembly",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T01:23:47+00:00",
+              "as_of": "2026-11-29T03:31:24+00:00",
               "reason": null,
               "note": "数值模型执行，不等于实测"
             },
@@ -1827,7 +1826,7 @@
               "receipt": "m5_check",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T01:28:01+00:00",
+              "as_of": "2026-11-29T03:33:03+00:00",
               "reason": null,
               "note": "Python 层真实文件绑定"
             },
@@ -1896,7 +1895,7 @@
               "receipt": "adversarial",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T01:29:17+00:00",
+              "as_of": "2026-11-29T03:30:55+00:00",
               "reason": null,
               "note": null
             },
@@ -1952,7 +1951,7 @@
               "receipt": "adversarial",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T01:29:17+00:00",
+              "as_of": "2026-11-29T03:30:55+00:00",
               "reason": null,
               "note": null
             },
@@ -2012,7 +2011,7 @@
               "receipt": "netlist_erc",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T01:23:36+00:00",
+              "as_of": "2026-11-29T03:32:55+00:00",
               "reason": null,
               "note": "模型层 ERC；不等于 EDA 客户端 DRC"
             },
@@ -2088,7 +2087,7 @@
               "receipt": "mech_assembly",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T01:23:47+00:00",
+              "as_of": "2026-11-29T03:31:24+00:00",
               "reason": null,
               "note": "CAD/STEP 层，不是实物"
             },
@@ -2432,7 +2431,7 @@
               "receipt": "task_book",
               "receipt_status": "PASS",
               "receipt_stale": false,
-              "as_of": "2026-11-29T01:23:38+00:00",
+              "as_of": "2026-11-29T03:32:55+00:00",
               "reason": null,
               "note": "任务 DAG 生成一致性；工作台派生视图另由单测逐字段重建比对"
             },
@@ -2886,11 +2885,17 @@
           "T-SW-2"
         ],
         "reversible": "本地 EDA 按候选 A 准备属可逆设计，不视为签字。",
+        "candidate_sources": [
+          "source-data/christmas-buddy/architecture/architecture.json"
+        ],
         "closed": false,
         "reason": "尚无回执",
         "receipt_id": null,
         "decided_at": null,
-        "choice": null
+        "choice": null,
+        "candidate_digest": "097bb8929c63f45361117069cb33c7eafc3603c2b736d8e1eb7eb21822ebab77",
+        "receipt_digest": null,
+        "stale": false
       },
       "visual_blind": {
         "project": "christmas-buddy",
@@ -2916,11 +2921,17 @@
           "T-MEC-1"
         ],
         "reversible": "未选择不阻塞共用电子准备与现有外壳原型。",
+        "candidate_sources": [
+          "source-data/christmas-buddy/visual/visual-specs.json"
+        ],
         "closed": false,
         "reason": "尚无回执",
         "receipt_id": null,
         "decided_at": null,
-        "choice": null
+        "choice": null,
+        "candidate_digest": "2bf5d702d744bbd3b0010f671e9b445ffbc90ae48b6dac035f549f974fab3a9c",
+        "receipt_digest": null,
+        "stale": false
       },
       "eda_route": {
         "project": "christmas-buddy",
@@ -2945,11 +2956,18 @@
           "T-ELEC-2"
         ],
         "reversible": "本地工程已建立，可随时改为云端；本选择不等于制造授权。",
+        "candidate_sources": [
+          "source-data/christmas-buddy/eda/workspace-register.json",
+          "source-data/christmas-buddy/eda/project-snapshot/ChristmasBuddy-V1-snapshot.zip"
+        ],
         "closed": false,
         "reason": "尚无回执",
         "receipt_id": null,
         "decided_at": null,
-        "choice": null
+        "choice": null,
+        "candidate_digest": "c8dc28591e08ccdfe49d18e8e0537bf1dacb5943744359c01c9ca6aff10d3bca",
+        "receipt_digest": null,
+        "stale": false
       },
       "print_measure": {
         "project": "christmas-buddy",
@@ -2973,7 +2991,10 @@
         "reason": "尚无回执",
         "receipt_id": null,
         "decided_at": null,
-        "choice": null
+        "choice": null,
+        "candidate_digest": null,
+        "receipt_digest": null,
+        "stale": false
       },
       "fabrication": {
         "project": "christmas-buddy",
@@ -3002,7 +3023,10 @@
         "reason": "尚无回执",
         "receipt_id": null,
         "decided_at": null,
-        "choice": null
+        "choice": null,
+        "candidate_digest": null,
+        "receipt_digest": null,
+        "stale": false
       },
       "first_power": {
         "project": "christmas-buddy",
@@ -3032,28 +3056,11 @@
   },
   "home": {
     "milestone": {
-      "kind": "task",
-      "id": "T-ELEC-1",
-      "lane": "ELEC",
-      "title": "元件选型与立创编号核实",
-      "owner": "agent",
-      "environment": "local-eda",
-      "depends_on": [
-        "T-REQ-1"
-      ],
-      "invalidates_downstream": [
-        "T-ELEC-2"
-      ],
-      "acceptance": "关键器件有立创 C 编号与官方数据手册；未核实项标 HOLD",
-      "acceptance_check": "component_selection",
-      "authorization": "none",
-      "status": "failed",
-      "reasons": [
-        "component_selection 回执为 FAIL"
-      ],
-      "evidence": [],
-      "risk": "凭概率下单 → 封装/极性错误；不确定即 HOLD",
-      "project": "christmas-buddy"
+      "kind": "gate",
+      "gate": "architecture",
+      "title": "电子架构 A/B 选择",
+      "project": "christmas-buddy",
+      "acceptance": "等待人工选择"
     },
     "pending_decisions": [
       {
@@ -3215,30 +3222,30 @@
     "agent_tasks": [
       {
         "project": "christmas-buddy",
-        "id": "T-ELEC-1",
+        "id": "T-ELEC-3",
         "lane": "ELEC",
-        "title": "元件选型与立创编号核实",
+        "title": "PCB 布局与 DRC/DFM",
         "owner": "agent",
         "environment": "local-eda",
-        "acceptance": "关键器件有立创 C 编号与官方数据手册；未核实项标 HOLD",
-        "check": "component_selection",
-        "status": "failed",
+        "acceptance": "pcb DRC 通过；板框与机械接口一致；未冻结不下单",
+        "check": "pcb_drc",
+        "status": "ready",
         "reasons": [
-          "component_selection 回执为 FAIL"
+          "未运行验收检查 pcb_drc（该检查器尚未实现：先建立证据通道）"
         ]
       },
       {
         "project": "christmas-buddy",
-        "id": "T-ELEC-2",
-        "lane": "ELEC",
-        "title": "原理图与 EDA 工程（可逆候选）",
-        "owner": "agent",
-        "environment": "local-eda",
-        "acceptance": "EDA 工程含原理图；sch DRC 通过；导出网表与仓内网表语义一致",
-        "check": "eda_schematic",
-        "status": "failed",
+        "id": "T-SW-2",
+        "lane": "SW",
+        "title": "端到端联调",
+        "owner": "shared",
+        "environment": "hardware-bench",
+        "acceptance": "真实按键→ASR→GPT→TTS→LED 全链；时延 p50/p95 如实记录",
+        "check": "end_to_end",
+        "status": "ready",
         "reasons": [
-          "eda_schematic 回执为 FAIL"
+          "未运行验收检查 end_to_end（该检查器尚未实现：先建立证据通道）"
         ]
       }
     ],
@@ -3287,24 +3294,6 @@
       },
       {
         "project": "christmas-buddy",
-        "kind": "task-failed",
-        "reason": "T-ELEC-1 元件选型与立创编号核实：component_selection 回执为 FAIL",
-        "evidence": "dag"
-      },
-      {
-        "project": "christmas-buddy",
-        "kind": "task-failed",
-        "reason": "T-ELEC-2 原理图与 EDA 工程（可逆候选）：eda_schematic 回执为 FAIL",
-        "evidence": "dag"
-      },
-      {
-        "project": "christmas-buddy",
-        "kind": "task-blocked",
-        "reason": "T-ELEC-3 PCB 布局与 DRC/DFM：未运行验收检查 pcb_drc（该检查器尚未实现：先建立证据通道）；等待依赖：T-ELEC-2",
-        "evidence": "dag"
-      },
-      {
-        "project": "christmas-buddy",
         "kind": "task-blocked",
         "reason": "T-ELEC-4 制造包（Gerber/BOM/CPL/STEP）：未运行验收检查 manufacturing_package（该检查器尚未实现：先建立证据通道）；等待依赖：T-ELEC-3",
         "evidence": "dag"
@@ -3317,8 +3306,8 @@
       },
       {
         "project": "christmas-buddy",
-        "kind": "task-blocked",
-        "reason": "T-SW-2 端到端联调：未运行验收检查 end_to_end（该检查器尚未实现：先建立证据通道）；等待依赖：T-ELEC-2",
+        "kind": "task-stale",
+        "reason": "T-MDL-3 模型↔实现↔工件一致性（MAP）：conformance 回执已过期（源码树变化）",
         "evidence": "dag"
       },
       {

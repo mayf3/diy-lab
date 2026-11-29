@@ -210,6 +210,76 @@
       "id": "component-dimensions-registry",
       "path": "source-data/agent-button-deck/pcba-v1/component-dimensions-registry.md",
       "name": "实物尺寸统一登记表"
+    },
+    {
+      "id": "cb-dual-path",
+      "path": "source-data/christmas-buddy/eda/dual-path-receipt.json",
+      "name": "EDA 双路径网表一致性回执（快照恢复 + 独立重建 × 150/150）"
+    },
+    {
+      "id": "cb-netlist-consistency",
+      "path": "source-data/christmas-buddy/eda/netlist-consistency.json",
+      "name": "真实 EDA 网表 ↔ 模型网表逐引脚报告"
+    },
+    {
+      "id": "cb-snapshot",
+      "path": "source-data/christmas-buddy/eda/project-snapshot/ChristmasBuddy-V1-snapshot.zip",
+      "name": "EDA 工程快照（剥账号，可恢复）"
+    },
+    {
+      "id": "cb-adapter",
+      "path": "source-data/christmas-buddy/eda/eda_adapter.py",
+      "name": "EDA Adapter 可复现生成器"
+    },
+    {
+      "id": "cb-sourcing",
+      "path": "source-data/christmas-buddy/eda/sourcing-verified.json",
+      "name": "元件真实核验（C 号/库存快照, JLC API）"
+    },
+    {
+      "id": "cb-padmap",
+      "path": "source-data/christmas-buddy/eda/pad-map.json",
+      "name": "逻辑引脚 ↔ 物理焊盘映射（16 verified / 20 HOLD）"
+    },
+    {
+      "id": "cb-selection",
+      "path": "source-data/christmas-buddy/eda/selection-table.json",
+      "name": "元件与封装选型表"
+    },
+    {
+      "id": "cb-slice-receipt",
+      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/sliced/slicing-receipt.json",
+      "name": "P1S 真实切片回执（三件 ≈9.6g / 12m35s 等）"
+    },
+    {
+      "id": "cb-slicing-settings",
+      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/slicing-settings.md",
+      "name": "试打印切片设置与测量说明"
+    },
+    {
+      "id": "cb-measurement",
+      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/measurement-record.csv",
+      "name": "测量记录（待人工实测）"
+    },
+    {
+      "id": "cb-voice-receipt",
+      "path": "source-data/christmas-buddy/ai/demo-output/receipt.json",
+      "name": "语音原型 v0.3 真实回执"
+    },
+    {
+      "id": "cb-voice-reply",
+      "path": "source-data/christmas-buddy/ai/demo-output/reply-20261129-113034.m4a",
+      "name": "语音原型应答音频（试听）"
+    },
+    {
+      "id": "cb-review-findings",
+      "path": "source-data/christmas-buddy/phase5/review-findings.json",
+      "name": "Review Findings 收口记录"
+    },
+    {
+      "id": "cb-adversarial-audit",
+      "path": "source-data/christmas-buddy/phase5/adversarial-audit.json",
+      "name": "对抗用例计数审计（53/59/61 并集=61 零丢失）"
     }
   ],
   "resources": [

@@ -2,7 +2,7 @@
   "schema": "m5-release-manifest/3.0",
   "product": "christmas-buddy-v1",
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T01:20:00Z",
+  "generated_at": "2026-11-29T03:38:13Z",
   "release_candidate": {
     "product": "christmas-buddy-v1",
     "tuple": {
@@ -13,8 +13,8 @@
     },
     "tuple_state": "preresearch（版本由 release-spec.json 控制；冻结须 GATE 门禁人工批准）",
     "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
-    "release_hash": "086d47754b6bdc99f72c07f0122ee42d1739d71a6133286243654dfe2cca1d50",
-    "manifest_hash": "b5d01ea31bb4cf425e6207e40905a9315c8abfc4d7b937154e869553434d0a84",
+    "release_hash": "7d0efba9a610fd32e34380ed984b2c02e2606ebb4a6749fb178dd8b95b74e69d",
+    "manifest_hash": "0018fdd9fc1dbdff348597f5f033964f4e231e9d43b0736e51e06e5f7f7d07d5",
     "approval_state": "UNAPPROVED",
     "approver": null,
     "approval_records": [],
@@ -36,8 +36,8 @@
     {
       "path": "bom.csv",
       "logical_name": "采购 BOM",
-      "sha256": "622642d452eddd3a193b1e54a3009bdcf040dafddea2fe7c401aea6c52711cb3",
-      "bytes": 3933,
+      "sha256": "0689d6391586a2855a78ab88c140a7c055d63f7db2aebd5ccebc72e3488443c2",
+      "bytes": 4649,
       "version_slot": "bom",
       "tool": "采购执行轮",
       "tool_version": "采购执行轮",
@@ -187,8 +187,8 @@
       "path": "mech/outputs/print-coupon/",
       "logical_name": "试打印测件输出（C1-C3）",
       "kind": "directory",
-      "sha256": "2e593a7c79017fe772c5b4421b1766ea5b155cce70ca30b28edc1a2634c393ae",
-      "bytes": 190208,
+      "sha256": "b086300ec4a72692a64146088e225061bcd5af59e15f21f609df066ddee25a8e",
+      "bytes": 1092725,
       "files": [
         {
           "path": "mech/outputs/print-coupon/C1-pcb-slot.step",
@@ -229,6 +229,46 @@
           "path": "mech/outputs/print-coupon/measurement-record.csv",
           "bytes": 467,
           "sha256": "fbb5558096974bf60453fc9b10dee8b806d9f72592f7a1ca485cee9fea8f5c9b"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/C1-pcb-slot.gcode",
+          "bytes": 502398,
+          "sha256": "69a622a5799c7394014eb8b14650780976f48986d0b304fb859079e721b404b1"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/C1-pcb-slot.result.json",
+          "bytes": 2083,
+          "sha256": "4da7815df39711276437bf36acccd9c5e3999a011fea9cf0bfbbf943ac57307a"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/C2-hole-gauge.gcode",
+          "bytes": 216930,
+          "sha256": "1ea178f69859c4e5aaf6d5d8d4f929d8ae80660b2a469a31e8c068a4d56552f5"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/C2-hole-gauge.result.json",
+          "bytes": 2093,
+          "sha256": "f97c3ee309619945cfc673a01edf60e6ea3671d27299d2ede20ef2bbac0e83f3"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/C3-usb-opening.gcode",
+          "bytes": 172031,
+          "sha256": "572fada19b5e583a11e928542fa981e61aa8c286060a6fe5fe19d9abef162cf0"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/C3-usb-opening.result.json",
+          "bytes": 2165,
+          "sha256": "59496846ab17ac31eb7f70e81bebf04a187a3f58f0b6135ae1676e1de21dbd30"
+        },
+        {
+          "path": "mech/outputs/print-coupon/sliced/slicing-receipt.json",
+          "bytes": 2281,
+          "sha256": "ab927ab85ff5d3944c92028dc4c82290e38ebe280c476652b92a20088a891694"
+        },
+        {
+          "path": "mech/outputs/print-coupon/slicing-settings.md",
+          "bytes": 2536,
+          "sha256": "5e7a4291357acdea65ba966cbb0bcd2e9b761c4080f9cd488c7932e4e85036ae"
         }
       ],
       "skipped_symlinks": [],
@@ -668,8 +708,8 @@
     {
       "path": "proof/verification.json",
       "logical_name": "Lean 验证回执",
-      "sha256": "9a2ddf7b47350ab0ee3a175eefbe657400cb0351b76afb7414e07ff9c1429e25",
-      "bytes": 3920,
+      "sha256": "c87599b986bb92865f222c249aeaa955d37e0125569de6fd98d086813a39a8c7",
+      "bytes": 4007,
       "version_slot": "fw",
       "tool": "verify_proof.py",
       "tool_version": "verify_proof.py",

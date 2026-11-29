@@ -45,6 +45,15 @@ def _source_roots(root: Path, project: str) -> list[Path]:
     return [root / "hardware", root / "source-data/agent-button-deck/pcba-v1"]
 
 
+def _excluded_rel(rel_to_base: str) -> bool:
+    """与 EXCLUDE 对齐的排除判定：完整相对路径命中，或任一父目录命中目录型排除项。"""
+    if rel_to_base in EXCLUDE:
+        return True
+    parts = rel_to_base.split("/")
+    dir_like = {e for e in EXCLUDE if "/" not in e}
+    return any(part in dir_like for part in parts[:-1])
+
+
 def _scope_hashes(root: Path, project: str, scope: list[str] | None) -> dict[str, str]:
     """按检查声明的输入范围取哈希：机检只失效其关联证据，不被无关改动拖累。"""
     from .util import tree_hashes
@@ -55,6 +64,8 @@ def _scope_hashes(root: Path, project: str, scope: list[str] | None) -> dict[str
         for root_dir in _source_roots(root, project):
             exclude = EXCLUDE if project == "christmas-buddy" else SPACE_EXCLUDE
             for rel_path, value in tree_hashes(root_dir, exclude=exclude).items():
+                if project == "christmas-buddy" and _excluded_rel(rel_path):
+                    continue
                 combined[f"{root_dir.name}/{rel_path}"] = value
         return combined
 
@@ -74,8 +85,11 @@ def _scope_hashes(root: Path, project: str, scope: list[str] | None) -> dict[str
         if target.is_file():
             files = {rel: __import__("hashlib").sha256(target.read_bytes()).hexdigest()}
         elif target.is_dir():
+            # 生成物排除必须同时作用于 scope 分支（Review #4729587872）：
+            # 检查自身生成的 verification.json 等不得进入输入摘要，否则跑完即自我失效。
             files = tree_hashes(target, exclude={"__pycache__", ".lake"})
             files = {f"{rel.rstrip('/')}/{k}": v for k, v in files.items()}
+            files = {k: v for k, v in files.items() if not _excluded_rel(k)}
         else:
             files = {rel: "MISSING"}
         for key, value in files.items():

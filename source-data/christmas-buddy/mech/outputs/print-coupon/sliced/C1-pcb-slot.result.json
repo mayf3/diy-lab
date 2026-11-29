@@ -1,0 +1,63 @@
+{
+    "error_string": "Success.",
+    "export_time": 0,
+    "layer_height": 0.20000000298023224,
+    "plate_index": 0,
+    "prepare_time": 21,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bottom surface": 66.51660919189453,
+                "Bridge": 66.64530944824219,
+                "Custom": 1.1548562049865723,
+                "Inner wall": 67.99048614501953,
+                "Internal solid infill": 98.36773681640625,
+                "Outer wall": 102.00302124023438,
+                "Skirt": 4.022127151489258,
+                "Sparse infill": 213.83973693847656,
+                "Top surface": 64.4570083618164,
+                "Travel": 70.4913330078125,
+                "Undefined": 70.18663024902344
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "",
+                    "id": 1,
+                    "main_used_g": 0.0,
+                    "total_used_g": 0.0
+                }
+            ],
+            "generate_support_material_time": 6,
+            "id": 1,
+            "infill_time": 83,
+            "layer_filament_change": 0,
+            "main_predication": 754.3255004882813,
+            "make_perimeters_time": 47,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 24.0,
+                        "height": 10.0,
+                        "width": 59.999996185302734,
+                        "x": 69.99999237060547,
+                        "y": 88.0,
+                        "z": 0.0
+                    },
+                    "id": 5,
+                    "name": "C1-pcb-slot.stl",
+                    "triangle_count": 76
+                }
+            ],
+            "sliced_time": 256,
+            "sliced_time_with_cache": 106,
+            "total_predication": 755.1756591796875,
+            "triangle_count": 76,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 20.0,
+    "wall_loops": 2
+}

@@ -31,6 +31,7 @@ GATES = {
         "scope": "design-candidate",
         "impact": ["T-ELEC-2", "T-ELEC-3", "T-SW-1", "T-SW-2"],
         "reversible": "本地 EDA 按候选 A 准备属可逆设计，不视为签字。",
+        "candidate_sources": ['source-data/christmas-buddy/architecture/architecture.json'],
     },
     "visual_blind": {
         "project": "christmas-buddy",
@@ -43,6 +44,7 @@ GATES = {
         "scope": "design-candidate",
         "impact": ["T-VIS-1", "T-MEC-1"],
         "reversible": "未选择不阻塞共用电子准备与现有外壳原型。",
+        "candidate_sources": ['source-data/christmas-buddy/visual/visual-specs.json'],
     },
     "eda_route": {
         "project": "christmas-buddy",
@@ -57,6 +59,7 @@ GATES = {
         "scope": "design-candidate",
         "impact": ["T-ELEC-2"],
         "reversible": "本地工程已建立，可随时改为云端；本选择不等于制造授权。",
+        "candidate_sources": ['source-data/christmas-buddy/eda/workspace-register.json', 'source-data/christmas-buddy/eda/project-snapshot/ChristmasBuddy-V1-snapshot.zip'],
     },
     "print_measure": {
         "project": "christmas-buddy",
@@ -121,6 +124,23 @@ class DecisionStore:
         return [r for r in self.load().get("receipts", []) if r.get("project") == project]
 
 
+def candidate_digest(root: Path, gate: str) -> str | None:
+    """门禁候选内容身份：对其 ``candidate_sources`` 文件做 (rel, sha256) 规范序哈希。
+    决策回执记录该摘要；候选文件实质变更 → 摘要变化 → 旧决策显示 STALE（Task F）。"""
+    import hashlib
+    definition = GATES.get(gate) or {}
+    sources = definition.get("candidate_sources") or []
+    if not sources or root is None:
+        return None
+    h = hashlib.sha256()
+    for rel in sorted(sources):
+        f = Path(root) / rel
+        sha = hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else "MISSING"
+        h.update(rel.encode())
+        h.update(sha.encode())
+    return h.hexdigest()
+
+
 def candidate_identity(state: dict) -> dict:
     release = (state or {}).get("release") or {}
     return {
@@ -132,7 +152,8 @@ def candidate_identity(state: dict) -> dict:
 
 
 def make_receipt(project: str, gate: str, choice: str, *, note: str = "",
-                 state: dict | None = None, authorization_kind: str = "decision") -> dict:
+                 state: dict | None = None, authorization_kind: str = "decision",
+                 root: Path | None = None) -> dict:
     definition = GATES.get(gate)
     if not definition or definition["project"] != project:
         raise KeyError(f"unknown gate: {gate}")
@@ -152,6 +173,7 @@ def make_receipt(project: str, gate: str, choice: str, *, note: str = "",
         "decided_at": utc_now(),
         "scope": definition["scope"],
         "candidate": candidate_identity(state),
+        "candidate_digest": candidate_digest(root, gate) if root else None,
         "authorization_kind": authorization_kind,
         "requested_authorization": authorization_kind == "manufacturing" and choice == "authorize",
         # 回执只记录“是否真的构成授权”：候选不完整时即使请求授权也为 false
@@ -159,8 +181,10 @@ def make_receipt(project: str, gate: str, choice: str, *, note: str = "",
     }
 
 
-def evaluate_gates(project: str, receipts: list[dict], state: dict) -> dict:
-    """推导门禁状态。返回 gate_id → {closed, reason, receipt_id, ...}。"""
+def evaluate_gates(project: str, receipts: list[dict], state: dict,
+                   root: Path | None = None) -> dict:
+    """推导门禁状态。返回 gate_id → {closed, reason, receipt_id, stale, ...}。
+    设计门禁在 root 提供时按候选内容摘要判定 STALE：候选实质变更 → 旧决策不得沿用。"""
     result = {}
     candidate = candidate_identity(state)
     manufacturing = ((state or {}).get("release") or {}).get("manufacturing") or {}
@@ -199,6 +223,16 @@ def evaluate_gates(project: str, receipts: list[dict], state: dict) -> dict:
             else:
                 closed = latest.get("choice") in {o["id"] for o in definition["options"]}
                 reason = f"已选择 {latest.get('choice')}" if closed else "未选择"
+                # STALE：候选内容身份与回执不一致 → 请求重新确认（Task F）
+                recorded = latest.get("candidate_digest")
+                current = candidate_digest(root, gate_id) if root else None
+                if closed and recorded and current and recorded != current:
+                    closed = False
+                    reason = "STALE：候选内容已实质变更，请重新确认"
+        current_digest = candidate_digest(root, gate_id) if root else None
+        recorded_digest = (latest or {}).get("candidate_digest")
+        stale = bool(latest and recorded_digest and current_digest
+                     and recorded_digest != current_digest)
         result[gate_id] = {
             **definition,
             "closed": closed,
@@ -206,5 +240,8 @@ def evaluate_gates(project: str, receipts: list[dict], state: dict) -> dict:
             "receipt_id": latest.get("id") if latest else None,
             "decided_at": latest.get("decided_at") if latest else None,
             "choice": latest.get("choice") if latest else None,
+            "candidate_digest": current_digest,
+            "receipt_digest": recorded_digest,
+            "stale": stale,
         }
     return result

@@ -1,0 +1,273 @@
+{
+  "schema": "cbu-pad-map/0.1",
+  "date": "2026-11-29",
+  "method": "仅登记已核对封装焊盘定义（数据手册封装章节）；未核对者 status=HOLD，禁止将逻辑名（如 BCM18）当焊盘号。",
+  "devices": {
+    "U6": {
+      "package": "SOT-23-6 (DBV)",
+      "status": "verified",
+      "source": "TI SN74LVC1T45 datasheet, DBV package pinout",
+      "pins": {
+        "VCCA": "1",
+        "GND": "2",
+        "A": "3",
+        "B": "4",
+        "DIR": "5",
+        "VCCB": "6"
+      }
+    },
+    "U4": {
+      "package": "SOT-23-6 (DDC)",
+      "status": "verified",
+      "source": "TI TPS563201 datasheet, DDC package pinout",
+      "pins": {
+        "GND": "1",
+        "SW": "2",
+        "VIN": "3",
+        "FB": "4",
+        "EN": "5",
+        "VBST": "6"
+      }
+    },
+    "Q1": {
+      "package": "SOT-23",
+      "status": "verified",
+      "source": "2N7002 标准 SOT-23 引脚（G/S/D = 1/2/3）",
+      "pins": {
+        "G": "1",
+        "S": "2",
+        "D": "3"
+      }
+    },
+    "D1": {
+      "package": "SMA (DO-214AC)",
+      "status": "verified",
+      "source": "SMAJ 系列标准（K=1, A=2）",
+      "pins": {
+        "K": "1",
+        "A": "2"
+      }
+    },
+    "J4": {
+      "package": "PH2.0-2P",
+      "status": "verified",
+      "source": "WAFER-PH2.0-2P 座（焊盘 1..2 = 引脚 1..2）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "J5": {
+      "package": "PH2.0-4P",
+      "status": "verified",
+      "source": "PH2.0-4P 座（焊盘=引脚序号）",
+      "pins": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      }
+    },
+    "J6": {
+      "package": "PH2.0-4P",
+      "status": "verified",
+      "source": "同 J5",
+      "pins": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      }
+    },
+    "J7": {
+      "package": "PH2.0-4P",
+      "status": "verified",
+      "source": "同 J5",
+      "pins": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      }
+    },
+    "J8": {
+      "package": "PH2.0-4P",
+      "status": "verified",
+      "source": "同 J5",
+      "pins": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      }
+    },
+    "R_MODE": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402 两端无极性（1/2 任意，按网络接）",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "R_G": {
+      "package": "0402",
+      "status": "verified",
+      "source": "同 0402",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "R_EN": {
+      "package": "0402",
+      "status": "verified",
+      "source": "同 0402",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "R_EN2": {
+      "package": "0402",
+      "status": "verified",
+      "source": "同 0402",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "R_CC1": {
+      "package": "0402",
+      "status": "verified",
+      "source": "同 0402",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "R_CC2": {
+      "package": "0402",
+      "status": "verified",
+      "source": "同 0402",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C_EN": {
+      "package": "0402",
+      "status": "verified",
+      "source": "标准 0402 无极性",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "L1": {
+      "package": "0630 一体成型",
+      "status": "HOLD",
+      "note": "电感值/封装待定（B19 低库存候选）"
+    },
+    "F1": {
+      "package": "PTC 1206/1812",
+      "status": "HOLD",
+      "note": "PTC 选型未核（B12）"
+    },
+    "F2": {
+      "package": "PTC 1206/1812",
+      "status": "HOLD",
+      "note": "同 F1"
+    },
+    "F3": {
+      "package": "PTC 1206/1812",
+      "status": "HOLD",
+      "note": "同 F1"
+    },
+    "U1": {
+      "package": "Pi Zero 2W 40P 排针",
+      "status": "HOLD",
+      "note": "模块非贴片；40P 排针物理序号须按官方 pinout 逐一映射（BCM18 ≠ 焊盘号）"
+    },
+    "U2": {
+      "package": "TQFN-16 3×3",
+      "status": "HOLD",
+      "note": "MAX98357A 焊盘图待以 datasheet 封装章节核对（B04 无 C 号）"
+    },
+    "U3": {
+      "package": "ESP32-S3-WROOM-1 (44 pad)",
+      "status": "HOLD",
+      "note": "焊盘号须按 espressif datasheet Table 引脚清单逐一映射；当前网表用模块引脚名（非焊盘号）"
+    },
+    "U5": {
+      "package": "LGA-9",
+      "status": "HOLD",
+      "note": "INMP441 焊盘图待核对（B08 库存 0）"
+    },
+    "U7": {
+      "package": "0603 0Ω",
+      "status": "HOLD",
+      "note": "0Ω 跨接件 C 号未核"
+    },
+    "J1": {
+      "package": "USB-C 16P 母座",
+      "status": "HOLD",
+      "note": "16P 焊盘 A1..B12 映射待座型号锁定（B15）"
+    },
+    "J9": {
+      "package": "SH1.0-4P",
+      "status": "HOLD",
+      "note": "焊盘=引脚（1..4）可推定，但 C 号未核"
+    },
+    "J10": {
+      "package": "PH2.0-6P",
+      "status": "HOLD",
+      "note": "待选型（B17 仅覆盖 4P）"
+    },
+    "S1": {
+      "package": "焊桥",
+      "status": "HOLD",
+      "note": "PCB 焊盘结构件"
+    },
+    "S2": {
+      "package": "焊桥",
+      "status": "HOLD",
+      "note": "同 S1"
+    },
+    "SW1": {
+      "package": "6×6 轻触",
+      "status": "HOLD",
+      "note": "TS-1187A 无 C 链接（B14）；4 脚 1/2 短接、3/4 短接的通用结构待封装确认"
+    },
+    "SW2": {
+      "package": "6×6 轻触",
+      "status": "HOLD",
+      "note": "同 SW1"
+    },
+    "SW3": {
+      "package": "6×6 轻触",
+      "status": "HOLD",
+      "note": "同 SW1"
+    },
+    "SW4": {
+      "package": "6×6 轻触",
+      "status": "HOLD",
+      "note": "同 SW1"
+    },
+    "SW5": {
+      "package": "SS-12D00 拨动",
+      "status": "HOLD",
+      "note": "SS-12D00 三脚 1/2/3 待 datasheet 核对（B13 已核 C 号）"
+    },
+    "SW6": {
+      "package": "6×6 轻触",
+      "status": "HOLD",
+      "note": "同 SW1"
+    }
+  },
+  "summary": {
+    "verified": 16,
+    "hold": 20,
+    "note": "verified 集合覆盖：稳压/电平转换/MOS/TVS/2P/4P 连接器/全部 0402 无极性件"
+  }
+}

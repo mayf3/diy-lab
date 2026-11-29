@@ -46,6 +46,45 @@ def derived(value, fact: Fact | None, *, stale: bool = False, status: str | None
     return payload
 
 
+_M5_MOD = None
+
+def _m5(root: Path):
+    """动态加载产品侧 M5 检查器（权威批准校验的唯一实现，避免内核重复实现规则）。"""
+    global _M5_MOD
+    if _M5_MOD is None:
+        import importlib.util
+        path = root / "source-data/christmas-buddy/m5_manifest.py"
+        spec = importlib.util.spec_from_file_location("cb_m5_manifest_authority", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _M5_MOD = mod
+    return _M5_MOD
+
+
+def _lean_inputs_digest(root: Path) -> str | None:
+    """Lean 证明输入的内容身份（Review #4729587875：不使用时间戳比较）。
+    与 verify_proof.py 记录的 inputs_sha256 同一算法：proof/src/**/*.lean +
+    Axioms.lean + lean-toolchain + lakefile.lean 的 (相对路径, sha256) 规范序哈希。"""
+    import hashlib
+    proof = root / "source-data/christmas-buddy/proof"
+    files: list[tuple[str, str]] = []
+    src = proof / "src"
+    if src.is_dir():
+        for f in sorted(src.rglob("*.lean")):
+            files.append((f.relative_to(proof).as_posix(),
+                          hashlib.sha256(f.read_bytes()).hexdigest()))
+    for extra in ("Axioms.lean", "lean-toolchain", "lakefile.lean"):
+        f = proof / extra
+        if f.is_file():
+            files.append((extra, hashlib.sha256(f.read_bytes()).hexdigest()))
+    files.sort(key=lambda x: x[0])
+    h = hashlib.sha256()
+    for rel, sha in files:
+        h.update(rel.encode())
+        h.update(sha.encode())
+    return h.hexdigest()
+
+
 def _manifest_drift(root: Path, manifest: dict) -> list[dict]:
     """逐工件重算哈希，返回漂移清单（只读；不修改工件）。"""
     from .util import directory_manifest
@@ -113,9 +152,18 @@ def derive_christmas(root: Path, src: ProjectSources, receipt_map: dict) -> dict
     lean_result = verification.get("result")
     lean_violations = verification.get("violations") or []
     lean_date = as_date(verification.get("date"))
-    lean_src = root / "source-data/christmas-buddy/proof/src"
-    newest_lean = max((p.stat().st_mtime for p in lean_src.rglob("*.lean")), default=0) if lean_src.is_dir() else 0
-    lean_stale = bool(lean_date and newest_lean > (lean_date.toordinal() + 1) * 86400)
+    # 新鲜度 = 输入内容身份比较（Review #4729587875）；无内容指纹时回退到一致纪元
+    current_lean_inputs = _lean_inputs_digest(root)
+    recorded_lean_inputs = verification.get("inputs_sha256")
+    if recorded_lean_inputs:
+        lean_stale = bool(current_lean_inputs and current_lean_inputs != recorded_lean_inputs)
+    else:
+        import datetime as _dt
+        lean_src = root / "source-data/christmas-buddy/proof/src"
+        newest = max((p.stat().st_mtime for p in lean_src.rglob("*.lean")), default=0) \
+            if lean_src.is_dir() else 0
+        boundary = (lean_date - _dt.date(1970, 1, 1)).days * 86400 + 86400 if lean_date else 0
+        lean_stale = bool(boundary and newest > boundary)
 
     bound = [e for e in manifest.get("artifacts", []) if e.get("status") == "BOUND"]
     not_yet = manifest.get("not_yet", [])
@@ -141,10 +189,27 @@ def derive_christmas(root: Path, src: ProjectSources, receipt_map: dict) -> dict
         )
 
     # 制造资格：结构推导，不由工作台自行授予
+    # 制造资格：复用 M5 权威批准校验 approval_consistency（精确匹配候选四元组、
+    # release_hash、批准人身份与冻结注册表成员；Review #4729587868）。
+    rc_for_auth = {
+        "product": release.get("product") or spec.get("product"),
+        "tuple": tuple_values,
+        "source_commit": release.get("source_commit") or spec.get("source_commit"),
+        "release_hash": release.get("release_hash") or spec.get("release_hash"),
+        "approval_state": approval_state,
+        "approver": spec.get("approver") if "approver" in spec else release.get("approver"),
+        "approval_records": records,
+        "frozen_registry": frozen,
+    }
+    try:
+        approval_errors = _m5(root).approval_consistency(rc_for_auth)
+    except Exception as exc:  # 检查器异常不得转为 PASS
+        approval_errors = [f"M5 批准校验异常: {exc}"]
     manufacturing = {
         "authorized": (approval_state == "APPROVED" and len(complete_slots) == 4
-                       and bool(records) and manifest_fresh),
+                       and bool(records) and manifest_fresh and not approval_errors),
         "reasons": [],
+        "approval_errors": approval_errors,
     }
     if approval_state != "APPROVED":
         manufacturing["reasons"].append(f"候选状态为 {approval_state}，未获人工批准")
@@ -154,6 +219,8 @@ def derive_christmas(root: Path, src: ProjectSources, receipt_map: dict) -> dict
         manufacturing["reasons"].append("批准注册表为空")
     if drift:
         manufacturing["reasons"].append(f"Manifest 漂移 {len(drift)} 项")
+    if approval_errors:
+        manufacturing["reasons"].extend(f"M5 权威校验: {e}" for e in approval_errors)
 
     if drift:
         state = "stale"

@@ -31,6 +31,16 @@ DEFAULT_PROJECT = Path.home() / "Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/
 CLI = "/Users/yanfenma/.local/bin/lceda-pro"
 
 INVOKE_CODE = r"""
+// 等待工程真正加载（beta API 时序实测：open 返回≠就绪）
+for (let i = 0; i < 60; i++) {
+  try {
+    const info = await eda.dmt_Project.getCurrentProjectInfo();
+    if (info) break;
+  } catch (e) {}
+  await new Promise(r => setTimeout(r, 1000));
+}
+const info = await eda.dmt_Project.getCurrentProjectInfo();
+if (!info) throw new Error("project not ready after waiting 60s");
 let pages = [];
 for (let i = 0; i < 30; i++) {
   pages = await eda.dmt_Schematic.getAllSchematicPagesInfo();
@@ -39,19 +49,43 @@ for (let i = 0; i < 30; i++) {
 }
 if (!pages || !pages.length) throw new Error("no schematic page after waiting 9s");
 await eda.dmt_EditorControl.openDocument(pages[0].uuid);
+await new Promise(r => setTimeout(r, 2000));
 const comps = await eda.sch_PrimitiveComponent.getAll();
 const wires = await eda.sch_PrimitiveWire.getAll();
-const rawNetlist = await eda.sch_Netlist.getNetlist();
+// 网络集以 ManufactureData 导出为准（与逐引脚比较同一数据源）；
+// 旧 sch_Netlist.getNetlist 仅记录原始返回，不作为网数口径。
+let netSet = [];
+let exportChars = 0;
+try {
+  const f = await eda.sch_ManufactureData.getNetlistFile();
+  const text = await f.text();
+  exportChars = text.length;
+  const data = JSON.parse(text);
+  const s = new Set();
+  for (const key of Object.keys(data.components || {})) {
+    const pim = data.components[key].pinInfoMap || {};
+    for (const p of Object.keys(pim)) {
+      const net = pim[p] && pim[p].net;
+      if (net) s.add(net);
+    }
+  }
+  netSet = Array.from(s).sort();
+} catch (e) {
+  netSet = [];
+}
 let netlist = null;
-try { netlist = JSON.parse(rawNetlist); } catch (e) { netlist = null; }
+try { netlist = JSON.parse(await eda.sch_Netlist.getNetlist()); } catch (e) { netlist = null; }
 const drc = await eda.sch_Drc.check();
 const pcbs = await eda.dmt_Pcb.getAllPcbsInfo();
 return {
   pages: pages.map(p => ({uuid: p.uuid, name: p.name})),
   components: comps.map(c => ({designator: c.designator, name: c.name,
-    x: c.x, y: c.y, footprint: c.footprint ? (c.footprint.name || "") : "",
+    kind: c.componentType, x: c.x, y: c.y,
+    footprint: c.footprint ? (c.footprint.name || "") : "",
     addIntoBom: c.addIntoBom, addIntoPcb: c.addIntoPcb})),
   wireCount: wires.length,
+  netSet: netSet,
+  exportChars: exportChars,
   netlist: netlist,
   drcReturn: drc,
   pcbs: pcbs.map(p => ({uuid: p.uuid, name: p.name}))
@@ -112,7 +146,13 @@ def probe(project: Path, timeout: float = 180.0) -> dict:
             pass
 
     netlist = payload.get("netlist") or {}
-    nets = netlist.get("nets") or {}
+    net_set = payload.get("netSet") or []
+    nets = {n: {} for n in net_set}  # 口径：ManufactureData 导出的非空网络集
+    comps = payload.get("components") or []
+    devices = [c for c in comps if c.get("kind") == "part"]
+    netflags = [c for c in comps if c.get("kind") == "netflag"]
+    if devices:
+        payload["components"] = devices  # 器件口径=part；netflag 单独计数
     components = payload.get("components") or []
     net_names = sorted(nets.keys())
     status = "empty" if not components else ("connected" if net_names else "partial")
@@ -135,6 +175,11 @@ def probe(project: Path, timeout: float = 180.0) -> dict:
             "nets": len(net_names),
             "net_names": net_names[:200],
             "netlist_sha256": sha256_text(json.dumps(netlist, ensure_ascii=False, sort_keys=True)),
+            "net_set": net_set,
+            "net_set_count": len(net_set),
+            "export_chars": payload.get("exportChars", 0),
+            "netflags": len(netflags),
+            "designators": sorted(c.get("designator", "") for c in devices),
             "designators": designs,
             "components_without_footprint": sum(1 for c in components if not c.get("footprint")),
         },
