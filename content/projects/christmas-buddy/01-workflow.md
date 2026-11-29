@@ -42,3 +42,41 @@
 - 任何「下单/采购」类动作在你确认前不会发生；如果 Agent 报告里出现未经确认的订单，立即终止。
 
 下一关：架构确认 → 嘉立创 EDA 建图（T-SCH）。
+
+## Phase 5 · 真实产物（2026-11-29 起优先展示）
+
+> 本阶段不再增加治理检查器；一切进展以**可打开/可操作/可观看**的真实产物衡量。
+> 详细状态与回执见 `source-data/christmas-buddy/reports/07-phase5-t11-t12-eda-workspace.md`。
+
+### 嘉立创 EDA 真实工程（T11 完成）
+
+- 工程位置：`~/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3`
+  （本地 `.eprj3` 文件夹化工程，用嘉立创EDA专业版打开即可编辑）。
+- 原理图 v0.1：**38 个器件**（真实位号 + 数据手册级引脚名）与 **150 条带网络名的导线**，
+  与 M5 模型网表（38 器件/54 网络）同源；符号为自绘矩形（正式库符号与 C 编号锁定在 T12 下一轮）。
+- 布局预览（由生成同源数据绘制，非编辑器截图）：
+
+![原理图布局预览](/media/christmas-buddy/eda-sch-crop-mcu.png)
+
+![连接器区预览](/media/christmas-buddy/eda-sch-crop-conn.png)
+
+### AI 语音原型（§7 链路真实跑通）
+
+- 按住说话 → **本地 ASR**（mlx_whisper whisper-large-v3-turbo，离线）→ LLM（可插拔；默认本地角色模板，
+  真实服务需家长 GATE 授权，**ChatGPT 订阅不含 API 额度**）→ **本地 TTS**（macOS 中文语音）→ 播放。
+- 安全：晚安/静音/停止在 LLM **之前**由本地硬规则裁决；云端输出永不具备硬件控制权限。
+- 实测回执：`source-data/christmas-buddy/ai/demo-output/receipt.json`（TTS 合成问句→ASR 回读→回复音频）。
+
+### 试打印入口（待人工打印实测）
+
+- C1/C2/C3 测件 STL + 切片设置 + 材料估算（由 STL 体积计算，合计≈12g）+ 测量说明：
+  `source-data/christmas-buddy/mech/outputs/print-coupon/slicing-settings.md`。
+- **未实测前不解除打印公差假设（OB-2）**；测量数据只接受人工填写。
+
+### 当前阻塞（需要你）
+
+1. **EDA 路线确认**：本地 `.eprj3` 工程已按推荐路线打通；如需云端团队工程请提供 teamUuid。
+2. **架构 A/B 签字（A05）**：A=4.15 vs B=3.43，推荐 A（Pi Zero 2W + ESP32-S3）。
+3. **盲评 V1/V2**：答案在 blind-key.md，家长/用户打分后写入 visual-specs。
+4. **麦克风权限**：授予后跑 `--talk` 真实录音回执。
+5. **打印与实测**：C1-C3 打印后用卡尺填 measurement-record.csv。
