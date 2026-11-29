@@ -180,12 +180,12 @@ def build(*, probe_env: bool = True) -> dict:
         human_actions.append({
             "project": "christmas-buddy",
             "gate": "eda_erc",
-            "title": "在嘉立创 EDA 执行一次真实 ERC（约 2 分钟）",
+            "title": "在正式候选工程里执行一次真实 ERC（约 2 分钟，只需一次）",
             "why": "API 的 SourceDrc 在本版本未实现；ERC 只能由人在编辑器里跑。",
             "steps": [
-                "打开 嘉立创EDA(专业版) → 工程 ChristmasBuddy-V1（路径见项目页 EDA 行）",
+                "打开 嘉立创EDA(专业版) → 工程 CB-Formal-Candidate（正式库替换后的唯一候选；路径 ~/Documents/LCEDA-Pro/projects/CB-Formal-Candidate）",
                 "顶部菜单「设计」→「检查 DRC」（切到 ERC/电气规则页签）",
-                "点「检查」等待完成；把报告导出/截图存到 ~/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/reports/",
+                "点「检查」等待完成；把报告导出/截图存到 ~/Documents/LCEDA-Pro/projects/CB-Formal-Candidate/reports/",
                 "回到本工作台 → 决策页「真实 ERC 执行」→ 选“已在编辑器执行 ERC 并留存报告”",
             ],
             "expected": "reports/ 下出现 ERC 报告文件（.json/.pdf/.png 任一）",
