@@ -409,23 +409,31 @@
       "reqs": [
         "REQ-007"
       ],
-      "claim": "真实嘉立创 EDA 工程存在，网表/DRC 可被机器探针采集",
+      "claim": "真实嘉立创 EDA 工程的导出网表与设计模型逐引脚一致；连接机制在独立探测工程复现并通过重开验收",
       "model": {
         "module": null,
         "theorems": []
       },
       "implementation": [
-        "scripts/eda_probe.py"
+        "scripts/eda_probe.py",
+        "scripts/check_eda_netlist.py",
+        "scripts/check_eda_probe.py"
       ],
       "artifact": [
         "eda/eda-project.json",
-        "eda/netlist.json"
+        "eda/exports/netlist-compare.json",
+        "eda/probe/connectivity-result.json"
       ],
       "runtime": {
-        "status": "NOT_YET",
-        "reason": "机制已验证：netflag 写入落盘（GND/3V3_MCU）；但 4.1.105 的网表编译 API 未实现，机读导出仍 0 net，需 GUI 更新网表；详见 reports/08"
+        "status": "TESTED",
+        "kind": "script",
+        "receipt": "eda_netlist_consistency",
+        "note": "真实导出 38 器件/150 引脚，与模型 0 差异；ERC 未执行（人工门禁 eda_erc）"
       },
-      "human": null
+      "human": {
+        "gate": "eda_erc",
+        "note": "ERC 需人在编辑器执行；API SourceDrc 未实现"
+      }
     }
   ],
   "scope_limitation": "本文件校验引用真实存在且回执现势（PASS/未过期/身份匹配）；它不声称全部工作台代码已被数学模型证明。代码↔模型的深层一致性由 Lean 定理（结构合同）、firmware/smoke.py 的逐分支穷举比对、以及各检查器自身正/负向与故障注入测试分别承担。"

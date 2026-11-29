@@ -97,6 +97,13 @@ python3 workbench/kernel/conformance.py --check --negative
 
 `test_consistency.py` 会重建 `workbench.json` 并逐字段比较，防止手工编辑派生视图；`test_kernel.py` 覆盖 DAG 不变量、门禁规则、回执过期与此负向注入。
 
+## EDA 工程写入锁（A3）
+
+- 身份 = 工程真实路径（realpath）哈希；换工作树绕不过同一把锁。
+- `python3 workbench/eda_lease.py status|acquire|verify|renew|release`
+- 任何写入脚本必须 `verify` 租约；`scripts/eda_connect.py` 是受控写入口（默认 dry-run）。
+- 持锁进程死亡或心跳超时可被 `acquire` 安全回收，事件历史保留在租约文件。
+
 ## 回滚
 
 见 `workbench/ROLLBACK.md`（旧版工作树、LaunchAgent 备份、制造批准禁用说明）。

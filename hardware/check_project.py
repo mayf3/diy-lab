@@ -24,7 +24,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CAD_DIR = ROOT / "source-data/agent-button-deck/pcba-v1/cad"
+# 测试隔离：负向测试通过 DIY_CAD_DIR 指向临时副本，绝不修改真实产品工件
+CAD_DIR = Path(os.environ.get("DIY_CAD_DIR") or (ROOT / "source-data/agent-button-deck/pcba-v1/cad")).resolve()
 RENDERS = CAD_DIR / "renders/case-r1"
 CLEAR = 0.05
 

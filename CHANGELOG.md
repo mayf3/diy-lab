@@ -1,5 +1,16 @@
 # 版本记录
 
+## 工作台收口 + EDA 真实连接突破（2026-11-29 第三轮）
+
+- **A1 独立复核**：`reports/10-pr45-review-audit.md` 逐条对码验证四项 Finding（不看 outdated 状态）；四项均 RESOLVED，制造批准 UI disabled + 服务端 403 保持。
+- **A2 测试隔离**：负向/恢复测试改为 `dist/` 临时 CAD 副本（check_project.py 支持 `DIY_CAD_DIR`）；新增“生产工件哈希不变”验收；不再有任何测试直接写真实 dims/checks/receipt。
+- **A3 EDA 资源租约**：`kernel/eda_lease.py`（realpath 身份、flock、token/scope/pid/心跳、死进程安全 reclaim 留痕）+ `workbench/eda_lease.py` CLI + `scripts/eda_connect.py` 写入入口强制 verify；7 条测试（含 8 并发单写者）。复用检索结论：primitives/agent-core 无现成资源租约，故为领域最小实现。
+- **A4 授权语义**：允许下单（结构批准+验证+制造包）与允许通电分离；通电需 5 项前置（到货/版本一致/装配检查/通电前电气检查/限流方案）+ 本人授权，新增 4 个证据门禁；限流方案文档 `power/current-limit-plan.md`（计划，未执行）。
+- **B EDA 突破**：发现真实导出通道 `sch_ManufactureData.getNetlistFile()` + `.text()`。独立探测工程 CB-Connectivity-Probe（真实库器件 0402 10K ×2 + 页面级导线 + GND/3V3 网络符号）关闭重开后导出仍为 `R1.1=GND / R1.2=R2.1=$1N1 / R2.2=3V3_MCU`；机制规则：网络符号必须锚定导线端点（直接锚引脚无效）。正式工程 38 器件 **150/150 引脚有网，与模型 0 差异**（上一轮“0 net”结论作废：用错了 `sch_Netlist`）。
+- **C 选型**：真实云库核实从 14 行增至 **16 行**（新增 USB-C `C165948` TYPE-C-31-M-12、0402 电阻 `C325521`）；12 行诚实 HOLD（整机/五金/声学/耗材/参数待定）。
+- **D PCB**：停止 API 探测；改为 GUI 步骤 + `eda_pcb_outline` 人工回执门禁（58×66 四角参数已给）。
+- **F 体验**：首页新增“需要你执行”分步卡（ERC、打印测件、板框）与工程写入责任人（租约状态）。
+
 ## 工作台 V2 收口 + Christmas Buddy 选型/连接推进（2026-11-29 第二轮，PR #45 Review 修复）
 
 四项 Codex Review Findings 全部修复：

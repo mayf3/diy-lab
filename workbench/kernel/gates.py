@@ -70,6 +70,76 @@ GATES = {
         "impact": ["T-MEC-3", "T-MFG-1"],
         "reversible": "测量记录可更正，但不得填写未测数据。",
     },
+    "eda_erc": {
+        "project": "christmas-buddy",
+        "title": "真实 ERC 执行",
+        "why": "API 的 SourceDrc 在本版本未实现；ERC 必须由人在编辑器中执行并留存报告，不能用“网表一致”代替。",
+        "options": [
+            {"id": "executed", "label": "已在编辑器执行 ERC 并留存报告", "recommended": False,
+             "detail": "在嘉立创 EDA 打开工程 → 设计 → 检查 DRC/ERC → 导出报告文件。"},
+            {"id": "not_run", "label": "暂不执行", "recommended": True, "detail": "保持 HOLD。"},
+        ],
+        "closing_options": ["executed"],
+        "scope": "physical-evidence",
+        "impact": ["T-ELEC-2"],
+        "reversible": "ERC 可重复执行，不产生制造后果。",
+    },
+    "eda_pcb_outline": {
+        "project": "christmas-buddy",
+        "title": "最小 PCB 板框实验（GUI）",
+        "why": "本版本 pcb_PrimitiveLine.create 内部报错；板框必须由人在编辑器画并保存，Agent 负责回读验收。",
+        "options": [
+            {"id": "drawn", "label": "已在 CB-Connectivity-Probe 画好 58×66 板框并保存", "recommended": False,
+             "detail": "Board Outline 层，四角 (-29,-33)(29,-33)(29,33)(-29,33)，保存并重开。"},
+            {"id": "pending", "label": "尚未执行", "recommended": True, "detail": "保持 HOLD。"},
+        ],
+        "closing_options": ["drawn"],
+        "scope": "physical-evidence",
+        "impact": ["T-ELEC-3"],
+        "reversible": "板框可重画，不产生制造后果。",
+    },
+    "board_arrival": {
+        "project": "christmas-buddy",
+        "title": "实物板卡到货确认",
+        "why": "通电前必须确认实物已到货且与订单一致；Agent 不代替开箱核对。",
+        "options": [
+            {"id": "arrived", "label": "已到货并核对数量/型号", "recommended": False,
+             "detail": "记录到货时间、板卡版本号、外观检查结果。"},
+            {"id": "not_arrived", "label": "未到货", "recommended": True, "detail": "保持 HOLD。"},
+        ],
+        "closing_options": ["arrived"],
+        "scope": "physical-evidence",
+        "impact": ["T-BLD-1"],
+        "reversible": "到货事实不可伪造。",
+    },
+    "version_match": {
+        "project": "christmas-buddy",
+        "title": "实物版本与批准版本一致",
+        "why": "丝印/版本号必须对应已批准的 release 候选，否则批准不覆盖这块板。",
+        "options": [
+            {"id": "matched", "label": "实物版本 = 已批准候选", "recommended": False,
+             "detail": "回执绑定当前 release_hash；候选变化后旧回执自动失效。"},
+            {"id": "mismatch", "label": "不一致/无法确认", "recommended": True, "detail": "保持 HOLD。"},
+        ],
+        "closing_options": ["matched"],
+        "scope": "physical-evidence",
+        "impact": ["T-BLD-1"],
+        "reversible": "版本事实不可伪造。",
+    },
+    "pre_power_check": {
+        "project": "christmas-buddy",
+        "title": "通电前电气检查",
+        "why": "短路、极性、保险与限流设置必须在通电前由人检查并记录。",
+        "options": [
+            {"id": "passed", "label": "检查通过（记录项目）", "recommended": False,
+             "detail": "万用表通断/极性/保险位/限流电源设定。"},
+            {"id": "failed", "label": "未通过或未检查", "recommended": True, "detail": "保持 HOLD。"},
+        ],
+        "closing_options": ["passed"],
+        "scope": "physical-evidence",
+        "impact": ["T-BLD-1"],
+        "reversible": "检查可重复。",
+    },
     "fabrication": {
         "project": "christmas-buddy",
         "title": "制造授权（不可逆）",
@@ -96,6 +166,47 @@ GATES = {
         "reversible": "通电不可逆，异常须立即断电。",
     },
 }
+
+
+def power_on_preconditions(project: str, receipts: list[dict], root, state: dict | None = None) -> list[dict]:
+    """A4 首次通电的 5 项非授权前置条件（第 6 项=本人授权由 first_power 门禁承担）。
+
+    每项给 met/evidence；版本一致性要求回执 candidate.release_hash 等于当前候选。
+    """
+    if project != "christmas-buddy":
+        return []
+    current_hash = (((state or {}).get("release") or {}).get("release_hash"))
+    by_gate: dict[str, dict] = {}
+    for r in receipts:
+        by_gate.setdefault(r.get("gate"), r)
+
+    def evidence(gate: str, want: str) -> tuple[bool, str]:
+        r = by_gate.get(gate)
+        if not r:
+            return False, f"无 {gate} 回执"
+        ok = r.get("choice") == want
+        detail = f"回执 {r.get('id')} → {r.get('choice')}"
+        if ok and gate == "version_match":
+            bound = (r.get("candidate") or {}).get("release_hash")
+            if not current_hash or bound != current_hash:
+                return False, f"回执绑定 {str(bound)[:12]}… ≠ 当前候选 {str(current_hash)[:12]}…"
+            detail += "（绑定当前候选）"
+        return ok, detail
+
+    board_ok, board_ev = evidence("board_arrival", "arrived")
+    version_ok, version_ev = evidence("version_match", "matched")
+    power_ok, power_ev = evidence("pre_power_check", "passed")
+    plan = root / "source-data/christmas-buddy/power/current-limit-plan.md"
+    plan_ok = plan.is_file()
+    plan_ev = str(plan.relative_to(root)) if plan_ok else "缺少限流方案文档"
+    return [
+        {"id": "board_arrived", "label": "实物板卡已到货", "met": board_ok, "evidence": board_ev},
+        {"id": "version_match", "label": "实物版本=已批准版本", "met": version_ok, "evidence": version_ev},
+        {"id": "assembly_check", "label": "装配检查通过", "met": False,
+         "evidence": "T-MEC-3 联合装配未完成（无回执）"},
+        {"id": "pre_power_check", "label": "通电前电气检查通过", "met": power_ok, "evidence": power_ev},
+        {"id": "current_limit_plan", "label": "限流测试方案存在", "met": plan_ok, "evidence": plan_ev},
+    ]
 
 
 class DecisionStore:
@@ -171,10 +282,7 @@ def evaluate_gates(project: str, receipts: list[dict], state: dict) -> dict:
         latest = relevant[-1] if relevant else None
         closed = False
         reason = "尚无回执"
-        if gate_id == "first_power" and not (result.get("fabrication") or {}).get("closed"):
-            result[gate_id] = {**definition, "closed": False, "reason": "制造尚未授权：不得先通电",
-                               "receipt_id": None, "decided_at": None, "choice": None}
-            continue
+        # 首次通电不再由制造授权单点决定：由 A4 前置条件 + 本人授权共同判定（见下方分支）
         if latest:
             if gate_id == "fabrication":
                 same_candidate = (latest.get("candidate") or {}).get("release_hash") == candidate.get("release_hash")
@@ -192,14 +300,21 @@ def evaluate_gates(project: str, receipts: list[dict], state: dict) -> dict:
                     closed = latest.get("choice") == "authorize"
                     reason = "已授权当前候选" if closed else "人工选择继续 HOLD"
             elif gate_id == "first_power":
-                closed = (latest.get("choice") in {o["id"] for o in definition["options"]}
-                          and (result.get("fabrication") or {}).get("closed", False))
-                reason = ("已记录首次通电观察" if closed else
-                          "制造尚未授权：不得先通电" if not (result.get("fabrication") or {}).get("closed")
-                          else "未记录")
-            elif gate_id == "print_measure":
-                closed = latest.get("choice") in {o["id"] for o in definition["options"]}
-                reason = "已记录人工实测证据" if closed else "未记录"
+                pre_ok = bool(manufacturing.get("power_on_preconditions_met"))
+                authorized = latest.get("id") and latest.get("choice") in {"authorize", "powered"}
+                closed = authorized and pre_ok
+                if not authorized:
+                    reason = "本人尚未明确授权通电"
+                elif not pre_ok:
+                    missing = [p["id"] for p in (manufacturing.get("power_on_preconditions") or [])
+                               if not p.get("met")]
+                    reason = "通电前置条件未满足: " + ", ".join(missing)
+                else:
+                    reason = "授权与前置条件齐备（实际通电观察仍另记 RUNTIME 证据）"
+            elif gate_id in {"print_measure", "eda_erc", "board_arrival", "version_match", "pre_power_check"}:
+                closing = set(definition.get("closing_options") or [o["id"] for o in definition["options"]])
+                closed = latest.get("choice") in closing
+                reason = "已记录人工证据" if closed else "未记录/未通过"
             else:
                 closed = latest.get("choice") in {o["id"] for o in definition["options"]}
                 reason = f"已选择 {latest.get('choice')}" if closed else "未选择"

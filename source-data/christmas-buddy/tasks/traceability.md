@@ -105,16 +105,16 @@ T-DOC-1    [DOC  ] 教程与工作台归档
 
 ### T-ELEC-2 [ELEC] 原理图与 EDA 工程（可逆候选）
 
-- 负责人：agent｜执行环境：local-eda｜授权：none
+- 负责人：agent｜执行环境：local-eda｜授权：human-evidence（门禁 eda_erc）
 - 依赖：T-ELEC-1
 - 输入：source-data/christmas-buddy/eda/netlist.json; source-data/christmas-buddy/interfaces/interfaces.json
-- 输出：本地 .eprj3 工程 + 原理图 DRC + 导出网表
-- 验收：EDA 工程含原理图；sch DRC 通过；导出网表与仓内网表语义一致
-- 机器判据：eda_schematic｜工件：eda/eda-project.json
+- 输出：本地 .eprj3 工程 + 真实导出网表 + ERC 报告
+- 验收：真实导出（.enet）与设计模型逐引脚一致；真实 ERC 已由人执行并留存报告
+- 机器判据：eda_netlist_consistency｜工件：eda/eda-project.json
 - 风险：无账号/元件库不可用时不得伪造工程
 - 失效传播：T-ELEC-3, T-SW-2
 - 覆盖需求：REQ-002, REQ-005, REQ-006, REQ-009, REQ-011, REQ-012
-- 并行说明：不依赖 T-ARC-1：按候选 A 准备可逆设计，A/B 决策不阻塞共用电路准备
+- 并行说明：不依赖 T-ARC-1；DRC/ERC 无法由 API 执行（SourceDrc 未实现），由人在编辑器执行
 
 ### T-ELEC-3 [ELEC] PCB 布局与 DRC/DFM
 

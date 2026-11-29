@@ -41,6 +41,11 @@ def build(*, probe_env: bool = True) -> dict:
     cb_receipts = receipts.load_receipts(ROOT, "christmas-buddy")
     cb_state = derive.derive_christmas(ROOT, cb_src, cb_receipts)
     cb_decisions = gates.DecisionStore().for_project("christmas-buddy")
+    # A4：首次通电的 5 项非授权前置条件先算，再交给门禁判定（第 6 项=本人授权）
+    preconditions = gates.power_on_preconditions("christmas-buddy", cb_decisions, ROOT, cb_state)
+    cb_state["release"]["manufacturing"]["power_on_preconditions"] = preconditions
+    cb_state["release"]["manufacturing"]["power_on_preconditions_met"] = all(
+        item["met"] for item in preconditions)
     cb_gates = gates.evaluate_gates("christmas-buddy", cb_decisions, cb_state)
     book = cb_src.get("tasks") or {"tasks": []}
     cb_dag = evaluate(book, ROOT, "christmas-buddy", cb_receipts, cb_gates)
@@ -50,13 +55,15 @@ def build(*, probe_env: bool = True) -> dict:
     fabrication_closed = bool(cb_gates.get("fabrication", {}).get("closed"))
     order_structural = bool(cb_state["release"]["manufacturing"]["order_allowed"])
     order_entry = order_structural and fabrication_closed
-    power_on_allowed = order_entry
+    power_on_gate = bool(cb_gates.get("first_power", {}).get("closed"))
+    unmet_power = [item["label"] for item in preconditions if not item["met"]]
+    power_on_allowed = power_on_gate and not unmet_power
     cb_state["release"]["manufacturing"]["order_entry"] = order_entry
     cb_state["release"]["manufacturing"]["power_on_allowed"] = power_on_allowed
     cb_state["ladder"]["power_on_allowed"]["value"] = power_on_allowed
     cb_state["ladder"]["power_on_allowed"]["detail"] = (
-        "允许下单=是，制造授权回执=是" if power_on_allowed else
-        f"order_structural={order_structural}, fabrication_gate_closed={fabrication_closed}")
+        "授权与全部前置条件齐备（实际通电观察仍为 False）" if power_on_allowed
+        else ("未满足: " + "；".join(unmet_power) if unmet_power else "缺少本人通电授权回执"))
     cb_verify = verify.build(
         ROOT,
         cb_src.get("netlist_trace") or {},
@@ -167,6 +174,64 @@ def build(*, probe_env: bool = True) -> dict:
                          "project": "christmas-buddy",
                          "acceptance": current[0]["reasons"][0] if current else ""}
 
+    # F：需要人执行的具体操作（按步骤，不要求读技术日志）
+    human_actions = []
+    if not (cb_gates.get("eda_erc") or {}).get("closed"):
+        human_actions.append({
+            "project": "christmas-buddy",
+            "gate": "eda_erc",
+            "title": "在嘉立创 EDA 执行一次真实 ERC（约 2 分钟）",
+            "why": "API 的 SourceDrc 在本版本未实现；ERC 只能由人在编辑器里跑。",
+            "steps": [
+                "打开 嘉立创EDA(专业版) → 工程 ChristmasBuddy-V1（路径见项目页 EDA 行）",
+                "顶部菜单「设计」→「检查 DRC」（切到 ERC/电气规则页签）",
+                "点「检查」等待完成；把报告导出/截图存到 ~/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/reports/",
+                "回到本工作台 → 决策页「真实 ERC 执行」→ 选“已在编辑器执行 ERC 并留存报告”",
+            ],
+            "expected": "reports/ 下出现 ERC 报告文件（.json/.pdf/.png 任一）",
+            "acceptance": "决策页出现 eda_erc 回执；项目页 T-ELEC-2 从 gated 变为 done",
+        })
+    if not (cb_gates.get("eda_pcb_outline") or {}).get("closed"):
+        human_actions.append({
+            "project": "christmas-buddy",
+            "gate": "eda_pcb_outline",
+            "title": "在最小探测工程里画一次 58×66 板框（约 3 分钟）",
+            "why": "本版本 PCB 图元 API 内部报错；先用最小工程验证 GUI 板框持久性，再应用到正式工程。",
+            "steps": [
+                "打开 嘉立创EDA(专业版) → 工程 CB-Connectivity-Probe（路径见项目页 EDA 行下方）",
+                "打开 PCB1 → 左侧图层选 Board Outline Layer",
+                "用「放置 → 线条/折线」画闭合矩形，四角: (-29,-33) (29,-33) (29,33) (-29,33) mm",
+                "Ctrl+S 保存 → 关闭 PCB 页 → 重新打开确认板框仍在",
+                "回到本工作台 → 决策页「最小 PCB 板框实验」→ 选“已画好并保存”",
+            ],
+            "expected": "PCB1 文档在 Board Outline 层有 4 条闭合线；重开后仍在",
+            "acceptance": "决策页出现 eda_pcb_outline 回执；Agent 用 pcb_PrimitiveLine.getAll 回读 4 条线",
+        })
+    if not (cb_gates.get("print_measure") or {}).get("closed"):
+        human_actions.append({
+            "project": "christmas-buddy",
+            "gate": "print_measure",
+            "title": "打印 C1/C2/C3 测件并回填实测（约 40 分钟）",
+            "why": "打印公差与装配间隙必须由实物测量，模型不能代替。",
+            "steps": [
+                "用 P1S 打印 mech/outputs/print-coupon/ 下 C1/C2/C3 STL（切片参数见 slicing-settings.md）",
+                "按 measurement-record.csv 的列名逐项用卡尺测量并填写（未测项留空）",
+                "回到决策页「试打印与公差实测」→ 选“已打印并回填实测”",
+            ],
+            "expected": "measurement-record.csv 有实测数值（非空）",
+            "acceptance": "决策页出现 print_measure 回执；机械公差从 ASSUMPTION 变为实测",
+        })
+    if not (cb_gates.get("fabrication") or {}).get("closed"):
+        human_actions.append({
+            "project": "christmas-buddy",
+            "gate": "fabrication",
+            "title": "制造授权（当前 HOLD，不需要现在操作）",
+            "why": "元件未全部核实、PCB/制造包未完成；本轮明确保持 HOLD。",
+            "steps": ["无需操作；完成前面事项后到决策页处理"],
+            "expected": "不产生订单",
+            "acceptance": "fabrication 门禁仍为开启",
+        })
+
     cb_art = cb_state["artifacts"]
     deliverables = [
         {
@@ -208,6 +273,7 @@ def build(*, probe_env: bool = True) -> dict:
         "gates": {"christmas-buddy": cb_gates, "space-buddy-r1": sb_gates},
         "home": {
             "milestone": milestone,
+            "human_actions": human_actions,
             "pending_decisions": pending_decisions,
             "agent_tasks": agent_tasks,
             "blockers": blockers,

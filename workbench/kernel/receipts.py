@@ -74,12 +74,16 @@ def _external_targets(root: Path, project: str, keys: list[str]) -> dict[str, Pa
         return targets
     register_path = root / BASE_REL / "eda/workspace-register.json"
     for key in keys:
-        if key == "eda_project":
-            try:
-                register = read_json(register_path)
+        try:
+            register = read_json(register_path)
+            if key == "eda_project":
                 targets[key] = Path(register["project"]["path"]).expanduser().resolve()
-            except (OSError, ValueError, KeyError, TypeError):
+            elif key == "eda_probe_project":
+                targets[key] = Path(register["connectivity_probe"]["path"]).expanduser().resolve()
+            else:
                 targets[key] = register_path.parent / "REGISTER_MISSING"
+        except (OSError, ValueError, KeyError, TypeError):
+            targets[key] = register_path.parent / "REGISTER_MISSING"
     return targets
 
 

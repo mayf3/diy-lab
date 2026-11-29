@@ -149,6 +149,20 @@ function renderHome(view, root) {
     card('待你决策', `${pending.length} 项`, decisions),
     card('Agent 可执行', `${agentTasks.length} 项可并行`, tasks)));
 
+  const humanActions = home.human_actions || [];
+  if (humanActions.length) {
+    const actionNodes = humanActions.map((action) => h('div', { class: 'decision' },
+      h('div', { class: 'row-title', text: action.title }),
+      h('div', { class: 'why', text: action.why }),
+      h('ol', { style: 'margin:8px 0 0 18px;padding:0;font-size:13.5px;line-height:1.75;color:var(--muted)' },
+        ...action.steps.map((step) => h('li', { text: step }))),
+      h('div', { class: 'row-sub', style: 'margin-top:8px' },
+        h('strong', { text: '预期产物：' }), action.expected),
+      h('div', { class: 'row-sub' }, h('strong', { text: '完成判据：' }), action.acceptance)));
+    parts.push(h('div', { class: 'section' }, sectionHead('需要你执行', '按步骤操作；完成后在本页记录回执'),
+      ...actionNodes));
+  }
+
   const blockers = home.blockers || [];
   if (blockers.length) {
     parts.push(card('阻塞项（全部派生）', `${blockers.length} 项`,
@@ -262,6 +276,9 @@ function renderProject(view, root) {
     records.eda_workspace ? row('EDA 工程登记', records.eda_workspace.detail || '', evidencePill('DECLARED')) : null,
     records.ai_voice ? row('AI 语音原型', records.ai_voice.detail || '', evidencePill(records.ai_voice.evidence)) : null,
     records.print_entry ? row('打印入口', records.print_entry.detail || '', evidencePill('DECLARED')) : null,
+    records.eda_lease ? row('工程写入责任人（租约）', records.eda_lease.detail || '',
+      pill(records.eda_lease.value?.state === 'held' ? '写入中' : '空闲',
+           records.eda_lease.value?.state === 'held' ? 'warn' : 'ok')) : null,
   ].filter(Boolean);
   if (recordRows.length) {
     parts.push(h('div', { class: 'section' }, sectionHead('产品线入口（PR #44 并入）', '工作台只登记与展示，不冒充完成'),

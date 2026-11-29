@@ -1,0 +1,38 @@
+{
+  "schema": "check-receipt/2.0",
+  "project": "christmas-buddy",
+  "check": "eda_connectivity_probe",
+  "description": "最小连接实验：真实库器件+导线+网络符号，导出后 pin 级验收",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/check_eda_probe.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "input_changed": false,
+  "inputs": [
+    "scripts/check_eda_probe.py",
+    "source-data/christmas-buddy/eda/workspace-register.json"
+  ],
+  "input_files": 3,
+  "input_digest": "4c373b625a2b950371807f5b833c8600896e9259999752847cf05ad3892e22ed",
+  "post_input_digest": "4c373b625a2b950371807f5b833c8600896e9259999752847cf05ad3892e22ed",
+  "outputs_declared": [
+    "source-data/christmas-buddy/eda/probe/"
+  ],
+  "external": [
+    "eda_probe_project"
+  ],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-11-29T04:29:42+00:00",
+  "duration_s": 5.65,
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "total": 1
+  },
+  "output_sha256": "67b40054e0190eb7e31d954913128eb70d19f9b5c6d5d9ef63f70d48eb40e839",
+  "output_tail": "[PASS] 连接实验: 器件 ['R1', 'R2'] / 引脚 {'R1': {'1': 'GND', '2': '$1N1'}, 'R2': {'1': '$1N1', '2': '3V3_MCU'}} / 导出 Netlist_Schematic1_2026-11-29.enet (6500B)\n  页面结构: 文档 11，页面级导线 3，网络名 []"
+}

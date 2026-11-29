@@ -47,80 +47,115 @@ def run_build_data(cwd=None):
     return proc
 
 
-def run_real_checker():
-    """真实 FreeCAD 运行几何检查器（生成新回执）。"""
+def run_real_checker(cad_dir: Path | None = None):
+    """真实 FreeCAD 运行几何检查器（生成新回执）。
+
+    A2：默认只允许在隔离副本上运行；生产 CAD_DIR 必须显式传入才可能被写，
+    负向测试一律传 temp 副本。"""
+    target = Path(cad_dir) if cad_dir else None
+    if target is None:
+        raise AssertionError("负向/恢复测试必须使用隔离副本（不得写生产 CAD 目录）")
     env = dict(os.environ)
     env["PYTHONPATH"] = "/Applications/FreeCAD.app/Contents/Resources/lib"
-    proc = subprocess.run([FC_PY, str(CAD_DIR / "check_case.py")],
+    proc = subprocess.run([FC_PY, str(target / "check_case.py")],
                           capture_output=True, text=True, timeout=300, env=env,
-                          cwd=str(CAD_DIR))
+                          cwd=str(target))
     return proc.returncode, proc.stdout
 
 
+def make_isolated_cad() -> Path:
+    """生产 CAD 目录的临时副本（dist/ 下，测试结束删除）。"""
+    base = ROOT / "dist" / "hw-test-fixtures"
+    base.mkdir(parents=True, exist_ok=True)
+    target = Path(tempfile.mkdtemp(prefix="cad-", dir=str(base))) / "cad"
+    shutil.copytree(CAD_DIR, target, symlinks=True,
+                    ignore=shutil.ignore_patterns("__pycache__"))
+    return target
+
+
+def run_isolated_validator(cad_dir: Path):
+    env = dict(os.environ)
+    env["DIY_CAD_DIR"] = str(cad_dir)
+    proc = subprocess.run([sys.executable, str(CHECKER), "--project", str(PROJECT)],
+                          capture_output=True, text=True, timeout=120, cwd=str(ROOT), env=env)
+    return proc.returncode, json.loads(proc.stdout) if proc.stdout.strip() else {}
+
+
+def prod_artifact_hashes() -> dict:
+    renders = CAD_DIR / "renders/case-r1"
+    return {name: hashlib.sha256((renders / name).read_bytes()).hexdigest()
+            for name in ("dims.json", "checks.json", "receipt.json")
+            if (renders / name).is_file()}
+
+
 class StaleEvidenceTests(unittest.TestCase):
-    """整改 A：过期证据在普通校验与工作台构建中持续可见。"""
+    """整改 A（A2 隔离版）：过期证据在普通校验中持续可见——全部操作在临时副本上。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.iso = make_isolated_cad()
+        renders = cls.iso / "renders/case-r1"
+        cls.pristine = {name: (renders / name).read_bytes()
+                        for name in ("dims.json", "checks.json", "receipt.json")
+                        if (renders / name).is_file()}
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.iso.parent, ignore_errors=True)
 
     def setUp(self):
-        self._backup = DIMS.read_bytes()
-        # 真实重跑会写回执；测试结束恢复，避免把测试副作用留在工作树
-        self._receipt = CAD_DIR / "renders/case-r1/receipt.json"
-        self._receipt_backup = self._receipt.read_bytes() if self._receipt.is_file() else None
+        renders = self.iso / "renders/case-r1"
+        for name, data in self.pristine.items():
+            (renders / name).write_bytes(data)
 
-    def tearDown(self):
-        DIMS.write_bytes(self._backup)
-        if self._receipt_backup is not None:
-            self._receipt.write_bytes(self._receipt_backup)
-        run_build_data()  # 恢复工作台为绿色基线
+    def _tamper_dim(self):
+        path = self.iso / "renders/case-r1/dims.json"
+        dims = json.loads(path.read_text())
+        dims["params"]["body"]["W"] = 99.0
+        path.write_text(json.dumps(dims, ensure_ascii=False))
 
     def test_dims_change_without_rerun_is_stale_in_validator(self):
-        # 篡改尺寸（追加一个键，模拟"改了输入但没重跑检查"）
-        dims = json.loads(DIMS.read_text())
-        dims["params"]["body"]["W"] = 99.0
-        DIMS.write_text(json.dumps(dims, ensure_ascii=False))
-        code, out = run_validator()
+        self._tamper_dim()
+        code, out = run_isolated_validator(self.iso)
         self.assertNotEqual(code, 0, "旧回执+新尺寸必须校验失败")
         self.assertEqual(out["checks"]["cad_evidence_state"], "stale")
         self.assertFalse(out["checks"]["cad_geometry_green"], "过期必须撤销 CAD 完成")
         self.assertTrue(any("dims_sha256" in f for f in out["failures"]))
 
-    def test_stale_persists_across_workbench_rebuilds(self):
-        dims = json.loads(DIMS.read_text())
-        dims["params"]["body"]["W"] = 99.0
-        DIMS.write_text(json.dumps(dims, ensure_ascii=False))
-        for build_no in (1, 2):
-            proc = run_build_data()
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-            wb = json.loads((ROOT / "workbench/web/workbench.json").read_text())
-            facts = space_state(wb)["facts"]
-            self.assertEqual(facts["cad_evidence_state"], "stale",
-                             f"第 {build_no} 次重建后仍必须显示过期")
-            self.assertFalse(space_state(wb)["facts"]["product_ready"])
-            self.assertEqual(space_state(wb)["ok"], False,
-                             "过期状态下工作台不得显示校验通过")
+    def test_stale_is_stable_across_two_validator_runs(self):
+        self._tamper_dim()
+        for run_no in (1, 2):
+            code, out = run_isolated_validator(self.iso)
+            self.assertNotEqual(code, 0)
+            self.assertEqual(out["checks"]["cad_evidence_state"], "stale",
+                             f"第 {run_no} 次校验仍必须显示过期")
 
     def test_recovery_requires_real_rerun(self):
-        dims = json.loads(DIMS.read_text())
-        dims["params"]["body"]["W"] = 99.0
-        DIMS.write_text(json.dumps(dims, ensure_ascii=False))
-        code, _ = run_validator()
+        self._tamper_dim()
+        code, _ = run_isolated_validator(self.iso)
         self.assertNotEqual(code, 0)
-        # 还原输入 → 回执再次匹配（这是"输入未变"的合法恢复路径）
-        DIMS.write_bytes(self._backup)
-        code, out = run_validator()
+        # 还原输入 → 回执再次匹配（"输入未变"的合法恢复路径）
+        (self.iso / "renders/case-r1/dims.json").write_bytes(self.pristine["dims.json"])
+        code, out = run_isolated_validator(self.iso)
         self.assertEqual(code, 0, "还原输入后应恢复（回执仍与内容匹配）")
-        # 输入真的变了 → 必须真实重跑检查器取得新回执后才恢复
-        dims["params"]["body"]["W"] = 99.0
-        DIMS.write_text(json.dumps(dims, ensure_ascii=False))
-        rc, stdout = run_real_checker()
+        # 输入真的变了 → 必须在副本里真实重跑检查器取得新回执后才恢复
+        self._tamper_dim()
+        rc, stdout = run_real_checker(self.iso)
         self.assertEqual(rc, 0, f"真实重跑失败：{stdout[-300:]}")
         self.assertIn("receipt written", stdout)
-        code, out = run_validator()
+        code, out = run_isolated_validator(self.iso)
         self.assertEqual(code, 0, "真实重跑取得新回执后应恢复有效")
         self.assertEqual(out["checks"]["cad_evidence_state"], "valid")
-        # 恢复基线
-        DIMS.write_bytes(self._backup)
-        run_real_checker()
-        run_build_data()
+
+    def test_production_artifacts_untouched_by_negative_flow(self):
+        """A2 验收：即使负向流程全套跑完，生产工件哈希保持不变。"""
+        before = prod_artifact_hashes()
+        self._tamper_dim()
+        run_isolated_validator(self.iso)
+        run_real_checker(self.iso)
+        run_isolated_validator(self.iso)
+        after = prod_artifact_hashes()
+        self.assertEqual(before, after, "负向测试污染了生产 CAD 工件")
 
 
 class ProductReadyEvidenceTests(unittest.TestCase):
@@ -188,20 +223,16 @@ class ProductReadyEvidenceTests(unittest.TestCase):
         self.assertTrue(any("EDA 产物证据缺陷" in f for f in out["failures"]), "虚构产物必须被检出")
 
     def test_checks_json_tamper_detected(self):
-        # 负例：手改 checks.json 把失败改成 ok=true → 回执哈希比对必须检出
-        checks_path = ROOT / "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/checks.json"
-        backup = checks_path.read_bytes()
-        try:
-            cj = json.loads(checks_path.read_text())
-            cj["ok"] = True; cj["failed"] = []
-            checks_path.write_text(json.dumps(cj))
-            code, out = run_validator()
-            self.assertNotEqual(code, 0, "手改报告必须被检出")
-            self.assertTrue(any("checks_sha256" in f or "不一致" in f for f in out["failures"]))
-        finally:
-            checks_path.write_bytes(backup)
-            # 以真实重跑恢复一致性（字节还原的旧报告会与最新回执错位）
-            run_real_checker()
+        # 负例（A2 隔离）：在临时副本手改 checks.json → 回执哈希比对必须检出
+        iso = make_isolated_cad()
+        self.addCleanup(lambda: shutil.rmtree(iso.parent, ignore_errors=True))
+        checks_path = iso / "renders/case-r1/checks.json"
+        cj = json.loads(checks_path.read_text())
+        cj["ok"] = True; cj["failed"] = []
+        checks_path.write_text(json.dumps(cj))
+        code, out = run_isolated_validator(iso)
+        self.assertNotEqual(code, 0, "手改报告必须被检出")
+        self.assertTrue(any("checks_sha256" in f or "不一致" in f for f in out["failures"]))
 
     def test_first_batch_release_does_not_require_acceptance_or_payment(self):
         # 三态分离：下单授权与实物验收独立表达（facts），不混入设计缺口 reasons
