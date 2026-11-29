@@ -1,0 +1,31 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "selection_gate_tests",
+  "description": "选型门禁负向测试（交换 C 号/删 HOLD/改封装/改 BOM 组）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/test_selection_gate.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-11-29T06:46:57+00:00",
+  "duration_s": 0.11,
+  "counts": null,
+  "tree_digest": "427d2f77ef351e245f3861332d1889b3a08057af47888c9737c5fa9e4a0d05b4",
+  "tree_files": 9,
+  "scope": [
+    "eda/selection-matrix.json",
+    "eda/selection-table.json",
+    "eda/sourcing-verified.json",
+    "eda/pad-map.json",
+    "eda/netlist.json",
+    "eda/gen_selection_views.py",
+    "bom.csv",
+    "../scripts/check_selection_matrix.py",
+    "../scripts/test_selection_gate.py"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "6b9720e2051ffff044920f6e3014f401983d79f3db98873d8504e7d2cc648ce7",
+  "output_tail": "test_baseline_passes (__main__.GateNegativeTests.test_baseline_passes) ... ok\ntest_delete_hold_record (__main__.GateNegativeTests.test_delete_hold_record) ... ok\ntest_generator_splits_mixed_group (__main__.GateNegativeTests.test_generator_splits_mixed_group)\n生成器必须拆分混组，不隐藏 HOLD 成员（修复后的正向行为）。 ... ok\ntest_mixed_group_hiding_hold_member (__main__.GateNegativeTests.test_mixed_group_hiding_hold_member)\n#4730129450：R_MODE 改 HOLD 但仍留在 CHECK 主行 → 必须拒绝。 ... ok\ntest_modify_bom_group_membership (__main__.GateNegativeTests.test_modify_bom_group_membership) ... ok\ntest_modify_device_package (__main__.GateNegativeTests.test_modify_device_package) ... ok\ntest_swap_c_numbers_between_refs (__main__.GateNegativeTests.test_swap_c_numbers_between_refs)\n#4730129455：仅交换两个 ref 的 C 编号（集合不变）必须被拒绝。 ... ok\ntest_swap_sourcing_refs (__main__.GateNegativeTests.test_swap_sourcing_refs) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.067s\n\nOK"
+}

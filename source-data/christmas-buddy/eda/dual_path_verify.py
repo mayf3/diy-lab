@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """EDA Adapter 双路径正式验收（Phase 5 Batch 3 · Task B）。
 
-路径 1：快照恢复 → 独立目录 → 编辑器重开 → 导出真实网表 → 逐引脚比较（150/150）
+路径 1：v0.4 快照恢复 → 独立目录 → 编辑器重开 → 导出真实网表 → 逐引脚比较（196/196）
 路径 2：从 netlist.json 独立重新生成工程 → 编辑器重开 → 再次导出 → 再次逐引脚比较
+（v0.3 的 150/150 回执与快照保留在 history/，不再作为当前验收口径）
 
 回执绑定（不只看组件数）：
 - 输入模型 SHA256（eda/netlist.json）
@@ -32,7 +33,7 @@ sys.path.insert(0, str(HERE))
 import eda_adapter as EDA  # noqa: E402
 
 MODEL = HERE / "netlist.json"
-SNAPSHOT = HERE / "project-snapshot/ChristmasBuddy-V1-snapshot.zip"
+SNAPSHOT = HERE / "project-snapshot/ChristmasBuddy-V1-v04-snapshot.zip"
 OUT = HERE / "dual-path-receipt.json"
 
 
@@ -94,9 +95,12 @@ def path_run(project_file: Path, sheet: str, model: dict, *, timeout_ready: int 
 
 def main() -> int:
     receipt = {
-        "schema": "cbu-dual-path/1.0",
+        "schema": "cbu-dual-path/1.1",
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "editor": "嘉立创EDA(专业版) V4.1.105（DOCHEAD editVersion 4.1.105）",
+        "version": "v0.4（61 器件 / 196 引脚）",
+        "erc_semantics": "官方 API SCH_SourceDrc.check 在本版本 UNSUPPORTED；真实 ERC 仅在 GUI 可运行，"
+                          "回执不宣称编辑器 ERC 通过。",
         "adapter": str(Path(__file__).name),
         "inputs": {
             "model_sha256": sha256_file(MODEL),
@@ -144,6 +148,7 @@ def main() -> int:
     finally:
         shutil.rmtree(gen_parent, ignore_errors=True)
 
+    receipt["snapshot_restore_sha256"] = receipt["inputs"]["snapshot_sha256"]
     p1 = receipt["paths"].get("snapshot_restore", {})
     p2 = receipt["paths"].get("regenerated", {})
     ok = (p1.get("ok") and p1.get("compare", {}).get("pass")

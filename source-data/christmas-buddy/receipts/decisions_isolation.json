@@ -1,0 +1,29 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "decisions_isolation",
+  "description": "HTTP 决策库隔离（真实库字节/条数不得变化）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "workbench/test_decisions_isolation.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-11-29T06:46:57+00:00",
+  "duration_s": 1.41,
+  "counts": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  },
+  "tree_digest": "88bfdfaa80c3576bbbe4ebfdd0b13d9fa2c546130ec16ad8c3d3f2ea94c17b99",
+  "tree_files": 3,
+  "scope": [
+    "workbench/serve.py",
+    "workbench/kernel/gates.py",
+    "workbench/test_decisions_isolation.py"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "70bd885d3b53b0cc7255946123e39d1484c60ad77692f3fb02033ce5490bbfbc",
+  "output_tail": "[PASS] isolated_store_read_zero\n[PASS] isolated_store_visible_after_write\n[PASS] server_points_to_isolated_store\n[PASS] real_store_hash_unchanged\n[PASS] real_store_count_unchanged\nreal store receipts: 0 (before 0)"
+}

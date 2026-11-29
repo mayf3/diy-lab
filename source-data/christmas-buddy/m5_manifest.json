@@ -2,7 +2,7 @@
   "schema": "m5-release-manifest/3.0",
   "product": "christmas-buddy-v1",
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T05:03:22Z",
+  "generated_at": "2026-11-29T06:45:00Z",
   "release_candidate": {
     "product": "christmas-buddy-v1",
     "tuple": {
@@ -13,8 +13,8 @@
     },
     "tuple_state": "preresearch（版本由 release-spec.json 控制；冻结须 GATE 门禁人工批准）",
     "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
-    "release_hash": "52179a3dc1a32832e7a53d47f9b80e1a2e01adac709feb6ff42ca39fbcdb47de",
-    "manifest_hash": "07ead6a7660e07e678296b4ba470f6859a5f18c0f62883d1ca5b0c42dea53ab3",
+    "release_hash": "ef75169ed7e4459347f4955b3cb8aa9c25e1e794dcb3783c4ba5b66af81c406e",
+    "manifest_hash": "46f3f38edc37f383cbad37e4d6abd24f7a49edb0e408f359bfe104019f9715b7",
     "approval_state": "UNAPPROVED",
     "approver": null,
     "approval_records": [],
@@ -36,8 +36,8 @@
     {
       "path": "bom.csv",
       "logical_name": "采购 BOM",
-      "sha256": "7b867a72729653bdf9654e26ece117c685e0217b378eac8151dfb9f56ac2057a",
-      "bytes": 4242,
+      "sha256": "57482e58ba6ef43d928bd852c821052c46239072aae03ba6ba6ddf80d8cc2d5f",
+      "bytes": 5319,
       "version_slot": "bom",
       "tool": "采购执行轮",
       "tool_version": "采购执行轮",
@@ -56,7 +56,7 @@
     {
       "path": "eda/erc_report.md",
       "logical_name": "ERC 报告",
-      "sha256": "1ca039c5abe4e8aba36ffdd75e91f64a3a4a9c80a6543c92b6e9765667690a2d",
+      "sha256": "4c29a9e3007789e1165050babd5211844f0ae064d3d2f9a293ada8e9212b235f",
       "bytes": 1198,
       "version_slot": "pcb",
       "tool": "netlist.py",
@@ -66,8 +66,8 @@
     {
       "path": "eda/netlist.json",
       "logical_name": "网表",
-      "sha256": "9fe82587962015868d145197cd1c27a8451bf86f5250fe7da4b9922dcd6fd2d3",
-      "bytes": 78234,
+      "sha256": "e2c8a89c8deeb3797140049e66ee4364358366a5e5eb4b9588a3faa5d2f74ddc",
+      "bytes": 102444,
       "version_slot": "pcb",
       "tool": "netlist.py",
       "tool_version": "netlist.py",
@@ -76,8 +76,8 @@
     {
       "path": "eda/netlist.py",
       "logical_name": "网表检查器源码",
-      "sha256": "198cdcafccea5ab423ebabbeeb35e1341a7195f4843e4ee82c8fc147a3139d7a",
-      "bytes": 29314,
+      "sha256": "9aa77ef2dc8ca9f76c2d687336b31cafe81a4b231575dc9806f862fbe3837825",
+      "bytes": 35098,
       "version_slot": "pcb",
       "tool": "python3",
       "tool_version": "python3",
@@ -708,7 +708,7 @@
     {
       "path": "proof/verification.json",
       "logical_name": "Lean 验证回执",
-      "sha256": "0a57f766264b95f24bd8025b2d07952b597b88b16f3634f9a069f6c4a1bc4fa9",
+      "sha256": "b4dfcbaa891ccc118e9dc2769c017ada4205806ba9b532688dc5125407d71c25",
       "bytes": 4007,
       "version_slot": "fw",
       "tool": "verify_proof.py",

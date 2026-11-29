@@ -1,0 +1,31 @@
+{
+  "schema": "cbu-pcb-drc/1.0",
+  "time": "2026-11-29T06:37:31+00:00",
+  "input": "eda/pcb-r0/project-snapshot-r0.zip",
+  "editor": "嘉立创EDA(专业版) V4.1.105 / pro-api 0.3.78",
+  "scope": "板框+4×NPTH；无器件/无铜/无布线",
+  "result": "PASS",
+  "pcb_document": {
+    "uuid": "61acb9d6510a243c",
+    "title": "PCB1"
+  },
+  "open_document": {
+    "ok": true,
+    "value": "opened",
+    "logs": [],
+    "durationMs": 1251
+  },
+  "board": {
+    "zoom": {
+      "ok": true,
+      "value": "zoom-ok",
+      "logs": [],
+      "durationMs": 1
+    },
+    "pads": 4
+  },
+  "drc": {
+    "checkDetailed_raw": "{\"state\":\"passed\",\"totalCount\":0,\"failedItems\":0,\"violations\":[],\"checkedAt\":1795934262785}",
+    "check_and_result_raw": "{\"check\":[],\"result\":{\"state\":\"passed\",\"totalCount\":0,\"failedItems\":0,\"violations\":[],\"checkedAt\":1795934263241}}"
+  }
+}
