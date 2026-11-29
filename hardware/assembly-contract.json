@@ -1,0 +1,47 @@
+{
+ "schema": "assembly-contract-r1",
+ "rule": "装配状态机与发布门禁的机器契约。几何/材料/摩擦事实由 STEP 检查、工艺证据与实物试验支撑；本契约只形式化身份、顺序、完备性、门禁与授权，不替代物理验证。",
+ "states": [
+  {"id": "draft", "desc": "草案：几何可建，证据未全"},
+  {"id": "geom-validated", "desc": "几何验证通过（静态干涉/路径/行程/工具空间 checks.json ok + 回执新鲜）"},
+  {"id": "manufacturing-candidate", "desc": "可进入制造评审：全部关键尺寸非 placeholder/awaiting + 工艺证据齐 + 无未结门禁"},
+  {"id": "frozen", "desc": "冻结：PCB 版本号 + 联合验证 + 负责人书面授权（本轮禁止）"}
+ ],
+ "transitions": [
+  {"from": "draft", "to": "geom-validated", "guards": ["assembly_checks_ok", "receipt_fresh"]},
+  {"from": "geom-validated", "to": "manufacturing-candidate",
+   "guards": ["no_placeholder_critical_dims", "process_evidence_complete", "no_missing_package_items"]},
+  {"from": "manufacturing-candidate", "to": "frozen", "guards": ["pcb_version_set", "owner_authorization"]}
+ ],
+ "manifest": {
+  "note": "mockup 零件清单（渲染 STEP 与检查器输入）；任何零件不得游离于步骤之外",
+  "parts": ["body", "base", "carrier", "header-j1", "header-j3", "devkitc",
+            "switch-k1", "switch-k2", "switch-k3", "switch-k4",
+            "cap-a", "cap-b", "cap-c", "cap-d",
+            "screw-1", "screw-2", "screw-3", "screw-4",
+            "insert-1", "insert-2", "insert-3", "insert-4"]
+ },
+ "step_rules": {
+  "dag": "每步 pre 必须指向已存在且先序的步骤 id",
+  "coverage": "manifest.parts ⊆ ∪(steps.present)",
+  "no_user_soldering": "步骤中不得出现焊接/热熔/胶接等专业工序标注；紧固=标准件螺丝，镶件压装由工厂完成",
+  "motion_first": "每步（除静态就位）必须有 move 向量与 shift，供检查器逐步验证"
+ },
+ "critical_dims_required_confirmed": [
+  "body.H", "body.key_hole", "body.usb_open_z", "base.pillar_xy", "base.pillar_d",
+  "base.screw_recess", "carrier.outline", "header.h", "header.row_spacing",
+  "devkitc.board", "devkitc.usb_center_spacing", "switch.h", "cap.w", "cap.h", "cap.cavity",
+  "screw.spec", "insert.spec", "print.tol_xy", "print.tol_z"
+ ],
+ "authorization": {
+  "order_authorized": false,
+  "gerber_allowed": false,
+  "flash_allowed": false,
+  "note": "未获负责人书面授权前：不下单、不付款、不导出可制造 Gerber、不烧录"
+ },
+ "user_solder_free": {
+  "constraint": "用户只做插接、螺丝与键帽按压；焊接、镶件压装、插件焊接全部工厂完成",
+  "allowed_user_ops": ["插入 DevKitC", "放入底座", "拧 M3×20 ×4", "压键帽 ×4", "合上壳", "插 USB"]
+ },
+ "evidence_invalidation": "任何 g4-assembly-r2.py / check_assembly.py / assembly-dims.json 变更 → receipt 不再新鲜 → 状态回退 draft（由校验器按哈希判定）"
+}

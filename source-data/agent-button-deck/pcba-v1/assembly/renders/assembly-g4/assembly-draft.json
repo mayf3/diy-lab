@@ -1,70 +1,13 @@
 {
- "generated_by": "g4-assembly-r1.py (2026-11-29)",
- "status": "DRAFT-UNFROZEN（G4-0 三维联合装配验证；不采购不冻结不 Gerber）",
+ "generated_by": "g4-assembly-r2.py (2026-11-29)",
+ "status": "DRAFT-UNFROZEN（G4-1 完整数字样机；不采购不冻结不 Gerber）",
+ "dims_source": "assembly-dims.json（逐项 source/tol/confidence/measure）",
  "stack_chain": {
-  "floor_gap": {
-   "v": 3.0,
-   "src": "draft（DevKitC 底面元件→地板）",
-   "z0": 2.4,
-   "z1": 5.4
-  },
-  "dev_bottom_cmp": {
-   "v": 3.2,
-   "src": "draft（USB 连接器含外壳，倒装朝下；awaiting-measure）",
-   "z0": 5.4,
-   "z1": 8.6
-  },
-  "dev_board": {
-   "v": 1.6,
-   "src": "standard（PCB 板厚）",
-   "z0": 8.6,
-   "z1": 10.2
-  },
-  "pin_stop": {
-   "v": 0.5,
-   "src": "draft（板顶面低于母排下底面）",
-   "z0": 10.2,
-   "z1": 10.7
-  },
-  "header_h": {
-   "v": 8.5,
-   "src": "awaiting-measure（BX-PM2.54-1-22PY 塑高，商品页待核）",
-   "z0": 10.7,
-   "z1": 19.2
-  },
-  "carrier_t": {
-   "v": 1.6,
-   "src": "standard",
-   "z0": 19.2,
-   "z1": 20.8
-  },
-  "switch_h": {
-   "v": 11.6,
-   "src": "awaiting-measure（MX 通称总高；无 datasheet）",
-   "z0": 20.8,
-   "z1": 32.4
-  },
-  "cap_stub": {
-   "v": 4.0,
-   "src": "G2（stub 矩形占位）",
-   "z0": 30.4,
-   "z1": 34.4
-  },
-  "cap_skirt": {
-   "v": 1.2,
-   "src": "G2",
-   "z0": 34.4,
-   "z1": 35.6
-  },
-  "cap_h": {
-   "v": 6.0,
-   "src": "G2",
-   "z0": 35.6,
-   "z1": 41.6
-  }
- },
- "derived_z": {
   "floor": 2.4,
+  "dev_bottom_cmp": [
+   5.4,
+   8.600000000000001
+  ],
   "dev_board": [
    8.600000000000001,
    10.200000000000001
@@ -78,65 +21,343 @@
    20.800000000000004
   ],
   "switch_top": 32.400000000000006,
-  "cap": [
-   35.60000000000001,
-   41.60000000000001
-  ],
-  "cap_stub": [
+  "stub": [
    30.400000000000006,
    34.400000000000006
   ],
-  "cap_skirt": [
-   34.400000000000006,
-   35.60000000000001
+  "cap": [
+   35.60000000000001,
+   41.60000000000001
   ],
   "usb_opening": [
    2.6500000000000004,
    11.15
   ],
-  "body_h_draft": 30.0,
-  "interior_ceiling": 30.0,
-  "h_delta_vs_g2": 4.0
+  "screw_tip": 20.0,
+  "insert": [
+   14.200000000000003,
+   19.200000000000003
+  ],
+  "engagement": 5.8
  },
- "layout": {
-  "row_spacing": 22.86,
-  "row_x": [
-   -11.43,
-   11.43
-  ],
-  "pad_span": 53.34,
-  "header_y_center": -8.530000000000001,
-  "pads_y": [
-   -35.2,
-   18.14
-  ],
-  "devkitc_y": [
-   -36.6,
-   26.14
-  ],
-  "carrier": [
-   62.0,
-   73.0
-  ],
-  "keys_xy": 16.5,
-  "pillars_xy": [
-   28.5,
-   33.0
-  ]
- },
- "answers": {
-  "q1_stacking": "可行（2D 冲突消失：键区在上表面、插座在下表面）；代价=壳体 H 26→30（草案）+USB 开孔下移 8.0→6.9+裙壁避让缺口",
-  "q2_interference": "STEP 实算：105 对中除设计内接合与主体-底座嵌合外干涉全为 0（checks.json 可复查）",
-  "q3_manufacturing": "一块载板 + 标准母排（底面插件焊——嘉立创 DFM 待确认，已在 factory-delivery-plan 登记）+ 轴体手插厂焊 + DevKitC 免焊插接：结构上成立；无新增焊接需求"
- },
+ "steps": [
+  {
+   "id": "S1",
+   "name": "底座就位",
+   "parts": [
+    "base"
+   ],
+   "move": null,
+   "shift": {},
+   "present": [
+    "base"
+   ],
+   "pre": [],
+   "note": "工装面；无运动"
+  },
+  {
+   "id": "S2",
+   "name": "DevKitC 插入载板母排（自由空间对插，子组装抬升 +40）",
+   "parts": [
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4"
+   ],
+   "move": {
+    "of": [
+     "devkitc"
+    ],
+    "vector": [
+     0,
+     0,
+     25.0
+    ]
+   },
+   "shift": {
+    "carrier": 40.0,
+    "header-j1": 40.0,
+    "header-j3": 40.0,
+    "switch-k1": 40.0,
+    "switch-k2": 40.0,
+    "switch-k3": 40.0,
+    "switch-k4": 40.0,
+    "devkitc": 15.0
+   },
+   "present": [
+    "base",
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4"
+   ],
+   "pre": [
+    "S1"
+   ],
+   "note": "DevKitC 自下（+15→+40）插入抬升 40mm 的载板子组件"
+  },
+  {
+   "id": "S3",
+   "name": "载板子组件整体落入底座（坐上支承柱）",
+   "parts": [
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4"
+   ],
+   "move": {
+    "of": [
+     "carrier",
+     "header-j1",
+     "header-j3",
+     "devkitc",
+     "switch-k1",
+     "switch-k2",
+     "switch-k3",
+     "switch-k4"
+    ],
+    "vector": [
+     0,
+     0,
+     -20.0
+    ]
+   },
+   "shift": {
+    "carrier": 20.0,
+    "header-j1": 20.0,
+    "header-j3": 20.0,
+    "switch-k1": 20.0,
+    "switch-k2": 20.0,
+    "switch-k3": 20.0,
+    "switch-k4": 20.0,
+    "devkitc": 20.0
+   },
+   "present": [
+    "base",
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4"
+   ],
+   "pre": [
+    "S2"
+   ],
+   "note": "子组件自 +20 下行 20mm；检查与底座/柱/墙碰撞"
+  },
+  {
+   "id": "S4",
+   "name": "M3×20 螺丝 ×4（自底向上）",
+   "parts": [
+    "screw-1",
+    "screw-2",
+    "screw-3",
+    "screw-4"
+   ],
+   "move": {
+    "of": [
+     "screw-1",
+     "screw-2",
+     "screw-3",
+     "screw-4"
+    ],
+    "vector": [
+     0,
+     0,
+     20.0
+    ]
+   },
+   "shift": {
+    "screw-1": -20.0,
+    "screw-2": -20.0,
+    "screw-3": -20.0,
+    "screw-4": -20.0
+   },
+   "present": [
+    "base",
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4",
+    "screw-1",
+    "screw-2",
+    "screw-3",
+    "screw-4",
+    "insert-1",
+    "insert-2",
+    "insert-3",
+    "insert-4"
+   ],
+   "pre": [
+    "S3"
+   ],
+   "note": "螺丝自 −20 上行至最终；批头通道 Ø8×25 另验"
+  },
+  {
+   "id": "S5",
+   "name": "键帽 ×4 压装",
+   "parts": [
+    "cap-a",
+    "cap-b",
+    "cap-c",
+    "cap-d"
+   ],
+   "move": {
+    "of": [
+     "cap-a",
+     "cap-b",
+     "cap-c",
+     "cap-d"
+    ],
+    "vector": [
+     0,
+     0,
+     -8.0
+    ]
+   },
+   "shift": {
+    "cap-a": 8.0,
+    "cap-b": 8.0,
+    "cap-c": 8.0,
+    "cap-d": 8.0
+   },
+   "present": [
+    "base",
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4",
+    "screw-1",
+    "screw-2",
+    "screw-3",
+    "screw-4",
+    "insert-1",
+    "insert-2",
+    "insert-3",
+    "insert-4",
+    "cap-a",
+    "cap-b",
+    "cap-c",
+    "cap-d"
+   ],
+   "pre": [
+    "S3"
+   ],
+   "note": "键帽自 +8 下压入轴；壳体尚未装上"
+  },
+  {
+   "id": "S6",
+   "name": "上壳罩合并下扣",
+   "parts": [
+    "body"
+   ],
+   "move": {
+    "of": [
+     "body"
+    ],
+    "vector": [
+     0,
+     0,
+     -15.0
+    ]
+   },
+   "shift": {
+    "body": 15.0
+   },
+   "present": [
+    "base",
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4",
+    "screw-1",
+    "screw-2",
+    "screw-3",
+    "screw-4",
+    "insert-1",
+    "insert-2",
+    "insert-3",
+    "insert-4",
+    "cap-a",
+    "cap-b",
+    "cap-c",
+    "cap-d",
+    "body"
+   ],
+   "pre": [
+    "S5",
+    "S4"
+   ],
+   "note": "键孔越过键帽（24.4 vs 24.0）；检查沿途"
+  },
+  {
+   "id": "S7",
+   "name": "USB 插头接入（连接验证，不属于产品装配）",
+   "parts": [],
+   "move": {
+    "of": [
+     "__plug__"
+    ],
+    "vector": [
+     0,
+     18.0,
+     0
+    ]
+   },
+   "shift": {},
+   "present": [
+    "base",
+    "body"
+   ],
+   "pre": [
+    "S6"
+   ],
+   "note": "插头 +y 18mm；检查壳体开孔/裙壁缺口/线缆包络"
+  }
+ ],
+ "fixes_vs_g40": [
+  "底座内腔每侧 +0.5 装配间隙（原 0 间隙在打印公差下不可装配）",
+  "支承柱 Ø6→Ø10 + 16×16×2 镶件平台（嘉立创镶件服务：M3 孔壁 ≥3.0、平台 ≥14×14；M2.5 不在支持列表）",
+  "紧固件 M2.5→M3×20 螺丝 + M3×4×5 镶件（官方 8 型之一）；全插入啮合 5.0mm ≥ 3.5；载板过孔 Ø2.7→Ø3.4（M3 自由配合）",
+  "键帽裙边 25.2→24.0（可进入 24.4 键孔）；内部空腔 16.8×16.8×8（按压 4mm 不撞轴体）",
+  "螺丝自底向上穿底板入镶件；底座底面加 Ø5.6×2.2 沉孔"
+ ],
  "unfrozen": [
   "壳体 H=30",
   "USB 开孔 z=6.9",
   "裙壁缺口",
-  "支承柱位",
-  "载板外形 62×74",
-  "母排塑高 8.5（商品页待核）",
-  "轴高 11.6（MX 通称）",
-  "全部间隙值"
+  "支承柱位/尺寸",
+  "载板外形",
+  "母排塑高 8.5",
+  "轴高 11.6",
+  "全部公差（假设值待厂家确认）",
+  "线缆/工具包络"
  ]
 }

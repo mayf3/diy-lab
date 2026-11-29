@@ -626,14 +626,155 @@
     "note": "全部状态由本脚本从真实文件与回执计算；--changed 仅为影响预览",
     "exit_code": 0
   },
+  "assembly": {
+    "ok": true,
+    "state": "geom-validated",
+    "steps": [
+      {
+        "id": "S1",
+        "name": "底座就位",
+        "status": "static",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S2",
+        "name": "DevKitC 插入载板母排（自由空间对插，子组装抬升 +40）",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S3",
+        "name": "载板子组件整体落入底座（坐上支承柱）",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S4",
+        "name": "M3×20 螺丝 ×4（自底向上）",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S5",
+        "name": "键帽 ×4 压装",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S6",
+        "name": "上壳罩合并下扣",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S7",
+        "name": "USB 插头接入（连接验证，不属于产品装配）",
+        "status": "pass",
+        "max_interference": 0.0
+      }
+    ],
+    "clearances": {
+      "DevKitC→底座地板": 3.01,
+      "键帽→键孔（侧向）": 2.01,
+      "载板→壳体内壁": 0.1,
+      "DevKitC→壳体内腔": 0.0,
+      "插头→壳体开孔": 0.25,
+      "插头→底座裙壁缺口": 0.51,
+      "线缆→底座": 0.0,
+      "轴体→键孔（侧向）": 7.1,
+      "螺丝→沉孔/穿板孔（径向）": 0.2,
+      "螺丝→镶件（螺纹配合）": 0.05,
+      "母排→DevKitC 板顶（引脚停止）": 0.5,
+      "母排→底座地板": 1.32,
+      "载板→支承柱顶（接触）": 0.0
+    },
+    "tolerance": {
+      "keycap_side_clearance": {
+        "nominal_mm_per_side": 0.2,
+        "worst_case_mm_per_side": -0.0,
+        "verdict": "正间隙"
+      },
+      "body_pocket_clearance": {
+        "nominal_mm_per_side": 0.5,
+        "worst_case_mm_per_side": 0.25,
+        "verdict": "正间隙"
+      },
+      "usb_plug_alignment": {
+        "nominal_margin_mm": 0.25,
+        "tol_sum_contributors_mm": 1.12,
+        "note": "母排高±0.2+板厚±0.16+板±0.16+连接器±0.3+开孔±0.3；名义端隙 0.25 → 最坏为负，需加大开孔或竖向可调"
+      },
+      "screw_position": {
+        "carrier_hole_radial_mm": 0.2,
+        "position_error_worst_mm": 0.25,
+        "verdict": "径向 0.2 < 位置误差 0.25 → 载板过孔建议 Ø3.6（装配图纸注）"
+      }
+    },
+    "monte_carlo": {
+      "assumption": "正态分布假设（±3σ=公差），无实测分布数据——仅探索敏感度，不是失效概率证据",
+      "samples": 100000,
+      "usb_alignment_fail_rate": 0.6507,
+      "keycap_side_interference_rate": 0.0
+    },
+    "dfa": {
+      "part_count": 22,
+      "fasteners": 4,
+      "fastener_spec": "M3×20 + M3×4×5 镶件",
+      "assembly_steps": 6,
+      "tool": "PH1 螺丝刀（1 种工具）",
+      "insertion_directions": [
+        "+z",
+        "-z",
+        "+y"
+      ]
+    },
+    "mount_comparison": {
+      "under_mount": "成立（键区×插座 XY 重叠但 Z 分离；G4-0 已验证）",
+      "over_mount": {
+        "switch_conflict_mm3": 83.1,
+        "body_conflict_mm3": 903.8,
+        "dev_top_z": 31.1,
+        "ceiling_z": 30.0,
+        "verdict": "不可行"
+      }
+    },
+    "reverse_insert": "DevKitC 翻转 180° 后与外壳/载板/母排碰撞 0.0mm³（几何上可插入，2×22 网格对称）；但 USB 双口朝后墙无开孔 → 功能不可用。无机械防反插特征：必须丝印（USB→前）+ 装配图 + 工厂电测。",
+    "viewer": "/g4-assembly-viewer.html",
+    "package": {
+      "file_count": 57,
+      "bytes": 1023624,
+      "missing": "Gerber/钻孔/CPL/PCB STEP（PCB 未冻结）"
+    },
+    "manufacturing_blockers": [
+      "body.H:placeholder/awaiting",
+      "body.key_hole:placeholder/awaiting",
+      "body.usb_open_z:placeholder/awaiting",
+      "base.pillar_xy:placeholder/awaiting",
+      "base.pillar_d:placeholder/awaiting",
+      "base.screw_recess:standard/awaiting",
+      "carrier.outline:placeholder/awaiting",
+      "header.h:assumed/pending-factory",
+      "header.row_spacing:official/awaiting",
+      "devkitc.board:official/awaiting",
+      "devkitc.usb_center_spacing:drawing-read/awaiting",
+      "switch.h:assumed/awaiting",
+      "cap.w:placeholder/awaiting",
+      "cap.h:placeholder/awaiting",
+      "cap.cavity:assumed/awaiting",
+      "insert.spec:official/pending-factory",
+      "print.tol_xy:assumed/pending-factory",
+      "print.tol_z:assumed/pending-factory"
+    ]
+  },
   "hardware_next": {
     "looks_like": "/g4-assembly-viewer.html",
     "cad_done": "G4-0 装配检查 checks.json 全绿（14 零件、105 对、STEP 实算）；壳体外观沿用 G2-3 冻结版",
-    "factory_can": "待 DFM 答复（话术已备，等轴体 SKU 定档）",
+    "factory_can": "待厂家书面答复（询问单 10 条已备：底面插件焊/镶件 M3/热插拔座/试装测试/报价）",
     "blockers": [
-      "样轴与 DevKitC 未到货（第一批采购由负责人执行）",
-      "PCB EDA 原生放置待画布可用（importChanges 需确认对话框）；G4 联合检查三选一未定",
-      "固件已编译未烧录（等 DevKitC 到货实测）"
+      "样轴与 DevKitC 未到货（实测回填）",
+      "PCB EDA 原生布局受阻（importChanges 确认对话框）→ Gerber/CPL/DFM 缺件",
+      "USB 对中公差最坏为负 → 开孔待实物定案",
+      "负责人授权前不下单/不付款/不冻结"
     ],
     "next_owner": [
       {
