@@ -45,9 +45,13 @@ PARTS = [  # (STL 名, 显示名, 颜色, 默认显示)
     ("insert-2", "镶件 · 前右", "d4a24e", True),
     ("insert-3", "镶件 · 后左", "d4a24e", True),
     ("insert-4", "镶件 · 后右", "d4a24e", True),
+    ("stem-a", "十字轴 K1", "c9b37e", True),
+    ("stem-b", "十字轴 K2", "c9b37e", True),
+    ("stem-c", "十字轴 K3", "c9b37e", True),
+    ("stem-d", "十字轴 K4", "c9b37e", True),
 ]
 
-EXPLODE_Z = {"cap-a": 20, "cap-b": 20, "cap-c": 20, "cap-d": 20,
+EXPLODE_Z = {"stem-a": 16, "stem-b": 16, "stem-c": 16, "stem-d": 16, "cap-a": 24, "cap-b": 24, "cap-c": 24, "cap-d": 24,
              "switch-k1": 12, "switch-k2": 12, "switch-k3": 12, "switch-k4": 12,
              "carrier": 5, "header-j1": -6, "header-j3": -6,
              "devkitc": -16, "insert-1": -10, "insert-2": -10, "insert-3": -10, "insert-4": -10,
@@ -174,15 +178,15 @@ TABLE_JS = r"""(function(){
   rows.push('<table><caption>逐步装配路径验证（0.5mm 保守采样；check_assembly.py v2 生成）</caption>'+steps+'</table>');
 
   let clr='<tr><th>接口</th><th>最小间隙 mm</th></tr>';
-  for(const k in (M.min_clearance_mm||{})) clr+=tr(['<th>'+k+'</th><td>'+M.min_clearance_mm[k]+'</td>']);
+  for(const k in (M.clearances||{})) clr+=tr(['<th>'+k+'</th><td>'+M.clearances[k]+'</td>']);
   rows.push('<table><caption>关键最小间隙（STEP 实算）</caption>'+clr+'</table>');
 
   let tol='<tr><th>配合</th><th>名义</th><th>最坏情况</th><th>结论</th></tr>';
   const T=M.tolerance_tables||{};
-  tol+=tr(['<th>键帽×键孔（每侧）</th>','<td>'+(T.keycap_side_clearance||{}).nominal_mm_per_side+'mm</td>','<td>'+(T.keycap_side_clearance||{}).worst_case_mm_per_side+'mm</td>','<td>'+(T.keycap_side_clearance||{}).verdict+'</td>']);
-  tol+=tr(['<th>壳×底座托盘（每侧）</th>','<td>'+(T.body_pocket_clearance||{}).nominal_mm_per_side+'mm</td>','<td>'+(T.body_pocket_clearance||{}).worst_case_mm_per_side+'mm</td>','<td>'+(T.body_pocket_clearance||{}).verdict+'</td>']);
+  tol+=tr(['<th>载板×内腔（每侧）</th>','<td>'+(T.carrier_to_case||{}).nominal_per_side+'mm</td>','<td>'+(T.carrier_to_case||{}).worst_per_side+'mm</td>','<td>'+(T.carrier_to_case||{}).verdict+'</td>']);
+  tol+=tr(['<th>键帽×键孔（每侧）</th>','<td>'+(T.cap_hole||{}).nominal_per_side+'mm</td>','<td>'+(T.cap_hole||{}).worst_per_side+'mm</td>','<td>'+(T.cap_hole||{}).verdict+'</td>']);
   tol+=tr(['<th>USB 插头对中裕量</th>','<td>'+(T.usb_plug_alignment||{}).nominal_margin_mm+'mm</td>','<td>公差和 '+(T.usb_plug_alignment||{}).tol_sum_contributors_mm+'mm</td>','<td>'+(T.usb_plug_alignment||{}).note+'</td>']);
-  tol+=tr(['<th>螺丝位置堆叠</th>','<td>径向 '+(T.screw_position||{}).carrier_hole_radial_mm+'mm</td>','<td>位置误差 '+(T.screw_position||{}).position_error_worst_mm+'mm</td>','<td>'+(T.screw_position||{}).verdict+'</td>']);
+  tol+=tr(['<th>镶件孔壁</th>','<td>名义 '+(T.boss||{}).wall+'mm</td>','<td>最坏 '+(T.boss||{}).worst_wall+'mm</td>','<td>'+(T.boss||{}).verdict+'</td>']);
   rows.push('<table><caption>最坏情况公差（公差为假设值，待厂家规范/实测）</caption>'+tol+'</table>');
 
   const MC=M.monte_carlo||{};

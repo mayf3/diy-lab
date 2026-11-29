@@ -169,14 +169,14 @@ def gen_docs(draft: dict, checks: dict) -> dict:
 - 任何报价/交期以厂家书面回复为准；未获负责人授权前不下单不付款
 """
     # DFM 自检报告
-    clr = M["min_clearance_mm"]
+    clr = M["clearances"]
     tol = M["tolerance_tables"]
     docs["dfm-report.md"] = f"""# DFM 自检报告（G4-1；官方 DFM 工具待 Gerber）
 
 ## 已通过（机器验证）
-- 虚拟装机检查 checks.json: **{'OK' if checks['ok'] else 'FAILED'}**（22 零件 / 静态两两干涉=0 / 7 步路径 / 行程 / 工具 / 手指 / USB / 反插识别）
-- 最小间隙（STEP 实算）：DevKitC→地板 {clr.get('DevKitC→底座地板')}mm；键帽→键孔 {clr.get('键帽→键孔（侧向）')}mm；载板→内壁 {clr.get('载板→壳体内壁')}mm；插头→裙壁缺口 {clr.get('插头→底座裙壁缺口')}mm；螺丝径向 {clr.get('螺丝→沉孔/穿板孔（径向）')}mm
-- 公差最坏情况：键帽侧向 {tol['keycap_side_clearance']['worst_case_mm_per_side']}mm（{tol['keycap_side_clearance']['verdict']}）；壳-底座 {tol['body_pocket_clearance']['worst_case_mm_per_side']}mm（{tol['body_pocket_clearance']['verdict']}）
+- 虚拟装机检查 checks.json: **{'OK' if checks['ok'] else 'FAILED'}**（29 零件 / 405 对静态干涉=0 / 12 步装配+拆卸路径 / 键帽全区间行程+偏心 / 孔阵 / 焊脚避让 / 反插几何阻断）
+- 最小间隙（STEP 实算）：DevKitC→底座 {clr.get('devkitc_to_base')}mm；键帽→壳体 {clr.get('cap_to_body')}mm；载板→内壁 {clr.get('carrier_to_body')}mm；插头→壳体 {clr.get('plug_to_body')}mm；母排焊脚→支撑板 {clr.get('header_to_plate')}mm
+- 公差最坏情况：载板-内腔 {tol['carrier_to_case']['worst_per_side']}mm（{tol['carrier_to_case']['verdict']}）；键帽孔 {tol['cap_hole']['worst_per_side']}mm（{tol['cap_hole']['verdict']}）；镶件壁最坏 {tol['boss']['worst_wall']}mm
 
 ## 未通过/风险项（必须处理）
 - **USB 插头对中裕量**：名义 {tol['usb_plug_alignment']['nominal_margin_mm']}mm < 公差和 {tol['usb_plug_alignment']['tol_sum_contributors_mm']}mm → 最坏为负；对策：开孔 +1mm 或竖向可调安装（待实物实测后定）

@@ -273,6 +273,42 @@ def validate(project_path: Path, changed: list[str] | None = None) -> dict:
         failures.append("EDA 产物证据缺陷：" + "；".join(f"{n}:{w}" for n, w in bad_outputs))
     outputs_verified = bool(eda_outputs) and not bad_outputs
 
+    # ── G4 装配证据（组装回执：新鲜度 + 全绿 + 产物哈希）──
+    asm = proj.get("domains", {}).get("pcb", {})
+    asm_g4 = asm.get("assembly_g4") if isinstance(asm, dict) else None
+    if isinstance(asm_g4, dict) and asm_g4.get("receipt"):
+        rpath = ROOT / asm_g4["receipt"]
+        if not rpath.is_file():
+            failures.append(f"G4 装配回执缺失：{asm_g4['receipt']}")
+        else:
+            r = json.loads(rpath.read_text(encoding="utf-8"))
+            asm_ok = bool(r.get("execution_result", {}).get("ok"))
+            fresh = True
+            asm_dir = rpath.parent.parent.parent  # renders/assembly-g4 → assembly
+            for key, rel in (("model_script_sha256", asm_dir / "g4-assembly-r3.py"),
+                             ("checker_sha256", asm_dir / "check_assembly.py"),
+                             ("dims_sha256", asm_dir / "assembly-dims.json")):
+                if not rel.is_file() or r.get("inputs", {}).get(key) != sha256_file(rel):
+                    fresh = False
+            out_dir = rpath.parent
+            for k, v in r.get("outputs", {}).items():
+                if k.startswith("step_sha256::"):
+                    fp = out_dir / (k.split("::", 1)[1] + ".step")
+                    if not fp.is_file() or sha256_file(fp) != v:
+                        fresh = False
+            for k, fn in (("checks_sha256", "checks.json"), ("steps_sha256", "steps.json"),
+                           ("fcstd_sha256", "assembly-g4-r3.FCStd")):
+                fp = out_dir / fn
+                if not fp.is_file() or r.get(k) != sha256_file(fp):
+                    fresh = False
+            if not asm_ok:
+                failures.append("G4 装配检查未全绿：" + ",".join(r.get("checks_failed_list", []))[:200])
+            if not fresh:
+                failures.append("G4 装配证据过期（模型/检查器/尺寸/STEP/FCStd 有变更未重跑）")
+            checks["g4_evidence_valid"] = asm_ok and fresh
+    else:
+        checks["g4_evidence_valid"] = None
+
     # ── PCB 状态分离（整改：空 PCB 对象 ≠ 完成/冻结）──
     # pcb_object_verified: EDA 工程中有经读回核验的真实 PCB 对象
     # pcb_layout_started: EDA PCB 已有元件或走线（当前无法自动检测，标 False）
