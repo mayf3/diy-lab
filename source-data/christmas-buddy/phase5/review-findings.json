@@ -1,0 +1,23 @@
+[
+  {
+    "body": "**<sub><sub>![P1 Badge](https://img.shields.io/badge/P1-orange?style=flat)</sub></sub>  Publish the EDA project behind the documented entry point**\n\nFor anyone reproducing this workflow from a checkout, this path points into the author's home directory rather than an available deliverable. A repository-wide search, including generated artifacts and the target commit's file tree, found no `.eprj3`,",
+    "id": 4729502007,
+    "line": 54,
+    "path": "content/projects/christmas-buddy/01-workflow.md",
+    "status": "fixing-in-batch2（快照+生成器已入仓）"
+  },
+  {
+    "body": "**<sub><sub>![P2 Badge](https://img.shields.io/badge/P2-yellow?style=flat)</sub></sub>  Enforce parental settings before playing a response**\n\nWhen a parent relies on `parental.json`, the advertised controls have no effect: the script never reads that file, and this playback path neither applies `volume_max_percent` nor checks `bedtime_window`. Thus `--talk` can play normal conversational response",
+    "id": 4729502011,
+    "line": 152,
+    "path": "source-data/christmas-buddy/ai/voice_loop.py",
+    "status": "fixing-in-batch2（voice v0.2）"
+  },
+  {
+    "body": "**<sub><sub>![P2 Badge](https://img.shields.io/badge/P2-yellow?style=flat)</sub></sub>  Clean up recorded audio on failure as well as success**\n\nIf recording succeeds but ASR or TTS raises an exception, execution never reaches this cleanup, leaving the child's `utt.wav` and any transcript in the temporary directory despite the documented default of no recording retention. A mocked `--talk` run wit",
+    "id": 4729502012,
+    "line": 153,
+    "path": "source-data/christmas-buddy/ai/voice_loop.py",
+    "status": "fixing-in-batch2（voice v0.2）"
+  }
+]
