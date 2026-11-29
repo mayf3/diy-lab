@@ -1,0 +1,64 @@
+{
+    "error_string": "Success.",
+    "export_time": 0,
+    "layer_height": 0.20000000298023224,
+    "plate_index": 0,
+    "prepare_time": 9,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bottom surface": 6.870538234710693,
+                "Bridge": 1.3017407655715942,
+                "Custom": 1.105686902999878,
+                "Inner wall": 115.99419403076172,
+                "Internal solid infill": 104.47335815429688,
+                "Outer wall": 134.45079040527344,
+                "Overhang wall": 1.0399999618530273,
+                "Skirt": 1.974189043045044,
+                "Sparse infill": 34.180965423583984,
+                "Top surface": 7.760770797729492,
+                "Travel": 37.674922943115234,
+                "Undefined": 37.45484924316406
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "",
+                    "id": 1,
+                    "main_used_g": 0.0,
+                    "total_used_g": 0.0
+                }
+            ],
+            "generate_support_material_time": 8,
+            "id": 1,
+            "infill_time": 41,
+            "layer_filament_change": 0,
+            "main_predication": 445.7236328125,
+            "make_perimeters_time": 34,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 2.800001621246338,
+                        "height": 16.0,
+                        "width": 29.999998092651367,
+                        "x": 84.99999237060547,
+                        "y": 98.5999984741211,
+                        "z": 0.0
+                    },
+                    "id": 5,
+                    "name": "C3-usb-opening.stl",
+                    "triangle_count": 32
+                }
+            ],
+            "sliced_time": 279,
+            "sliced_time_with_cache": 117,
+            "total_predication": 446.6092529296875,
+            "triangle_count": 32,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 20.0,
+    "wall_loops": 2
+}

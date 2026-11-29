@@ -20,6 +20,10 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import quote, unquote, urlsplit
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from workbench.kernel import gates as gate_kernel  # noqa: E402
+from workbench.kernel.util import read_json as kernel_read_json  # noqa: E402
+
 
 MAX_BODY_BYTES = 65536
 MAX_NOTE_CHARS = 8000
@@ -70,13 +74,15 @@ def inside(root: Path, relative: str) -> Path:
 
 
 class Workbench:
-    def __init__(self, repo_root: Path, state_file: Path, *, doctor_timeout: float = 5.0):
+    def __init__(self, repo_root: Path, state_file: Path, *, doctor_timeout: float = 5.0,
+                 decisions_file: Path | None = None):
         self.repo_root = repo_root.resolve()
         self.web_root = self.repo_root / "workbench" / "web"
         self.state_file = state_file.expanduser().absolute()
         self.doctor_timeout = doctor_timeout
         self.state_lock = threading.RLock()
         self.probe_lock = threading.Lock()
+        self.decisions = gate_kernel.DecisionStore(decisions_file)
 
     def catalog(self):
         try:
@@ -107,6 +113,75 @@ class Workbench:
         if item is None:
             raise WorkbenchError(404, "unknown_project", "项目不在当前工作台清单中。")
         return item
+
+    def decisions_view(self, project_id=None):
+        result = {}
+        receipts = self.decisions.load().get("receipts", [])
+        if project_id is not None:
+            self.project(project_id)
+        for project in [p["id"] for p in self.catalog().get("projects", [])]:
+            if project_id is not None and project != project_id:
+                continue
+            relevant = [r for r in receipts if r.get("project") == project]
+            result[project] = {
+                "gates": gate_kernel.evaluate_gates(
+                    project, relevant,
+                    next((p for p in self.catalog()["projects"] if p["id"] == project), {})),
+                "receipts": relevant,
+                "store": str(self.decisions.path),
+            }
+        return result
+
+    def save_decision(self, body):
+        allowed = {"project", "gate", "choice", "note", "confirm_manufacturing", "acknowledge_irreversible"}
+        if set(body) - allowed or not {"project", "gate", "choice"} <= set(body):
+            raise WorkbenchError(400, "invalid_decision", "决策请求需要 project/gate/choice。")
+        project, gate, choice = body["project"], body["gate"], body["choice"]
+        if not isinstance(project, str) or not isinstance(gate, str) or not isinstance(choice, str):
+            raise WorkbenchError(400, "invalid_decision", "决策字段必须是字符串。")
+        self.project(project)
+        definition = gate_kernel.GATES.get(gate)
+        if not definition or definition["project"] != project:
+            raise WorkbenchError(404, "unknown_gate", "该门禁不属于当前项目。")
+        kind = "manufacturing" if gate == "fabrication" else (
+            "power-on" if gate == "first_power" else (
+                "physical-evidence" if gate in {"print_measure"} else "decision"))
+        if kind == "manufacturing":
+            if body.get("confirm_manufacturing") is not True or body.get("acknowledge_irreversible") is not True:
+                raise WorkbenchError(400, "manufacturing_confirmation_required",
+                                     "制造授权必须同时确认候选与不可逆风险；普通选择不构成授权。")
+        state = next((p for p in self.catalog()["projects"] if p["id"] == project), {})
+        try:
+            receipt = gate_kernel.make_receipt(
+                project, gate, choice, note=str(body.get("note") or ""),
+                state=state, authorization_kind=kind)
+        except (KeyError, ValueError) as exc:
+            raise WorkbenchError(400, "invalid_decision", str(exc)) from None
+        receipt["recorded_via"] = "local-browser"
+        receipt["operator"] = "local-user"
+        try:
+            self.decisions.add(receipt)
+        except OSError:
+            raise WorkbenchError(500, "decision_save_failed", "决策回执未能写入本机；请保留输入后重试。") from None
+        self._refresh_view()
+        return {"ok": True, "receipt": receipt, "gates": self.decisions_view(project)}
+
+    def _refresh_view(self):
+        """决策改变后重建派生视图；失败不回滚已保存的回执，但如实报错。"""
+        import subprocess
+        try:
+            proc = subprocess.run([sys.executable, str(self.repo_root / "workbench/build_data.py"),
+                                   "--no-probe"], capture_output=True, text=True, timeout=120,
+                                  cwd=str(self.repo_root))
+            if proc.returncode != 0:
+                raise WorkbenchError(500, "view_refresh_failed",
+                                     "决策已保存，但工作台视图重建失败；请运行 build_data.py 检查。")
+        except subprocess.TimeoutExpired:
+            raise WorkbenchError(500, "view_refresh_failed", "决策已保存，但视图重建超时。") from None
+
+    def operations(self):
+        from workbench.kernel import ops
+        return ops.describe()
 
     def environment(self):
         try:
@@ -313,34 +388,16 @@ class Workbench:
             return self.notes()
 
     def action(self, body):
-        if set(body) - {"action", "project_id"} or body.get("action") not in (
-                "open_eda", "open_project", "open_cbu_eda"):
-            raise WorkbenchError(400, "invalid_action", "工作台只支持打开 EDA/已知项目文件夹/Christmas Buddy 工程。")
+        if set(body) - {"action", "project_id"} or body.get("action") not in ("open_eda", "open_project"):
+            raise WorkbenchError(400, "invalid_action", "工作台只支持打开 EDA 或已知项目文件夹。")
         action = body["action"]
-        if action == "open_cbu_eda":
-            register = self.repo_root / "source-data/christmas-buddy/eda/workspace-register.json"
-            try:
-                data = read_json(register, 65536)
-                rel = data["project"]["path"]
-            except (OSError, ValueError, KeyError, TypeError):
-                raise WorkbenchError(409, "project_unavailable", "未找到登记过的 EDA 工程路径。") from None
-            target = Path(rel).expanduser()
-            if not str(target).startswith(str(Path.home())) or target.suffix != ".eprj3" or not target.is_file():
-                raise WorkbenchError(409, "project_unavailable", "登记的 EDA 工程不存在或路径无效。")
-            if sys.platform != "darwin":
-                raise WorkbenchError(501, "platform_unsupported", "仅在 Mac 工作台提供。")
-            result = subprocess.run(["/usr/bin/open", str(target)],
-                                     capture_output=True, text=True, timeout=5, check=False)
-            if result.returncode != 0:
-                raise WorkbenchError(500, "open_failed", "macOS 没有接受打开请求，请在 Mac 上检查。")
-            return {"ok": True, "action": action, "detail": "已向 Mac 发送打开工程请求。"}
-
         if action == "open_eda":
             if "project_id" in body:
                 raise WorkbenchError(400, "invalid_action", "打开 EDA 不接受项目参数。")
         else:
             project = self.project(body.get("project_id"))
-            target = inside(self.repo_root, project.get("workspace"))
+            workspace = (project.get("presentation") or {}).get("workspace") or project.get("workspace")
+            target = inside(self.repo_root, workspace)
         if sys.platform != "darwin":
             raise WorkbenchError(501, "platform_unsupported", "打开本机应用和项目文件夹仅在 Mac 工作台提供。")
         if action == "open_eda":
@@ -359,63 +416,6 @@ class Workbench:
         if result.returncode != 0:
             raise WorkbenchError(500, "open_failed", "macOS 没有接受打开请求，请在 Mac 上检查。")
         return {"ok": True, "action": action, "detail": "已向 Mac 发送打开请求。"}
-
-    # ---- Christmas Buddy 决策回执（Phase 5；设计候选确认，非制造授权）----
-    DECISION_IDS = {"architecture_a_b", "eda_route", "appearance_v1_v2"}
-    DECISION_VALUES = {"architecture_a_b": {"A", "B"},
-                       "eda_route": {"local_eprj3", "cloud_team"},
-                       "appearance_v1_v2": {"V1", "V2"}}
-
-    def decisions_path(self):
-        return self.state_file.parent / "christmas-buddy-decisions.json"
-
-    def decisions(self):
-        seed_file = self.repo_root / "source-data/christmas-buddy/phase5/decisions.json"
-        seed = read_json(seed_file, 262144) if seed_file.is_file() else {}
-        runtime = {}
-        path = self.decisions_path()
-        if path.is_file() and not path.is_symlink():
-            try:
-                runtime = read_json(path, 262144).get("decisions", {})
-            except (OSError, ValueError, UnicodeError):
-                runtime = {}
-        merged = json.loads(json.dumps(seed))
-        for did, item in merged.get("decisions", {}).items():
-            cur = runtime.get(did)
-            if isinstance(cur, dict) and cur.get("decision") in self.DECISION_VALUES.get(did, set()):
-                item.update({k: cur.get(k) for k in
-                             ("decision", "decided_at", "decided_by", "authorization_scope")})
-        return merged
-
-    def set_decision(self, body):
-        if set(body) - {"decision_id", "decision", "decided_by"}:
-            raise WorkbenchError(400, "invalid_decision", "决策请求包含未定义字段。")
-        did = body.get("decision_id")
-        value = body.get("decision")
-        if did not in self.DECISION_IDS or value not in self.DECISION_VALUES[did]:
-            raise WorkbenchError(400, "invalid_decision", "未知的决策项或取值。")
-        decided_by = body.get("decided_by", "user")
-        if not isinstance(decided_by, str) or not decided_by or len(decided_by) > 64:
-            raise WorkbenchError(400, "invalid_decision", "decided_by 无效。")
-        current = self.decisions()
-        item = current["decisions"][did]
-        item.update({
-            "decision": value,
-            "decided_at": utc_now(),
-            "decided_by": decided_by,
-            "authorization_scope": "设计候选确认（绑定决策时点的候选版本）；不构成制造授权——M5 保持 UNAPPROVED，下单/通电另行走 GATE",
-        })
-        current["decisions"][did] = item
-        path = self.decisions_path()
-        path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
-                                          prefix=".cbu-decisions-", suffix=".tmp",
-                                          delete=False) as handle:
-            handle.write(json.dumps(current, ensure_ascii=False, indent=2) + "\n")
-            temporary = Path(handle.name)
-        os.replace(temporary, path)
-        return {"ok": True, "decision_id": did, "decision": value,
-                "decided_at": item["decided_at"]}
 
     def document(self, key):
         item = next((d for d in self.catalog().get("documents", []) if d["id"] == key), None)
@@ -531,8 +531,12 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             path = self.route()
             if path == "/api/status" and not head:
                 self.send_json(200, self.server.app.status())
+            elif path == "/api/workbench" and not head:
+                self.send_json(200, self.server.app.catalog())
             elif path == "/api/decisions" and not head:
-                self.send_json(200, self.server.app.decisions())
+                self.send_json(200, self.server.app.decisions_view())
+            elif path == "/api/operations" and not head:
+                self.send_json(200, self.server.app.operations())
             elif path == "/api/notes" and not head:
                 self.send_json(200, self.server.app.notes())
             elif path.startswith("/api/"):
@@ -586,7 +590,7 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             if path == "/api/notes":
                 result = self.server.app.save_note(body)
             elif path == "/api/decisions":
-                result = self.server.app.set_decision(body)
+                result = self.server.app.save_decision(body)
             else:
                 result = self.server.app.action(body)
             self.send_json(200, result)

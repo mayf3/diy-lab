@@ -1,0 +1,25 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "site_check",
+  "description": "教程站点内容与来源校验",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/check.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-11-29T03:32:55+00:00",
+  "duration_s": 0.1,
+  "counts": null,
+  "tree_digest": "7cd88ce6d373a171ff8c55fb7cef24f1daac2f7833b408fa27a61282945ef42b",
+  "tree_files": 65,
+  "scope": [
+    "../content/",
+    "../data/",
+    "../scripts/check.py"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "5cb0d0030778d6f76ce9525f4acda516278068ef990b91972ebaf76bab5b12ab",
+  "output_tail": "DIY IR: 5 project(s) consistent; two views per project.\nRemotion provenance: ChristmasTentG0: 8 scenes (digital-simulation), HachimoPrepurchase: 8 scenes (technical-schematic)\nContent validation passed: 7 projects, 62 pages, BOM/blockers/sources CSV OK."
+}

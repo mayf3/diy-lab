@@ -1,0 +1,27 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "task_book",
+  "description": "任务书 DAG 生成一致性（不写文件）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/gen_eng_tasks.py",
+    "christmas-buddy",
+    "v1",
+    "--check"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-11-29T03:32:55+00:00",
+  "duration_s": 0.06,
+  "counts": null,
+  "tree_digest": "085b8473e977ecff7b3d9314032ab4b85e9020de7b488715f8e47f8caaaab5b9",
+  "tree_files": 2,
+  "scope": [
+    "tasks/",
+    "../scripts/gen_eng_tasks.py"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "5d70d361860ce59bcc266a92d90443a14faa7133b20b2028a0cde716fb4d45e9",
+  "output_tail": "PASS tasks-dag: 21 tasks, issues=[]"
+}

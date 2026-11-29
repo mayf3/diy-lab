@@ -1,14 +1,24 @@
 {
-  "schema": "tasks-book/1.0",
+  "schema": "tasks-dag/2.0",
   "product": "christmas-buddy",
   "rev": "v1",
-  "date": "2026-11-29",
+  "date": "2026-11-28",
   "goal": "独立摆放在儿童床边的圣诞主题 AI 互动机器人；借本项目建立 DIY Lab 第一套 AI 硬件研发样板流程。",
   "non_goals": [
     "不集成锂电池（第一版外置 5V/3A）",
     "不用彩色屏幕（表情只用 LED 矩阵眼）",
     "不做本地大模型推理（AI 全部云端）",
     "不固定到 KURA 床架（Free 底座）"
+  ],
+  "lanes": [
+    "DOC",
+    "ARC",
+    "ELEC",
+    "MECH",
+    "VIS",
+    "MODEL",
+    "SW",
+    "VERIFY"
   ],
   "requirements": [
     {
@@ -54,7 +64,7 @@
     {
       "id": "REQ-009",
       "req": "外置合规 5V/3A USB-C 供电，无电池",
-      "acc": "Lean Power 定理 6 条全 PASS；ASM-P1 实物核对铭牌"
+      "acc": "Lean Power 定理全部 PASS（数量与违规数由 proof/verification.json 回执给出，不写死）"
     },
     {
       "id": "REQ-010",
@@ -79,76 +89,170 @@
     {
       "id": "REQ-014",
       "req": "研发过程可追溯：模型/证明/工件哈希",
-      "acc": "m5_manifest 全量哈希一致；Lean 23 定理 0 违规"
+      "acc": "m5_manifest 全量哈希一致；verification.json 中定理 0 违规（数量由回执推导，禁止手写）"
     }
   ],
   "tasks": [
     {
       "id": "T-ADT-1",
-      "title": "[ADT] 仓库与能力审计",
-      "stage": "ADT",
+      "lane": "DOC",
+      "title": "仓库与能力审计",
+      "owner": "agent",
+      "environment": "readonly",
       "inputs": [
         "source-data/christmas-buddy/tasks/product-spec.json",
-        "AGENTS.md / 审计报告"
+        "AGENTS.md"
       ],
       "outputs": [
-        "现状审计报告"
+        "reports/00-preresearch-report.md"
       ],
-      "prerequisites": [],
-      "owner": "agent",
       "depends_on": [],
-      "acceptance": "三仓库审计完成，可复用/缺失/修复清单齐备（本轮已交付）",
-      "risks": "审计遗漏并行会话改动——已核对工作树与 PR 列表",
-      "evidence": "REPORT",
-      "gate": false,
-      "reqs": []
+      "acceptance": "审计覆盖 PR 谱系与工具链实测；可复用/缺失/修复清单齐备",
+      "acceptance_check": null,
+      "acceptance_artifacts": [
+        "reports/00-preresearch-report.md"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "审计遗漏并行会话改动——只记录不处理他人未提交文件",
+      "invalidation_on": [
+        "reports/00-preresearch-report.md"
+      ],
+      "reqs": [],
+      "note": "",
+      "invalidates_downstream": []
+    },
+    {
+      "id": "T-REQ-1",
+      "lane": "ARC",
+      "title": "需求与验收冻结",
+      "owner": "agent",
+      "environment": "readonly",
+      "inputs": [
+        "source-data/christmas-buddy/tasks/product-spec.json"
+      ],
+      "outputs": [
+        "source-data/christmas-buddy/tasks/product-spec.json"
+      ],
+      "depends_on": [],
+      "acceptance": "REQ-001..REQ-014 均有验收规则且可被任务覆盖（悬空=0）",
+      "acceptance_check": null,
+      "acceptance_artifacts": [
+        "tasks/product-spec.json"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "需求漂移导致返工——变更须同步任务书与工作台",
+      "invalidation_on": [
+        "source-data/christmas-buddy/tasks/product-spec.json"
+      ],
+      "reqs": [],
+      "note": "",
+      "invalidates_downstream": [
+        "T-ARC-1",
+        "T-ELEC-1",
+        "T-MEC-1",
+        "T-VIS-1",
+        "T-MDL-1",
+        "T-SW-1"
+      ]
     },
     {
       "id": "T-ARC-1",
-      "title": "[ARC] 电子架构冻结",
-      "stage": "ARC",
+      "lane": "ARC",
+      "title": "电子架构 A/B 人工决策",
+      "owner": "human",
+      "environment": "human",
       "inputs": [
         "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-ADT-1 输出"
+        "source-data/christmas-buddy/architecture/architecture.md"
       ],
       "outputs": [
-        "架构决策记录（用户签字）"
+        "架构决策回执（工作台 GATE）"
       ],
-      "prerequisites": [
-        "T-ADT-1"
-      ],
-      "owner": "human",
       "depends_on": [
-        "T-ADT-1"
+        "T-REQ-1"
       ],
-      "acceptance": "用户在架构比较报告上明确选择 A 或 B（本 PR 提供比较与推荐）",
-      "risks": "架构选择错误导致返工——以降级触发条件约束",
-      "evidence": "DECISION",
-      "gate": true,
-      "reqs": []
+      "acceptance": "用户在 A/B 比较上明确选择其一（可逆候选不代替签字）",
+      "acceptance_check": null,
+      "acceptance_artifacts": [],
+      "authorization": "human-decision",
+      "gate": "architecture",
+      "risk": "架构选择错误导致返工；门禁未关闭时只允许可逆准备",
+      "invalidation_on": [
+        "source-data/christmas-buddy/architecture/architecture.json"
+      ],
+      "reqs": [
+        "REQ-002",
+        "REQ-007"
+      ],
+      "note": "",
+      "invalidates_downstream": []
     },
     {
-      "id": "T-SCH-1",
-      "title": "[SCH] 原理图与 EDA 工程",
-      "stage": "SCH",
+      "id": "T-ELEC-1",
+      "lane": "ELEC",
+      "title": "元件选型与立创编号核实",
+      "owner": "agent",
+      "environment": "local-eda",
       "inputs": [
-        "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-ARC-1 输出"
+        "source-data/christmas-buddy/bom.csv",
+        "source-data/christmas-buddy/tasks/product-spec.json"
       ],
       "outputs": [
-        "EDA 工程文件 + 网表导出 + ERC"
+        "eda/component-selection.json（含 C 编号与核验日期）"
       ],
-      "prerequisites": [
-        "T-ARC-1"
-      ],
-      "owner": "agent",
       "depends_on": [
-        "T-ARC-1"
+        "T-REQ-1"
       ],
-      "acceptance": "EDA 客户端工程存在；sch_Drc.check 通过；导出网表与本仓 netlist.json 语义一致",
-      "risks": "引脚冲突/封装错误——DRC + 数据手册逐脚核对",
-      "evidence": "EDA_REPORT",
-      "gate": false,
+      "acceptance": "关键器件有立创 C 编号与官方数据手册；未核实项标 HOLD",
+      "acceptance_check": "component_selection",
+      "acceptance_artifacts": [
+        "eda/component-selection.json"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "凭概率下单 → 封装/极性错误；不确定即 HOLD",
+      "invalidation_on": [
+        "source-data/christmas-buddy/bom.csv"
+      ],
+      "reqs": [
+        "REQ-007",
+        "REQ-009"
+      ],
+      "note": "",
+      "invalidates_downstream": [
+        "T-ELEC-2"
+      ]
+    },
+    {
+      "id": "T-ELEC-2",
+      "lane": "ELEC",
+      "title": "原理图与 EDA 工程（可逆候选）",
+      "owner": "agent",
+      "environment": "local-eda",
+      "inputs": [
+        "source-data/christmas-buddy/eda/netlist.json",
+        "source-data/christmas-buddy/interfaces/interfaces.json"
+      ],
+      "outputs": [
+        "本地 .eprj3 工程 + 原理图 DRC + 导出网表"
+      ],
+      "depends_on": [
+        "T-ELEC-1"
+      ],
+      "acceptance": "EDA 工程含原理图；sch DRC 通过；导出网表与仓内网表语义一致",
+      "acceptance_check": "eda_schematic",
+      "acceptance_artifacts": [
+        "eda/eda-project.json"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "无账号/元件库不可用时不得伪造工程",
+      "invalidation_on": [
+        "source-data/christmas-buddy/eda/netlist.json",
+        "source-data/christmas-buddy/interfaces/interfaces.json"
+      ],
       "reqs": [
         "REQ-002",
         "REQ-005",
@@ -156,359 +260,593 @@
         "REQ-009",
         "REQ-011",
         "REQ-012"
+      ],
+      "note": "不依赖 T-ARC-1：按候选 A 准备可逆设计，A/B 决策不阻塞共用电路准备",
+      "invalidates_downstream": [
+        "T-ELEC-3",
+        "T-SW-2"
       ]
     },
     {
-      "id": "T-PCB-1",
-      "title": "[PCB] PCB 布局布线与 DRC",
-      "stage": "PCB",
+      "id": "T-ELEC-3",
+      "lane": "ELEC",
+      "title": "PCB 布局与 DRC/DFM",
+      "owner": "agent",
+      "environment": "local-eda",
       "inputs": [
-        "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-SCH-1 输出"
+        "EDA 工程"
       ],
       "outputs": [
-        "PCB 工程 + DRC/DFM 报告 + STEP"
+        "PCB 布局 + DRC 报告 + 板框冻结候选"
       ],
-      "prerequisites": [
-        "T-SCH-1"
-      ],
-      "owner": "agent",
       "depends_on": [
-        "T-SCH-1"
+        "T-ELEC-2"
       ],
-      "acceptance": "pcb_Drc.check 通过；3D STEP 导出并与机械模型联合检查",
-      "risks": "双面板走线拥挤——外形与接口已按 58×66 预演",
-      "evidence": "EDA_REPORT",
-      "gate": false,
+      "acceptance": "pcb DRC 通过；板框与机械接口一致；未冻结不下单",
+      "acceptance_check": "pcb_drc",
+      "acceptance_artifacts": [
+        "manufacturing/drc-report.json"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "走线/间距错误；板框与外壳冲突 → 联合装配复检",
+      "invalidation_on": [
+        "source-data/christmas-buddy/manufacturing/drc-report.json"
+      ],
       "reqs": [
         "REQ-007",
         "REQ-012"
+      ],
+      "note": "",
+      "invalidates_downstream": [
+        "T-ELEC-4",
+        "T-MEC-3"
+      ]
+    },
+    {
+      "id": "T-ELEC-4",
+      "lane": "ELEC",
+      "title": "制造包（Gerber/BOM/CPL/STEP）",
+      "owner": "agent",
+      "environment": "local-eda",
+      "inputs": [
+        "PCB 工程"
+      ],
+      "outputs": [
+        "manufacturing/gerber/",
+        "manufacturing/bom.xlsx",
+        "manufacturing/cpl.xlsx",
+        "manufacturing/pcb.step"
+      ],
+      "depends_on": [
+        "T-ELEC-3"
+      ],
+      "acceptance": "六必需 Gerber 角色齐备；BOM/CPL 与网表一致；哈希绑定 manifest",
+      "acceptance_check": "manufacturing_package",
+      "acceptance_artifacts": [
+        "manufacturing/gerber/",
+        "manufacturing/bom.xlsx",
+        "manufacturing/cpl.xlsx",
+        "manufacturing/pcb.step"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "制造包与设计不一致 → 报废；导出后必须重跑 m5 check",
+      "invalidation_on": [
+        "manufacturing/"
+      ],
+      "reqs": [
+        "REQ-007"
+      ],
+      "note": "",
+      "invalidates_downstream": [
+        "T-MFG-1"
       ]
     },
     {
       "id": "T-MEC-1",
-      "title": "[MEC] 机械细化与可打印性",
-      "stage": "MEC",
+      "lane": "MECH",
+      "title": "机械细化与可打印性",
+      "owner": "agent",
+      "environment": "python314",
       "inputs": [
-        "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-PCB-1 输出"
+        "source-data/christmas-buddy/mech/mech_params.json"
       ],
       "outputs": [
-        "外壳工程 + 装配检查 + STL/STEP"
+        "mech/outputs/scheme_a/",
+        "mech/outputs/scheme_b/",
+        "装配检查回执"
       ],
-      "prerequisites": [
-        "T-PCB-1"
-      ],
-      "owner": "agent",
       "depends_on": [
-        "T-PCB-1"
+        "T-REQ-1"
       ],
-      "acceptance": "可打印性检查（壁厚/悬撑/公差）通过；试打印切片完成",
-      "risks": "打印公差超 0.2mm 假设——试打印先行",
-      "evidence": "CAD_CHECK",
-      "gate": false,
+      "acceptance": "装配检查门禁全过；STEP 重导入几何复核；参数三分法标注",
+      "acceptance_check": "mech_assembly",
+      "acceptance_artifacts": [
+        "mech/outputs/scheme_a/"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "占位尺寸冻结 → 实物装不进；UNKNOWN 不得升级",
+      "invalidation_on": [
+        "source-data/christmas-buddy/mech/mech_params.json"
+      ],
       "reqs": [
         "REQ-001",
         "REQ-003",
         "REQ-004",
         "REQ-008"
+      ],
+      "note": "与电子线并行：不等待原理图/PCB",
+      "invalidates_downstream": [
+        "T-MEC-2",
+        "T-MEC-3"
       ]
     },
     {
-      "id": "T-ASM-1",
-      "title": "[ASM] 联合装配验证",
-      "stage": "ASM",
+      "id": "T-MEC-2",
+      "lane": "MECH",
+      "title": "试打印与公差实测",
+      "owner": "human",
+      "environment": "hardware-bench",
       "inputs": [
-        "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-MEC-1 输出"
+        "mech/outputs/print-coupon/"
       ],
       "outputs": [
-        "PCB×外壳布尔干涉报告"
+        "measurement-record.csv（实测填写）"
       ],
-      "prerequisites": [
-        "T-MEC-1"
-      ],
-      "owner": "agent",
       "depends_on": [
         "T-MEC-1"
       ],
-      "acceptance": "布尔干涉 0 冲突；接插件插拔净空 ≥8mm；USB-C 可达",
-      "risks": "线缆弯曲空间不足——已留 8mm 半径约束",
-      "evidence": "CAD_CHECK",
-      "gate": false,
+      "acceptance": "C1–C3 测件打印并测量；实测值回填，未测项保持空白",
+      "acceptance_check": null,
+      "acceptance_artifacts": [
+        "mech/outputs/print-coupon/measurement-record.csv"
+      ],
+      "authorization": "human-measurement",
+      "gate": "print_measure",
+      "risk": "打印公差超 0.2mm 假设 → 冻结前必须实测",
+      "invalidation_on": [
+        "mech/outputs/print-coupon/measurement-record.csv"
+      ],
       "reqs": [
-        "REQ-008",
-        "REQ-010"
+        "REQ-008"
+      ],
+      "note": "",
+      "invalidates_downstream": [
+        "T-MEC-3",
+        "T-MFG-1"
+      ]
+    },
+    {
+      "id": "T-MEC-3",
+      "lane": "MECH",
+      "title": "板壳联合装配",
+      "owner": "agent",
+      "environment": "python314",
+      "inputs": [
+        "PCB STEP",
+        "外壳 STEP"
+      ],
+      "outputs": [
+        "联合干涉报告"
+      ],
+      "depends_on": [
+        "T-ELEC-3",
+        "T-MEC-1",
+        "T-MEC-2"
+      ],
+      "acceptance": "PCB×外壳布尔干涉 0；接插件净空与开孔一致",
+      "acceptance_check": "joint_assembly",
+      "acceptance_artifacts": [
+        "mech/assembly_check.json"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "先冻结后联合 → 返工；必须等真实 PCB STEP",
+      "invalidation_on": [
+        "mech/assembly_check.json"
+      ],
+      "reqs": [
+        "REQ-001",
+        "REQ-007",
+        "REQ-008"
+      ],
+      "note": "",
+      "invalidates_downstream": [
+        "T-MFG-1"
       ]
     },
     {
       "id": "T-VIS-1",
-      "title": "[VIS] 视觉渲染与盲评",
-      "stage": "VIS",
+      "lane": "VIS",
+      "title": "视觉约束与渲染",
+      "owner": "agent",
+      "environment": "blender",
       "inputs": [
-        "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-ASM-1 输出"
+        "source-data/christmas-buddy/visual/visual-specs.json"
       ],
       "outputs": [
-        "8 视图渲染 ×2 案 + 盲评记录"
+        "visual-specs 检查回执 + 盲评渲染"
       ],
-      "prerequisites": [
-        "T-ASM-1"
-      ],
-      "owner": "shared",
       "depends_on": [
-        "T-ASM-1"
+        "T-REQ-1"
       ],
-      "acceptance": "盲评按协议执行且记录在案；优胜方案用户确认",
-      "risks": "盲评两案接近——合并优点再评",
-      "evidence": "RENDER+REVIEW",
-      "gate": false,
+      "acceptance": "四色锁定 HEX；渲染来源与披露登记；不得冒充实物",
+      "acceptance_check": "visual_specs",
+      "acceptance_artifacts": [
+        "source-data/christmas-buddy/visual/visual-specs.json"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "渲染被当作实物 → 必须标注数字模拟",
+      "invalidation_on": [
+        "source-data/christmas-buddy/visual/visual-specs.json"
+      ],
       "reqs": [
-        "REQ-004",
-        "REQ-013"
+        "REQ-004"
+      ],
+      "note": "",
+      "invalidates_downstream": [
+        "T-VIS-2"
       ]
     },
     {
-      "id": "T-MDL-1",
-      "title": "[MDL] 数学模型与 Lean 证明",
-      "stage": "MDL",
+      "id": "T-VIS-2",
+      "lane": "VIS",
+      "title": "外观盲评与选择",
+      "owner": "human",
+      "environment": "human",
       "inputs": [
-        "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-VIS-1 输出"
+        "盲评页",
+        "blind-key.md"
       ],
       "outputs": [
-        "M1–M5 模型 + 验证回执"
+        "外观选择回执"
       ],
-      "prerequisites": [
-        "T-VIS-1"
-      ],
-      "owner": "agent",
       "depends_on": [
         "T-VIS-1"
       ],
-      "acceptance": "verify_proof.py PASS（公理白名单内）；m5_manifest check PASS",
-      "risks": "实现漂移——MAP 未落地前不得声称实现符合模型",
-      "evidence": "LEAN_PROOF",
-      "gate": false,
+      "acceptance": "用户在盲评中明确选择；未选择不阻塞共用电子准备",
+      "acceptance_check": null,
+      "acceptance_artifacts": [],
+      "authorization": "human-decision",
+      "gate": "visual_blind",
+      "risk": "评审泄漏答案 → blind-key 不公开",
+      "invalidation_on": [
+        "source-data/christmas-buddy/visual/visual-specs.json"
+      ],
+      "reqs": [
+        "REQ-004",
+        "REQ-013"
+      ],
+      "note": "",
+      "invalidates_downstream": []
+    },
+    {
+      "id": "T-MDL-1",
+      "lane": "MODEL",
+      "title": "数学模型（电源/接口/架构/机械）",
+      "owner": "agent",
+      "environment": "python314",
+      "inputs": [
+        "source-data/christmas-buddy/tasks/product-spec.json"
+      ],
+      "outputs": [
+        "power/budget.json",
+        "interfaces/interfaces.json",
+        "architecture/architecture.json",
+        "mech/mech_params.json"
+      ],
+      "depends_on": [
+        "T-REQ-1"
+      ],
+      "acceptance": "各模型脚本门禁全过；参数来源三分法登记",
+      "acceptance_check": "models",
+      "acceptance_artifacts": [
+        "power/budget.json",
+        "interfaces/interfaces.json"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "模型与实现漂移 → conformance 检查",
+      "invalidation_on": [
+        "power/",
+        "interfaces/",
+        "architecture/",
+        "mech/"
+      ],
+      "reqs": [
+        "REQ-009",
+        "REQ-010",
+        "REQ-014"
+      ],
+      "note": "",
+      "invalidates_downstream": [
+        "T-MDL-2"
+      ]
+    },
+    {
+      "id": "T-MDL-2",
+      "lane": "MODEL",
+      "title": "Lean 合同与证明",
+      "owner": "agent",
+      "environment": "lean",
+      "inputs": [
+        "proof/src/"
+      ],
+      "outputs": [
+        "proof/verification.json（公理审计回执）"
+      ],
+      "depends_on": [
+        "T-MDL-1"
+      ],
+      "acceptance": "lake build 通过；公理在白名单内；违规数 0",
+      "acceptance_check": "lean_proof",
+      "acceptance_artifacts": [
+        "proof/verification.json"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "证明通过 ≠ 制造通过（三层分工）",
+      "invalidation_on": [
+        "proof/src/"
+      ],
       "reqs": [
         "REQ-005",
         "REQ-009",
         "REQ-014"
+      ],
+      "note": "",
+      "invalidates_downstream": [
+        "T-MDL-3"
       ]
     },
     {
-      "id": "T-FW-1",
-      "title": "[FW] 固件（ESP32 + Pi 服务）",
-      "stage": "FW",
-      "inputs": [
-        "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-MDL-1 输出"
-      ],
-      "outputs": [
-        "可运行固件 + 模型适配器测试"
-      ],
-      "prerequisites": [
-        "T-MDL-1"
-      ],
+      "id": "T-MDL-3",
+      "lane": "MODEL",
+      "title": "模型↔实现↔工件一致性（MAP）",
       "owner": "agent",
-      "depends_on": [
-        "T-MDL-1"
+      "environment": "python314",
+      "inputs": [
+        "proof/traceability.json"
       ],
-      "acceptance": "状态机适配器测试（合法/非法轨迹 fixtures）全过；真实设备动作与模型一致",
-      "risks": "Pi 音频与云链路时延不达标——流式管线为验收项",
-      "evidence": "TESTED",
-      "gate": false,
+      "outputs": [
+        "conformance 回执"
+      ],
+      "depends_on": [
+        "T-MDL-2"
+      ],
+      "acceptance": "每条映射的定理/源码/工件都能解析；抽掉任一项负向测试必须失败",
+      "acceptance_check": "conformance",
+      "acceptance_artifacts": [
+        "proof/traceability.json"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "只改一侧语义 → conformance 抓住",
+      "invalidation_on": [
+        "proof/traceability.json",
+        "workbench/kernel/"
+      ],
       "reqs": [
-        "REQ-002",
+        "REQ-014"
+      ],
+      "note": "",
+      "invalidates_downstream": []
+    },
+    {
+      "id": "T-SW-1",
+      "lane": "SW",
+      "title": "软件原型（按键/ASR/GPT/TTS/LED/静音）",
+      "owner": "agent",
+      "environment": "python314",
+      "inputs": [
+        "source-data/christmas-buddy/interfaces/interfaces.json"
+      ],
+      "outputs": [
+        "可运行原型 + 适配器测试"
+      ],
+      "depends_on": [
+        "T-REQ-1"
+      ],
+      "acceptance": "状态机适配器合法/非法轨迹 fixtures 全过；静音与优先级实测",
+      "acceptance_check": "firmware_smoke",
+      "acceptance_artifacts": [
+        "firmware/"
+      ],
+      "authorization": "none",
+      "gate": null,
+      "risk": "云端依赖不可用 → 离线状态机仍可验证",
+      "invalidation_on": [
+        "firmware/"
+      ],
+      "reqs": [
         "REQ-005",
-        "REQ-006"
+        "REQ-006",
+        "REQ-012"
+      ],
+      "note": "不等待 PCB：开发板/主机原型先行",
+      "invalidates_downstream": [
+        "T-SW-2"
       ]
     },
     {
-      "id": "T-GATE-1",
-      "title": "[GATE] 制造门禁（人工批准）",
-      "stage": "GATE",
+      "id": "T-SW-2",
+      "lane": "SW",
+      "title": "端到端联调",
+      "owner": "shared",
+      "environment": "hardware-bench",
       "inputs": [
-        "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-FW-1 输出"
+        "原型 + 真实板"
       ],
       "outputs": [
-        "报价/数量/风险确认记录"
+        "联调记录"
       ],
-      "prerequisites": [
-        "T-FW-1"
-      ],
-      "owner": "human",
       "depends_on": [
-        "T-FW-1"
+        "T-SW-1",
+        "T-ELEC-2"
       ],
-      "acceptance": "用户确认 SKU/数量/运费/风险（付款前人工门禁）",
-      "risks": "汇率/涨价——下单前重核价格",
-      "evidence": "DECISION",
-      "gate": true,
-      "reqs": []
+      "acceptance": "真实按键→ASR→GPT→TTS→LED 全链；时延 p50/p95 如实记录",
+      "acceptance_check": "end_to_end",
+      "acceptance_artifacts": [],
+      "authorization": "none",
+      "gate": null,
+      "risk": "不得用模拟替代真机证据",
+      "invalidation_on": [
+        "firmware/"
+      ],
+      "reqs": [
+        "REQ-006"
+      ],
+      "note": "",
+      "invalidates_downstream": [
+        "T-MFG-1"
+      ]
     },
     {
-      "id": "T-FAB-1",
-      "title": "[FAB] 打样与 SMT 下单执行",
-      "stage": "FAB",
+      "id": "T-MFG-1",
+      "lane": "VERIFY",
+      "title": "制造授权（人工）",
+      "owner": "human",
+      "environment": "human",
       "inputs": [
-        "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-GATE-1 输出"
+        "制造包",
+        "联合装配报告",
+        "实测记录"
       ],
       "outputs": [
-        "制造文件包（哈希绑定）+ 订单回执"
+        "制造授权回执（绑定候选哈希）"
       ],
-      "prerequisites": [
-        "T-GATE-1"
-      ],
-      "owner": "vendor",
       "depends_on": [
-        "T-GATE-1"
+        "T-ELEC-4",
+        "T-MEC-3",
+        "T-MEC-2",
+        "T-SW-2"
       ],
-      "acceptance": "嘉立创订单回执 + Gerber/坐标/BOM 哈希与 m5_manifest 绑定一致",
-      "risks": "SMT 扩展库料缺货——备选料二选一已在 BOM 登记",
-      "evidence": "RECEIPT",
-      "gate": true,
-      "reqs": []
+      "acceptance": "用户确认 SKU/数量/运费/风险；回执绑定当前候选身份",
+      "acceptance_check": null,
+      "acceptance_artifacts": [],
+      "authorization": "human-manufacturing",
+      "gate": "fabrication",
+      "risk": "未授权下单不可撤销；方案选择不等于制造授权",
+      "invalidation_on": [],
+      "reqs": [
+        "REQ-007"
+      ],
+      "note": "",
+      "invalidates_downstream": [
+        "T-BLD-1"
+      ]
     },
     {
       "id": "T-BLD-1",
-      "title": "[BLD] 装配与首次通电",
-      "stage": "BLD",
+      "lane": "VERIFY",
+      "title": "装配与首次通电",
+      "owner": "human",
+      "environment": "hardware-bench",
       "inputs": [
-        "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-FAB-1 输出"
+        "到货物料"
       ],
       "outputs": [
-        "组装记录 + 首通电记录"
+        "装配记录 + 首通电观察"
       ],
-      "prerequisites": [
-        "T-FAB-1"
-      ],
-      "owner": "human",
       "depends_on": [
-        "T-FAB-1"
+        "T-MFG-1"
       ],
-      "acceptance": "装配完成记录 + 首次通电观察（人执行，Agent 不得代替）",
-      "risks": "首次通电异常——断电开关 + 分域 PTC 兜底",
-      "evidence": "OBSERVATION",
-      "gate": true,
-      "reqs": []
+      "acceptance": "人执行并记录；Agent 不得代替或伪造观察",
+      "acceptance_check": null,
+      "acceptance_artifacts": [],
+      "authorization": "human-power",
+      "gate": "first_power",
+      "risk": "短路/过热；按官方保护与限流步骤",
+      "invalidation_on": [],
+      "reqs": [
+        "REQ-009",
+        "REQ-012"
+      ],
+      "note": "",
+      "invalidates_downstream": [
+        "T-TST-1"
+      ]
     },
     {
       "id": "T-TST-1",
-      "title": "[TST] 实物测试与验收",
-      "stage": "TST",
+      "lane": "VERIFY",
+      "title": "实物测试与验收",
+      "owner": "shared",
+      "environment": "hardware-bench",
       "inputs": [
-        "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-BLD-1 输出"
+        "装配完成整机"
       ],
       "outputs": [
         "电源/音频/时延/安全实测报告"
       ],
-      "prerequisites": [
-        "T-BLD-1"
-      ],
-      "owner": "shared",
       "depends_on": [
         "T-BLD-1"
       ],
-      "acceptance": "电源实测 ≤ 预算；时延 p50/p95 达标或如实记录未达标；安全路径实测",
-      "risks": "实测不达标——如实记录，不得以文档完成冒充实测通过",
-      "evidence": "MEASUREMENT",
-      "gate": false,
+      "acceptance": "实测达标或如实记录未达标；模拟证据不得替代实物",
+      "acceptance_check": "physical_acceptance",
+      "acceptance_artifacts": [],
+      "authorization": "none",
+      "gate": null,
+      "risk": "未实测不得标 verified",
+      "invalidation_on": [],
       "reqs": [
         "REQ-006",
-        "REQ-009",
         "REQ-010",
         "REQ-012"
+      ],
+      "note": "",
+      "invalidates_downstream": [
+        "T-DOC-1"
       ]
     },
     {
       "id": "T-DOC-1",
-      "title": "[DOC] 教程与工作台归档",
-      "stage": "DOC",
+      "lane": "DOC",
+      "title": "教程与工作台归档",
+      "owner": "agent",
+      "environment": "python314",
       "inputs": [
-        "source-data/christmas-buddy/tasks/product-spec.json",
-        "前序任务 T-TST-1 输出"
+        "全部证据"
       ],
       "outputs": [
-        "项目页 + 视图 + BOM 状态推进"
+        "项目页 + 视图"
       ],
-      "prerequisites": [
-        "T-TST-1"
-      ],
-      "owner": "agent",
       "depends_on": [
         "T-TST-1"
       ],
-      "acceptance": "check.py/build.py 通过；页面桌面+手机目检记录",
-      "risks": "视图漂移——render_diy_ir.py 自动生成",
-      "evidence": "REPORT",
-      "gate": false,
-      "reqs": []
+      "acceptance": "check.py/build.py 通过；桌面+手机目检",
+      "acceptance_check": "site_check",
+      "acceptance_artifacts": [],
+      "authorization": "none",
+      "gate": null,
+      "risk": "文档与证据漂移 → check.py 拦截",
+      "invalidation_on": [],
+      "reqs": [
+        "REQ-014"
+      ],
+      "note": "",
+      "invalidates_downstream": []
     }
   ],
-  "traceability": {
-    "REQ-002": [
-      "T-SCH-1",
-      "T-FW-1"
+  "checks": {
+    "ok": true,
+    "issues": [],
+    "dangling_requirements": [],
+    "root_tasks": [
+      "T-ADT-1",
+      "T-REQ-1"
     ],
-    "REQ-005": [
-      "T-SCH-1",
-      "T-MDL-1",
-      "T-FW-1"
-    ],
-    "REQ-006": [
-      "T-SCH-1",
-      "T-FW-1",
-      "T-TST-1"
-    ],
-    "REQ-009": [
-      "T-SCH-1",
-      "T-MDL-1",
-      "T-TST-1"
-    ],
-    "REQ-011": [
-      "T-SCH-1"
-    ],
-    "REQ-012": [
-      "T-SCH-1",
-      "T-PCB-1",
-      "T-TST-1"
-    ],
-    "REQ-007": [
-      "T-PCB-1"
-    ],
-    "REQ-001": [
-      "T-MEC-1"
-    ],
-    "REQ-003": [
-      "T-MEC-1"
-    ],
-    "REQ-004": [
+    "parallel_after_requirements": [
+      "T-ARC-1",
+      "T-ELEC-1",
       "T-MEC-1",
-      "T-VIS-1"
-    ],
-    "REQ-008": [
-      "T-MEC-1",
-      "T-ASM-1"
-    ],
-    "REQ-010": [
-      "T-ASM-1",
-      "T-TST-1"
-    ],
-    "REQ-013": [
-      "T-VIS-1"
-    ],
-    "REQ-014": [
-      "T-MDL-1"
+      "T-VIS-1",
+      "T-MDL-1",
+      "T-SW-1"
     ]
   },
-  "checks": {
-    "dangling_reqs": [],
-    "gate_owner_violations": [],
-    "deps_linear_ok": true
-  }
+  "status_source": "工作台从 acceptance_check 回执与 acceptance_artifacts 推导；本文件不含状态字段"
 }

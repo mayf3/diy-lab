@@ -1,398 +1,111 @@
 {
+  "schema": "workbench-catalog/2.0",
+  "title": "硬件工作台",
+  "objective": "把合适的电子 Lab 项目做成可使用的硬件产品：尽量由工厂完成焊接，配合 3D 打印外壳，用户主要负责插接、固定和使用。工作台只呈现从真实工件推导的状态，不维护第二份事实。",
+  "note": "本文件只保存身份与展示信息（标题/分类/路径/文档白名单）。阶段、数量、通过与否全部由 workbench/kernel 从工件、检查回执与决策回执推导；测试会拒绝把状态字段写回这里。",
   "projects": {
-    "agent-button-deck": {
-      "tagline": "宇航员主题四键 USB 快捷键盘",
-      "category": "PCBA 首版 · Space Buddy",
-      "stage_label": "G0 · 视觉冻结待确认",
-      "workspace": "source-data/agent-button-deck/pcba-v1",
+    "christmas-buddy": {
+      "tagline": "圣诞精灵 AI 机器人：先把电子、机械、软件三条线真实跑通",
+      "category": "M5 发布合同 · 真实 EDA 推进中",
+      "workspace": "source-data/christmas-buddy",
       "source": {
-        "label": "现有固件与主机端 · 5654c5d",
-        "url": "https://github.com/mayf3/diy-lab/tree/5654c5dcd5b99d63f87167c4ed5d0f5ac1c97060/source-data/agent-button-deck"
-      },
-      "stages": [
-        {
-          "label": "G0 视觉与产品定义",
-          "status": "current",
-          "detail": "概念效果图已出；待发起人确认 2×2 布局、四色键帽与宇航员主题后冻结。"
-        },
-        {
-          "label": "G1 硬件型号与尺寸",
-          "status": "pending",
-          "detail": "锁定 DevKitC 预焊版 SKU、四键开关/11P 排母定档，核对实物与机械尺寸。"
-        },
-        {
-          "label": "G2–G3 CAD 设计与验证",
-          "status": "pending",
-          "detail": "参数化外壳与载板布局；渲染对照与干涉检查。"
-        },
-        {
-          "label": "G4 原理图与 PCB",
-          "status": "pending",
-          "detail": "嘉立创原生工程：四开关+双排插座原理图、PCB 布局与 DRC。"
-        },
-        {
-          "label": "G5–G6 板壳验证与制造资料",
-          "status": "pending",
-          "detail": "板壳联合验证；Gerber/BOM/CPL/STEP 与工厂代焊范围确认。"
-        },
-        {
-          "label": "G7–G8 批准打样与实物验收",
-          "status": "pending",
-          "detail": "发起人批准报价与打样；到货组装、烧录、四键实测与装壳验收。"
-        }
-      ],
-      "artifacts": [
-        {
-          "name": "R1 概念效果图",
-          "group": "设计",
-          "status": "ready",
-          "detail": "宇航员主题 2×2 概念示意（视觉基准，待 G0 确认）。",
-          "url": "/documents/button-concept"
-        },
-        {
-          "name": "HID 固件草稿",
-          "group": "固件",
-          "status": "ready",
-          "detail": "F13–F16 USBHIDKeyboard，35ms 去抖；未编译未烧录。",
-          "url": "/documents/button-firmware"
-        },
-        {
-          "name": "R1 设计修订记录",
-          "group": "需求",
-          "status": "ready",
-          "detail": "真键盘路线确认、官方引脚核对与待核实清单。",
-          "url": "/documents/r1-revision"
-        },
-        {
-          "name": "产品需求",
-          "group": "需求",
-          "status": "ready",
-          "detail": "目标、候选路线、待核实项与验收标准。",
-          "url": "/documents/button-brief"
-        },
-        {
-          "name": "接口与装配约定",
-          "group": "设计",
-          "status": "ready",
-          "detail": "GPIO4–7、常开按键接地、内部上拉（源码 5654c5d）。R1 按键信号改走原生 USB HID（OTG 口）；串口链路仅保留为烧录/维护通道。",
-          "url": "/documents/button-interface"
-        },
-        {
-          "name": "旧串口固件（5654c5d 基线）",
-          "group": "固件",
-          "status": "hold",
-          "detail": "串口事件版基线源码；R1 产品改用 HID 固件（F13–F16），此基线仅作历史对照。",
-          "url": "https://github.com/mayf3/diy-lab/blob/5654c5dcd5b99d63f87167c4ed5d0f5ac1c97060/source-data/agent-button-deck/firmware/AgentButtonDeck.ino"
-        },
-        {
-          "name": "Mac 主机桥接（串口版基线）",
-          "group": "固件",
-          "status": "hold",
-          "detail": "串口版基线组件；R1 产品运行时不依赖常驻 bridge。adapter 仍未实现。",
-          "url": "https://github.com/mayf3/diy-lab/blob/5654c5dcd5b99d63f87167c4ed5d0f5ac1c97060/source-data/agent-button-deck/host/agent_button_bridge.py"
-        },
-        {
-          "name": "原理图与 PCB",
-          "group": "设计",
-          "status": "pending",
-          "detail": "G4 阶段执行；HID 路线已确认，待元件库恢复后建真实工程。"
-        },
-        {
-          "name": "Gerber / BOM / CPL",
-          "group": "制造",
-          "status": "pending",
-          "detail": "待电气、封装、布线与工厂装配范围验证。"
-        },
-        {
-          "name": "STEP / 打印外壳",
-          "group": "外壳",
-          "status": "pending",
-          "detail": "尺寸未冻结，尚无可用于装配的模型。"
-        },
-        {
-          "name": "实物验收记录",
-          "group": "制造",
-          "status": "pending",
-          "detail": "未打样、未下单、未通电实测。"
-        }
-      ],
-      "status_block": {
-        "version": "R1",
-        "g_stage": "G0 视觉方向已冻结（2026-11-27）；G1 机构与型号核查进行中",
-        "owner": "本地 Agent（ZCode 会话）",
-        "last_completed": "R1 概念效果图（2×2 宇航员版）保存为正式视觉基准；HID 固件草稿发布；EDA 工具链激活与往返验收通过",
-        "next_work": "G1 机构比较定稿 + DevKitC/轴体 SKU 核实（元件库恢复后逐项核实现价库存）",
-        "blockers": [
-          "元件库搜索待恢复（现价库存核实）",
-          "DevKitC 预焊版 SKU 待锁定"
-        ],
-        "needs_user_decision": true,
-        "decision_items": [
-          "四键用途与 F13–F16 绑定清单",
-          "按键机构定档（推荐 MX 兼容轴，见 g1-button-mechanism-comparison）",
-          "键帽尺寸与手感偏好"
-        ],
-        "freeze": {
-          "visual": "frozen 2026-11-27",
-          "dimensions": "unfrozen（G1）",
-          "manufacturing": "unfrozen（G6）"
-        },
-        "domain_status": {
-          "视觉": "ready（概念效果图 G0 冻结）",
-          "固件": "draft（HID 草稿，未编译烧录）",
-          "CAD": "pending（待 G1 尺寸）",
-          "PCB": "pending（G4）",
-          "制造": "pending（G6）",
-          "实物验收": "pending（G8）"
-        },
-        "product_ready": false,
-        "product_ready_note": "EDA ready ≠ 设计 ready；设计完成 ≠ 可制造。"
+        "label": "Christmas Buddy V1 预研与验证线（PR #32–#43）",
+        "url": "https://github.com/mayf3/diy-lab/tree/feat/christmas-buddy-v1-batch4341/source-data/christmas-buddy"
       }
     },
-    "hachimodock": {
-      "tagline": "先把已有 PCB 的疑点查清楚",
-      "category": "已有 PCB",
-      "stage_label": "设计复审",
-      "workspace": "source-data/hachimodock",
+    "space-buddy-r1": {
+      "tagline": "宇航员主题四键键盘：本工作台的第二个真实采用项目",
+      "category": "硬件工程校验器 · 四元组与证据失效",
+      "workspace": "hardware/space-buddy-r1",
       "source": {
-        "label": "上游 HachimoDock",
-        "url": "https://github.com/YizhengWw/HachimoDock"
-      },
-      "stages": [
-        {
-          "label": "既有方案",
-          "status": "complete",
-          "detail": "已有上游 PCB 与本地研究资料。"
-        },
-        {
-          "label": "设计复审",
-          "status": "hold",
-          "detail": "四项已知疑点尚未关闭。"
-        },
-        {
-          "label": "板壳配合",
-          "status": "pending",
-          "detail": "需要确认具体 PCB 版本和器件几何。"
-        },
-        {
-          "label": "工厂装配",
-          "status": "pending",
-          "detail": "复审完成后再评估可制造与贴装范围。"
-        },
-        {
-          "label": "整机验收",
-          "status": "pending",
-          "detail": "尚不能根据文件推断实物兼容。"
-        }
-      ],
-      "artifacts": [
-        {
-          "name": "四项待核实清单",
-          "group": "设计",
-          "status": "ready",
-          "detail": "芯片版本、屏幕 FFC、PCB_V1.2 与键轴封装。",
-          "url": "/documents/hachimo-blockers"
-        },
-        {
-          "name": "上游 PCB 资料",
-          "group": "设计",
-          "status": "hold",
-          "detail": "存在设计不等于可以下单；先核对准确版本。",
-          "url": "https://github.com/YizhengWw/HachimoDock"
-        },
-        {
-          "name": "PCBA 制造资料",
-          "group": "制造",
-          "status": "pending",
-          "detail": "未完成复审，不生成替代 Gerber。"
-        },
-        {
-          "name": "精确装配与外壳",
-          "group": "外壳",
-          "status": "pending",
-          "detail": "待板材厚度、接口和器件位置确认。"
-        }
-      ]
-    },
-    "parent-child-recorder": {
-      "tagline": "保留成熟模块，把整机装配做好",
-      "category": "模块整合",
-      "stage_label": "部件确认",
-      "workspace": "source-data/parent-child-recorder",
-      "source": {
-        "label": "Lab 记录器资料",
-        "url": "https://github.com/mayf3/diy-lab/tree/370786b/source-data/parent-child-recorder"
-      },
-      "stages": [
-        {
-          "label": "产品方向",
-          "status": "complete",
-          "detail": "保留树莓派和摄像头，优先结构与连接。"
-        },
-        {
-          "label": "最终部件",
-          "status": "current",
-          "detail": "分支与后续需求中的镜头型号有变化，待核实。"
-        },
-        {
-          "label": "结构与供电",
-          "status": "pending",
-          "detail": "根据最终部件确定安装、FFC、散热和供电空间。"
-        },
-        {
-          "label": "整机装配",
-          "status": "pending",
-          "detail": "有明确收益才增加低速载板。"
-        },
-        {
-          "label": "实物验收",
-          "status": "pending",
-          "detail": "装壳后验证录像、存储与实际画面。"
-        }
-      ],
-      "artifacts": [
-        {
-          "name": "历史 BOM",
-          "group": "需求",
-          "status": "hold",
-          "detail": "仅作历史参考，不能据此替用户确定最终镜头。",
-          "url": "/documents/recorder-bom"
-        },
-        {
-          "name": "产品化路线",
-          "group": "需求",
-          "status": "ready",
-          "detail": "模块、接口与外壳优先。",
-          "url": "/documents/project-routes"
-        },
-        {
-          "name": "最终机械模型",
-          "group": "外壳",
-          "status": "pending",
-          "detail": "等待最终相机、镜头、FFC 和散热尺寸。"
-        },
-        {
-          "name": "定制载板",
-          "group": "设计",
-          "status": "pending",
-          "detail": "尚未确定是否需要；不重做树莓派高速主板。"
-        }
-      ]
-    },
-    "christmas-magic-tent": {
-      "tagline": "按 KURA 无屋顶方案继续制作",
-      "category": "结构与装饰",
-      "stage_label": "结构准备",
-      "workspace": "source-data/christmas-magic-tent",
-      "source": {
-        "label": "本轮产品化方向记录",
-        "url": "/documents/project-routes"
-      },
-      "stages": [
-        {
-          "label": "方向更新",
-          "status": "complete",
-          "detail": "使用 KURA 无屋顶目标，旧帐篷路线不作为本轮依据。"
-        },
-        {
-          "label": "安装与固定",
-          "status": "current",
-          "detail": "确认安装位置、实际尺寸和固定方式。"
-        },
-        {
-          "label": "打印与制作",
-          "status": "pending",
-          "detail": "按确认后的几何制作打印件与装饰。"
-        },
-        {
-          "label": "现场装配",
-          "status": "pending",
-          "detail": "需要真实床体和固定位置验收。"
-        }
-      ],
-      "artifacts": [
-        {
-          "name": "最新方向约定",
-          "group": "需求",
-          "status": "ready",
-          "detail": "KURA 床、无屋顶；不强制增加电路。",
-          "url": "/documents/project-routes"
-        },
-        {
-          "name": "本轮打印件",
-          "group": "外壳",
-          "status": "pending",
-          "detail": "此工作台尚未核实其他分支的模型，不把旧帐篷模型作为现成品。"
-        },
-        {
-          "name": "电子扩展",
-          "group": "设计",
-          "status": "pending",
-          "detail": "仅在明确需要灯光或控制功能时再评估。"
-        }
-      ]
-    },
-    "robot-lab-draw-tree": {
-      "tagline": "用成熟控制板与线束完成整机",
-      "category": "现成控制方案",
-      "stage_label": "按整机问题推进",
-      "workspace": "source-data/robot-lab-draw-tree",
-      "source": {
-        "label": "Lab SO101 工作流",
-        "url": "/documents/robot-workflow"
-      },
-      "stages": [
-        {
-          "label": "方案选择",
-          "status": "complete",
-          "detail": "保留成熟控制板和线束。"
-        },
-        {
-          "label": "实际装配",
-          "status": "current",
-          "detail": "本轮未重新核查实机状态，按实际问题推进。"
-        },
-        {
-          "label": "局部优化",
-          "status": "pending",
-          "detail": "只有明确连接或空间问题时才加转接板。"
-        },
-        {
-          "label": "功能验收",
-          "status": "pending",
-          "detail": "软件验证与实机动作分别记录。"
-        }
-      ],
-      "artifacts": [
-        {
-          "name": "已有工作流",
-          "group": "需求",
-          "status": "ready",
-          "detail": "查看计划、角色与证据；不等同于实机验收。",
-          "url": "/documents/robot-workflow"
-        },
-        {
-          "name": "定制转接板",
-          "group": "设计",
-          "status": "pending",
-          "detail": "没有明确需求前不替换现成控制系统。"
-        },
-        {
-          "name": "实机验收",
-          "group": "制造",
-          "status": "pending",
-          "detail": "此工作台没有新增实机观察记录。"
-        }
-      ]
-    },
-    "christmas-buddy": {
-      "tagline": "听见说话 → GPT 回答 → 眼睛变化 → 星星发光的圣诞精灵",
-      "category": "Phase 5 · 真实 EDA 工程 + AI 语音原型",
-      "stage_label": "T11 完成 · T12 v0.1 · T13 待布局",
-      "workspace": "source-data/christmas-buddy"
+        "label": "Space Buddy R1 工程（PR #29 线）",
+        "url": "https://github.com/mayf3/diy-lab/tree/feat/hardware-studio-a/hardware/space-buddy-r1"
+      }
     }
   },
+  "legacy": [
+    {
+      "name": "HachimoDock",
+      "note": "已有 PCB 复刻研究；四项上游疑点仍 open，未接入内核状态。",
+      "doc": "hachimo-blockers"
+    },
+    {
+      "name": "亲子教学随身记录器",
+      "note": "模块整合路线；最新采购与组装方案在教程站点维护。",
+      "url": "https://diy-lab.mayf3.com/projects/parent-child-recorder/"
+    },
+    {
+      "name": "Christmas Magic Tent / KURA",
+      "note": "结构与装饰项目，电子扩展暂缓；状态在教程站点维护。",
+      "url": "https://diy-lab.mayf3.com/projects/christmas-magic-tent/"
+    },
+    {
+      "name": "SO101 画树机器人",
+      "note": "成熟控制方案，按整机问题推进；未接入内核。",
+      "doc": "robot-workflow"
+    }
+  ],
   "documents": [
+    {
+      "id": "cb-manifest",
+      "path": "source-data/christmas-buddy/m5_manifest.json",
+      "name": "Christmas Buddy M5 Manifest"
+    },
+    {
+      "id": "cb-release-spec",
+      "path": "source-data/christmas-buddy/release-spec.json",
+      "name": "Release Spec（受控版本输入）"
+    },
+    {
+      "id": "cb-verification",
+      "path": "source-data/christmas-buddy/proof/verification.json",
+      "name": "Lean 验证回执"
+    },
+    {
+      "id": "cb-traceability",
+      "path": "source-data/christmas-buddy/proof/traceability.json",
+      "name": "追溯映射（机器可读）"
+    },
+    {
+      "id": "cb-map",
+      "path": "source-data/christmas-buddy/proof/MAP.md",
+      "name": "模型↔实现 MAP"
+    },
+    {
+      "id": "cb-dag",
+      "path": "source-data/christmas-buddy/tasks/christmas-buddy-v1.tasks.json",
+      "name": "工程任务 DAG"
+    },
+    {
+      "id": "cb-traceability-md",
+      "path": "source-data/christmas-buddy/tasks/traceability.md",
+      "name": "任务书（人读视图）"
+    },
+    {
+      "id": "cb-checker-governance",
+      "path": "source-data/christmas-buddy/reports/04-checker-governance.md",
+      "name": "检查器治理与故障注入"
+    },
+    {
+      "id": "cb-two-layer",
+      "path": "source-data/christmas-buddy/reports/06-two-layer-release-hash.md",
+      "name": "双层 Release 哈希规范"
+    },
+    {
+      "id": "cb-netlist",
+      "path": "source-data/christmas-buddy/eda/netlist.json",
+      "name": "网表模型"
+    },
+    {
+      "id": "lessons",
+      "path": "workbench/knowledge/lessons.json",
+      "name": "工程经验库（机器可读）"
+    },
+    {
+      "id": "env-contract",
+      "path": "workbench/env-contract.json",
+      "name": "环境合同"
+    },
     {
       "id": "button-brief",
       "path": "source-data/agent-button-deck/pcba-v1/product-brief.md",
@@ -402,6 +115,21 @@
       "id": "button-interface",
       "path": "source-data/agent-button-deck/pcba-v1/interface-contract.md",
       "name": "Button Deck 接口与装配约定"
+    },
+    {
+      "id": "g2-case-taskbook",
+      "path": "source-data/agent-button-deck/pcba-v1/g2-case-cad-taskbook.md",
+      "name": "G2 外壳 CAD 任务书"
+    },
+    {
+      "id": "factory-delivery-plan",
+      "path": "source-data/agent-button-deck/pcba-v1/factory-delivery-plan.md",
+      "name": "工厂代制造交付方案（零焊接）"
+    },
+    {
+      "id": "hachimodock-study",
+      "path": "source-data/agent-button-deck/pcba-v1/reference-studies/hachimodock-study.md",
+      "name": "HachimoDock 参考工程研究"
     },
     {
       "id": "project-routes",
@@ -454,106 +182,121 @@
       "name": "R1 设计修订（USB HID）"
     },
     {
-      "id": "cbu-eda-register",
-      "title": "EDA 工程登记（路径/uuid/回执）",
-      "path": "source-data/christmas-buddy/eda/workspace-register.json"
+      "id": "g1-devkitc-sku-check",
+      "path": "source-data/agent-button-deck/pcba-v1/g1-devkitc-sku-check.md",
+      "name": "G1 DevKitC SKU 核查"
     },
     {
-      "id": "cbu-netlist-consistency",
-      "title": "EDA↔模型网表逐引脚一致性报告（150/150 PASS）",
-      "path": "source-data/christmas-buddy/eda/netlist-consistency.json"
+      "id": "g1-switch-candidates",
+      "path": "source-data/agent-button-deck/pcba-v1/g1-silent-tactile-candidates.md",
+      "name": "G1 静音段落轴候选与样轴清单"
     },
     {
-      "id": "cbu-netlist-export",
-      "title": "真实 EDA 导出网表（91KB）",
-      "path": "source-data/christmas-buddy/eda/exports/netlist-from-eda.json"
+      "id": "bom-batch1-user",
+      "path": "source-data/agent-button-deck/pcba-v1/bom-batch1-user.md",
+      "name": "第一批采购清单（用户视角）"
     },
     {
-      "id": "cbu-snapshot-zip",
-      "title": "EDA 工程快照（剥离账号）",
-      "path": "source-data/christmas-buddy/eda/project-snapshot/ChristmasBuddy-V1-snapshot.zip"
+      "id": "jlc-dfm-checklist",
+      "path": "source-data/agent-button-deck/pcba-v1/jlc-dfm-checklist.md",
+      "name": "嘉立创工艺确认话术"
     },
     {
-      "id": "cbu-snapshot-receipt",
-      "title": "快照/恢复/生成器验证回执",
-      "path": "source-data/christmas-buddy/eda/snapshot-verify-receipt.json"
+      "id": "assembly-guide-draft",
+      "path": "source-data/agent-button-deck/pcba-v1/assembly-guide-draft.md",
+      "name": "组装说明（用户视角草稿）"
     },
     {
-      "id": "cbu-adapter",
-      "title": "EDA Adapter（可复现生成器）",
-      "path": "source-data/christmas-buddy/eda/eda_adapter.py"
+      "id": "component-dimensions-registry",
+      "path": "source-data/agent-button-deck/pcba-v1/component-dimensions-registry.md",
+      "name": "实物尺寸统一登记表"
     },
     {
-      "id": "cbu-ai-receipt",
-      "title": "语音原型实测回执",
-      "path": "source-data/christmas-buddy/ai/demo-output/receipt.json"
+      "id": "cb-dual-path",
+      "path": "source-data/christmas-buddy/eda/dual-path-receipt.json",
+      "name": "EDA 双路径网表一致性回执（快照恢复 + 独立重建 × 150/150）"
     },
     {
-      "id": "cbu-ai-reply",
-      "title": "语音原型应答音频（试听）",
-      "path": "source-data/christmas-buddy/ai/demo-output/reply-20261129-085843.m4a"
+      "id": "cb-netlist-consistency",
+      "path": "source-data/christmas-buddy/eda/netlist-consistency.json",
+      "name": "真实 EDA 网表 ↔ 模型网表逐引脚报告"
     },
     {
-      "id": "cbu-ai-question",
-      "title": "语音原型测试问句音频",
-      "path": "source-data/christmas-buddy/ai/demo-output/question-20261129-085843.m4a"
+      "id": "cb-snapshot",
+      "path": "source-data/christmas-buddy/eda/project-snapshot/ChristmasBuddy-V1-snapshot.zip",
+      "name": "EDA 工程快照（剥账号，可恢复）"
     },
     {
-      "id": "cbu-ai-readme",
-      "title": "语音原型 README（服务/费用/安全模型）",
-      "path": "source-data/christmas-buddy/ai/README.md"
+      "id": "cb-adapter",
+      "path": "source-data/christmas-buddy/eda/eda_adapter.py",
+      "name": "EDA Adapter 可复现生成器"
     },
     {
-      "id": "cbu-parental",
-      "title": "家长控制配置",
-      "path": "source-data/christmas-buddy/ai/parental.json"
+      "id": "cb-sourcing",
+      "path": "source-data/christmas-buddy/eda/sourcing-verified.json",
+      "name": "元件真实核验（C 号/库存快照, JLC API）"
     },
     {
-      "id": "cbu-slicing",
-      "title": "C1-C3 切片设置与测量说明",
-      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/slicing-settings.md"
+      "id": "cb-padmap",
+      "path": "source-data/christmas-buddy/eda/pad-map.json",
+      "name": "逻辑引脚 ↔ 物理焊盘映射（16 verified / 20 HOLD）"
     },
     {
-      "id": "cbu-measurement",
-      "title": "测量记录（待人工填写）",
-      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/measurement-record.csv"
+      "id": "cb-selection",
+      "path": "source-data/christmas-buddy/eda/selection-table.json",
+      "name": "元件与封装选型表"
     },
     {
-      "id": "cbu-stl-c1",
-      "title": "C1 测件 STL",
-      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/C1-pcb-slot.stl"
+      "id": "cb-slice-receipt",
+      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/sliced/slicing-receipt.json",
+      "name": "P1S 真实切片回执（三件 ≈9.6g / 12m35s 等）"
     },
     {
-      "id": "cbu-stl-c2",
-      "title": "C2 测件 STL",
-      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/C2-hole-gauge.stl"
+      "id": "cb-slicing-settings",
+      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/slicing-settings.md",
+      "name": "试打印切片设置与测量说明"
     },
     {
-      "id": "cbu-stl-c3",
-      "title": "C3 测件 STL",
-      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/C3-usb-opening.stl"
+      "id": "cb-measurement",
+      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/measurement-record.csv",
+      "name": "测量记录（待人工实测）"
     },
     {
-      "id": "cbu-review-findings",
-      "title": "当前 GitHub Review Findings",
-      "path": "source-data/christmas-buddy/phase5/review-findings.json"
+      "id": "cb-voice-receipt",
+      "path": "source-data/christmas-buddy/ai/demo-output/receipt.json",
+      "name": "语音原型 v0.3 真实回执"
     },
     {
-      "id": "cbu-decisions",
-      "title": "三项设计决策（待用户）",
-      "path": "source-data/christmas-buddy/phase5/decisions.json"
+      "id": "cb-voice-reply",
+      "path": "source-data/christmas-buddy/ai/demo-output/reply-20261129-113034.m4a",
+      "name": "语音原型应答音频（试听）"
     },
     {
-      "id": "cbu-sch-preview",
-      "title": "原理图布局预览 PNG",
-      "path": "public/media/christmas-buddy/eda-sch-layout-preview.png"
+      "id": "cb-review-findings",
+      "path": "source-data/christmas-buddy/phase5/review-findings.json",
+      "name": "Review Findings 收口记录"
+    },
+    {
+      "id": "cb-adversarial-audit",
+      "path": "source-data/christmas-buddy/phase5/adversarial-audit.json",
+      "name": "对抗用例计数审计（53/59/61 并集=61 零丢失）"
     }
   ],
   "resources": [
     {
+      "name": "外壳五视图 / G4 联合装配",
+      "url": "/g4-assembly-viewer.html",
+      "detail": "G4-0 三维装配检查（STEP 实算）；与外壳五视图共用查看页。"
+    },
+    {
+      "name": "外壳第一版（可旋转查看）",
+      "url": "/case-r1-viewer.html",
+      "detail": "G2-3 冻结外观原型；占位尺寸不冻结。"
+    },
+    {
       "name": "免费激活文件",
       "url": "https://lceda.cn/page/desktop-client-activation",
-      "detail": "登录本人账号获取；从手机取得文件后可交给我继续处理。"
+      "detail": "登录本人账号获取；工作台不接收激活文件。"
     },
     {
       "name": "官方激活说明",
@@ -573,7 +316,7 @@
     {
       "name": "原来的 Maker Lab",
       "url": "https://diy-lab.mayf3.com/",
-      "detail": "继续查看教程和已有研究记录。"
+      "detail": "公开教程站点（8123 / 线上），与本机私有工作台分离。"
     }
   ]
 }

@@ -1,78 +1,90 @@
-# 本机硬件工作台
+# 本机硬件工作台 V2
 
-这个入口把 Lab 项目的产品目标、当前进度、需要本人处理的事项、资料和备注放在一起。页面由 `web/workbench.json` 提供项目事实；轻量本机服务负责查连接、保存备注和打开已登记的应用/项目文件夹。服务只依赖 Python 标准库。
+面向本机、回环地址、只读为主的硬件工程工作台。它把两个真实项目（Christmas Buddy、Space Buddy R1）的工件、检查回执、Lean 证明、任务 DAG 与人工门禁集中到 <http://127.0.0.1:8135/>。
 
-## 启动和检查
+V2 的核心变化：**工作台不再保存第二份事实**。阶段、数量、通过与否、门禁状态全部由 `workbench/kernel` 从真实文件推导；`web/workbench.json` 是可重建的派生视图。
 
-在仓库根目录执行：
-
-```bash
-python3 workbench/serve.py --check
-python3 workbench/serve.py
-```
-
-打开 <http://127.0.0.1:8135/>。检查成功表示页面配置能读到；状态中的 `app_installed`、`cli_available`、`bridge` 和 `editor_round_trip` 分别描述实际环境，不能互相替代。尚未激活不阻止工作台启动。既有教程站点的 8123 端口不受影响。
-
-参数：
-
-```text
---port 8135
---host 127.0.0.1
---state-file /absolute/path/to/workbench-state.json
---check
-```
-
-`--host` 只接受回环 IP 或 `localhost`，不提供外网/局域网访问。`--check` 运行一次有超时限制的环境检查后退出，不启动网页服务。
-
-在 Mac 上安装桌面入口并启用本人登录后自动启动工作台：
+## 启动
 
 ```bash
-python3 workbench/install_macos.py
+python3 workbench/build_data.py        # 重建派生视图（含实时环境探针）
+python3 workbench/serve.py             # 启动 8135
+python3 workbench/serve.py --check     # 只做环境检查后退出
 ```
 
-安装脚本会新增用户 LaunchAgent，并在桌面创建 `.webloc` 网页快捷入口。登录 Mac 后工作台服务自动启动，双击桌面入口即可打开页面。既有教程站点继续使用 8123 端口。
+服务只依赖 Python 标准库；CAD/Lean 检查需要 `python3.14`（见 `env-contract.json`）。
 
-## 数据和实际动作
+Mac 桌面入口：`python3 workbench/install_macos.py`。
 
-- `web/workbench.json`：项目、页面内容及文档 allowlist。项目 `workspace`、文档 `path` 均为仓库相对路径。项目文件夹必须已存在，路径和符号链接不能越出仓库。
-- `docs/eda/environment-status.json`：已有安装及验收记录。服务检查当前电脑上的应用包、真实可执行文件和技能文件，并在启动及状态刷新时实际调用已记录支持的 `doctor`，每次最多等待 5 秒。
-- `~/Documents/DIY/eda-toolchain/workbench-state.json`：本人的备注，采用原子替换写入，不进入仓库。可通过 `--state-file` 明确指定测试位置。损坏或不可写时返回错误并保留旧文件，不返回虚假的“保存成功”。
+## 分层
 
-服务从应用包的 `Info.plist` 查找可执行文件，不把安装路径拼成猜测的二进制名称。`doctor` 已连接只说明本机桥接有回应；它不会消除“待官方激活”，不会创建编辑器 session，也不会把工程或硬件标为验证通过。编辑器往返只在已有明确验收记录和当前有效连接同时存在时显示 `passed`。
+```
+真实工件 ─┐
+检查回执 ─┼─► workbench/kernel ─► build_data.py ─► web/workbench.json ─► 浏览器
+决策回执 ─┤        │
+环境探针 ─┘        └─► DAG / 门禁 / 追溯 / 过期判定
+```
 
-“打开 EDA”仅请求 macOS 打开已登记的应用；“打开项目”仅打开已登记且存在的项目目录。返回成功表示系统接受打开请求，不表示应用完成激活或工程已执行。Linux 预览环境对这两个动作返回明确的不支持结果。
-
-工作台不读取激活文件，不保存账号凭证，不接受任意命令、任意文件路径或后台 Agent 任务，不自动打板、下单、付款或烧录。
-
-## API 合同
-
-| 请求 | 成功结果 |
+| 模块 | 职责 |
 |---|---|
-| `GET /api/status` | `{mode, checked_at, app_installed, cli_available, skills, bridge, activation, editor_round_trip}` |
-| `GET /api/notes` | `{notes: {project_id: {text, updated_at}}}` |
-| `POST /api/notes`，`{project_id,text}` | 返回保存后从磁盘读回的 `{notes: ...}` |
-| `POST /api/actions`，`{action:"open_eda"}` | `{ok:true,action,detail}` |
-| `POST /api/actions`，`{action:"open_project",project_id}` | `{ok:true,action,detail}` |
-| `GET /documents/<id>` | 仅返回 allowlist 内的文件；文本按纯文本显示，其他文件下载 |
+| `kernel/sources.py` | 只读事实适配器；两个项目差异显式声明 |
+| `kernel/receipts.py` | 运行受控检查、写回执、用源码树摘要判定过期 |
+| `kernel/derive.py` | 派生值（值/来源/版本/时间/证据等级/过期/原因） |
+| `kernel/dag.py` | 任务 DAG 状态：done/ready/blocked/gated/stale/failed |
+| `kernel/verify.py` | Spec→Model→Proof→Impl→Artifact→Runtime→Human 七层追溯 |
+| `kernel/gates.py` | 人工门禁与决策回执；方案选择≠制造授权 |
+| `kernel/envprobe.py` | 环境合同与实时探针 |
+| `kernel/ops.py` | 只读 / 重新生成 / 正式冻结三级操作 |
+| `kernel/conformance.py` | 追溯映射的 MAP 校验与负向注入 |
+| `knowledge/lessons.json` | PR #28–#43 工程经验库（机器可读） |
 
-所有 POST 要求：
+## 操作分级
 
-```text
-Origin: http://127.0.0.1:8135
-Content-Type: application/json
-X-Workbench-Request: 1
-```
+| 级别 | 入口 | 是否改工件 |
+|---|---|---|
+| 只读 | HTTP `/api/workbench`、`/api/status`、`/api/decisions` | 否 |
+| 重新生成 | `python3 workbench/run_check.py <project> <check\|all>` | 是（生成物/回执） |
+| 正式冻结 | `python3 workbench/freeze.py ...`（需人工回执） | 是（候选身份） |
 
-浏览器同源 `fetch` 自动提供 Origin。Host 和 Origin 必须对应实际本机端口；不提供 CORS。备注最多 8000 个字符，请求体最多 64 KiB。非成功响应统一使用 `{error:{code,message}}`；前端应保留尚未保存的输入并展示错误。
+HTTP **不提供任意命令执行**。页面能写的只有本人备注与人工决策回执。
 
-`bridge.state` 为 `connected`、`disconnected`、`unavailable`、`error` 或 `timeout`；`activation.state` 为 `pending`、`unverified` 或 `verified`（verified 需要客户端接受官方激活与编辑器读写往返验收两类证据同时存在）；`editor_round_trip` 为 `pending` 或 `passed`——`passed` 要求历史验收记录（含 `editor_round_trip_passed_at`）、激活已验证且当前桥接在线三者同时成立，任一不成立时实时状态降级为 `pending`，历史通过时间保留在 `editor_round_trip_evidence_at`。状态响应额外包含 `ready`（上述全部条件与安装、命令行同时成立）与 `ready_blockers`（具体待处理项列表），不返回设备路径或许可证内容。
+## API
 
-静态文件仅从 `web/` 提供，不列目录，拒绝路径穿越和指向根目录外的符号链接。页面脚本应放在独立本地 JS 文件，内容安全策略不允许内联脚本。文档接口额外使用纯文本/下载与沙箱响应头。
+| 请求 | 结果 |
+|---|---|
+| `GET /api/workbench` | 完整派生视图（项目、DAG、验证、门禁、环境） |
+| `GET /api/status` | EDA 应用/CLI/桥接/激活/往返的实时状态 |
+| `GET /api/decisions` | 门禁定义、回执、存储位置 |
+| `POST /api/decisions` | `{project,gate,choice,note?}` → 结构化回执 |
+| `GET /api/operations` | 三级操作说明 |
+| `GET /api/notes` / `POST /api/notes` | 本人备注（仓库外，原子写） |
+| `POST /api/actions` | 仅打开已登记 EDA 应用或项目目录 |
+| `GET /documents/<id>` | allowlist 文档 |
 
-## 针对实际风险的测试
+所有 POST 需要 `Origin`、`Content-Type: application/json`、`X-Workbench-Request: 1`；不提供 CORS。
+
+制造授权额外要求 `confirm_manufacturing` 与 `acknowledge_irreversible`；回执绑定 `release_hash`，候选或内容变化后旧授权自动失效。**普通方案选择永远不会关闭制造门禁。**
+
+## 状态与证据规则
+
+- 派生值必须带 `source`、`as_of`、`evidence`、`stale`。
+- 回执绑定检查运行时的源码树摘要；源码变化 → 回执 `stale`，不得继续当当前证据。
+- Manifest 漂移由工作台逐工件重算哈希发现，不依赖手工登记。
+- 门禁状态来自 `~/Documents/DIY/eda-toolchain/workbench-decisions.json`（仓库外）。
+- 任务状态不写进任务书；`tasks/*.tasks.json` 只含验收判据（check 名/工件路径）。
+
+## 测试
 
 ```bash
-python3 -m unittest discover -s workbench -p 'test_server.py' -v
+python3 -m unittest discover -s workbench -p 'test_*.py' -v
+python3 workbench/kernel/conformance.py --check --negative
 ```
 
-测试通过真实回环 HTTP 请求验证 Host/Origin、防跨站操作、路径/符号链接边界、备注并发与原子保存、允许的打开动作和失败结果。环境测试运行临时的可执行 `doctor` 替身，验证服务确实探测当前结果、保留未激活状态并限制超时；它不是 Mac EDA 实机验收。Mac 上的真实连通和页面验收应另外记录。
+`test_consistency.py` 会重建 `workbench.json` 并逐字段比较，防止手工编辑派生视图；`test_kernel.py` 覆盖 DAG 不变量、门禁规则、回执过期与此负向注入。
+
+## 已知边界
+
+- `python3`（3.15）没有 cadquery/mistune；全链必须用 `python3.14`。环境探针会显示这条漂移。
+- EDA 探针只读；不放置器件、不连线、不导出制造文件。
+- 真实 ASR/GPT/TTS 与真机音频未实测（见 `source-data/christmas-buddy/firmware/README.md`）。
+- 工作台不读取激活文件、不保存账号凭证、不自动打板/下单/付款/烧录。

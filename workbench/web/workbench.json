@@ -1,672 +1,3432 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "generated_at": "2026-11-29T03:33:08+00:00",
+  "generated_by": "workbench/build_data.py",
+  "notice": "派生视图：请勿手工编辑；状态由 kernel 从工件/回执/决策推导。",
+  "today": "2026-11-29",
   "title": "硬件工作台",
-  "updated_at": "2026-11-27",
-  "objective": "把合适的电子 Lab 项目做成可使用的硬件产品：尽量由工厂完成焊接，配合 3D 打印外壳，用户主要负责插接、固定和使用。",
+  "objective": "把合适的电子 Lab 项目做成可使用的硬件产品：尽量由工厂完成焊接，配合 3D 打印外壳，用户主要负责插接、固定和使用。工作台只呈现从真实工件推导的状态，不维护第二份事实。",
   "environment": {
-    "version": "4.1.105.0339a6cd",
-    "state": "activated_editor_round_trip_passed",
-    "checked_at": "2026-11-26",
-    "activation_url": "https://lceda.cn/page/desktop-client-activation",
+    "record": {
+      "date": "2026-11-26",
+      "state": "activated_editor_round_trip_passed",
+      "cli_version": "4.1.105.0339a6cd",
+      "application": "/Applications/嘉立创EDA(专业版).app",
+      "activation_accepted_at": "2026-11-26T12:16:00+08:00",
+      "editor_round_trip": "passed"
+    },
+    "probe": {
+      "checked_at": "2026-11-29T03:33:08+00:00",
+      "contract": "workbench/env-contract.json",
+      "components": [
+        {
+          "id": "python-cad",
+          "label": "Python（CAD/站点全链）",
+          "required": "3.14",
+          "found": "3.14.7",
+          "status": "ok",
+          "satisfied": true,
+          "purpose": "cadquery 2.8 + mistune；机械/检查器/站点生成",
+          "detail": "3.14.7 cadquery=2.8.0 mistune=3.2.1"
+        },
+        {
+          "id": "python-default",
+          "label": "系统默认 python3",
+          "required": null,
+          "found": "3.15.2",
+          "status": "ok",
+          "satisfied": true,
+          "purpose": "只用于工作台标准库服务；3.15 无 cadquery/mistune，不得用于 CAD 全链",
+          "detail": "3.15.2"
+        },
+        {
+          "id": "lean",
+          "label": "Lean 4",
+          "required": "4.19.0",
+          "found": "4.19.0",
+          "status": "ok",
+          "satisfied": true,
+          "purpose": "M1/M2/M5 合同证明与公理审计",
+          "detail": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)"
+        },
+        {
+          "id": "lake",
+          "label": "Lake",
+          "required": "5.",
+          "found": "5.0.0-6caaee8",
+          "status": "ok",
+          "satisfied": true,
+          "purpose": "proof 工程构建",
+          "detail": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)"
+        },
+        {
+          "id": "jlc-eda-cli",
+          "label": "嘉立创 EDA 专业版 CLI",
+          "required": "4.1.105",
+          "found": "4.1.105.0339a6cd",
+          "status": "ok",
+          "satisfied": true,
+          "purpose": "真实 EDA 工程打开/检查/导出",
+          "detail": "connected=True versionMatch=True"
+        },
+        {
+          "id": "freecad",
+          "label": "FreeCAD",
+          "required": "1.",
+          "found": "1.1.4",
+          "status": "ok",
+          "satisfied": true,
+          "purpose": "STEP 几何复核与联合装配",
+          "detail": "FreeCAD bundled python"
+        },
+        {
+          "id": "blender",
+          "label": "Blender",
+          "required": "5.",
+          "found": "5.2.0",
+          "status": "ok",
+          "satisfied": true,
+          "purpose": "视觉渲染（数字模拟，不冒充实物）",
+          "detail": "Blender 5.2.0 LTS"
+        },
+        {
+          "id": "node",
+          "label": "Node.js",
+          "required": "2",
+          "found": "26.7.0",
+          "status": "ok",
+          "satisfied": true,
+          "purpose": "Remotion 作者端视频（读者不需要）",
+          "detail": "node runtime"
+        }
+      ],
+      "missing": [],
+      "drift": [],
+      "ok": true
+    },
     "checks": [
       {
-        "label": "嘉立创 EDA 专业版",
-        "status": "passed",
-        "detail": "Apple silicon 客户端已安装，官方签名已验证。"
+        "id": "python-cad",
+        "label": "Python（CAD/站点全链）",
+        "required": "3.14",
+        "found": "3.14.7",
+        "status": "ok",
+        "satisfied": true,
+        "purpose": "cadquery 2.8 + mistune；机械/检查器/站点生成",
+        "detail": "3.14.7 cadquery=2.8.0 mistune=3.2.1"
       },
       {
-        "label": "原生 MCP 连接",
-        "status": "passed",
-        "detail": "握手、工具发现与 doctor 调用已通过。"
+        "id": "python-default",
+        "label": "系统默认 python3",
+        "required": null,
+        "found": "3.15.2",
+        "status": "ok",
+        "satisfied": true,
+        "purpose": "只用于工作台标准库服务；3.15 无 cadquery/mistune，不得用于 CAD 全链",
+        "detail": "3.15.2"
       },
       {
-        "label": "官方激活",
-        "status": "passed",
-        "detail": "客户端已接受官方激活文件（2026-11-26），重启后保持。"
+        "id": "lean",
+        "label": "Lean 4",
+        "required": "4.19.0",
+        "found": "4.19.0",
+        "status": "ok",
+        "satisfied": true,
+        "purpose": "M1/M2/M5 合同证明与公理审计",
+        "detail": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)"
       },
       {
-        "label": "编辑器工程读写往返",
-        "status": "passed",
-        "detail": "独立工程创建、保存、关闭重开与标记读回已于 2026-11-26 通过。"
+        "id": "lake",
+        "label": "Lake",
+        "required": "5.",
+        "found": "5.0.0-6caaee8",
+        "status": "ok",
+        "satisfied": true,
+        "purpose": "proof 工程构建",
+        "detail": "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)"
+      },
+      {
+        "id": "jlc-eda-cli",
+        "label": "嘉立创 EDA 专业版 CLI",
+        "required": "4.1.105",
+        "found": "4.1.105.0339a6cd",
+        "status": "ok",
+        "satisfied": true,
+        "purpose": "真实 EDA 工程打开/检查/导出",
+        "detail": "connected=True versionMatch=True"
+      },
+      {
+        "id": "freecad",
+        "label": "FreeCAD",
+        "required": "1.",
+        "found": "1.1.4",
+        "status": "ok",
+        "satisfied": true,
+        "purpose": "STEP 几何复核与联合装配",
+        "detail": "FreeCAD bundled python"
+      },
+      {
+        "id": "blender",
+        "label": "Blender",
+        "required": "5.",
+        "found": "5.2.0",
+        "status": "ok",
+        "satisfied": true,
+        "purpose": "视觉渲染（数字模拟，不冒充实物）",
+        "detail": "Blender 5.2.0 LTS"
+      },
+      {
+        "id": "node",
+        "label": "Node.js",
+        "required": "2",
+        "found": "26.7.0",
+        "status": "ok",
+        "satisfied": true,
+        "purpose": "Remotion 作者端视频（读者不需要）",
+        "detail": "node runtime"
       }
-    ],
-    "ready": true
+    ]
   },
+  "environment_ok": true,
   "projects": [
     {
-      "id": "agent-button-deck",
-      "name": "Space Buddy Deck R1",
-      "priority": "建议作为首个小型 PCBA 候选",
-      "summary": "发起人确认真键盘路线（R1）：原生 USB HID 键盘，F13–F16；官方核实：ESP32-S3-DevKitC-1 v1.1 J1/J3 各 22 针，GPIO4–7=J1.4–7，OTG 单口供电为官方推荐；载板方案：每侧 2×1×11P 排母拼 22 位；四键开关候选已有立创 C 号；HID 固件草稿与概念效果图已产出（未编译/尺寸未冻结）；EDA 工具链已激活并完成编辑器读写往返验收",
-      "route": "预焊开发板插入定制载板（工厂焊接四键与插座）+ 原生 USB HID 键盘（F13–F16）+ 嘉立创 PCB/PCBA 与 3D 打印外壳，P1S 用于原型与试装。",
-      "next_step": "发起人确认视觉冻结（G0）；随后锁定 DevKitC SKU 与元件（G1），进入原理图设计（G4 前置）。",
-      "open_items": [
-        "四键用途确认与 F13–F16 绑定清单",
-        "按键手感与键帽定档（无声贴片 vs 插件段落感）",
-        "ESP32-S3-DevKitC-1 预焊版准确 SKU 与现价库存",
-        "OTG 口连接器实物类型与双 USB 口开孔尺寸",
-        "载板排距与板框尺寸（待官方尺寸图/实物核对）"
-      ],
-      "constraint": "R1 已确认采用原生 USB HID 键盘（OTG 口，F13–F16）；不得混用旧串口通信合同。USB 口类型/朝向与供电按最终实际板卡核对；工程尺寸未冻结。",
-      "tagline": "宇航员主题四键 USB 快捷键盘",
-      "category": "PCBA 首版 · Space Buddy",
-      "stage_label": "G0 · 视觉冻结待确认",
-      "workspace": "source-data/agent-button-deck/pcba-v1",
-      "source": {
-        "label": "现有固件与主机端 · 5654c5d",
-        "url": "https://github.com/mayf3/diy-lab/tree/5654c5dcd5b99d63f87167c4ed5d0f5ac1c97060/source-data/agent-button-deck"
+      "id": "christmas-buddy",
+      "title": "Christmas Buddy 圣诞精灵机器人",
+      "kind": "m5-release",
+      "state": "in_progress",
+      "state_detail": "预研工件与证明已绑定；真实 EDA 工程与制造包尚未完成",
+      "sources": {
+        "manifest": {
+          "value": null,
+          "source": "source-data/christmas-buddy/m5_manifest.json",
+          "as_of": "2026-11-29",
+          "evidence": "TESTED",
+          "sha256": "1956a6931918ab96440c91f95b35be250481f30086595c661196510803f8b247",
+          "note": null
+        },
+        "release_spec": {
+          "value": null,
+          "source": "source-data/christmas-buddy/release-spec.json",
+          "as_of": null,
+          "evidence": "TESTED",
+          "sha256": "b4277867d0cafb14097d655d75c63763636f88a771c81e248122df18c15c1f4e",
+          "note": null
+        },
+        "verification": {
+          "value": null,
+          "source": "source-data/christmas-buddy/proof/verification.json",
+          "as_of": "2026-11-29",
+          "evidence": "PROVEN",
+          "sha256": "797a114f5e853256af95ed3c1ad3dab6697c710062ed26bc166231dc3a9c78af",
+          "note": null
+        },
+        "tasks": {
+          "value": null,
+          "source": "source-data/christmas-buddy/tasks/christmas-buddy-v1.tasks.json",
+          "as_of": "2026-11-28",
+          "evidence": "ARTIFACT",
+          "sha256": "a9665e180a904c4465368be0e4a4a1c3d2a566fa201efefaabc5df1722c9fc98",
+          "note": null
+        },
+        "netlist": {
+          "value": null,
+          "source": "source-data/christmas-buddy/eda/netlist.json",
+          "as_of": "2026-11-29",
+          "evidence": "TESTED",
+          "sha256": "9fe82587962015868d145197cd1c27a8451bf86f5250fe7da4b9922dcd6fd2d3",
+          "note": null
+        }
       },
-      "stages": [
-        {
-          "label": "G0 视觉与产品定义",
-          "status": "current",
-          "detail": "概念效果图已出；待发起人确认 2×2 布局、四色键帽与宇航员主题后冻结。"
+      "release": {
+        "product": "christmas-buddy-v1",
+        "tuple": {
+          "pcb": null,
+          "cad": null,
+          "fw": null,
+          "bom": null
         },
-        {
-          "label": "G1 硬件型号与尺寸",
-          "status": "pending",
-          "detail": "锁定 DevKitC 预焊版 SKU、四键开关/11P 排母定档，核对实物与机械尺寸。"
+        "tuple_complete": 0,
+        "approval_state": {
+          "value": "UNAPPROVED",
+          "source": "source-data/christmas-buddy/release-spec.json",
+          "source_sha256": "b4277867d0cafb14097d655d75c63763636f88a771c81e248122df18c15c1f4e",
+          "as_of": null,
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": null
         },
-        {
-          "label": "G2–G3 CAD 设计与验证",
-          "status": "pending",
-          "detail": "参数化外壳与载板布局；渲染对照与干涉检查。"
+        "frozen_registry": {
+          "value": 0,
+          "source": "source-data/christmas-buddy/release-spec.json",
+          "source_sha256": "b4277867d0cafb14097d655d75c63763636f88a771c81e248122df18c15c1f4e",
+          "as_of": null,
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": null
         },
-        {
-          "label": "G4 原理图与 PCB",
-          "status": "pending",
-          "detail": "嘉立创原生工程：四开关+双排插座原理图、PCB 布局与 DRC。"
+        "approval_records": {
+          "value": 0,
+          "source": "source-data/christmas-buddy/release-spec.json",
+          "source_sha256": "b4277867d0cafb14097d655d75c63763636f88a771c81e248122df18c15c1f4e",
+          "as_of": null,
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": null
         },
-        {
-          "label": "G5–G6 板壳验证与制造资料",
-          "status": "pending",
-          "detail": "板壳联合验证；Gerber/BOM/CPL/STEP 与工厂代焊范围确认。"
-        },
-        {
-          "label": "G7–G8 批准打样与实物验收",
-          "status": "pending",
-          "detail": "发起人批准报价与打样；到货组装、烧录、四键实测与装壳验收。"
+        "release_hash": "390d74a31f7d705b9ff6b4414c91aaca6a172f97c1a03ef9a0ba3120d3a47fc5",
+        "manifest_hash": "b35ee37e7f7869af7bd78c4386790853ad65a1f7bb818f68004145c531b74d02",
+        "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
+        "drift": [],
+        "manifest_stale": false,
+        "manufacturing": {
+          "authorized": false,
+          "reasons": [
+            "候选状态为 UNAPPROVED，未获人工批准",
+            "版本四元组仅冻结 0/4 段",
+            "批准注册表为空"
+          ],
+          "approval_errors": []
         }
-      ],
-      "artifacts": [
-        {
-          "name": "R1 概念效果图",
-          "group": "设计",
-          "status": "ready",
-          "detail": "宇航员主题 2×2 概念示意（视觉基准，待 G0 确认）。",
-          "url": "/documents/button-concept"
+      },
+      "proof": {
+        "theorem_count": {
+          "value": 52,
+          "source": "source-data/christmas-buddy/proof/verification.json",
+          "source_sha256": "797a114f5e853256af95ed3c1ad3dab6697c710062ed26bc166231dc3a9c78af",
+          "as_of": "2026-11-29",
+          "evidence": "PROVEN",
+          "stale": true,
+          "detail": null
         },
-        {
-          "name": "HID 固件草稿",
-          "group": "固件",
-          "status": "ready",
-          "detail": "F13–F16 USBHIDKeyboard，35ms 去抖；未编译未烧录。",
-          "url": "/documents/button-firmware"
+        "result": {
+          "value": "PASS",
+          "source": "source-data/christmas-buddy/proof/verification.json",
+          "source_sha256": "797a114f5e853256af95ed3c1ad3dab6697c710062ed26bc166231dc3a9c78af",
+          "as_of": "2026-11-29",
+          "evidence": "PROVEN",
+          "stale": true,
+          "detail": null
         },
-        {
-          "name": "R1 设计修订记录",
-          "group": "需求",
-          "status": "ready",
-          "detail": "真键盘路线确认、官方引脚核对与待核实清单。",
-          "url": "/documents/r1-revision"
+        "violations": {
+          "value": 0,
+          "source": "source-data/christmas-buddy/proof/verification.json",
+          "source_sha256": "797a114f5e853256af95ed3c1ad3dab6697c710062ed26bc166231dc3a9c78af",
+          "as_of": "2026-11-29",
+          "evidence": "PROVEN",
+          "stale": true,
+          "detail": null
         },
-        {
-          "name": "产品需求",
-          "group": "需求",
-          "status": "ready",
-          "detail": "目标、候选路线、待核实项与验收标准。",
-          "url": "/documents/button-brief"
+        "toolchain": "leanprover/lean4:v4.19.0",
+        "axiom_whitelist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "as_of": "2026-11-29"
+      },
+      "artifacts": {
+        "bound": {
+          "value": 26,
+          "source": "source-data/christmas-buddy/m5_manifest.json",
+          "source_sha256": "1956a6931918ab96440c91f95b35be250481f30086595c661196510803f8b247",
+          "as_of": "2026-11-29",
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": null
         },
-        {
-          "name": "接口与装配约定",
-          "group": "设计",
-          "status": "ready",
-          "detail": "GPIO4–7、常开按键接地、内部上拉（源码 5654c5d）。R1 按键信号改走原生 USB HID（OTG 口）；串口链路仅保留为烧录/维护通道。",
-          "url": "/documents/button-interface"
+        "not_yet": {
+          "value": 10,
+          "source": "source-data/christmas-buddy/m5_manifest.json",
+          "source_sha256": "1956a6931918ab96440c91f95b35be250481f30086595c661196510803f8b247",
+          "as_of": "2026-11-29",
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": null
         },
-        {
-          "name": "旧串口固件（5654c5d 基线）",
-          "group": "固件",
-          "status": "hold",
-          "detail": "串口事件版基线源码；R1 产品改用 HID 固件（F13–F16），此基线仅作历史对照。",
-          "url": "https://github.com/mayf3/diy-lab/blob/5654c5dcd5b99d63f87167c4ed5d0f5ac1c97060/source-data/agent-button-deck/firmware/AgentButtonDeck.ino"
+        "drift_count": {
+          "value": 0,
+          "source": "source-data/christmas-buddy/m5_manifest.json",
+          "source_sha256": "1956a6931918ab96440c91f95b35be250481f30086595c661196510803f8b247",
+          "as_of": "2026-11-29",
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": null
         },
-        {
-          "name": "Mac 主机桥接（串口版基线）",
-          "group": "固件",
-          "status": "hold",
-          "detail": "串口版基线组件；R1 产品运行时不依赖常驻 bridge。adapter 仍未实现。",
-          "url": "https://github.com/mayf3/diy-lab/blob/5654c5dcd5b99d63f87167c4ed5d0f5ac1c97060/source-data/agent-button-deck/host/agent_button_bridge.py"
-        },
-        {
-          "name": "原理图与 PCB",
-          "group": "设计",
-          "status": "pending",
-          "detail": "G4 阶段执行；HID 路线已确认，待元件库恢复后建真实工程。"
-        },
-        {
-          "name": "Gerber / BOM / CPL",
-          "group": "制造",
-          "status": "pending",
-          "detail": "待电气、封装、布线与工厂装配范围验证。"
-        },
-        {
-          "name": "STEP / 打印外壳",
-          "group": "外壳",
-          "status": "pending",
-          "detail": "尺寸未冻结，尚无可用于装配的模型。"
-        },
-        {
-          "name": "实物验收记录",
-          "group": "制造",
-          "status": "pending",
-          "detail": "未打样、未下单、未通电实测。"
+        "by_slot": {
+          "pcb": 5,
+          "cad": 10,
+          "fw": 4,
+          "bom": 2,
+          "design": 5
         }
-      ],
-      "status_block": {
-        "version": "R1",
-        "g_stage": "G0 视觉方向已冻结（2026-11-27）；G1 机构与型号核查进行中",
-        "owner": "本地 Agent（ZCode 会话）",
-        "last_completed": "R1 概念效果图（2×2 宇航员版）保存为正式视觉基准；HID 固件草稿发布；EDA 工具链激活与往返验收通过",
-        "next_work": "G1 机构比较定稿 + DevKitC/轴体 SKU 核实（元件库恢复后逐项核实现价库存）",
-        "blockers": [
-          "元件库搜索待恢复（现价库存核实）",
-          "DevKitC 预焊版 SKU 待锁定"
-        ],
-        "needs_user_decision": true,
-        "decision_items": [
-          "四键用途与 F13–F16 绑定清单",
-          "按键机构定档（推荐 MX 兼容轴，见 g1-button-mechanism-comparison）",
-          "键帽尺寸与手感偏好"
-        ],
-        "freeze": {
-          "visual": "frozen 2026-11-27",
-          "dimensions": "unfrozen（G1）",
-          "manufacturing": "unfrozen（G6）"
+      },
+      "bom": {
+        "total": {
+          "value": 28,
+          "source": "source-data/christmas-buddy/bom.csv",
+          "source_sha256": "0689d6391586a2855a78ab88c140a7c055d63f7db2aebd5ccebc72e3488443c2",
+          "as_of": null,
+          "evidence": "ARTIFACT",
+          "stale": false,
+          "detail": null
         },
-        "domain_status": {
-          "视觉": "ready（概念效果图 G0 冻结）",
-          "固件": "draft（HID 草稿，未编译烧录）",
-          "CAD": "pending（待 G1 尺寸）",
-          "PCB": "pending（G4）",
-          "制造": "pending（G6）",
-          "实物验收": "pending（G8）"
+        "check": {
+          "value": 11,
+          "source": "source-data/christmas-buddy/bom.csv",
+          "source_sha256": "0689d6391586a2855a78ab88c140a7c055d63f7db2aebd5ccebc72e3488443c2",
+          "as_of": null,
+          "evidence": "DECLARED",
+          "stale": false,
+          "detail": "数据手册已核，立创编号未定"
         },
-        "product_ready": false,
-        "product_ready_note": "EDA ready ≠ 设计 ready；设计完成 ≠ 可制造。"
+        "hold": {
+          "value": 17,
+          "source": "source-data/christmas-buddy/bom.csv",
+          "source_sha256": "0689d6391586a2855a78ab88c140a7c055d63f7db2aebd5ccebc72e3488443c2",
+          "as_of": null,
+          "evidence": "DECLARED",
+          "stale": false,
+          "detail": "未选型/未核价，不得下单"
+        },
+        "sample": [
+          {
+            "id": "B01",
+            "类别": "PCB",
+            "材料": "载板打样",
+            "型号或规格": "2层 1.6mm 1oz FR-4 外形58×66mm（板框随机械冻结轮定稿）",
+            "数量": "5",
+            "采购状态": "HOLD",
+            "采购链接或来源": "https://www.jlc.com/（架构冻结后下单；本预研不下单）"
+          },
+          {
+            "id": "B02",
+            "类别": "SMT",
+            "材料": "贴片加工",
+            "型号或规格": "载板双面贴片（方案A 含 U3 模块贴装）",
+            "数量": "5",
+            "采购状态": "HOLD",
+            "采购链接或来源": "https://www.jlc.com/portal/smt.html（BOM 冻结后报价）"
+          },
+          {
+            "id": "B03",
+            "类别": "主控",
+            "材料": "单板机",
+            "型号或规格": "Raspberry Pi Zero 2 W（512MB 无线）",
+            "数量": "1",
+            "采购状态": "HOLD",
+            "采购链接或来源": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/（官方产品页 2026-11-28 curl 403 反爬，浏览器可达）"
+          },
+          {
+            "id": "B04",
+            "类别": "音频",
+            "材料": "功放",
+            "型号或规格": "MAX98357A（I2S Class-D 3W@4Ω）",
+            "数量": "1",
+            "采购状态": "HOLD",
+            "采购链接或来源": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf（已核验 200）"
+          },
+          {
+            "id": "B05",
+            "类别": "协处理器",
+            "材料": "WiFi/BLE 模块",
+            "型号或规格": "ESP32-S3-WROOM-1-N8R2(C2913204)",
+            "数量": "1",
+            "采购状态": "CHECK",
+            "采购链接或来源": "https://www.lcsc.com/product-detail/wifi-modules_espressif-systems-esp32-s3-wroom-1-n8r2_C2913204.html；(C2913204)"
+          },
+          {
+            "id": "B06",
+            "类别": "电源",
+            "材料": "buck 转换器",
+            "型号或规格": "TPS563201（5V→3.3V 主选）(C116592)",
+            "数量": "1",
+            "采购状态": "CHECK",
+            "采购链接或来源": "https://www.lcsc.com/product-detail/dc-dc-converters_texas-instruments-tps563201ddcr_C116592.html；(C116592)"
+          },
+          {
+            "id": "B07",
+            "类别": "电源",
+            "材料": "LDO 备选",
+            "型号或规格": "AMS1117-3.3（方案 B 低负载路径备选 DNP）",
+            "数量": "1",
+            "采购状态": "HOLD",
+            "采购链接或来源": "立创商城搜索 AMS1117-3.3（C 编号待核）"
+          },
+          {
+            "id": "B08",
+            "类别": "传感",
+            "材料": "MEMS 麦克风",
+            "型号或规格": "INMP441（I2S 底端口）",
+            "数量": "1",
+            "采购状态": "HOLD",
+            "采购链接或来源": "https://invensense.tdk.com/wp-content/uploads/2015/02/INMP441.pdf（待核验可达性）"
+          }
+        ]
+      },
+      "eda": {
+        "netlist_erc_errors": {
+          "value": 0,
+          "source": "source-data/christmas-buddy/eda/netlist.json",
+          "source_sha256": "9fe82587962015868d145197cd1c27a8451bf86f5250fe7da4b9922dcd6fd2d3",
+          "as_of": "2026-11-29",
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": "模型网表 ERC，不等于 EDA 工程 DRC"
+        },
+        "project": {
+          "value": true,
+          "source": "source-data/christmas-buddy/eda/eda-project.json",
+          "source_sha256": "8712ecd2205106db661f0bca5e78b5e080e03ff0dee92311d0716ebc338190e0",
+          "as_of": null,
+          "evidence": "RUNTIME",
+          "stale": false,
+          "detail": "原理图已连接"
+        }
+      },
+      "checks": {
+        "summary": {
+          "checks_total": 13,
+          "checks_pass": 12,
+          "checks_stale": [
+            "conformance"
+          ],
+          "checks_failed": [],
+          "derived_cases": 90
+        },
+        "receipts": {
+          "adversarial": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/adversarial.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:30:55+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "61 用例; 27.96s"
+          },
+          "component_selection": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/component_selection.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:32:47+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "1 用例; 0.06s"
+          },
+          "conformance": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/conformance.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:32:55+00:00",
+            "evidence": "TESTED",
+            "stale": true,
+            "detail": "0.07s"
+          },
+          "eda_schematic": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/eda_schematic.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:32:47+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "1 用例; 7.66s"
+          },
+          "firmware_smoke": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/firmware_smoke.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:32:47+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "23 用例; 0.06s"
+          },
+          "lean_proof": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/lean_proof.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:30:54+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "1.33s"
+          },
+          "m5_check": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/m5_check.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:33:03+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "0.14s"
+          },
+          "mech_assembly": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/mech_assembly.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:31:24+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "83.47s"
+          },
+          "models": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/models.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:31:23+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "4 用例; 0.33s"
+          },
+          "netlist_erc": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/netlist_erc.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:32:55+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "0.06s"
+          },
+          "site_check": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/site_check.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:32:55+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "0.1s"
+          },
+          "task_book": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/task_book.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:32:55+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "0.06s"
+          },
+          "visual_specs": {
+            "value": "PASS",
+            "source": "source-data/christmas-buddy/receipts/visual_specs.json",
+            "source_sha256": null,
+            "as_of": "2026-11-29T03:31:23+00:00",
+            "evidence": "TESTED",
+            "stale": false,
+            "detail": "0.06s"
+          }
+        },
+        "register": []
+      },
+      "issues": [],
+      "today": null,
+      "presentation": {
+        "tagline": "圣诞精灵 AI 机器人：先把电子、机械、软件三条线真实跑通",
+        "category": "M5 发布合同 · 真实 EDA 推进中",
+        "stage_label": null,
+        "workspace": "source-data/christmas-buddy",
+        "source": {
+          "label": "Christmas Buddy V1 预研与验证线（PR #32–#43）",
+          "url": "https://github.com/mayf3/diy-lab/tree/feat/christmas-buddy-v1-batch4341/source-data/christmas-buddy"
+        }
       }
     },
     {
-      "id": "hachimodock",
-      "name": "HachimoDock",
-      "priority": "先复审既有 PCB",
-      "summary": "已有 PCB 设计；四项已知疑点仍为 open",
-      "route": "复用既有设计，先消除电气、屏幕接口与封装疑点，再判断修板和 PCBA 装配路径。",
-      "next_step": "逐项读回原始 PCB、网表、器件资料与接口尺寸，记录问题是否解决及对应设计版本。",
-      "open_items": [
-        "BK1：silicon / 实际芯片识别",
-        "BK2：屏幕 FFC",
-        "BK3：PCB_V1.2 网表与几何",
-        "BK4：键轴封装"
-      ],
-      "constraint": "四项问题未解决前，不把已有 PCB 标记为可制造；本次不生成替代 Gerber。",
-      "tagline": "先把已有 PCB 的疑点查清楚",
-      "category": "已有 PCB",
-      "stage_label": "设计复审",
-      "workspace": "source-data/hachimodock",
-      "source": {
-        "label": "上游 HachimoDock",
-        "url": "https://github.com/YizhengWw/HachimoDock"
-      },
-      "stages": [
-        {
-          "label": "既有方案",
-          "status": "complete",
-          "detail": "已有上游 PCB 与本地研究资料。"
-        },
-        {
-          "label": "设计复审",
-          "status": "hold",
-          "detail": "四项已知疑点尚未关闭。"
-        },
-        {
-          "label": "板壳配合",
-          "status": "pending",
-          "detail": "需要确认具体 PCB 版本和器件几何。"
-        },
-        {
-          "label": "工厂装配",
-          "status": "pending",
-          "detail": "复审完成后再评估可制造与贴装范围。"
-        },
-        {
-          "label": "整机验收",
-          "status": "pending",
-          "detail": "尚不能根据文件推断实物兼容。"
-        }
-      ],
-      "artifacts": [
-        {
-          "name": "四项待核实清单",
-          "group": "设计",
-          "status": "ready",
-          "detail": "芯片版本、屏幕 FFC、PCB_V1.2 与键轴封装。",
-          "url": "/documents/hachimo-blockers"
-        },
-        {
-          "name": "上游 PCB 资料",
-          "group": "设计",
-          "status": "hold",
-          "detail": "存在设计不等于可以下单；先核对准确版本。",
-          "url": "https://github.com/YizhengWw/HachimoDock"
-        },
-        {
-          "name": "PCBA 制造资料",
-          "group": "制造",
-          "status": "pending",
-          "detail": "未完成复审，不生成替代 Gerber。"
-        },
-        {
-          "name": "精确装配与外壳",
-          "group": "外壳",
-          "status": "pending",
-          "detail": "待板材厚度、接口和器件位置确认。"
-        }
-      ]
-    },
-    {
-      "id": "parent-child-recorder",
-      "name": "随身记录器",
-      "priority": "先模块集成与外壳",
-      "summary": "路线使用树莓派和摄像头模块；不同分支与后续用户口径中的模块或镜头型号存在变化",
-      "route": "保留 Pi 与摄像头模块，先完成安装、接口、供电和外壳；仅在确有收益时增加低速接口或供电载板。",
-      "next_step": "以最新用户选择和实际部件为准核实最终 BOM，再推进结构与装配。",
-      "open_items": [
-        "当前最终采用的 Pi、摄像头与镜头准确型号",
-        "FFC 规格、朝向和实际安装空间",
-        "当前供电方案与散热空间",
-        "录像、存储及装壳后的实际功能验证"
-      ],
-      "constraint": "不替用户重新确定最终镜头，不为了做 PCB 而重做树莓派高速主板。",
-      "tagline": "保留成熟模块，把整机装配做好",
-      "category": "模块整合",
-      "stage_label": "部件确认",
-      "workspace": "source-data/parent-child-recorder",
-      "source": {
-        "label": "Lab 记录器资料",
-        "url": "https://github.com/mayf3/diy-lab/tree/370786b/source-data/parent-child-recorder"
-      },
-      "stages": [
-        {
-          "label": "产品方向",
-          "status": "complete",
-          "detail": "保留树莓派和摄像头，优先结构与连接。"
-        },
-        {
-          "label": "最终部件",
-          "status": "current",
-          "detail": "分支与后续需求中的镜头型号有变化，待核实。"
-        },
-        {
-          "label": "结构与供电",
-          "status": "pending",
-          "detail": "根据最终部件确定安装、FFC、散热和供电空间。"
-        },
-        {
-          "label": "整机装配",
-          "status": "pending",
-          "detail": "有明确收益才增加低速载板。"
-        },
-        {
-          "label": "实物验收",
-          "status": "pending",
-          "detail": "装壳后验证录像、存储与实际画面。"
-        }
-      ],
-      "artifacts": [
-        {
-          "name": "历史 BOM",
-          "group": "需求",
-          "status": "hold",
-          "detail": "仅作历史参考，不能据此替用户确定最终镜头。",
-          "url": "/documents/recorder-bom"
-        },
-        {
-          "name": "产品化路线",
-          "group": "需求",
-          "status": "ready",
-          "detail": "模块、接口与外壳优先。",
-          "url": "/documents/project-routes"
-        },
-        {
-          "name": "最终机械模型",
-          "group": "外壳",
-          "status": "pending",
-          "detail": "等待最终相机、镜头、FFC 和散热尺寸。"
-        },
-        {
-          "name": "定制载板",
-          "group": "设计",
-          "status": "pending",
-          "detail": "尚未确定是否需要；不重做树莓派高速主板。"
-        }
-      ]
-    },
-    {
-      "id": "christmas-magic-tent",
-      "name": "KURA 圣诞布置",
-      "priority": "按最新结构目标推进",
-      "summary": "最新用户目标是 KURA 床，无屋顶；main 中旧帐篷路线已过时",
-      "route": "按 KURA 无屋顶方向处理展示板、装饰及 3D 打印结构；只有新增明确电子功能时再评估电路。",
-      "next_step": "在后续制作中使用最新 KURA 无屋顶需求，不沿用旧帐篷假设。",
-      "open_items": [
-        "当前 KURA 实际安装位置与尺寸",
-        "装饰件与打印件的固定方式"
-      ],
-      "constraint": "本项目不因本轮安装 EDA 而强制新增 PCB。",
-      "tagline": "按 KURA 无屋顶方案继续制作",
-      "category": "结构与装饰",
-      "stage_label": "结构准备",
-      "workspace": "source-data/christmas-magic-tent",
-      "source": {
-        "label": "本轮产品化方向记录",
-        "url": "/documents/project-routes"
-      },
-      "stages": [
-        {
-          "label": "方向更新",
-          "status": "complete",
-          "detail": "使用 KURA 无屋顶目标，旧帐篷路线不作为本轮依据。"
-        },
-        {
-          "label": "安装与固定",
-          "status": "current",
-          "detail": "确认安装位置、实际尺寸和固定方式。"
-        },
-        {
-          "label": "打印与制作",
-          "status": "pending",
-          "detail": "按确认后的几何制作打印件与装饰。"
-        },
-        {
-          "label": "现场装配",
-          "status": "pending",
-          "detail": "需要真实床体和固定位置验收。"
-        }
-      ],
-      "artifacts": [
-        {
-          "name": "最新方向约定",
-          "group": "需求",
-          "status": "ready",
-          "detail": "KURA 床、无屋顶；不强制增加电路。",
-          "url": "/documents/project-routes"
-        },
-        {
-          "name": "本轮打印件",
-          "group": "外壳",
-          "status": "pending",
-          "detail": "此工作台尚未核实其他分支的模型，不把旧帐篷模型作为现成品。"
-        },
-        {
-          "name": "电子扩展",
-          "group": "设计",
-          "status": "pending",
-          "detail": "仅在明确需要灯光或控制功能时再评估。"
-        }
-      ]
-    },
-    {
-      "id": "robot-lab-draw-tree",
-      "name": "SO101",
-      "priority": "保留成熟控制方案",
-      "summary": "当前方向保留现成控制板和线束",
-      "route": "继续使用现成控制板与线束，把精力放在装配、结构和功能验证；有明确连接或尺寸问题时再考虑局部转接板。",
-      "next_step": "依据实际装配问题决定是否需要局部转接，不预先重做控制板。",
-      "open_items": [
-        "本次未重新核查控制板、线束和整机实物状态"
-      ],
-      "constraint": "不把减少手工接线理解为必须替换成熟控制系统。",
-      "tagline": "用成熟控制板与线束完成整机",
-      "category": "现成控制方案",
-      "stage_label": "按整机问题推进",
-      "workspace": "source-data/robot-lab-draw-tree",
-      "source": {
-        "label": "Lab SO101 工作流",
-        "url": "/documents/robot-workflow"
-      },
-      "stages": [
-        {
-          "label": "方案选择",
-          "status": "complete",
-          "detail": "保留成熟控制板和线束。"
-        },
-        {
-          "label": "实际装配",
-          "status": "current",
-          "detail": "本轮未重新核查实机状态，按实际问题推进。"
-        },
-        {
-          "label": "局部优化",
-          "status": "pending",
-          "detail": "只有明确连接或空间问题时才加转接板。"
-        },
-        {
-          "label": "功能验收",
-          "status": "pending",
-          "detail": "软件验证与实机动作分别记录。"
-        }
-      ],
-      "artifacts": [
-        {
-          "name": "已有工作流",
-          "group": "需求",
-          "status": "ready",
-          "detail": "查看计划、角色与证据；不等同于实机验收。",
-          "url": "/documents/robot-workflow"
-        },
-        {
-          "name": "定制转接板",
-          "group": "设计",
-          "status": "pending",
-          "detail": "没有明确需求前不替换现成控制系统。"
-        },
-        {
-          "name": "实机验收",
-          "group": "制造",
-          "status": "pending",
-          "detail": "此工作台没有新增实机观察记录。"
-        }
-      ]
-    },
-    {
-      "id": "christmas-buddy",
-      "name": "Christmas Buddy 圣诞精灵机器人",
-      "priority": "Phase 5 主线",
-      "summary": "真实 .eprj3 工程（组件回读 38）；EDA↔模型网表逐引脚 150/150 一致（PASS）；语音原型本地 ASR/TTS 实测（ASR: 小精灵,今天可以给我讲一个星形的故事吗?…）；未处理 Review Findings 3 条",
-      "route": "方案 A（候选）+ 本地 .eprj3 + 58×66 双层板（可逆设计候选，正式签字走 GATE）",
-      "next_step": "T12 续：C 编号/封装锁定 + 库符号替换；T13：58×66 候选布局 + DRC",
-      "open_items": [
-        "架构 A/B 用户签字",
-        "EDA 路线确认",
-        "盲评 V1/V2",
-        "麦克风权限（--talk 真实录音）",
-        "C1-C3 打印实测"
-      ],
-      "constraint": "不采购/不下单/不通电/不合并；制造授权 UNAPPROVED",
-      "stages": [
-        {
-          "label": "T11 真实 EDA 工程",
-          "status": "complete",
-          "detail": "工程创建/打开/编辑/同步/重开全部实测通过"
-        },
-        {
-          "label": "T12 原理图与选型",
-          "status": "current",
-          "detail": "v0.1 自绘符号（38 器件/150 引脚）；网表一致性 PASS"
-        },
-        {
-          "label": "T13 PCB 布局与 DRC",
-          "status": "pending",
-          "detail": "58×66 候选板框待布局"
-        },
-        {
-          "label": "T14 联合验证与制造包",
-          "status": "pending",
-          "detail": "待 T13 完成"
-        }
-      ],
-      "artifacts": [
-        {
-          "name": "原理图布局预览（38 器件/150 网络）",
-          "group": "设计",
-          "status": "ready",
-          "detail": "同源数据生成预览；编辑器内为真实可编辑工程。",
-          "url": "/documents/cbu-sch-preview"
-        },
-        {
-          "name": "EDA↔模型网表逐引脚一致性",
-          "group": "设计",
-          "status": "ready",
-          "detail": "150 引脚逐引脚比较：一致 150，结论 PASS。",
-          "url": "/documents/cbu-netlist-consistency"
-        },
-        {
-          "name": "真实 EDA 导出网表",
-          "group": "设计",
-          "status": "ready",
-          "detail": "sch_ManufactureData.getNetlistFile 导出。",
-          "url": "/documents/cbu-netlist-export"
-        },
-        {
-          "name": "工程快照（剥离账号）",
-          "group": "制造",
-          "status": "ready",
-          "detail": "含索引/骨架/原理图/PCB 源文件；可恢复并重开。",
-          "url": "/documents/cbu-snapshot-zip"
-        },
-        {
-          "name": "EDA Adapter 生成器",
-          "group": "设计",
-          "status": "ready",
-          "detail": "可复现创建/骨架/符号器件/连线/网表导出/快照。",
-          "url": "/documents/cbu-adapter"
-        },
-        {
-          "name": "语音原型实测回执",
-          "group": "固件",
-          "status": "ready",
-          "detail": "本地 ASR 回读：小精灵,今天可以给我讲一个星形的故事吗?…",
-          "url": "/documents/cbu-ai-receipt"
-        },
-        {
-          "name": "精灵应答音频（试听）",
-          "group": "固件",
-          "status": "ready",
-          "detail": "本地 TTS 中文应答。",
-          "url": "/documents/cbu-ai-reply"
-        },
-        {
-          "name": "C1-C3 切片设置与测量说明",
-          "group": "外壳",
-          "status": "ready",
-          "detail": "待人工打印实测；OB-2 未解除。",
-          "url": "/documents/cbu-slicing"
-        },
-        {
-          "name": "测量记录（待人工填写）",
-          "group": "外壳",
-          "status": "hold",
-          "detail": "只接受人工填入的实测值。",
-          "url": "/documents/cbu-measurement"
-        },
-        {
-          "name": "C1 STL",
-          "group": "外壳",
-          "status": "ready",
-          "detail": "槽宽/底板测件。",
-          "url": "/documents/cbu-stl-c1"
-        },
-        {
-          "name": "C2 STL",
-          "group": "外壳",
-          "status": "ready",
-          "detail": "孔规测件。",
-          "url": "/documents/cbu-stl-c2"
-        },
-        {
-          "name": "C3 STL",
-          "group": "外壳",
-          "status": "ready",
-          "detail": "USB 开口测件。",
-          "url": "/documents/cbu-stl-c3"
-        }
-      ],
-      "phase5": {
-        "decisions": [
+      "id": "space-buddy-r1",
+      "title": "Space Buddy Deck R1 宇航员四键键盘",
+      "kind": "hardware-validator",
+      "ok": true,
+      "nine": {
+        "looks_like": "/g4-assembly-viewer.html",
+        "cad_done": "G4-0 装配检查 checks.json 全绿（14 零件、105 对、STEP 实算）；壳体外观沿用 G2-3 冻结版",
+        "factory_can": "待 DFM 答复（话术已备，等轴体 SKU 定档）",
+        "blockers": [
+          "样轴与 DevKitC 未到货（第一批采购由负责人执行）",
+          "PCB EDA 原生放置待画布可用（importChanges 需确认对话框）；G4 联合检查三选一未定",
+          "固件已编译未烧录（等 DevKitC 到货实测）"
+        ],
+        "next_owner": [
           {
-            "id": "architecture_a_b",
-            "question": "电子架构：A（Pi Zero 2 W + ESP32-S3）还是 B（Pi 单板）",
-            "candidates": [
-              "A",
-              "B"
-            ],
-            "decision": null,
-            "decided_at": null,
-            "decided_by": null,
-            "authorization_scope": "设计候选冻结；不影响 UNAPPROVED"
+            "who": "负责人",
+            "what": "第一批下单（清单已终版）+ PR #31 复核合并"
           },
           {
-            "id": "eda_route",
-            "question": "EDA 路线：本地 .eprj3 工程还是云端团队工程",
-            "candidates": [
-              "local_eprj3",
-              "cloud_team"
-            ],
-            "decision": null,
-            "decided_at": null,
-            "decided_by": null,
-            "authorization_scope": "工具路线选择；不影响 UNAPPROVED"
-          },
-          {
-            "id": "appearance_v1_v2",
-            "question": "外观方案：V1 还是 V2（盲评答案在 blind-key.md）",
-            "candidates": [
-              "V1",
-              "V2"
-            ],
-            "decision": null,
-            "decided_at": null,
-            "decided_by": null,
-            "authorization_scope": "外观基准选择；不影响 UNAPPROVED"
+            "who": "Agent",
+            "what": "到货实测回填+样轴封装绑定+G4 联合检查+EDA 原生 PCB 放置"
           }
         ],
-        "review_findings": [
-          {
-            "id": 4729502007,
-            "path": "content/projects/christmas-buddy/01-workflow.md",
-            "status": "fixing-in-batch2（快照+生成器已入仓）"
-          },
-          {
-            "id": 4729502011,
-            "path": "source-data/christmas-buddy/ai/voice_loop.py",
-            "status": "fixing-in-batch2（voice v0.2）"
-          },
-          {
-            "id": 4729502012,
-            "path": "source-data/christmas-buddy/ai/voice_loop.py",
-            "status": "fixing-in-batch2（voice v0.2）"
-          }
+        "needs_user": [
+          "四键用途与 F13–F16 绑定",
+          "键帽四色打印路线（G2 前）",
+          "第一批付款授权"
         ],
-        "netlist_consistency": {
-          "pins": 150,
-          "matched": 150,
-          "result": "PASS"
+        "copy": {
+          "factory_can": "待 DFM 答复（话术已备，等轴体 SKU 定档）",
+          "package_incomplete_note": "缺件报告见 PR-C",
+          "product_not_ready_note": "未就绪——PCB 未开始、实物未适配、制造未授权"
+        },
+        "appearance_progress": "本轮外观原型完成（头盔双环/椭圆面罩/圆肩双臂/舷窗十字框/五角星节奏），几何检查全绿；未单独升级为用户确认冻结"
+      },
+      "state": "in_progress",
+      "state_detail": "四元组、CAD 回执与产品就绪由 hardware/check_project.py 单入口推导",
+      "sources": {
+        "project": {
+          "value": null,
+          "source": "hardware/space-buddy-r1/project.json",
+          "as_of": null,
+          "evidence": "ARTIFACT",
+          "sha256": "5da105f2694f3567ba67d4b7d0830534553804e8b0365ca8ca4f85a07a45361b",
+          "note": null
+        },
+        "checker": {
+          "value": "ok",
+          "source": "hardware/check_project.py",
+          "as_of": null,
+          "evidence": "TESTED",
+          "sha256": null,
+          "detail": null
+        }
+      },
+      "release": {
+        "product": "Space Buddy Deck R1",
+        "tuple": {
+          "pcb": null,
+          "cad": 3,
+          "fw": "compiled-untested-1",
+          "bom": "batch1-v3"
+        },
+        "tuple_complete": 3,
+        "approval_state": {
+          "value": "N/A（无 M5 候选）",
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "NOT_YET",
+          "stale": false,
+          "detail": null
+        },
+        "frozen_registry": {
+          "value": 0,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "NOT_YET",
+          "stale": false,
+          "detail": null
+        },
+        "approval_records": {
+          "value": 0,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "NOT_YET",
+          "stale": false,
+          "detail": null
+        },
+        "release_hash": null,
+        "manifest_hash": null,
+        "source_commit": null,
+        "drift": [],
+        "manifest_stale": false,
+        "manufacturing": {
+          "authorized": false,
+          "reasons": [
+            "CAD 设计检查未有效通过（尺寸存在占位/待实测项：connector_protrusion,board_envelope,usb_ports,usb_opening,usb_plug_envelope,skirt_usb_clearance,body,keys,boss）",
+            "PCB 版本未冻结（需真实 PCB 对象+DRC 全绿+联合验证通过）",
+            "板壳联合验证未完成",
+            "制造包缺件：EDA 原生工程、Gerber、BOM（LCSC 编号）、CPL、PCB STEP、外壳 STEP、分件 STL、外壳 3MF、装配说明、零件清单、版本清单"
+          ]
+        }
+      },
+      "proof": {
+        "theorem_count": {
+          "value": 0,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "NOT_YET",
+          "stale": false,
+          "detail": "Space Buddy 无 Lean 合同；不伪造"
+        },
+        "result": {
+          "value": "N/A",
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "NOT_YET",
+          "stale": false,
+          "detail": null
+        },
+        "violations": {
+          "value": 0,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "NOT_YET",
+          "stale": false,
+          "detail": null
+        },
+        "toolchain": null,
+        "axiom_whitelist": [],
+        "as_of": null
+      },
+      "artifacts": {
+        "bound": {
+          "value": 7,
+          "source": "hardware/space-buddy-r1/project.json",
+          "source_sha256": "5da105f2694f3567ba67d4b7d0830534553804e8b0365ca8ca4f85a07a45361b",
+          "as_of": null,
+          "evidence": "ARTIFACT",
+          "stale": false,
+          "detail": null
+        },
+        "not_yet": {
+          "value": 11,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "NOT_YET",
+          "stale": false,
+          "detail": null
+        },
+        "drift_count": {
+          "value": 0,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "TESTED",
+          "stale": false,
+          "detail": null
+        },
+        "by_slot": {
+          "pcb": 0,
+          "cad": 1,
+          "fw": 1,
+          "bom": 1
+        }
+      },
+      "bom": {
+        "total": {
+          "value": 0,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "NOT_YET",
+          "stale": false,
+          "detail": null
+        },
+        "check": {
+          "value": 0,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "NOT_YET",
+          "stale": false,
+          "detail": null
+        },
+        "hold": {
+          "value": 0,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "NOT_YET",
+          "stale": false,
+          "detail": null
+        },
+        "sample": []
+      },
+      "eda": {
+        "netlist_erc_errors": {
+          "value": null,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "NOT_YET",
+          "stale": false,
+          "detail": "进行中（原生工程已建立，产物未齐）"
+        },
+        "project": {
+          "value": false,
+          "source": null,
+          "source_sha256": null,
+          "as_of": null,
+          "evidence": "NOT_YET",
+          "stale": false,
+          "detail": "进行中（原生工程已建立，产物未齐）"
+        }
+      },
+      "checks": {
+        "summary": {
+          "checks_total": 0,
+          "checks_pass": 0,
+          "checks_stale": [],
+          "checks_failed": [],
+          "derived_cases": 0
+        },
+        "receipts": {},
+        "register": [
+          "quad_complete",
+          "artifacts_present",
+          "cad_evidence_state",
+          "cad_geometry_green",
+          "eda_project_verified",
+          "joint_verified",
+          "package_complete",
+          "acceptance_done",
+          "manual_vs_evidence_consistent",
+          "eda_not_product_guard"
+        ],
+        "checker_checks": {
+          "quad_complete": true,
+          "artifacts_present": true,
+          "cad_evidence_state": "valid",
+          "cad_geometry_green": true,
+          "eda_project_verified": true,
+          "joint_verified": false,
+          "package_complete": false,
+          "acceptance_done": false,
+          "manual_vs_evidence_consistent": true,
+          "eda_not_product_guard": true
+        }
+      },
+      "facts": {
+        "quad": {
+          "pcb": null,
+          "cad": 3,
+          "fw": "compiled-untested-1",
+          "bom": "batch1-v3"
+        },
+        "missing_files": [],
+        "cad_evidence_state": "valid",
+        "cad_evidence_diffs": [],
+        "dims_confirmed": false,
+        "dims_unconfirmed": [
+          "connector_protrusion",
+          "board_envelope",
+          "usb_ports",
+          "usb_opening",
+          "usb_plug_envelope",
+          "skirt_usb_clearance",
+          "body",
+          "keys",
+          "boss"
+        ],
+        "pcb_status": "进行中（原生工程已建立，产物未齐）",
+        "pcb_frozen": false,
+        "pcb_object_uuid": "9c301e7941e42cc1",
+        "pcb_object_verified": true,
+        "pcb_layout_started": false,
+        "pcb_design_verified": false,
+        "joint_status": "草案冲突已量化：K3/K4 键区×插座区重叠（见 domains.pcb.joint_conflict_exposed）；等：实物测量 → G4 联合检查三选一 → 板框冻结",
+        "package_complete": false,
+        "package_missing": [
+          "EDA 原生工程",
+          "Gerber",
+          "BOM（LCSC 编号）",
+          "CPL",
+          "PCB STEP",
+          "外壳 STEP",
+          "分件 STL",
+          "外壳 3MF",
+          "装配说明",
+          "零件清单",
+          "版本清单"
+        ],
+        "order_authorized": false,
+        "acceptance_done": false,
+        "product_ready_computed": false,
+        "product_ready_reasons": [
+          "CAD 设计检查未有效通过（尺寸存在占位/待实测项：connector_protrusion,board_envelope,usb_ports,usb_opening,usb_plug_envelope,skirt_usb_clearance,body,keys,boss）",
+          "PCB 版本未冻结（需真实 PCB 对象+DRC 全绿+联合验证通过）",
+          "板壳联合验证未完成",
+          "制造包缺件：EDA 原生工程、Gerber、BOM（LCSC 编号）、CPL、PCB STEP、外壳 STEP、分件 STL、外壳 3MF、装配说明、零件清单、版本清单"
+        ],
+        "design_ready": false,
+        "manufacturing_authorized": false,
+        "product_accepted": false,
+        "product_ready": false,
+        "eda_environment_note": "EDA 环境已激活且读写往返验收（2026-11-26，MakerLab-EDA-Check-20261126.eprj3）——环境可用 ≠ 产品 PCB 存在"
+      },
+      "issues": [],
+      "presentation": {
+        "tagline": "宇航员主题四键键盘：本工作台的第二个真实采用项目",
+        "category": "硬件工程校验器 · 四元组与证据失效",
+        "stage_label": null,
+        "workspace": "hardware/space-buddy-r1",
+        "source": {
+          "label": "Space Buddy R1 工程（PR #29 线）",
+          "url": "https://github.com/mayf3/diy-lab/tree/feat/hardware-studio-a/hardware/space-buddy-r1"
         }
       }
     }
   ],
+  "dag": {
+    "christmas-buddy": {
+      "nodes": {
+        "T-ADT-1": {
+          "id": "T-ADT-1",
+          "lane": "DOC",
+          "title": "仓库与能力审计",
+          "owner": "agent",
+          "environment": "readonly",
+          "depends_on": [],
+          "invalidates_downstream": [],
+          "acceptance": "审计覆盖 PR 谱系与工具链实测；可复用/缺失/修复清单齐备",
+          "acceptance_check": null,
+          "authorization": "none",
+          "status": "done",
+          "reasons": [],
+          "evidence": [
+            "ARTIFACT:reports/00-preresearch-report.md"
+          ],
+          "risk": "审计遗漏并行会话改动——只记录不处理他人未提交文件"
+        },
+        "T-REQ-1": {
+          "id": "T-REQ-1",
+          "lane": "ARC",
+          "title": "需求与验收冻结",
+          "owner": "agent",
+          "environment": "readonly",
+          "depends_on": [],
+          "invalidates_downstream": [
+            "T-ARC-1",
+            "T-ELEC-1",
+            "T-MEC-1",
+            "T-VIS-1",
+            "T-MDL-1",
+            "T-SW-1"
+          ],
+          "acceptance": "REQ-001..REQ-014 均有验收规则且可被任务覆盖（悬空=0）",
+          "acceptance_check": null,
+          "authorization": "none",
+          "status": "done",
+          "reasons": [],
+          "evidence": [
+            "ARTIFACT:tasks/product-spec.json"
+          ],
+          "risk": "需求漂移导致返工——变更须同步任务书与工作台"
+        },
+        "T-ARC-1": {
+          "id": "T-ARC-1",
+          "lane": "ARC",
+          "title": "电子架构 A/B 人工决策",
+          "owner": "human",
+          "environment": "human",
+          "depends_on": [
+            "T-REQ-1"
+          ],
+          "invalidates_downstream": [],
+          "acceptance": "用户在 A/B 比较上明确选择其一（可逆候选不代替签字）",
+          "acceptance_check": null,
+          "authorization": "human-decision",
+          "status": "gated",
+          "reasons": [
+            "尚无回执"
+          ],
+          "evidence": [],
+          "risk": "架构选择错误导致返工；门禁未关闭时只允许可逆准备"
+        },
+        "T-ELEC-1": {
+          "id": "T-ELEC-1",
+          "lane": "ELEC",
+          "title": "元件选型与立创编号核实",
+          "owner": "agent",
+          "environment": "local-eda",
+          "depends_on": [
+            "T-REQ-1"
+          ],
+          "invalidates_downstream": [
+            "T-ELEC-2"
+          ],
+          "acceptance": "关键器件有立创 C 编号与官方数据手册；未核实项标 HOLD",
+          "acceptance_check": "component_selection",
+          "authorization": "none",
+          "status": "done",
+          "reasons": [],
+          "evidence": [
+            "TESTED:component_selection@2026-11-29T03:32:47+00:00"
+          ],
+          "risk": "凭概率下单 → 封装/极性错误；不确定即 HOLD"
+        },
+        "T-ELEC-2": {
+          "id": "T-ELEC-2",
+          "lane": "ELEC",
+          "title": "原理图与 EDA 工程（可逆候选）",
+          "owner": "agent",
+          "environment": "local-eda",
+          "depends_on": [
+            "T-ELEC-1"
+          ],
+          "invalidates_downstream": [
+            "T-ELEC-3",
+            "T-SW-2"
+          ],
+          "acceptance": "EDA 工程含原理图；sch DRC 通过；导出网表与仓内网表语义一致",
+          "acceptance_check": "eda_schematic",
+          "authorization": "none",
+          "status": "done",
+          "reasons": [],
+          "evidence": [
+            "TESTED:eda_schematic@2026-11-29T03:32:47+00:00"
+          ],
+          "risk": "无账号/元件库不可用时不得伪造工程"
+        },
+        "T-ELEC-3": {
+          "id": "T-ELEC-3",
+          "lane": "ELEC",
+          "title": "PCB 布局与 DRC/DFM",
+          "owner": "agent",
+          "environment": "local-eda",
+          "depends_on": [
+            "T-ELEC-2"
+          ],
+          "invalidates_downstream": [
+            "T-ELEC-4",
+            "T-MEC-3"
+          ],
+          "acceptance": "pcb DRC 通过；板框与机械接口一致；未冻结不下单",
+          "acceptance_check": "pcb_drc",
+          "authorization": "none",
+          "status": "ready",
+          "reasons": [
+            "未运行验收检查 pcb_drc（该检查器尚未实现：先建立证据通道）"
+          ],
+          "evidence": [],
+          "risk": "走线/间距错误；板框与外壳冲突 → 联合装配复检"
+        },
+        "T-ELEC-4": {
+          "id": "T-ELEC-4",
+          "lane": "ELEC",
+          "title": "制造包（Gerber/BOM/CPL/STEP）",
+          "owner": "agent",
+          "environment": "local-eda",
+          "depends_on": [
+            "T-ELEC-3"
+          ],
+          "invalidates_downstream": [
+            "T-MFG-1"
+          ],
+          "acceptance": "六必需 Gerber 角色齐备；BOM/CPL 与网表一致；哈希绑定 manifest",
+          "acceptance_check": "manufacturing_package",
+          "authorization": "none",
+          "status": "blocked",
+          "reasons": [
+            "未运行验收检查 manufacturing_package（该检查器尚未实现：先建立证据通道）",
+            "等待依赖：T-ELEC-3"
+          ],
+          "evidence": [],
+          "risk": "制造包与设计不一致 → 报废；导出后必须重跑 m5 check"
+        },
+        "T-MEC-1": {
+          "id": "T-MEC-1",
+          "lane": "MECH",
+          "title": "机械细化与可打印性",
+          "owner": "agent",
+          "environment": "python314",
+          "depends_on": [
+            "T-REQ-1"
+          ],
+          "invalidates_downstream": [
+            "T-MEC-2",
+            "T-MEC-3"
+          ],
+          "acceptance": "装配检查门禁全过；STEP 重导入几何复核；参数三分法标注",
+          "acceptance_check": "mech_assembly",
+          "authorization": "none",
+          "status": "done",
+          "reasons": [],
+          "evidence": [
+            "TESTED:mech_assembly@2026-11-29T03:31:24+00:00"
+          ],
+          "risk": "占位尺寸冻结 → 实物装不进；UNKNOWN 不得升级"
+        },
+        "T-MEC-2": {
+          "id": "T-MEC-2",
+          "lane": "MECH",
+          "title": "试打印与公差实测",
+          "owner": "human",
+          "environment": "hardware-bench",
+          "depends_on": [
+            "T-MEC-1"
+          ],
+          "invalidates_downstream": [
+            "T-MEC-3",
+            "T-MFG-1"
+          ],
+          "acceptance": "C1–C3 测件打印并测量；实测值回填，未测项保持空白",
+          "acceptance_check": null,
+          "authorization": "human-measurement",
+          "status": "gated",
+          "reasons": [
+            "尚无回执"
+          ],
+          "evidence": [],
+          "risk": "打印公差超 0.2mm 假设 → 冻结前必须实测"
+        },
+        "T-MEC-3": {
+          "id": "T-MEC-3",
+          "lane": "MECH",
+          "title": "板壳联合装配",
+          "owner": "agent",
+          "environment": "python314",
+          "depends_on": [
+            "T-ELEC-3",
+            "T-MEC-1",
+            "T-MEC-2"
+          ],
+          "invalidates_downstream": [
+            "T-MFG-1"
+          ],
+          "acceptance": "PCB×外壳布尔干涉 0；接插件净空与开孔一致",
+          "acceptance_check": "joint_assembly",
+          "authorization": "none",
+          "status": "blocked",
+          "reasons": [
+            "未运行验收检查 joint_assembly（该检查器尚未实现：先建立证据通道）",
+            "等待依赖：T-ELEC-3, T-MEC-2"
+          ],
+          "evidence": [],
+          "risk": "先冻结后联合 → 返工；必须等真实 PCB STEP"
+        },
+        "T-VIS-1": {
+          "id": "T-VIS-1",
+          "lane": "VIS",
+          "title": "视觉约束与渲染",
+          "owner": "agent",
+          "environment": "blender",
+          "depends_on": [
+            "T-REQ-1"
+          ],
+          "invalidates_downstream": [
+            "T-VIS-2"
+          ],
+          "acceptance": "四色锁定 HEX；渲染来源与披露登记；不得冒充实物",
+          "acceptance_check": "visual_specs",
+          "authorization": "none",
+          "status": "done",
+          "reasons": [],
+          "evidence": [
+            "TESTED:visual_specs@2026-11-29T03:31:23+00:00"
+          ],
+          "risk": "渲染被当作实物 → 必须标注数字模拟"
+        },
+        "T-VIS-2": {
+          "id": "T-VIS-2",
+          "lane": "VIS",
+          "title": "外观盲评与选择",
+          "owner": "human",
+          "environment": "human",
+          "depends_on": [
+            "T-VIS-1"
+          ],
+          "invalidates_downstream": [],
+          "acceptance": "用户在盲评中明确选择；未选择不阻塞共用电子准备",
+          "acceptance_check": null,
+          "authorization": "human-decision",
+          "status": "gated",
+          "reasons": [
+            "尚无回执"
+          ],
+          "evidence": [],
+          "risk": "评审泄漏答案 → blind-key 不公开"
+        },
+        "T-MDL-1": {
+          "id": "T-MDL-1",
+          "lane": "MODEL",
+          "title": "数学模型（电源/接口/架构/机械）",
+          "owner": "agent",
+          "environment": "python314",
+          "depends_on": [
+            "T-REQ-1"
+          ],
+          "invalidates_downstream": [
+            "T-MDL-2"
+          ],
+          "acceptance": "各模型脚本门禁全过；参数来源三分法登记",
+          "acceptance_check": "models",
+          "authorization": "none",
+          "status": "done",
+          "reasons": [],
+          "evidence": [
+            "TESTED:models@2026-11-29T03:31:23+00:00"
+          ],
+          "risk": "模型与实现漂移 → conformance 检查"
+        },
+        "T-MDL-2": {
+          "id": "T-MDL-2",
+          "lane": "MODEL",
+          "title": "Lean 合同与证明",
+          "owner": "agent",
+          "environment": "lean",
+          "depends_on": [
+            "T-MDL-1"
+          ],
+          "invalidates_downstream": [
+            "T-MDL-3"
+          ],
+          "acceptance": "lake build 通过；公理在白名单内；违规数 0",
+          "acceptance_check": "lean_proof",
+          "authorization": "none",
+          "status": "done",
+          "reasons": [],
+          "evidence": [
+            "TESTED:lean_proof@2026-11-29T03:30:54+00:00"
+          ],
+          "risk": "证明通过 ≠ 制造通过（三层分工）"
+        },
+        "T-MDL-3": {
+          "id": "T-MDL-3",
+          "lane": "MODEL",
+          "title": "模型↔实现↔工件一致性（MAP）",
+          "owner": "agent",
+          "environment": "python314",
+          "depends_on": [
+            "T-MDL-2"
+          ],
+          "invalidates_downstream": [],
+          "acceptance": "每条映射的定理/源码/工件都能解析；抽掉任一项负向测试必须失败",
+          "acceptance_check": "conformance",
+          "authorization": "none",
+          "status": "stale",
+          "reasons": [
+            "conformance 回执已过期（源码树变化）"
+          ],
+          "evidence": [],
+          "risk": "只改一侧语义 → conformance 抓住"
+        },
+        "T-SW-1": {
+          "id": "T-SW-1",
+          "lane": "SW",
+          "title": "软件原型（按键/ASR/GPT/TTS/LED/静音）",
+          "owner": "agent",
+          "environment": "python314",
+          "depends_on": [
+            "T-REQ-1"
+          ],
+          "invalidates_downstream": [
+            "T-SW-2"
+          ],
+          "acceptance": "状态机适配器合法/非法轨迹 fixtures 全过；静音与优先级实测",
+          "acceptance_check": "firmware_smoke",
+          "authorization": "none",
+          "status": "done",
+          "reasons": [],
+          "evidence": [
+            "TESTED:firmware_smoke@2026-11-29T03:32:47+00:00"
+          ],
+          "risk": "云端依赖不可用 → 离线状态机仍可验证"
+        },
+        "T-SW-2": {
+          "id": "T-SW-2",
+          "lane": "SW",
+          "title": "端到端联调",
+          "owner": "shared",
+          "environment": "hardware-bench",
+          "depends_on": [
+            "T-SW-1",
+            "T-ELEC-2"
+          ],
+          "invalidates_downstream": [
+            "T-MFG-1"
+          ],
+          "acceptance": "真实按键→ASR→GPT→TTS→LED 全链；时延 p50/p95 如实记录",
+          "acceptance_check": "end_to_end",
+          "authorization": "none",
+          "status": "ready",
+          "reasons": [
+            "未运行验收检查 end_to_end（该检查器尚未实现：先建立证据通道）"
+          ],
+          "evidence": [],
+          "risk": "不得用模拟替代真机证据"
+        },
+        "T-MFG-1": {
+          "id": "T-MFG-1",
+          "lane": "VERIFY",
+          "title": "制造授权（人工）",
+          "owner": "human",
+          "environment": "human",
+          "depends_on": [
+            "T-ELEC-4",
+            "T-MEC-3",
+            "T-MEC-2",
+            "T-SW-2"
+          ],
+          "invalidates_downstream": [
+            "T-BLD-1"
+          ],
+          "acceptance": "用户确认 SKU/数量/运费/风险；回执绑定当前候选身份",
+          "acceptance_check": null,
+          "authorization": "human-manufacturing",
+          "status": "gated",
+          "reasons": [
+            "尚无回执"
+          ],
+          "evidence": [],
+          "risk": "未授权下单不可撤销；方案选择不等于制造授权"
+        },
+        "T-BLD-1": {
+          "id": "T-BLD-1",
+          "lane": "VERIFY",
+          "title": "装配与首次通电",
+          "owner": "human",
+          "environment": "hardware-bench",
+          "depends_on": [
+            "T-MFG-1"
+          ],
+          "invalidates_downstream": [
+            "T-TST-1"
+          ],
+          "acceptance": "人执行并记录；Agent 不得代替或伪造观察",
+          "acceptance_check": null,
+          "authorization": "human-power",
+          "status": "gated",
+          "reasons": [
+            "制造尚未授权：不得先通电"
+          ],
+          "evidence": [],
+          "risk": "短路/过热；按官方保护与限流步骤"
+        },
+        "T-TST-1": {
+          "id": "T-TST-1",
+          "lane": "VERIFY",
+          "title": "实物测试与验收",
+          "owner": "shared",
+          "environment": "hardware-bench",
+          "depends_on": [
+            "T-BLD-1"
+          ],
+          "invalidates_downstream": [
+            "T-DOC-1"
+          ],
+          "acceptance": "实测达标或如实记录未达标；模拟证据不得替代实物",
+          "acceptance_check": "physical_acceptance",
+          "authorization": "none",
+          "status": "blocked",
+          "reasons": [
+            "未运行验收检查 physical_acceptance（该检查器尚未实现：先建立证据通道）",
+            "等待依赖：T-BLD-1"
+          ],
+          "evidence": [],
+          "risk": "未实测不得标 verified"
+        },
+        "T-DOC-1": {
+          "id": "T-DOC-1",
+          "lane": "DOC",
+          "title": "教程与工作台归档",
+          "owner": "agent",
+          "environment": "python314",
+          "depends_on": [
+            "T-TST-1"
+          ],
+          "invalidates_downstream": [],
+          "acceptance": "check.py/build.py 通过；桌面+手机目检",
+          "acceptance_check": "site_check",
+          "authorization": "none",
+          "status": "blocked",
+          "reasons": [
+            "验收工件存在但依赖未完成：T-TST-1"
+          ],
+          "evidence": [
+            "TESTED:site_check@2026-11-29T03:32:55+00:00"
+          ],
+          "risk": "文档与证据漂移 → check.py 拦截"
+        }
+      },
+      "order": [
+        "T-ADT-1",
+        "T-REQ-1",
+        "T-ARC-1",
+        "T-ELEC-1",
+        "T-ELEC-2",
+        "T-ELEC-3",
+        "T-ELEC-4",
+        "T-MEC-1",
+        "T-MEC-2",
+        "T-MEC-3",
+        "T-VIS-1",
+        "T-VIS-2",
+        "T-MDL-1",
+        "T-MDL-2",
+        "T-MDL-3",
+        "T-SW-1",
+        "T-SW-2",
+        "T-MFG-1",
+        "T-BLD-1",
+        "T-TST-1",
+        "T-DOC-1"
+      ],
+      "lanes": {
+        "DOC": [
+          "T-ADT-1",
+          "T-DOC-1"
+        ],
+        "ARC": [
+          "T-REQ-1",
+          "T-ARC-1"
+        ],
+        "ELEC": [
+          "T-ELEC-1",
+          "T-ELEC-2",
+          "T-ELEC-3",
+          "T-ELEC-4"
+        ],
+        "MECH": [
+          "T-MEC-1",
+          "T-MEC-2",
+          "T-MEC-3"
+        ],
+        "VIS": [
+          "T-VIS-1",
+          "T-VIS-2"
+        ],
+        "MODEL": [
+          "T-MDL-1",
+          "T-MDL-2",
+          "T-MDL-3"
+        ],
+        "SW": [
+          "T-SW-1",
+          "T-SW-2"
+        ],
+        "VERIFY": [
+          "T-MFG-1",
+          "T-BLD-1",
+          "T-TST-1"
+        ]
+      },
+      "summary": {
+        "total": 21,
+        "done": 9,
+        "ready": 2,
+        "blocked": 10,
+        "done_ids": [
+          "T-ADT-1",
+          "T-REQ-1",
+          "T-ELEC-1",
+          "T-ELEC-2",
+          "T-MEC-1",
+          "T-VIS-1",
+          "T-MDL-1",
+          "T-MDL-2",
+          "T-SW-1"
+        ],
+        "ready_ids": [
+          "T-ELEC-3",
+          "T-SW-2"
+        ],
+        "blocked_ids": [
+          "T-ARC-1",
+          "T-ELEC-4",
+          "T-MEC-2",
+          "T-MEC-3",
+          "T-VIS-2",
+          "T-MDL-3",
+          "T-MFG-1",
+          "T-BLD-1",
+          "T-TST-1",
+          "T-DOC-1"
+        ]
+      }
+    }
+  },
+  "verify": {
+    "christmas-buddy": {
+      "principle": "Spec → Model → Proof → Implementation → Artifact → Runtime → Human。任一层缺失必须登记，不得用上层证据替代下层：Lean 通过 ≠ 文件绑定通过 ≠ 实物通过。",
+      "updated": "2026-11-29",
+      "entries": [
+        {
+          "id": "TR-001",
+          "claim": "晚安键在任何状态都有最高优先；晚安态静音",
+          "conclusion": "script-verified",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-005",
+                "status": "ok",
+                "text": "2×2 实体按键：说话/重复/魔法灯效/晚安（最高优先）",
+                "acceptance": "Lean thm_sleep_priority：任何状态 sleep→Goodnight；晚安态静音（thm_goodnight_silent）"
+              }
+            ],
+            "model": {
+              "status": "ok",
+              "module": "ChristmasBuddy.StateMachine",
+              "theorems": [
+                "thm_sleep_priority",
+                "thm_goodnight_silent",
+                "thm_goodnight_terminal"
+              ],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/proof/src/ChristmasBuddy/StateMachine.lean",
+                "status": "ok"
+              },
+              {
+                "path": "source-data/christmas-buddy/firmware/state_machine.py",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "proof/verification.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "TESTED",
+              "kind": "script",
+              "receipt": "firmware_smoke",
+              "receipt_status": "PASS",
+              "receipt_stale": false,
+              "as_of": "2026-11-29T03:32:47+00:00",
+              "reason": null,
+              "note": "实现层穷举 84 转移与 Lean 一致；音频后端为离线模拟"
+            },
+            "human": null
+          }
+        },
+        {
+          "id": "TR-002",
+          "claim": "致命错误不被晚安键掩盖、错误可恢复；唤醒回到 Idle 安全态",
+          "conclusion": "script-verified",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-005",
+                "status": "ok",
+                "text": "2×2 实体按键：说话/重复/魔法灯效/晚安（最高优先）",
+                "acceptance": "Lean thm_sleep_priority：任何状态 sleep→Goodnight；晚安态静音（thm_goodnight_silent）"
+              },
+              {
+                "id": "REQ-012",
+                "status": "ok",
+                "text": "儿童安全：紧急静音、无数据口、断电开关、防短路",
+                "acceptance": "双静音路径（Pi + ESP32 硬件）在网表；USB 数据 DNP；F1/F2/F3 分域 PTC"
+              }
+            ],
+            "model": {
+              "status": "ok",
+              "module": "ChristmasBuddy.StateMachine",
+              "theorems": [
+                "thm_fatal_not_goodnight",
+                "thm_error_recoverable",
+                "thm_wake_returns_idle_safe"
+              ],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/proof/src/ChristmasBuddy/StateMachine.lean",
+                "status": "ok"
+              },
+              {
+                "path": "source-data/christmas-buddy/firmware/state_machine.py",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "proof/verification.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "TESTED",
+              "kind": "script",
+              "receipt": "firmware_smoke",
+              "receipt_status": "PASS",
+              "receipt_stale": false,
+              "as_of": "2026-11-29T03:32:47+00:00",
+              "reason": null,
+              "note": "实现层不变量测试；未做真机轨迹回放"
+            },
+            "human": null
+          }
+        },
+        {
+          "id": "TR-003",
+          "claim": "电源预算在适配器能力内：魔法灯全亮与最坏并发均不超 5V/3A",
+          "conclusion": "not-yet",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-009",
+                "status": "ok",
+                "text": "外置合规 5V/3A USB-C 供电，无电池",
+                "acceptance": "Lean Power 定理全部 PASS（数量与违规数由 proof/verification.json 回执给出，不写死）"
+              }
+            ],
+            "model": {
+              "status": "ok",
+              "module": "ChristmasBuddy.Power",
+              "theorems": [
+                "thm_magic_within_adapter",
+                "thm_worst_within_adapter",
+                "thm_3v3_rail",
+                "thm_rail_sum_bound"
+              ],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/power/power_budget.py",
+                "status": "ok"
+              },
+              {
+                "path": "source-data/christmas-buddy/proof/src/ChristmasBuddy/Power.lean",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "power/budget.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              },
+              {
+                "path": "proof/verification.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "NOT_YET",
+              "kind": null,
+              "receipt": null,
+              "receipt_status": null,
+              "receipt_stale": null,
+              "as_of": null,
+              "reason": "未实测电流（需实物与限流电源）",
+              "note": null
+            },
+            "human": null
+          }
+        },
+        {
+          "id": "TR-004",
+          "claim": "LED 轨有上限且覆盖未截断需求",
+          "conclusion": "simulation-only",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-009",
+                "status": "ok",
+                "text": "外置合规 5V/3A USB-C 供电，无电池",
+                "acceptance": "Lean Power 定理全部 PASS（数量与违规数由 proof/verification.json 回执给出，不写死）"
+              }
+            ],
+            "model": {
+              "status": "ok",
+              "module": "ChristmasBuddy.Power",
+              "theorems": [
+                "thm_led_capped_rail",
+                "thm_led_rail_covers_uncapped"
+              ],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/power/power_budget.py",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "power/budget.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "TESTED",
+              "kind": "simulation",
+              "receipt": "mech_assembly",
+              "receipt_status": "PASS",
+              "receipt_stale": false,
+              "as_of": "2026-11-29T03:31:24+00:00",
+              "reason": null,
+              "note": "数值模型执行，不等于实测"
+            },
+            "human": null
+          }
+        },
+        {
+          "id": "TR-005",
+          "claim": "未批准/未冻结/未登记的候选一律不可制造；旧批准不随内容变化生效",
+          "conclusion": "script-verified",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-014",
+                "status": "ok",
+                "text": "研发过程可追溯：模型/证明/工件哈希",
+                "acceptance": "m5_manifest 全量哈希一致；verification.json 中定理 0 违规（数量由回执推导，禁止手写）"
+              }
+            ],
+            "model": {
+              "status": "ok",
+              "module": "ChristmasBuddy.Version",
+              "theorems": [
+                "thm_unapproved_not_manufacturable",
+                "thm_incomplete_never_manufacturable",
+                "thm_version_change_invalidates_old_approval",
+                "thm_unregistered_record_not_manufacturable"
+              ],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/m5_manifest.py",
+                "status": "ok"
+              },
+              {
+                "path": "source-data/christmas-buddy/release-spec.json",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "m5_manifest.py",
+                "status": "ok",
+                "manifest": "BOUND"
+              },
+              {
+                "path": "proof/verification.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "TESTED",
+              "kind": "script",
+              "receipt": "m5_check",
+              "receipt_status": "PASS",
+              "receipt_stale": false,
+              "as_of": "2026-11-29T03:33:03+00:00",
+              "reason": null,
+              "note": "Python 层真实文件绑定"
+            },
+            "human": {
+              "gate": "fabrication",
+              "title": "制造授权（不可逆）",
+              "closed": false,
+              "reason": "尚无回执",
+              "note": "现实授权真实性由工作台 GATE 负责，Lean/脚本不证人的身份"
+            }
+          }
+        },
+        {
+          "id": "TR-006",
+          "claim": "release_hash 绑定内容身份，批准记录精确匹配；manifest_hash 只做封套完整性",
+          "conclusion": "script-verified",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-014",
+                "status": "ok",
+                "text": "研发过程可追溯：模型/证明/工件哈希",
+                "acceptance": "m5_manifest 全量哈希一致；verification.json 中定理 0 违规（数量由回执推导，禁止手写）"
+              }
+            ],
+            "model": {
+              "status": "ok",
+              "module": "ChristmasBuddy.Version",
+              "theorems": [
+                "thm_release_hash_mismatch_not_manufacturable",
+                "thm_approval_release_mismatch_not_manufacturable",
+                "thm_approver_identity_mismatch_not_manufacturable"
+              ],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/m5_manifest.py",
+                "status": "ok"
+              },
+              {
+                "path": "source-data/christmas-buddy/proof/MAP.md",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "m5_manifest.py",
+                "status": "ok",
+                "manifest": "BOUND"
+              },
+              {
+                "path": "proof/verification.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "TESTED",
+              "kind": "script",
+              "receipt": "adversarial",
+              "receipt_status": "PASS",
+              "receipt_stale": false,
+              "as_of": "2026-11-29T03:30:55+00:00",
+              "reason": null,
+              "note": null
+            },
+            "human": null
+          }
+        },
+        {
+          "id": "TR-007",
+          "claim": "目录工件哈希确定、与枚举顺序无关、临时文件不入哈希",
+          "conclusion": "script-verified",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-014",
+                "status": "ok",
+                "text": "研发过程可追溯：模型/证明/工件哈希",
+                "acceptance": "m5_manifest 全量哈希一致；verification.json 中定理 0 违规（数量由回执推导，禁止手写）"
+              }
+            ],
+            "model": {
+              "status": "ok",
+              "module": "ChristmasBuddy.Version",
+              "theorems": [
+                "thm_dir_manifest_pure"
+              ],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/m5_manifest.py",
+                "status": "ok"
+              },
+              {
+                "path": "workbench/kernel/util.py",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "m5_manifest.py",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "TESTED",
+              "kind": "script",
+              "receipt": "adversarial",
+              "receipt_status": "PASS",
+              "receipt_stale": false,
+              "as_of": "2026-11-29T03:30:55+00:00",
+              "reason": null,
+              "note": null
+            },
+            "human": null
+          }
+        },
+        {
+          "id": "TR-008",
+          "claim": "网表 ERC 0 error（模型层），且与 BOM 关键器件一致",
+          "conclusion": "script-verified",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-007",
+                "status": "ok",
+                "text": "嘉立创 EDA 设计，PCB 打样 + SMT 贴片可制造",
+                "acceptance": "网表 ERC 0 error；EDA 客户端内创建工程并通过 sch/pcb DRC；四元组 pcb 段冻结"
+              }
+            ],
+            "model": {
+              "status": "n/a",
+              "module": null,
+              "theorems": [],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/eda/netlist.py",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "eda/netlist.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              },
+              {
+                "path": "eda/erc_report.md",
+                "status": "ok",
+                "manifest": "BOUND"
+              },
+              {
+                "path": "bom.csv",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "TESTED",
+              "kind": "script",
+              "receipt": "netlist_erc",
+              "receipt_status": "PASS",
+              "receipt_stale": false,
+              "as_of": "2026-11-29T03:32:55+00:00",
+              "reason": null,
+              "note": "模型层 ERC；不等于 EDA 客户端 DRC"
+            },
+            "human": null
+          }
+        },
+        {
+          "id": "TR-009",
+          "claim": "机械装配门禁与 STEP 几何复核通过，总高在 120–160mm",
+          "conclusion": "simulation-only",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-001",
+                "status": "ok",
+                "text": "精灵形态，总高 120–160mm，头/体/帽/围巾分件",
+                "acceptance": "机械模型导出总高几何推算 ≤160.5mm，装配检查 20/20 PASS"
+              },
+              {
+                "id": "REQ-003",
+                "status": "ok",
+                "text": "Free 摆放：独立底座，不固定床架",
+                "acceptance": "底座 Ø92+ 带 4 橡胶脚；无床架连接件"
+              },
+              {
+                "id": "REQ-008",
+                "status": "ok",
+                "text": "P1S 3D 打印外壳，可打印可装配可维修",
+                "acceptance": "装配检查含公差链与螺柱；试打印试装记录"
+              }
+            ],
+            "model": {
+              "status": "n/a",
+              "module": null,
+              "theorems": [],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/mech/build_mech.py",
+                "status": "ok"
+              },
+              {
+                "path": "source-data/christmas-buddy/mech/openings.py",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "mech/outputs/scheme_a/",
+                "status": "ok",
+                "manifest": "BOUND"
+              },
+              {
+                "path": "mech/outputs/scheme_b/",
+                "status": "ok",
+                "manifest": "BOUND"
+              },
+              {
+                "path": "mech/assembly_check.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "TESTED",
+              "kind": "simulation",
+              "receipt": "mech_assembly",
+              "receipt_status": "PASS",
+              "receipt_stale": false,
+              "as_of": "2026-11-29T03:31:24+00:00",
+              "reason": null,
+              "note": "CAD/STEP 层，不是实物"
+            },
+            "human": {
+              "gate": "print_measure",
+              "title": "试打印与公差实测",
+              "closed": false,
+              "reason": "尚无回执",
+              "note": "试打印公差必须人工实测"
+            }
+          }
+        },
+        {
+          "id": "TR-010",
+          "claim": "试打印测件覆盖槽位/贯穿/封闭孔三类风险",
+          "conclusion": "not-yet",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-008",
+                "status": "ok",
+                "text": "P1S 3D 打印外壳，可打印可装配可维修",
+                "acceptance": "装配检查含公差链与螺柱；试打印试装记录"
+              }
+            ],
+            "model": {
+              "status": "n/a",
+              "module": null,
+              "theorems": [],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/mech/gen_print_coupons.py",
+                "status": "ok"
+              },
+              {
+                "path": "source-data/christmas-buddy/mech/coupon_verify.py",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "mech/outputs/print-coupon/",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "NOT_YET",
+              "kind": null,
+              "receipt": null,
+              "receipt_status": null,
+              "receipt_stale": null,
+              "as_of": null,
+              "reason": "未打印、未测量；measurement-record.csv 为空模板",
+              "note": null
+            },
+            "human": {
+              "gate": "print_measure",
+              "title": "试打印与公差实测",
+              "closed": false,
+              "reason": "尚无回执",
+              "note": null
+            }
+          }
+        },
+        {
+          "id": "TR-011",
+          "claim": "视觉约束四色锁定，渲染来源登记且标注数字模拟",
+          "conclusion": "not-yet",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-004",
+                "status": "ok",
+                "text": "四色外观：奶油白/森林绿/圣诞红/星光金",
+                "acceptance": "visual-specs 色板恰好 4 色锁定 HEX"
+              },
+              {
+                "id": "REQ-013",
+                "status": "ok",
+                "text": "视觉达收藏级：两案盲评择优",
+                "acceptance": "真实参数模型渲染 8 视图 ×2 案；盲评协议执行并记录"
+              }
+            ],
+            "model": {
+              "status": "n/a",
+              "module": null,
+              "theorems": [],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/visual/visual_specs.py",
+                "status": "ok"
+              },
+              {
+                "path": "source-data/christmas-buddy/visual/render_blender.py",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "visual/visual-specs.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              },
+              {
+                "path": "visual/render-provenance.json",
+                "status": "ok",
+                "manifest": null
+              }
+            ],
+            "runtime": {
+              "status": "NOT_YET",
+              "kind": null,
+              "receipt": null,
+              "receipt_status": null,
+              "receipt_stale": null,
+              "as_of": null,
+              "reason": "渲染未在本轮重跑；盲评未执行",
+              "note": null
+            },
+            "human": {
+              "gate": "visual_blind",
+              "title": "外观盲评选择",
+              "closed": false,
+              "reason": "尚无回执",
+              "note": null
+            }
+          }
+        },
+        {
+          "id": "TR-012",
+          "claim": "LED 眼与树灯扩展在网表/BOM 中定义，树灯 V1 不装配",
+          "conclusion": "not-yet",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-002",
+                "status": "ok",
+                "text": "表情 = 左右两只 3×3 RGB LED 矩阵眼，无彩屏",
+                "acceptance": "网表含 J5/J6 眼模组接口；状态机定义 Idle/Listening/Thinking/Speaking/Magic/Goodnight/Error 眼部状态"
+              },
+              {
+                "id": "REQ-011",
+                "status": "ok",
+                "text": "预留圣诞树灯光扩展接口",
+                "acceptance": "J8 + 独立 PTC 在网表/BOM；V1 不装配"
+              }
+            ],
+            "model": {
+              "status": "n/a",
+              "module": null,
+              "theorems": [],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/eda/netlist.py",
+                "status": "ok"
+              },
+              {
+                "path": "source-data/christmas-buddy/bom.csv",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "eda/netlist.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              },
+              {
+                "path": "bom.csv",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "NOT_YET",
+              "kind": null,
+              "receipt": null,
+              "receipt_status": null,
+              "receipt_stale": null,
+              "as_of": null,
+              "reason": "硬件未制造",
+              "note": null
+            },
+            "human": null
+          }
+        },
+        {
+          "id": "TR-013",
+          "claim": "音频链路（I2S 麦/Class-D/声学通道）已建模，时延与音质待实测",
+          "conclusion": "not-yet",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-006",
+                "status": "ok",
+                "text": "GPT 对话 + 语音识别 + 语音合成（云链路）",
+                "acceptance": "任务书验收：流式管线首音频 p50≤3s、p95≤5s（实测轮判定，预研不声称达成）"
+              },
+              {
+                "id": "REQ-010",
+                "status": "ok",
+                "text": "音频：I2S 麦 + Class-D 功放 + 声学通道",
+                "acceptance": "机械检查扬声器开孔 ≥60% 振膜；mic 孔同轴；实测录音回放轮验证"
+              }
+            ],
+            "model": {
+              "status": "n/a",
+              "module": null,
+              "theorems": [],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "source-data/christmas-buddy/interfaces/interfaces.py",
+                "status": "ok"
+              },
+              {
+                "path": "source-data/christmas-buddy/mech/build_mech.py",
+                "status": "ok"
+              },
+              {
+                "path": "source-data/christmas-buddy/firmware/pipeline.py",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "interfaces/interfaces.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              },
+              {
+                "path": "mech/assembly_check.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "NOT_YET",
+              "kind": null,
+              "receipt": null,
+              "receipt_status": null,
+              "receipt_stale": null,
+              "as_of": null,
+              "reason": "音频链路为离线模拟；真机录音/时延未实测",
+              "note": null
+            },
+            "human": null
+          }
+        },
+        {
+          "id": "TR-014",
+          "claim": "任务 DAG、状态与验证视图由工作台从工件推导，不手工维护计数",
+          "conclusion": "script-verified",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-007",
+                "status": "ok",
+                "text": "嘉立创 EDA 设计，PCB 打样 + SMT 贴片可制造",
+                "acceptance": "网表 ERC 0 error；EDA 客户端内创建工程并通过 sch/pcb DRC；四元组 pcb 段冻结"
+              },
+              {
+                "id": "REQ-014",
+                "status": "ok",
+                "text": "研发过程可追溯：模型/证明/工件哈希",
+                "acceptance": "m5_manifest 全量哈希一致；verification.json 中定理 0 违规（数量由回执推导，禁止手写）"
+              }
+            ],
+            "model": {
+              "status": "n/a",
+              "module": null,
+              "theorems": [],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "scripts/gen_eng_tasks.py",
+                "status": "ok"
+              },
+              {
+                "path": "workbench/kernel/derive.py",
+                "status": "ok"
+              },
+              {
+                "path": "workbench/kernel/dag.py",
+                "status": "ok"
+              },
+              {
+                "path": "workbench/kernel/conformance.py",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "tasks/christmas-buddy-v1.tasks.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              },
+              {
+                "path": "proof/verification.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "TESTED",
+              "kind": "script",
+              "receipt": "task_book",
+              "receipt_status": "PASS",
+              "receipt_stale": false,
+              "as_of": "2026-11-29T03:32:55+00:00",
+              "reason": null,
+              "note": "任务 DAG 生成一致性；工作台派生视图另由单测逐字段重建比对"
+            },
+            "human": null
+          }
+        },
+        {
+          "id": "TR-015",
+          "claim": "真实嘉立创 EDA 工程存在，网表/DRC 可被机器探针采集",
+          "conclusion": "not-yet",
+          "layers": {
+            "spec": [
+              {
+                "id": "REQ-007",
+                "status": "ok",
+                "text": "嘉立创 EDA 设计，PCB 打样 + SMT 贴片可制造",
+                "acceptance": "网表 ERC 0 error；EDA 客户端内创建工程并通过 sch/pcb DRC；四元组 pcb 段冻结"
+              }
+            ],
+            "model": {
+              "status": "n/a",
+              "module": null,
+              "theorems": [],
+              "missing": []
+            },
+            "proof": {
+              "status": "ok",
+              "result": "PASS",
+              "as_of": "2026-11-29"
+            },
+            "implementation": [
+              {
+                "path": "scripts/eda_probe.py",
+                "status": "ok"
+              }
+            ],
+            "artifact": [
+              {
+                "path": "eda/eda-project.json",
+                "status": "ok",
+                "manifest": null
+              },
+              {
+                "path": "eda/netlist.json",
+                "status": "ok",
+                "manifest": "BOUND"
+              }
+            ],
+            "runtime": {
+              "status": "NOT_YET",
+              "kind": null,
+              "receipt": null,
+              "receipt_status": null,
+              "receipt_stale": null,
+              "as_of": null,
+              "reason": "探针实测：38 器件、150 导线、导出网表 0 网；原理图未连接，DRC 未确认",
+              "note": null
+            },
+            "human": null
+          }
+        }
+      ],
+      "summary": {
+        "total": 15,
+        "not_yet": 6,
+        "simulation_only": 2,
+        "script_verified": 7,
+        "human_accepted": 0,
+        "runtime_verified": 0
+      }
+    }
+  },
+  "lessons": {
+    "schema": "engineering-lessons/1.0",
+    "updated": "2026-11-29",
+    "scope_note": "来源：PR #28–#43 的真实提交、检查器源码、负向测试与 Review Finding。每条经验必须引用可达提交或现存源码；不得只写聊天结论。",
+    "lessons": [
+      {
+        "id": "LES-CAD-01",
+        "topic": "CAD 几何：占位尺寸与真实干涉",
+        "original_problem": "外壳第一版出现实心腔体、螺柱与圆角干涉；USB 两孔重叠被合并成一个错误开孔。",
+        "root_cause": "建模脚本只做布尔并集，没有对导出 STEP 重新做几何检查；尺寸来源混合了官方图、估读与占位值。",
+        "counterexample": "G2-0 版：腔体未被切除、螺柱与圆角相交；G2-1 初版：USB 开孔 11.2×8.5 实际是两个重叠孔。",
+        "fix": "新增 check_case.py 几何检查器：STEP 重导入后按体积/面积/探针判断；尺寸三态来源登记（官方/实测/占位）；开孔改为两个独立孔。",
+        "fix_refs": [
+          {
+            "commit": "9b14179",
+            "files": [
+              "source-data/agent-button-deck/pcba-v1/cad/check_case.py"
+            ]
+          },
+          {
+            "commit": "40ffc9a",
+            "files": [
+              "source-data/agent-button-deck/pcba-v1/cad/g2-case-r1.py"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "source-data/agent-button-deck/pcba-v1/cad/check_case.py --self-test"
+          ],
+          "negative_cases": 5,
+          "assertion": "删除孔/缩小槽/盲孔三种注入必须 FAIL"
+        },
+        "applies_to": [
+          "任何参数化 CAD",
+          "STEP 导出链"
+        ],
+        "primitive_candidate": true,
+        "primitive_rationale": "几何检查器 + 负向自检可作为硬件领域适配器原语；但当前只有两个项目用例，先保留在领域层。",
+        "prevention_rule": "任何 CAD 结论必须来自导出后的几何探针，不得只凭建模脚本返回值；占位尺寸不得进入冻结版本。"
+      },
+      {
+        "id": "LES-CHK-01",
+        "topic": "检查器故障注入：PASS 必须证明规则真的执行",
+        "original_problem": "测试通过但目标规则可能根本没跑（例如禁用目录哈希后仍 PASS），形成假安全感。",
+        "root_cause": "测试只断言最终结果，没有证明检查器是失败的必要条件。",
+        "counterexample": "A11 只断言 BOM 缺行诊断；若 approval_consistency 被绕过，诊断消失但套件仍 PASS。",
+        "fix": "引入 *-FI 故障注入：临时禁用目标检查器，断言诊断必须消失；再恢复并断言诊断存在。",
+        "fix_refs": [
+          {
+            "commit": "85e0452",
+            "files": [
+              "source-data/christmas-buddy/manifest_adversarial_tests.py"
+            ]
+          },
+          {
+            "commit": "f086ca7",
+            "files": [
+              "source-data/christmas-buddy/manifest_adversarial_tests.py"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "source-data/christmas-buddy/manifest_adversarial_tests.py"
+          ],
+          "negative_cases": 8,
+          "assertion": "A11-FI / A15-FI / A26-FI / A34-FI / A41-FI / A49-FI / A55-FI 必须全部 PASS"
+        },
+        "applies_to": [
+          "所有检查器",
+          "所有自动化验收"
+        ],
+        "primitive_candidate": true,
+        "primitive_rationale": "故障注入是通用测试治理原语，不依赖硬件领域。",
+        "prevention_rule": "新增检查器必须同时提交正向、负向和故障注入三类证据；缺一不得标记 TESTED。"
+      },
+      {
+        "id": "LES-MAP-01",
+        "topic": "模型代码一致性：生成文件必须可逐字节重现",
+        "original_problem": "Lean 生成文件可被手改而检查仍通过；模型与 Python 检查器语义可能各改一边。",
+        "root_cause": "生成文件只被当作普通工件哈希，没有“同一纯函数重新渲染”的约束。",
+        "counterexample": "手改 ReleaseCurrent.lean 的 currentTuple/Registry/R1 但保留正确哈希串。",
+        "fix": "render_lean 纯函数；check 用同一函数重渲染并逐字节比对；手改后重新 build 自愈；MAP.md 登记三层分工。",
+        "fix_refs": [
+          {
+            "commit": "c22cc7d",
+            "files": [
+              "source-data/christmas-buddy/m5_manifest.py",
+              "source-data/christmas-buddy/proof/MAP.md"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "source-data/christmas-buddy/manifest_lean_gen_tests.py"
+          ],
+          "negative_cases": 5,
+          "assertion": "R-×5 手改五项全部 FAIL；regen 后自愈"
+        },
+        "applies_to": [
+          "代码生成",
+          "模型↔实现映射"
+        ],
+        "primitive_candidate": true,
+        "primitive_rationale": "模型中心开发的通用要求：生成物是受控投影。",
+        "prevention_rule": "凡由模型生成的代码/数据，必须提供同函数重渲染比对；禁止把生成物当手工编辑对象。"
+      },
+      {
+        "id": "LES-HASH-01",
+        "topic": "双层哈希：内容身份与批准封套解环",
+        "original_problem": "合法批准记录在数学上无法生成：manifest_hash 包含 approval_records，而记录又要求等于 manifest_hash。",
+        "root_cause": "批准元数据进入内容基线，形成 H = SHA256(Payload(H)) 固定点。",
+        "counterexample": "PR #37 Review #4727422072：POS-B 全链在旧模型下不可完成。",
+        "fix": "release_hash（内容，不含批准元数据）+ manifest_hash（封套，含 release_hash 但不含自身）；批准记录绑定 release_hash。",
+        "fix_refs": [
+          {
+            "commit": "626981a",
+            "files": [
+              "source-data/christmas-buddy/m5_manifest.py",
+              "source-data/christmas-buddy/reports/06-two-layer-release-hash.md"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "source-data/christmas-buddy/manifest_lean_gen_tests.py"
+          ],
+          "negative_cases": 8,
+          "assertion": "解环：批准元数据变化 → release_hash 稳定、manifest_hash 变化；N1–N8 精确 FAIL"
+        },
+        "applies_to": [
+          "发布合同",
+          "任何带批准记录的哈希模型"
+        ],
+        "primitive_candidate": true,
+        "primitive_rationale": "内容身份与授权元数据分离是可复用合同设计。",
+        "prevention_rule": "哈希基线不得包含自身的派生值；授权元数据不得进入内容身份。"
+      },
+      {
+        "id": "LES-GIT-01",
+        "topic": "Git 生命周期：source_commit 受控固定与可达性",
+        "original_problem": "批准提交后 HEAD 前移，若 source_commit 取当前 HEAD，候选身份会漂移；不可达提交可能静默通过。",
+        "root_cause": "构建时自动取 HEAD；缺少历史可达性校验。",
+        "counterexample": "在 A 提交内容、B 提交批准，重建候选时 source_commit 变成 B。",
+        "fix": "release-spec.json 受控固定 source_commit；git merge-base --is-ancestor 校验；独立临时 Git 仓做 A→B→C 生命周期测试。",
+        "fix_refs": [
+          {
+            "commit": "c22cc7d",
+            "files": [
+              "source-data/christmas-buddy/m5_manifest.py",
+              "source-data/christmas-buddy/manifest_git_lifecycle_tests.py"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "source-data/christmas-buddy/manifest_git_lifecycle_tests.py"
+          ],
+          "negative_cases": 12,
+          "assertion": "缺失/非法/不可达 source_commit 必须 build 拒绝；A→B 后身份不变；C 后旧批准失效"
+        },
+        "applies_to": [
+          "发布候选",
+          "可复现构建"
+        ],
+        "primitive_candidate": true,
+        "primitive_rationale": "版本证据绑定不可变提交是通用发布原语。",
+        "prevention_rule": "证据必须绑定不可变提交；禁止用构建时 HEAD 代表候选内容版本。"
+      },
+      {
+        "id": "LES-MAN-01",
+        "topic": "Manifest 覆盖：登记清单必须与实时扫描逐字段一致",
+        "original_problem": "删除/新增/篡改 Manifest 登记条目后 check 仍 PASS，因为哈希基于实时扫描而不是登记清单。",
+        "root_cause": "只比较哈希，没有比较“登记投影”与“实时扫描”。",
+        "counterexample": "A17 删除 BOUND 条目；A18 增加虚构条目；A22 改目录 files。",
+        "fix": "artifact_inventory_diffs 逐字段比较；schema/product 权威性划分；REQUIRED_PRODUCT_ARTIFACTS 双端覆盖；REQUIRED_MANUFACTURING_PENDING 双向闭合。",
+        "fix_refs": [
+          {
+            "commit": "76d4c3e",
+            "files": [
+              "source-data/christmas-buddy/m5_manifest.py"
+            ]
+          },
+          {
+            "commit": "f086ca7",
+            "files": [
+              "source-data/christmas-buddy/m5_manifest.py"
+            ]
+          },
+          {
+            "commit": "b8f2e8c",
+            "files": [
+              "source-data/christmas-buddy/m5_manifest.py"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "source-data/christmas-buddy/manifest_adversarial_tests.py"
+          ],
+          "negative_cases": 17,
+          "assertion": "A17–A27 / A29–A41 全部精确诊断；删除登记后重建仍拒绝"
+        },
+        "applies_to": [
+          "清单/Manifest",
+          "交付物完整性"
+        ],
+        "primitive_candidate": true,
+        "primitive_rationale": "登记清单与实时状态的一致性检查可跨项目复用。",
+        "prevention_rule": "Manifest 的权威字段必须逐字段与实时扫描比对；关键交付物必须有覆盖规则，不能靠自愿登记。"
+      },
+      {
+        "id": "LES-GER-01",
+        "topic": "Gerber 角色识别：锚定末尾层标识，前缀不参与",
+        "original_problem": "项目名前缀含 Top 时，缺失的顶层铜/阻焊被前缀词错误补足，不完整包被判 BOUND。",
+        "root_cause": "用整名 token 集合匹配层角色，前缀词污染判定。",
+        "counterexample": "Review #4729238041：Top-Copper_Bottom / Top-SolderMask_Bottom 被误判为包含 TOP_COPPER。",
+        "fix": "LayerIdentity Parser 只取文件名末尾完整层标识；五词前缀污染对抗；空目录不得 BOUND。",
+        "fix_refs": [
+          {
+            "commit": "b8f2e8c",
+            "files": [
+              "source-data/christmas-buddy/m5_manifest.py"
+            ]
+          },
+          {
+            "commit": "bd2ff1f",
+            "files": [
+              "source-data/christmas-buddy/m5_manifest.py"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "source-data/christmas-buddy/manifest_adversarial_tests.py"
+          ],
+          "negative_cases": 8,
+          "assertion": "A50–A55 精确缺层；旧 parser 下 bug 重现（A55-FI）"
+        },
+        "applies_to": [
+          "Gerber/制造包",
+          "文件角色识别"
+        ],
+        "primitive_candidate": false,
+        "primitive_rationale": "层命名属于 EDA 领域适配器，不进通用原语。",
+        "prevention_rule": "制造文件角色必须按末尾层标识判定并登记解析器实测；首次真实导出后必须按实际文件复核映射。"
+      },
+      {
+        "id": "LES-ENV-01",
+        "topic": "环境漂移：默认解释器不能代表全链环境",
+        "original_problem": "2026-11-29 起默认 python3 变为 3.15（无 cadquery/mistune），全链静默失败。",
+        "root_cause": "脚本与文档默认依赖 PATH 上的 python3，没有版本合同。",
+        "counterexample": "同一命令在 3.14 通过、在 3.15 报 ModuleNotFoundError。",
+        "fix": "工作台 env-contract.json + 实时探针；检查命令统一用受检解释器；回执记录 python 路径。",
+        "fix_refs": [
+          {
+            "commit": "bd2ff1f",
+            "files": [
+              "source-data/christmas-buddy/reports/04-checker-governance.md"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "workbench/test_kernel.py"
+          ],
+          "negative_cases": 2,
+          "assertion": "探针报告 drift；check 命令解析到 3.14"
+        },
+        "applies_to": [
+          "所有本机自动化",
+          "CI"
+        ],
+        "primitive_candidate": true,
+        "primitive_rationale": "环境合同与探针是跨项目通用能力。",
+        "prevention_rule": "任何证据回执必须记录解释器/工具版本；禁止用未经检查的系统默认解释器跑验收。"
+      },
+      {
+        "id": "LES-HUM-01",
+        "topic": "人工授权：方案选择不得自动升级为制造授权",
+        "original_problem": "架构/外观选择容易被当成“可以下单”，或 Agent 代替用户签字。",
+        "root_cause": "决策记录与授权记录混在同一状态字段。",
+        "counterexample": "A15 APPROVED 但注册表无精确记录；工作台若无独立门禁，会把选择当批准。",
+        "fix": "决策回执带 authorization_kind 与 candidate；制造授权独立门禁并要求候选完整、Manifest 无漂移、回执绑定 release_hash。",
+        "fix_refs": [
+          {
+            "commit": "2658ae4",
+            "files": [
+              "source-data/christmas-buddy/release-spec.json",
+              "source-data/christmas-buddy/m5_manifest.py"
+            ]
+          },
+          {
+            "commit": "626981a",
+            "files": [
+              "source-data/christmas-buddy/reports/06-two-layer-release-hash.md"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "workbench/test_gates.py"
+          ],
+          "negative_cases": 4,
+          "assertion": "decision 回执不得关闭 fabrication；旧候选授权失效；Agent 不能代替人写回执"
+        },
+        "applies_to": [
+          "所有人工门禁",
+          "付款/打样/通电"
+        ],
+        "primitive_candidate": true,
+        "primitive_rationale": "决策与授权的分离是通用治理原语。",
+        "prevention_rule": "决策回执与制造授权必须是不同 kind；授权必须绑定候选身份并可失效。"
+      },
+      {
+        "id": "LES-EVID-01",
+        "topic": "证据分层：模拟、脚本、实物不得互相冒充",
+        "original_problem": "CAD/数值模型通过被写成产品验证通过；渲染被当成实物照片。",
+        "root_cause": "只有通过/失败，没有证据类型。",
+        "counterexample": "mech_assembly PASS 被写成“装配已验证”；render-provenance 未标注数字模拟。",
+        "fix": "三级证据标签（PROVEN/TESTED/RUNTIME/HUMAN/NOT_YET）；digest 绑定；traceability.json 强制 runtime.status 与 receipt。",
+        "fix_refs": [
+          {
+            "commit": "85e0452",
+            "files": [
+              "source-data/christmas-buddy/reports/04-checker-governance.md"
+            ]
+          },
+          {
+            "commit": "bd2ff1f",
+            "files": [
+              "source-data/christmas-buddy/proof/MAP.md"
+            ]
+          }
+        ],
+        "regression": {
+          "tests": [
+            "workbench/kernel/conformance.py --negative"
+          ],
+          "negative_cases": 2,
+          "assertion": "把 simulation 标成 physical、或 TESTED 不引用回执必须 FAIL"
+        },
+        "applies_to": [
+          "所有验收",
+          "对外文档"
+        ],
+        "primitive_candidate": true,
+        "primitive_rationale": "证据等级是通用治理原语。",
+        "prevention_rule": "每条状态必须带证据等级与来源；模拟证据不得进入实物验收结论。"
+      }
+    ]
+  },
+  "gates": {
+    "christmas-buddy": {
+      "architecture": {
+        "project": "christmas-buddy",
+        "title": "电子架构 A/B 选择",
+        "why": "A（Pi Zero 2 W + ESP32-S3）与 B（单 ESP32-S3）改变电源、音频与固件路径；选定后不再反复。",
+        "options": [
+          {
+            "id": "A",
+            "label": "A：Pi + ESP32 双处理器",
+            "recommended": true,
+            "detail": "云端链路成熟、音频由 Pi 负责；成本与功耗高，PCB 更大。"
+          },
+          {
+            "id": "B",
+            "label": "B：单 ESP32-S3",
+            "recommended": false,
+            "detail": "成本低、板小；ASR/TTS 全部上云，时延与内存风险高。"
+          }
+        ],
+        "scope": "design-candidate",
+        "impact": [
+          "T-ELEC-2",
+          "T-ELEC-3",
+          "T-SW-1",
+          "T-SW-2"
+        ],
+        "reversible": "本地 EDA 按候选 A 准备属可逆设计，不视为签字。",
+        "candidate_sources": [
+          "source-data/christmas-buddy/architecture/architecture.json"
+        ],
+        "closed": false,
+        "reason": "尚无回执",
+        "receipt_id": null,
+        "decided_at": null,
+        "choice": null,
+        "candidate_digest": "097bb8929c63f45361117069cb33c7eafc3603c2b736d8e1eb7eb21822ebab77",
+        "receipt_digest": null,
+        "stale": false
+      },
+      "visual_blind": {
+        "project": "christmas-buddy",
+        "title": "外观盲评选择",
+        "why": "两套外观方案需在不知道答案的情况下选择；选择结果决定渲染与外壳细节。",
+        "options": [
+          {
+            "id": "X",
+            "label": "方案 X",
+            "recommended": false,
+            "detail": "盲评页方案 X。"
+          },
+          {
+            "id": "Y",
+            "label": "方案 Y",
+            "recommended": false,
+            "detail": "盲评页方案 Y。"
+          }
+        ],
+        "scope": "design-candidate",
+        "impact": [
+          "T-VIS-1",
+          "T-MEC-1"
+        ],
+        "reversible": "未选择不阻塞共用电子准备与现有外壳原型。",
+        "candidate_sources": [
+          "source-data/christmas-buddy/visual/visual-specs.json"
+        ],
+        "closed": false,
+        "reason": "尚无回执",
+        "receipt_id": null,
+        "decided_at": null,
+        "choice": null,
+        "candidate_digest": "2bf5d702d744bbd3b0010f671e9b445ffbc90ae48b6dac035f549f974fab3a9c",
+        "receipt_digest": null,
+        "stale": false
+      },
+      "eda_route": {
+        "project": "christmas-buddy",
+        "title": "EDA 工程路线",
+        "why": "云端团队工程与本地 .eprj3 影响工程归属、协作与入库方式。",
+        "options": [
+          {
+            "id": "local",
+            "label": "本地 .eprj3（推荐）",
+            "recommended": true,
+            "detail": "工程在本人磁盘，双向同步；仓库只存导出证据与哈希。"
+          },
+          {
+            "id": "cloud",
+            "label": "云端团队工程",
+            "recommended": false,
+            "detail": "官方推荐流；需要 teamUuid/folderUuid，工程主体在云端。"
+          }
+        ],
+        "scope": "design-candidate",
+        "impact": [
+          "T-ELEC-2"
+        ],
+        "reversible": "本地工程已建立，可随时改为云端；本选择不等于制造授权。",
+        "candidate_sources": [
+          "source-data/christmas-buddy/eda/workspace-register.json",
+          "source-data/christmas-buddy/eda/project-snapshot/ChristmasBuddy-V1-snapshot.zip"
+        ],
+        "closed": false,
+        "reason": "尚无回执",
+        "receipt_id": null,
+        "decided_at": null,
+        "choice": null,
+        "candidate_digest": "c8dc28591e08ccdfe49d18e8e0537bf1dacb5943744359c01c9ca6aff10d3bca",
+        "receipt_digest": null,
+        "stale": false
+      },
+      "print_measure": {
+        "project": "christmas-buddy",
+        "title": "试打印与公差实测",
+        "why": "打印公差与装配间隙必须由实物测量确认，模型不能替人观察。",
+        "options": [
+          {
+            "id": "measured",
+            "label": "已打印并回填实测",
+            "recommended": false,
+            "detail": "把实测值写入 measurement-record.csv 后关闭。"
+          }
+        ],
+        "scope": "physical-evidence",
+        "impact": [
+          "T-MEC-3",
+          "T-MFG-1"
+        ],
+        "reversible": "测量记录可更正，但不得填写未测数据。",
+        "closed": false,
+        "reason": "尚无回执",
+        "receipt_id": null,
+        "decided_at": null,
+        "choice": null,
+        "candidate_digest": null,
+        "receipt_digest": null,
+        "stale": false
+      },
+      "fabrication": {
+        "project": "christmas-buddy",
+        "title": "制造授权（不可逆）",
+        "why": "打样、贴片与付款不可撤销；必须绑定当前候选身份与完整制造包。",
+        "options": [
+          {
+            "id": "authorize",
+            "label": "授权当前候选制造",
+            "recommended": false,
+            "detail": "确认 SKU/数量/运费/风险；回执绑定 release_hash。"
+          },
+          {
+            "id": "hold",
+            "label": "继续 HOLD",
+            "recommended": true,
+            "detail": "维持不下单。"
+          }
+        ],
+        "scope": "manufacturing",
+        "impact": [
+          "T-BLD-1"
+        ],
+        "reversible": "签名后不可撤销；方案选择不构成授权。",
+        "closed": false,
+        "reason": "尚无回执",
+        "receipt_id": null,
+        "decided_at": null,
+        "choice": null,
+        "candidate_digest": null,
+        "receipt_digest": null,
+        "stale": false
+      },
+      "first_power": {
+        "project": "christmas-buddy",
+        "title": "首次通电",
+        "why": "短路、过热与儿童安全风险；必须由人按限流步骤执行并记录。",
+        "options": [
+          {
+            "id": "powered",
+            "label": "已按限流步骤首次通电",
+            "recommended": false,
+            "detail": "记录电压/电流/异常现象。"
+          }
+        ],
+        "scope": "physical-evidence",
+        "impact": [
+          "T-TST-1"
+        ],
+        "reversible": "通电不可逆，异常须立即断电。",
+        "closed": false,
+        "reason": "制造尚未授权：不得先通电",
+        "receipt_id": null,
+        "decided_at": null,
+        "choice": null
+      }
+    },
+    "space-buddy-r1": {}
+  },
+  "home": {
+    "milestone": {
+      "kind": "gate",
+      "gate": "architecture",
+      "title": "电子架构 A/B 选择",
+      "project": "christmas-buddy",
+      "acceptance": "等待人工选择"
+    },
+    "pending_decisions": [
+      {
+        "project": "christmas-buddy",
+        "project_title": "Christmas Buddy 圣诞精灵机器人",
+        "gate": "architecture",
+        "title": "电子架构 A/B 选择",
+        "why": "A（Pi Zero 2 W + ESP32-S3）与 B（单 ESP32-S3）改变电源、音频与固件路径；选定后不再反复。",
+        "options": [
+          {
+            "id": "A",
+            "label": "A：Pi + ESP32 双处理器",
+            "recommended": true,
+            "detail": "云端链路成熟、音频由 Pi 负责；成本与功耗高，PCB 更大。"
+          },
+          {
+            "id": "B",
+            "label": "B：单 ESP32-S3",
+            "recommended": false,
+            "detail": "成本低、板小；ASR/TTS 全部上云，时延与内存风险高。"
+          }
+        ],
+        "impact": [
+          "T-ELEC-2",
+          "T-ELEC-3",
+          "T-SW-1",
+          "T-SW-2"
+        ],
+        "scope": "design-candidate",
+        "reversible": "本地 EDA 按候选 A 准备属可逆设计，不视为签字。",
+        "reason": "尚无回执"
+      },
+      {
+        "project": "christmas-buddy",
+        "project_title": "Christmas Buddy 圣诞精灵机器人",
+        "gate": "visual_blind",
+        "title": "外观盲评选择",
+        "why": "两套外观方案需在不知道答案的情况下选择；选择结果决定渲染与外壳细节。",
+        "options": [
+          {
+            "id": "X",
+            "label": "方案 X",
+            "recommended": false,
+            "detail": "盲评页方案 X。"
+          },
+          {
+            "id": "Y",
+            "label": "方案 Y",
+            "recommended": false,
+            "detail": "盲评页方案 Y。"
+          }
+        ],
+        "impact": [
+          "T-VIS-1",
+          "T-MEC-1"
+        ],
+        "scope": "design-candidate",
+        "reversible": "未选择不阻塞共用电子准备与现有外壳原型。",
+        "reason": "尚无回执"
+      },
+      {
+        "project": "christmas-buddy",
+        "project_title": "Christmas Buddy 圣诞精灵机器人",
+        "gate": "eda_route",
+        "title": "EDA 工程路线",
+        "why": "云端团队工程与本地 .eprj3 影响工程归属、协作与入库方式。",
+        "options": [
+          {
+            "id": "local",
+            "label": "本地 .eprj3（推荐）",
+            "recommended": true,
+            "detail": "工程在本人磁盘，双向同步；仓库只存导出证据与哈希。"
+          },
+          {
+            "id": "cloud",
+            "label": "云端团队工程",
+            "recommended": false,
+            "detail": "官方推荐流；需要 teamUuid/folderUuid，工程主体在云端。"
+          }
+        ],
+        "impact": [
+          "T-ELEC-2"
+        ],
+        "scope": "design-candidate",
+        "reversible": "本地工程已建立，可随时改为云端；本选择不等于制造授权。",
+        "reason": "尚无回执"
+      },
+      {
+        "project": "christmas-buddy",
+        "project_title": "Christmas Buddy 圣诞精灵机器人",
+        "gate": "print_measure",
+        "title": "试打印与公差实测",
+        "why": "打印公差与装配间隙必须由实物测量确认，模型不能替人观察。",
+        "options": [
+          {
+            "id": "measured",
+            "label": "已打印并回填实测",
+            "recommended": false,
+            "detail": "把实测值写入 measurement-record.csv 后关闭。"
+          }
+        ],
+        "impact": [
+          "T-MEC-3",
+          "T-MFG-1"
+        ],
+        "scope": "physical-evidence",
+        "reversible": "测量记录可更正，但不得填写未测数据。",
+        "reason": "尚无回执"
+      },
+      {
+        "project": "christmas-buddy",
+        "project_title": "Christmas Buddy 圣诞精灵机器人",
+        "gate": "fabrication",
+        "title": "制造授权（不可逆）",
+        "why": "打样、贴片与付款不可撤销；必须绑定当前候选身份与完整制造包。",
+        "options": [
+          {
+            "id": "authorize",
+            "label": "授权当前候选制造",
+            "recommended": false,
+            "detail": "确认 SKU/数量/运费/风险；回执绑定 release_hash。"
+          },
+          {
+            "id": "hold",
+            "label": "继续 HOLD",
+            "recommended": true,
+            "detail": "维持不下单。"
+          }
+        ],
+        "impact": [
+          "T-BLD-1"
+        ],
+        "scope": "manufacturing",
+        "reversible": "签名后不可撤销；方案选择不构成授权。",
+        "reason": "尚无回执"
+      },
+      {
+        "project": "christmas-buddy",
+        "project_title": "Christmas Buddy 圣诞精灵机器人",
+        "gate": "first_power",
+        "title": "首次通电",
+        "why": "短路、过热与儿童安全风险；必须由人按限流步骤执行并记录。",
+        "options": [
+          {
+            "id": "powered",
+            "label": "已按限流步骤首次通电",
+            "recommended": false,
+            "detail": "记录电压/电流/异常现象。"
+          }
+        ],
+        "impact": [
+          "T-TST-1"
+        ],
+        "scope": "physical-evidence",
+        "reversible": "通电不可逆，异常须立即断电。",
+        "reason": "制造尚未授权：不得先通电"
+      }
+    ],
+    "agent_tasks": [
+      {
+        "project": "christmas-buddy",
+        "id": "T-ELEC-3",
+        "lane": "ELEC",
+        "title": "PCB 布局与 DRC/DFM",
+        "owner": "agent",
+        "environment": "local-eda",
+        "acceptance": "pcb DRC 通过；板框与机械接口一致；未冻结不下单",
+        "check": "pcb_drc",
+        "status": "ready",
+        "reasons": [
+          "未运行验收检查 pcb_drc（该检查器尚未实现：先建立证据通道）"
+        ]
+      },
+      {
+        "project": "christmas-buddy",
+        "id": "T-SW-2",
+        "lane": "SW",
+        "title": "端到端联调",
+        "owner": "shared",
+        "environment": "hardware-bench",
+        "acceptance": "真实按键→ASR→GPT→TTS→LED 全链；时延 p50/p95 如实记录",
+        "check": "end_to_end",
+        "status": "ready",
+        "reasons": [
+          "未运行验收检查 end_to_end（该检查器尚未实现：先建立证据通道）"
+        ]
+      }
+    ],
+    "blockers": [
+      {
+        "project": "christmas-buddy",
+        "kind": "manufacturing",
+        "reason": "候选状态为 UNAPPROVED，未获人工批准",
+        "evidence": "derived"
+      },
+      {
+        "project": "christmas-buddy",
+        "kind": "manufacturing",
+        "reason": "版本四元组仅冻结 0/4 段",
+        "evidence": "derived"
+      },
+      {
+        "project": "christmas-buddy",
+        "kind": "manufacturing",
+        "reason": "批准注册表为空",
+        "evidence": "derived"
+      },
+      {
+        "project": "space-buddy-r1",
+        "kind": "manufacturing",
+        "reason": "CAD 设计检查未有效通过（尺寸存在占位/待实测项：connector_protrusion,board_envelope,usb_ports,usb_opening,usb_plug_envelope,skirt_usb_clearance,body,keys,boss）",
+        "evidence": "derived"
+      },
+      {
+        "project": "space-buddy-r1",
+        "kind": "manufacturing",
+        "reason": "PCB 版本未冻结（需真实 PCB 对象+DRC 全绿+联合验证通过）",
+        "evidence": "derived"
+      },
+      {
+        "project": "space-buddy-r1",
+        "kind": "manufacturing",
+        "reason": "板壳联合验证未完成",
+        "evidence": "derived"
+      },
+      {
+        "project": "space-buddy-r1",
+        "kind": "manufacturing",
+        "reason": "制造包缺件：EDA 原生工程、Gerber、BOM（LCSC 编号）、CPL、PCB STEP、外壳 STEP、分件 STL、外壳 3MF、装配说明、零件清单、版本清单",
+        "evidence": "derived"
+      },
+      {
+        "project": "christmas-buddy",
+        "kind": "task-blocked",
+        "reason": "T-ELEC-4 制造包（Gerber/BOM/CPL/STEP）：未运行验收检查 manufacturing_package（该检查器尚未实现：先建立证据通道）；等待依赖：T-ELEC-3",
+        "evidence": "dag"
+      },
+      {
+        "project": "christmas-buddy",
+        "kind": "task-blocked",
+        "reason": "T-MEC-3 板壳联合装配：未运行验收检查 joint_assembly（该检查器尚未实现：先建立证据通道）；等待依赖：T-ELEC-3, T-MEC-2",
+        "evidence": "dag"
+      },
+      {
+        "project": "christmas-buddy",
+        "kind": "task-stale",
+        "reason": "T-MDL-3 模型↔实现↔工件一致性（MAP）：conformance 回执已过期（源码树变化）",
+        "evidence": "dag"
+      },
+      {
+        "project": "christmas-buddy",
+        "kind": "task-blocked",
+        "reason": "T-TST-1 实物测试与验收：未运行验收检查 physical_acceptance（该检查器尚未实现：先建立证据通道）；等待依赖：T-BLD-1",
+        "evidence": "dag"
+      },
+      {
+        "project": "christmas-buddy",
+        "kind": "task-blocked",
+        "reason": "T-DOC-1 教程与工作台归档：验收工件存在但依赖未完成：T-TST-1",
+        "evidence": "dag"
+      }
+    ],
+    "deliverables": [
+      {
+        "project": "christmas-buddy",
+        "items": [
+          {
+            "label": "哈希绑定工件",
+            "value": 26,
+            "evidence": "TESTED"
+          },
+          {
+            "label": "Lean 定理",
+            "value": 52,
+            "evidence": "PROVEN"
+          },
+          {
+            "label": "显式待产出",
+            "value": 10,
+            "evidence": "NOT_YET"
+          }
+        ]
+      },
+      {
+        "project": "space-buddy-r1",
+        "items": [
+          {
+            "label": "四元组已完成段",
+            "value": 3,
+            "evidence": "ARTIFACT"
+          },
+          {
+            "label": "CAD 证据状态",
+            "value": "valid",
+            "evidence": "TESTED"
+          },
+          {
+            "label": "制造包缺件",
+            "value": 11,
+            "evidence": "NOT_YET"
+          }
+        ]
+      }
+    ]
+  },
   "documents": [
+    {
+      "id": "cb-manifest",
+      "path": "source-data/christmas-buddy/m5_manifest.json",
+      "name": "Christmas Buddy M5 Manifest"
+    },
+    {
+      "id": "cb-release-spec",
+      "path": "source-data/christmas-buddy/release-spec.json",
+      "name": "Release Spec（受控版本输入）"
+    },
+    {
+      "id": "cb-verification",
+      "path": "source-data/christmas-buddy/proof/verification.json",
+      "name": "Lean 验证回执"
+    },
+    {
+      "id": "cb-traceability",
+      "path": "source-data/christmas-buddy/proof/traceability.json",
+      "name": "追溯映射（机器可读）"
+    },
+    {
+      "id": "cb-map",
+      "path": "source-data/christmas-buddy/proof/MAP.md",
+      "name": "模型↔实现 MAP"
+    },
+    {
+      "id": "cb-dag",
+      "path": "source-data/christmas-buddy/tasks/christmas-buddy-v1.tasks.json",
+      "name": "工程任务 DAG"
+    },
+    {
+      "id": "cb-traceability-md",
+      "path": "source-data/christmas-buddy/tasks/traceability.md",
+      "name": "任务书（人读视图）"
+    },
+    {
+      "id": "cb-checker-governance",
+      "path": "source-data/christmas-buddy/reports/04-checker-governance.md",
+      "name": "检查器治理与故障注入"
+    },
+    {
+      "id": "cb-two-layer",
+      "path": "source-data/christmas-buddy/reports/06-two-layer-release-hash.md",
+      "name": "双层 Release 哈希规范"
+    },
+    {
+      "id": "cb-netlist",
+      "path": "source-data/christmas-buddy/eda/netlist.json",
+      "name": "网表模型"
+    },
+    {
+      "id": "lessons",
+      "path": "workbench/knowledge/lessons.json",
+      "name": "工程经验库（机器可读）"
+    },
+    {
+      "id": "env-contract",
+      "path": "workbench/env-contract.json",
+      "name": "环境合同"
+    },
     {
       "id": "button-brief",
       "path": "source-data/agent-button-deck/pcba-v1/product-brief.md",
@@ -676,6 +3436,21 @@
       "id": "button-interface",
       "path": "source-data/agent-button-deck/pcba-v1/interface-contract.md",
       "name": "Button Deck 接口与装配约定"
+    },
+    {
+      "id": "g2-case-taskbook",
+      "path": "source-data/agent-button-deck/pcba-v1/g2-case-cad-taskbook.md",
+      "name": "G2 外壳 CAD 任务书"
+    },
+    {
+      "id": "factory-delivery-plan",
+      "path": "source-data/agent-button-deck/pcba-v1/factory-delivery-plan.md",
+      "name": "工厂代制造交付方案（零焊接）"
+    },
+    {
+      "id": "hachimodock-study",
+      "path": "source-data/agent-button-deck/pcba-v1/reference-studies/hachimodock-study.md",
+      "name": "HachimoDock 参考工程研究"
     },
     {
       "id": "project-routes",
@@ -728,106 +3503,51 @@
       "name": "R1 设计修订（USB HID）"
     },
     {
-      "id": "cbu-eda-register",
-      "title": "EDA 工程登记（路径/uuid/回执）",
-      "path": "source-data/christmas-buddy/eda/workspace-register.json"
+      "id": "g1-devkitc-sku-check",
+      "path": "source-data/agent-button-deck/pcba-v1/g1-devkitc-sku-check.md",
+      "name": "G1 DevKitC SKU 核查"
     },
     {
-      "id": "cbu-netlist-consistency",
-      "title": "EDA↔模型网表逐引脚一致性报告（150/150 PASS）",
-      "path": "source-data/christmas-buddy/eda/netlist-consistency.json"
+      "id": "g1-switch-candidates",
+      "path": "source-data/agent-button-deck/pcba-v1/g1-silent-tactile-candidates.md",
+      "name": "G1 静音段落轴候选与样轴清单"
     },
     {
-      "id": "cbu-netlist-export",
-      "title": "真实 EDA 导出网表（91KB）",
-      "path": "source-data/christmas-buddy/eda/exports/netlist-from-eda.json"
+      "id": "bom-batch1-user",
+      "path": "source-data/agent-button-deck/pcba-v1/bom-batch1-user.md",
+      "name": "第一批采购清单（用户视角）"
     },
     {
-      "id": "cbu-snapshot-zip",
-      "title": "EDA 工程快照（剥离账号）",
-      "path": "source-data/christmas-buddy/eda/project-snapshot/ChristmasBuddy-V1-snapshot.zip"
+      "id": "jlc-dfm-checklist",
+      "path": "source-data/agent-button-deck/pcba-v1/jlc-dfm-checklist.md",
+      "name": "嘉立创工艺确认话术"
     },
     {
-      "id": "cbu-snapshot-receipt",
-      "title": "快照/恢复/生成器验证回执",
-      "path": "source-data/christmas-buddy/eda/snapshot-verify-receipt.json"
+      "id": "assembly-guide-draft",
+      "path": "source-data/agent-button-deck/pcba-v1/assembly-guide-draft.md",
+      "name": "组装说明（用户视角草稿）"
     },
     {
-      "id": "cbu-adapter",
-      "title": "EDA Adapter（可复现生成器）",
-      "path": "source-data/christmas-buddy/eda/eda_adapter.py"
-    },
-    {
-      "id": "cbu-ai-receipt",
-      "title": "语音原型实测回执",
-      "path": "source-data/christmas-buddy/ai/demo-output/receipt.json"
-    },
-    {
-      "id": "cbu-ai-reply",
-      "title": "语音原型应答音频（试听）",
-      "path": "source-data/christmas-buddy/ai/demo-output/reply-20261129-085843.m4a"
-    },
-    {
-      "id": "cbu-ai-question",
-      "title": "语音原型测试问句音频",
-      "path": "source-data/christmas-buddy/ai/demo-output/question-20261129-085843.m4a"
-    },
-    {
-      "id": "cbu-ai-readme",
-      "title": "语音原型 README（服务/费用/安全模型）",
-      "path": "source-data/christmas-buddy/ai/README.md"
-    },
-    {
-      "id": "cbu-parental",
-      "title": "家长控制配置",
-      "path": "source-data/christmas-buddy/ai/parental.json"
-    },
-    {
-      "id": "cbu-slicing",
-      "title": "C1-C3 切片设置与测量说明",
-      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/slicing-settings.md"
-    },
-    {
-      "id": "cbu-measurement",
-      "title": "测量记录（待人工填写）",
-      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/measurement-record.csv"
-    },
-    {
-      "id": "cbu-stl-c1",
-      "title": "C1 测件 STL",
-      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/C1-pcb-slot.stl"
-    },
-    {
-      "id": "cbu-stl-c2",
-      "title": "C2 测件 STL",
-      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/C2-hole-gauge.stl"
-    },
-    {
-      "id": "cbu-stl-c3",
-      "title": "C3 测件 STL",
-      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/C3-usb-opening.stl"
-    },
-    {
-      "id": "cbu-review-findings",
-      "title": "当前 GitHub Review Findings",
-      "path": "source-data/christmas-buddy/phase5/review-findings.json"
-    },
-    {
-      "id": "cbu-decisions",
-      "title": "三项设计决策（待用户）",
-      "path": "source-data/christmas-buddy/phase5/decisions.json"
-    },
-    {
-      "id": "cbu-sch-preview",
-      "title": "原理图布局预览 PNG",
-      "path": "public/media/christmas-buddy/eda-sch-layout-preview.png"
+      "id": "component-dimensions-registry",
+      "path": "source-data/agent-button-deck/pcba-v1/component-dimensions-registry.md",
+      "name": "实物尺寸统一登记表"
     }
   ],
   "resources": [
     {
+      "name": "外壳五视图 / G4 联合装配",
+      "url": "/g4-assembly-viewer.html",
+      "detail": "G4-0 三维装配检查（STEP 实算）；与外壳五视图共用查看页。"
+    },
+    {
+      "name": "外壳第一版（可旋转查看）",
+      "url": "/case-r1-viewer.html",
+      "detail": "G2-3 冻结外观原型；占位尺寸不冻结。"
+    },
+    {
       "name": "免费激活文件",
       "url": "https://lceda.cn/page/desktop-client-activation",
-      "detail": "登录本人账号获取；从手机取得文件后可交给我继续处理。"
+      "detail": "登录本人账号获取；工作台不接收激活文件。"
     },
     {
       "name": "官方激活说明",
@@ -847,7 +3567,29 @@
     {
       "name": "原来的 Maker Lab",
       "url": "https://diy-lab.mayf3.com/",
-      "detail": "继续查看教程和已有研究记录。"
+      "detail": "公开教程站点（8123 / 线上），与本机私有工作台分离。"
+    }
+  ],
+  "legacy": [
+    {
+      "name": "HachimoDock",
+      "note": "已有 PCB 复刻研究；四项上游疑点仍 open，未接入内核状态。",
+      "doc": "hachimo-blockers"
+    },
+    {
+      "name": "亲子教学随身记录器",
+      "note": "模块整合路线；最新采购与组装方案在教程站点维护。",
+      "url": "https://diy-lab.mayf3.com/projects/parent-child-recorder/"
+    },
+    {
+      "name": "Christmas Magic Tent / KURA",
+      "note": "结构与装饰项目，电子扩展暂缓；状态在教程站点维护。",
+      "url": "https://diy-lab.mayf3.com/projects/christmas-magic-tent/"
+    },
+    {
+      "name": "SO101 画树机器人",
+      "note": "成熟控制方案，按整机问题推进；未接入内核。",
+      "doc": "robot-workflow"
     }
   ]
 }
