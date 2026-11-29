@@ -15,20 +15,20 @@
     "scripts/check_component_selection.py"
   ],
   "input_files": 2,
-  "input_digest": "5c06e38de6e7a375bd52f706c0b8307a675e44ef13156baf2d37b9b68166d663",
-  "post_input_digest": "5c06e38de6e7a375bd52f706c0b8307a675e44ef13156baf2d37b9b68166d663",
+  "input_digest": "486a5633cfbf3316c99c37eab2712bbec85c483c6e399f7cb9c82f73ad28587c",
+  "post_input_digest": "486a5633cfbf3316c99c37eab2712bbec85c483c6e399f7cb9c82f73ad28587c",
   "outputs_declared": [],
   "external": [],
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-11-29T04:31:39+00:00",
+  "started_at": "2026-11-29T08:56:45+00:00",
   "duration_s": 0.04,
   "counts": {
     "passed": 1,
     "failed": 0,
     "total": 1
   },
-  "output_sha256": "b010a98d9bef0a128c527074ea3860ef1ed9571a224caf2828f5330a753e5333",
-  "output_tail": "[PASS] 元件选型：verified=16 hold=12 missing=0\n结果: ALL PASS"
+  "output_sha256": "85ca25aff0691fef1b4aa9870eea10c634717686a3eee9d6699a222bd71b828d",
+  "output_tail": "[PASS] 元件选型：verified=28 hold=11 missing=0\n结果: ALL PASS"
 }

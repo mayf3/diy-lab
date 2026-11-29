@@ -1,6 +1,6 @@
 # Christmas Buddy 逐位号选型表 v2（生成文件，勿手改）
 
-生成于 2026-11-29；位号 62；状态统计：{"ready": 60, "dnp": 2}
+生成于 2026-11-29；位号 61；状态统计：{"ready": 58, "dnp": 3}
 
 | 位号 | 型号 | 类别 | C 号 | 库存 | 封装 | 焊盘映射 | 状态 | 数据手册 | 阻塞 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@
 | U4 | TPS563201DDCR | onboard_smt | C116592 | 113730 | SOT-23-6_L2.9-W1.6-P0.95-LS2 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/011482f3226d434d8b6 | — |
 | L1 | 4.7µH/4.5A 一体成型（6×6mm） | onboard_smt | C520360 | 7460 | SMD 6×6mm | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/1d417c98c543d3c5b23 | — |
 | F1 | PTC 4A hold / 8A trip（6V，1206） | onboard_smt | C70173 | 1315 | 1206 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/ffdf7c415b0d2193734 | — |
-| F2 | PTC 1.5A hold / 3.5A trip（6V，1206） | onboard_smt | C70083 | 3990 | 1206 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/f635f8e6eef84c3fbd8 | — |
+| F2 | PTC 2A hold / 4A trip（6V，1206） | onboard_smt | C70167 | 3877 | 1206 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/ffdf7c415b0d2193734 | — |
 | F3 | PTC 1.0A hold / 1.8A trip（6V，1206） | onboard_smt | C66453 | 4440 | 1206 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/f635f8e6eef84c3fbd8 | — |
 | D1 | SMAJ5.0A | onboard_smt | C10758 | 9380 | SMA | verified | ready | https://www.lcsc.com/product-detail/C10758.html | — |
 | SW5 | SS-12D00-G3（500mA/24V） | onboard_tht | C22355741 | 20587 | THT 3P 8.8×3.9 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/7357551f1ab94cd5763 | — |
@@ -42,11 +42,10 @@
 | J8 | PH2.0-4PWB-WT（4P 卧贴） | onboard_smd_conn_dnp | C722764 | 11532 | SMD 4P 2.0mm right-angle | verified | dnp | https://datasheet.lcsc.com/datasheet/pdf/a90d4c5c37d2919b4c5 | V1 不贴装（DNP），保留焊盘/方案 |
 | J9 | ZX-SH1.0-4PWT（4P 卧贴） | onboard_smd_conn | C7430446 | 213640 | SMD 4P 1.0mm right-angle | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/af14ea09a440f8ce0f3 | — |
 | J10 | WAFER-PH2.0-6PWT-W1-P（6P 卧贴） | onboard_smd_conn | C22448402 | 690 | CONN-SMD_6P-P2.00_WAFER-PH2. | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/5e0b4442cf7926f6796 | — |
-| U8 | AO3401A | unknown | C15127 | 291870 | SOT-23 | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b2 | — |
-| R_LOAD_PU | 100kΩ ±1% 0402 | unknown | C25741 | 2749400 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25741.html | — |
-| R_LOAD_SW | 10kΩ ±1% 0402 | unknown | C25744 | 7804900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25744.html | — |
-| C_LOAD_SS | 1µF 16V X7R 0402 | unknown | C49210445 | 107800 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C49210445.html | — |
-| R_BLEED | 10kΩ ±1% 0402 | unknown | C25744 | 7804900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25744.html | — |
+| U8 | TPS22965DSGR（5.7V/6A/16mΩ，受控斜率） | onboard_smt | C122837 | 7335 | UDFN-8-EP(2x2) | verified | ready | https://datasheet.lcsc.com/datasheet/pdf/0f9926a3ea29a9b4c25 | — |
+| R_ON_PD | 100kΩ ±1% 0402 | onboard_smt | C25741 | 2749400 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C25741.html | — |
+| C_CT | 1nF 50V X7R 0402 | onboard_smt | C106205 | 10054500 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C106205.html | — |
+| S3 | 0Ω ±1% 0402（仅方案 B 贴装） | onboard_smt | C17168 | 3424800 | 0402 | verified | dnp | https://www.lcsc.com/product-detail/C17168.html | V1 不贴装（DNP），保留焊盘/方案 |
 | C_BST | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |
 | C_IN | 10µF 16V X7R 0805 | unknown | C326595 | 179420 | 0805 | verified | ready | https://www.lcsc.com/product-detail/C326595.html | — |
 | C_INHF | 0.1µF 16V X7R 0402 | unknown | C1525 | 1964900 | 0402 | verified | ready | https://www.lcsc.com/product-detail/C1525.html | — |

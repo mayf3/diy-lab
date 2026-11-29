@@ -3,8 +3,8 @@
   "generated_on": "2026-11-29",
   "rule": "每行必须能回答：位号/型号/C 号/库存/封装/焊盘映射/阻塞原因；云库存在与真实库存分开记录；不得编造 C 号。",
   "counts": {
-    "ready": 60,
-    "dnp": 2
+    "ready": 58,
+    "dnp": 3
   },
   "designators": [
     {
@@ -226,15 +226,15 @@
     },
     {
       "ref": "F2",
-      "part": "PTC 1.5A hold（50°C 1.17A）",
+      "part": "PTC 2A hold（50°C 1.5A ≥ LED 全白 1.32A）",
       "class": "onboard_smt",
       "bom_id": "B12",
-      "mpn": "PTC 1.5A hold / 3.5A trip（6V，1206）",
+      "mpn": "PTC 2A hold / 4A trip（6V，1206）",
       "manufacturer": null,
-      "c_number": "C70083",
-      "stock": 3990,
-      "stock_url": "https://www.lcsc.com/product-detail/C70083.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f635f8e6eef84c3fbd82883b9e6c8a6f.pdf?productCode=C70083",
+      "c_number": "C70167",
+      "stock": 3877,
+      "stock_url": "https://www.lcsc.com/product-detail/C70167.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/ffdf7c415b0d2193734fa083b4e63df7.pdf?productCode=C70170",
       "library": null,
       "alternates": [],
       "symbol": null,
@@ -295,7 +295,7 @@
     },
     {
       "ref": "SW5",
-      "part": "电源侧键（栅极信号）",
+      "part": "电源侧键（TPS22965 ON）",
       "class": "onboard_tht",
       "bom_id": "B13",
       "mpn": "SS-12D00-G3（500mA/24V）",
@@ -341,7 +341,7 @@
     },
     {
       "ref": "R_G",
-      "part": "100kΩ 下拉",
+      "part": "100kΩ 静音门上拉（默认静音）",
       "class": "onboard_smt",
       "bom_id": "B20-R0402-100K",
       "mpn": "100kΩ ±1% 0402",
@@ -897,31 +897,31 @@
     },
     {
       "ref": "U8",
-      "part": "AO3401A P-MOS 负载开关",
-      "class": "unknown",
+      "part": "TPS22965 负载开关（受控斜率）",
+      "class": "onboard_smt",
       "bom_id": "B29",
-      "mpn": "AO3401A",
+      "mpn": "TPS22965DSGR（5.7V/6A/16mΩ，受控斜率）",
       "manufacturer": null,
-      "c_number": "C15127",
-      "stock": 291870,
-      "stock_url": "https://www.lcsc.com/product-detail/C15127.html",
-      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b295f14f381aa4c.pdf?productCode=C15127",
+      "c_number": "C122837",
+      "stock": 7335,
+      "stock_url": "https://www.lcsc.com/product-detail/C122837.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0f9926a3ea29a9b4c253723ba056a8f9.pdf?productCode=C122837",
       "library": null,
       "alternates": [],
       "symbol": null,
-      "footprint": "SOT-23",
+      "footprint": "UDFN-8-EP(2x2)",
       "pad_status": "verified",
       "source": [
         "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
       "status": "ready",
-      "package": "SOT-23"
+      "package": "UDFN-8-EP(2x2)"
     },
     {
-      "ref": "R_LOAD_PU",
-      "part": "100kΩ 栅极上拉（默认关断）",
-      "class": "unknown",
+      "ref": "R_ON_PD",
+      "part": "100kΩ ON 下拉（默认关断）",
+      "class": "onboard_smt",
       "bom_id": "B20-R0402-100K",
       "mpn": "100kΩ ±1% 0402",
       "manufacturer": null,
@@ -942,16 +942,16 @@
       "package": "0402"
     },
     {
-      "ref": "R_LOAD_SW",
-      "part": "10kΩ 栅极开关电阻",
-      "class": "unknown",
-      "bom_id": "B20-R0402-10K",
-      "mpn": "10kΩ ±1% 0402",
+      "ref": "C_CT",
+      "part": "1nF 斜率电容（≥25V）",
+      "class": "onboard_smt",
+      "bom_id": "B20-C0402-1N",
+      "mpn": "1nF 50V X7R 0402",
       "manufacturer": null,
-      "c_number": "C25744",
-      "stock": 7804900,
-      "stock_url": "https://www.lcsc.com/product-detail/C25744.html",
-      "datasheet": "https://www.lcsc.com/product-detail/C25744.html",
+      "c_number": "C106205",
+      "stock": 10054500,
+      "stock_url": "https://www.lcsc.com/product-detail/C106205.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C106205.html",
       "library": null,
       "alternates": [],
       "symbol": null,
@@ -965,16 +965,16 @@
       "package": "0402"
     },
     {
-      "ref": "C_LOAD_SS",
-      "part": "1µF 软启动电容",
-      "class": "unknown",
-      "bom_id": "B20-C0402-1U",
-      "mpn": "1µF 16V X7R 0402",
+      "ref": "S3",
+      "part": "静音门方案选择（方案 B 贴装）",
+      "class": "onboard_smt",
+      "bom_id": "B20-R0402-0R",
+      "mpn": "0Ω ±1% 0402（仅方案 B 贴装）",
       "manufacturer": null,
-      "c_number": "C49210445",
-      "stock": 107800,
-      "stock_url": "https://www.lcsc.com/product-detail/C49210445.html",
-      "datasheet": "https://www.lcsc.com/product-detail/C49210445.html",
+      "c_number": "C17168",
+      "stock": 3424800,
+      "stock_url": "https://www.lcsc.com/product-detail/C17168.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C17168.html",
       "library": null,
       "alternates": [],
       "symbol": null,
@@ -983,31 +983,10 @@
       "source": [
         "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [],
-      "status": "ready",
-      "package": "0402"
-    },
-    {
-      "ref": "R_BLEED",
-      "part": "10kΩ 主轨泄放",
-      "class": "unknown",
-      "bom_id": "B20-R0402-10K",
-      "mpn": "10kΩ ±1% 0402",
-      "manufacturer": null,
-      "c_number": "C25744",
-      "stock": 7804900,
-      "stock_url": "https://www.lcsc.com/product-detail/C25744.html",
-      "datasheet": "https://www.lcsc.com/product-detail/C25744.html",
-      "library": null,
-      "alternates": [],
-      "symbol": null,
-      "footprint": "0402",
-      "pad_status": "verified",
-      "source": [
-        "位号级 C 覆盖（designator-map，带理由）"
+      "blockers": [
+        "V1 不贴装（DNP），保留焊盘/方案"
       ],
-      "blockers": [],
-      "status": "ready",
+      "status": "dnp",
       "package": "0402"
     },
     {

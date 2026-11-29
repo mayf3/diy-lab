@@ -10,7 +10,7 @@ B08,SMT,MEMS 麦克风,ICS-43434（C5656610，LGA-6 3.5×2.7）,1,CHECK,https://
 B09,SMT,电平转换,SN74LVC1T45DBVR（C7843）,1,CHECK,https://www.lcsc.com/product-detail/C7843.html
 B10,SMT,N-MOS,2N7002（C8545，SOT-23）,1,CHECK,https://www.lcsc.com/product-detail/C8545.html
 B11,SMT,TVS,SMAJ5.0A（C10758）,1,CHECK,https://www.lcsc.com/product-detail/C10758.html
-B12,SMT,自恢复保险丝,F1 SL1206400 C70173 / F2 nSMD150 C70083 / F3 nSMD100 C66453（均 1206）,3,CHECK,LCSC C70173 / C70083 / C66453；按 50°C 降额
+B12,SMT,自恢复保险丝,F1 SL1206400 C70173 / F2 SL1206200 C70167 / F3 nSMD100 C66453（均 1206；F2 2A hold 50°C=1.5A ≥ LED 全白 1.32A）,3,CHECK,https://www.lcsc.com/product-detail/C70173.html；C70167：https://www.lcsc.com/product-detail/C70167.html；C66453：https://www.lcsc.com/product-detail/C66453.html
 B13,THT,电源侧键,SS-12D00-G3（C22355741，500mA/24V；只切栅极）,1,CHECK,https://www.lcsc.com/product-detail/C22355741.html
 B14,SMT,轻触开关,TS-1187A-B-A-B（C318884，5.1×5.1）,5,CHECK,https://www.lcsc.com/product-detail/C318884.html
 B15,SMT,USB-C 母座,TYPE-C-31-M-12（C165948，16P/5A）,1,CHECK,https://www.lcsc.com/product-detail/C165948.html
@@ -18,22 +18,23 @@ B16,THT,Pi 排母,2×20P 2.54mm 排母（C5124634，40P/2.5A）,1,CHECK,https://
 B17,SMT,PH2.0 连接器,2P 卧贴 C3029440 ×1；4P 卧贴 C722764 ×3（J8 DNP 仍留焊盘）,4,CHECK,LCSC C3029440 / C722764
 B18,SMT,调试座,SH1.0-4P 卧贴（C7430446）,1,CHECK,https://www.lcsc.com/product-detail/C7430446.html
 B19,SMT,功率电感,CR6045-4R7N（C520360，4.7µH/3A/Isat 4.5A/24mΩ，6×6mm）,1,CHECK,https://www.lcsc.com/product-detail/C520360.html
-B20-R0402-0R,SMT,0Ω 0402,0Ω ±1% 0402（C17168）：U7、S1、S2（DNP）,3,CHECK,https://www.lcsc.com/product-detail/C17168.html
-B20-R0402-10K,SMT,10kΩ 0402,10kΩ ±1% 0402（C25744）：R_EN/R_FBL/R_BOOT/R_LOAD_SW/R_BLEED,5,CHECK,https://www.lcsc.com/product-detail/C25744.html
+B20-R0402-0R,SMT,0Ω 0402,0Ω ±1% 0402（C17168）：U7、S1、S2（DNP）、S3（仅方案 B）,4,CHECK,https://www.lcsc.com/product-detail/C17168.html
+B20-R0402-10K,SMT,10kΩ 0402,10kΩ ±1% 0402（C25744）：R_EN/R_FBL/R_BOOT,3,CHECK,https://www.lcsc.com/product-detail/C25744.html
 B20-R0402-33K,SMT,33kΩ 0402,33kΩ ±1% 0402（C25779）：R_FBH,1,CHECK,https://www.lcsc.com/product-detail/C25779.html
-B20-R0402-100K,SMT,100kΩ 0402,100kΩ ±1% 0402（C25741）：R_G/R_EN2/R_MIC_SD/R_LOAD_PU,4,CHECK,https://www.lcsc.com/product-detail/C25741.html
+B20-R0402-100K,SMT,100kΩ 0402,100kΩ ±1% 0402（C25741）：R_G/R_EN2/R_MIC_SD/R_ON_PD,4,CHECK,https://www.lcsc.com/product-detail/C25741.html
 B20-R0402-5K1,SMT,5.1kΩ 0402,5.1kΩ ±1% 0402（C25905）：R_CC1/R_CC2,2,CHECK,https://www.lcsc.com/product-detail/C25905.html
 B20-R0402-620K,SMT,620kΩ 0402,620kΩ ±1% 0402（C137952）：R_MODE,1,CHECK,https://www.lcsc.com/product-detail/C137952.html
 B20-C0402-100N,SMT,0.1µF 0402,0.1µF 16V X7R 0402（C1525）：C_BST/C_INHF/C_AMP2/C_MIC/C_ESP2/C_U6A/C_U6B/C_LED1-4,11,CHECK,https://www.lcsc.com/product-detail/C1525.html
-B20-C0402-1U,SMT,1µF 0402,1µF 16V X7R 0402（C49210445）：C_EN/C_LOAD_SS,2,CHECK,https://www.lcsc.com/product-detail/C49210445.html
+B20-C0402-1N,SMT,1nF 0402,1nF 50V X7R 0402（C106205）：C_CT（TPS22965 斜率电容，官方要求 ≥25V）,1,CHECK,https://www.lcsc.com/product-detail/C106205.html
+B20-C0402-1U,SMT,1µF 0402,1µF 16V X7R 0402（C49210445）：C_EN,1,CHECK,https://www.lcsc.com/product-detail/C49210445.html
 B20-C0805-10U,SMT,10µF 0805,10µF 16V X7R 0805（C326595）：C_IN/C_AMP1/C_ESP1/C_VBUS,4,CHECK,https://www.lcsc.com/product-detail/C326595.html
 B20-C1206-22U,SMT,22µF 1206,22µF 10V X7R 1206（C7393991）：C_OUT1/C_OUT2,2,CHECK,https://www.lcsc.com/product-detail/C7393991.html
 B21,SMT,主轨 bulk,470µF/10V 铝电解（C46550459，6.3×7.7mm）,1,CHECK,https://www.lcsc.com/product-detail/C46550459.html
 B22,外购,喇叭,28mm 4Ω 3W 内腔喇叭（声学轮定腔体）,1,HOLD,非贴片件；声学轮定
 B23,外购,眼灯模组,3×3 SK6812 模组（带飞线级联）,2,HOLD,外购模组
-B24,外购,星灯模组,4 颗 SK6812 星形模组,1,CHECK,外购模组
+B24,外购,星灯模组,4 颗 SK6812 星形模组,1,HOLD,外购模组（非 LCSC 渠道）；装配轮定
 B25,结构,螺钉/脚垫,M2.5 自攻 ×4 + M2.5 沉头 ×2 + 橡胶脚垫 ×4,1,HOLD,结构件
 B26,线材,级联线,PH2.0-3P 级联线（可选）,1,HOLD,线材
 B27,外购,电源,5V/3A 认证外置电源（USB-C，3A 线）,1,HOLD,认证电源；不得用劣质充电头
 B28,耗材,PLA,奶油白/森林绿/圣诞红/星光金 PLA 各 1 卷,4,HOLD,打印耗材
-B29,SMT,P-MOS 负载开关,AO3401A（C15127，SOT-23，-30V/-4A）,1,CHECK,https://www.lcsc.com/product-detail/C15127.html
+B29,SMT,负载开关 IC,TPS22965DSGR（C122837，UDFN-8 2×2，5.7V/6A/16mΩ，CT 受控斜率，QOD 225Ω）,1,CHECK,https://www.lcsc.com/product-detail/C122837.html

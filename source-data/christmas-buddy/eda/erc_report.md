@@ -1,6 +1,6 @@
 # Christmas Buddy V1 · 网表级原理图 ERC v2 报告（v0.4）
 
-日期：2026-11-29｜器件 62，网络 56
+日期：2026-11-29｜器件 61，网络 56
 
 ## 数据手册事实（官方 PDF 本地提取，2026-11-28）
 
@@ -11,10 +11,11 @@
 - **max98357**：ADI MAX98357A: VDD 2.5–5.5V；VDD 旁路 10µF + 0.1µF（单旁路电容即可工作）；SD_MODE 内部 92–108kΩ 下拉，上电/复位默认 shutdown；GAIN_SLOT=GND → 12dB；TQFN EP 必须接 GND
 - **ics43434**：TDK ICS-43434 DS-000069 Rev1.2: VDD 1.65–3.63V；VDD–GND 0.1µF；SD 输出需 100kΩ 下拉泄放；L/R 低=左声道（内部 100k 下拉）；SCK 低进入 standby；底部拾音孔
 - **esp32s3**：Espressif ESP32-S3-WROOM-1 + HW Design Guidelines: 3.3V 轨建议 10µF，数字电源脚旁 0.1µF；CHIP_PU 不得悬空，推荐 10kΩ+1µF RC；GPIO0 建议外部上拉，禁止大电容；模组天线端 Keepout Zone 禁铜/禁器件
-- **ptc**：TECHFUSE SL1206400: 6V/4A hold/8A trip，50°C hold=3.0A；nSMD150: 6V/1.5A，50°C=1.17A；nSMD100: 6V/1A，50°C=0.77A；PTC 必须按壳内 50°C 降额，不得用 25°C 额定值当工作电流
+- **ptc**：TECHFUSE SL1206400: 6V/4A hold/8A trip，50°C=3.0A；SL1206200: 6V/2A hold/4A trip，50°C=1.5A（覆盖 LED 全白 1.32A）；nSMD100: 6V/1A，50°C=0.77A（≥扩展 0.6A）。PTC 必须按壳内 50°C 降额；过流主保护=适配器限流，PTC 是后备
 - **usbc**：USB Type-C sink: CC1/CC2 各 5.1kΩ Rd；16P 5A 母座；VBUS 入口 10µF；大 bulk 放在软启动之后，避免热插拔浪涌
-- **sw5**：SOFNG SS-12D00-G3: 500mA/24V。不得串在 5V 主轨；本设计只把它当 AO3401A 栅极信号开关（电流 <0.1mA）
-- **pmos**：AOS AO3401A: -30V/-4A，RDS(on)<60mΩ@VGS=-4.5V，VGS ±12V；SOT-23 在 2.3A 时约 0.26W，布局需铺铜散热
+- **sw5**：SOFNG SS-12D00-G3: 500mA/24V。不得串在 5V 主轨；本设计只切换 TPS22965 ON 脚（VIH 1.2–5.7V，µA 级）
+- **tps22965**：TI TPS22965DSGR（ZHCSA62B）: VIN/VOUT/VON/VBIAS ≤6V（推荐 5.7）；6A 连续/8A 脉冲(<300µs,2%)；RON=16mΩ typ/25mΩ max@5V；SR(µs/V)=0.39×CT(pF)+13.4（VBIAS 5V，10–90%），tR=VIN×SR；CT=1nF → tR≈1.87ms@5V（Table 1=1869µs）；CT 电容耐压 ≥25V；QOD=225Ω typ（关断时 VOUT 对地放电）；ISD 0.2–8µA；ON 不得悬空（VIH 1.2V min/VIL 0.5V max）；EP 接 GND
+- **rpi_gpio**：BCM2711 ARM Peripherals Table 94：复位后 GPIO 默认上/下拉——GPIO0–8=High(上拉)，GPIO9–27=Low(下拉)；BCM25 默认下拉。Zero 2 W 用 BCM2710A1，按同族假设处理（待复核标记）
 
 ## P0 修复摘要
 

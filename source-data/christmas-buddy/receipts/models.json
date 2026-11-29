@@ -18,8 +18,8 @@
     "source-data/christmas-buddy/mech/params.py"
   ],
   "input_files": 5,
-  "input_digest": "8771eb1e7a3a8d9ccee5f42a118b19b444976e98363e08e35d4982ce9580c3fb",
-  "post_input_digest": "8771eb1e7a3a8d9ccee5f42a118b19b444976e98363e08e35d4982ce9580c3fb",
+  "input_digest": "242f2d3d34efac0437faff317cd9fb1eaa2828bfbdfaed2e8d996a940fe4074d",
+  "post_input_digest": "242f2d3d34efac0437faff317cd9fb1eaa2828bfbdfaed2e8d996a940fe4074d",
   "outputs_declared": [
     "source-data/christmas-buddy/power/budget.json",
     "source-data/christmas-buddy/interfaces/interfaces.json",
@@ -34,13 +34,13 @@
     "python": "/opt/homebrew/bin/python3.14@3.14.7",
     "cadquery": "2.8.0"
   },
-  "started_at": "2026-11-29T02:16:45+00:00",
-  "duration_s": 0.18,
+  "started_at": "2026-11-29T08:55:22+00:00",
+  "duration_s": 0.19,
   "counts": {
     "passed": 4,
     "failed": 0,
     "total": 4
   },
-  "output_sha256": "1ceba9ef613004369655e567d7b84916559b53f3961cd797f0ab4b87b23770fd",
-  "output_tail": "[PASS] 电源预算: power_budget: 6/6 PASS\n[PASS] 接口定义: interfaces: 9 connectors, 12 test points, 80 pins\n[PASS] 架构比较: architecture: A=4.15 B=3.43, recommended=A\n[PASS] 机械参数: mech_params.json written\n结果: ALL PASS"
+  "output_sha256": "e37957cca418578d16760c9083e48548e8e36536b0988281779587ff40119a55",
+  "output_tail": "[PASS] 电源预算: power_budget v2: 10/10 PASS；常规最坏 1438mA；全白 2276mA；浪涌 1049mA\n[PASS] 接口定义: interfaces: 9 connectors, 12 test points, 80 pins\n[PASS] 架构比较: architecture: A=4.15 B=3.43, recommended=A\n[PASS] 机械参数: mech_params.json written\n结果: ALL PASS"
 }

@@ -1,19 +1,19 @@
 {
   "schema": "cbu-dual-path/1.0",
-  "time": "2026-11-29T07:27:49+00:00",
+  "time": "2026-11-29T08:28:22+00:00",
   "editor": "嘉立创EDA(专业版) V4.1.105（DOCHEAD editVersion 4.1.105）",
   "adapter": "dual_path_verify.py",
   "inputs": {
-    "model_sha256": "06d8711091c0adb85353629d82637116ea1c645d116c77021b1e5a198845afa9",
+    "model_sha256": "22e810bdb3c067c6940bd6bf1a47439293e41c13d13739a653e30fac62d2d6e9",
     "snapshot_sha256": "748bf62677c0f3a48b9f0db27d8932d5898f6d9207ad59278c6f5e90096c5898"
   },
   "paths": {
     "snapshot_restore": {
       "ok": true,
-      "export_sha256": "8d5a9cbe3e0d2fd7341c173f40de00d2ca7371705714551f785b339d030d4f63",
+      "export_sha256": "2e0e249627988ed0355598be67f2ff639ebbeefabee66f684121f06fbb4aeffc",
       "export_chars": 91328,
       "compare": {
-        "model_pins": 200,
+        "model_pins": 202,
         "exported_pins": 150,
         "matched": 148,
         "mismatched": 2,
@@ -55,6 +55,16 @@
           },
           {
             "ref": "C_BULK",
+            "pin": "2",
+            "model_net": "GND"
+          },
+          {
+            "ref": "C_CT",
+            "pin": "1",
+            "model_net": "CT_TP"
+          },
+          {
+            "ref": "C_CT",
             "pin": "2",
             "model_net": "GND"
           },
@@ -139,16 +149,6 @@
             "model_net": "GND"
           },
           {
-            "ref": "C_LOAD_SS",
-            "pin": "1",
-            "model_net": "5V_F"
-          },
-          {
-            "ref": "C_LOAD_SS",
-            "pin": "2",
-            "model_net": "PWR_GATE"
-          },
-          {
             "ref": "C_MIC",
             "pin": "1",
             "model_net": "3V3_MCU"
@@ -199,16 +199,6 @@
             "model_net": "GND"
           },
           {
-            "ref": "R_BLEED",
-            "pin": "1",
-            "model_net": "5V_MAIN"
-          },
-          {
-            "ref": "R_BLEED",
-            "pin": "2",
-            "model_net": "GND"
-          },
-          {
             "ref": "R_BOOT",
             "pin": "1",
             "model_net": "3V3_MCU"
@@ -217,26 +207,6 @@
             "ref": "R_BOOT",
             "pin": "2",
             "model_net": "BOOT_BTN"
-          },
-          {
-            "ref": "R_LOAD_PU",
-            "pin": "1",
-            "model_net": "5V_F"
-          },
-          {
-            "ref": "R_LOAD_PU",
-            "pin": "2",
-            "model_net": "PWR_GATE"
-          },
-          {
-            "ref": "R_LOAD_SW",
-            "pin": "1",
-            "model_net": "PWR_GATE"
-          },
-          {
-            "ref": "R_LOAD_SW",
-            "pin": "2",
-            "model_net": "PWR_SW"
           },
           {
             "ref": "R_MIC_SD",
@@ -249,38 +219,78 @@
             "model_net": "GND"
           },
           {
+            "ref": "R_ON_PD",
+            "pin": "1",
+            "model_net": "GND"
+          },
+          {
+            "ref": "R_ON_PD",
+            "pin": "2",
+            "model_net": "MAIN_ON"
+          },
+          {
+            "ref": "S3",
+            "pin": "1",
+            "model_net": "AMP_FORCE_GATE"
+          },
+          {
+            "ref": "S3",
+            "pin": "2",
+            "model_net": "GND"
+          },
+          {
             "ref": "U2",
             "pin": "EP",
             "model_net": "GND"
           },
           {
             "ref": "U8",
-            "pin": "D",
-            "model_net": "5V_MAIN"
+            "pin": "CT",
+            "model_net": "CT_TP"
           },
           {
             "ref": "U8",
-            "pin": "G",
-            "model_net": "PWR_GATE"
+            "pin": "EP",
+            "model_net": "GND"
           },
           {
             "ref": "U8",
-            "pin": "S",
+            "pin": "GND",
+            "model_net": "GND"
+          },
+          {
+            "ref": "U8",
+            "pin": "ON",
+            "model_net": "MAIN_ON"
+          },
+          {
+            "ref": "U8",
+            "pin": "VBIAS",
             "model_net": "5V_F"
+          },
+          {
+            "ref": "U8",
+            "pin": "VIN",
+            "model_net": "5V_F"
+          },
+          {
+            "ref": "U8",
+            "pin": "VOUT",
+            "model_net": "5V_MAIN"
           }
         ],
         "extra": [],
         "diffs": [
           {
-            "ref": "SW5",
-            "pin": "1",
-            "model": "PWR_SW",
-            "eda": "5V_F"
+            "ref": "R_G",
+            "pin": "2",
+            "model": "3V3_MCU",
+            "eda": "GND"
           },
           {
             "ref": "SW5",
             "pin": "2",
-            "model": "GND",
+            "model": "MAIN_ON",
             "eda": "5V_MAIN"
           }
         ],
@@ -289,24 +299,24 @@
     },
     "regenerated": {
       "ok": true,
-      "export_sha256": "08280c3c09a53ca471c9f7ede6a9a43939f3cf5562db12fe2616f99e39af99cd",
-      "export_chars": 128176,
+      "export_sha256": "b20dd8beb3e0224aa8a95834713c9d0d5fa68bf5eaf419e76277f32aeb1e6bde",
+      "export_chars": 128113,
       "compare": {
-        "model_pins": 200,
-        "exported_pins": 200,
-        "matched": 200,
+        "model_pins": 202,
+        "exported_pins": 202,
+        "matched": 202,
         "mismatched": 0,
         "missing": [],
         "extra": [],
         "diffs": [],
         "pass": true
       },
-      "generated_records": 2470
+      "generated_records": 2472
     }
   },
   "history": {
     "0net_failure": "eda/history/eda-project-0net-20261129.json（早期仅放置未连接状态，保留为历史证据）"
   },
-  "model_ahead_reason": "基线快照仅覆盖 148/200 模型引脚；B6 已按 datasheet 新增必要外围件，路径2 从 netlist.json 重新生成 200/200 全匹配。快照需在正式 add 路径工程同步模型变更后重新导出；不以旧快照逼迫模型回退。",
+  "model_ahead_reason": "基线快照仅覆盖 148/202 模型引脚；B6 已按 datasheet 新增必要外围件，路径2 从 netlist.json 重新生成 202/202 全匹配。快照需在正式 add 路径工程同步模型变更后重新导出；不以旧快照逼迫模型回退。",
   "result": "MODEL_AHEAD"
 }

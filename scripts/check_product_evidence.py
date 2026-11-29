@@ -107,8 +107,9 @@ def main() -> int:
     else:
         if b6.get("result") != "PASS":
             errors.append(f"B6 正式候选未 PASS（{b6.get('result')}）")
-        if b6.get("devices") != 62:
-            errors.append(f"B6 器件数 {b6.get('devices')} ≠ 62")
+        model_n = len(load(EDA / "netlist.json").get("devices", []))
+        if b6.get("devices") != model_n:
+            errors.append(f"B6 正式候选器件数 {b6.get('devices')} ≠ 权威模型 {model_n}")
         for key in ("pin_mismatches", "unexpected_export_nets", "add_failures"):
             if b6.get(key):
                 errors.append(f"B6 {key} 非空（{len(b6[key])}）")
@@ -119,9 +120,19 @@ def main() -> int:
         ident = load(b6dir / "device-identity.json") if (b6dir / "device-identity.json").is_file() else {}
         if not ident:
             errors.append("B6 逐器件 Device/Footprint 身份证据缺失")
-        elif len(ident.get("devices") or {}) != 62 or ident.get("missing_identity"):
-            errors.append(f"B6 器件身份不完整：{len(ident.get('devices') or {})}/62，"
+        elif len(ident.get("devices") or {}) != model_n or ident.get("missing_identity"):
+            errors.append(f"B6 器件身份不完整：{len(ident.get('devices') or {})}/{model_n}，"
                           f"missing={ident.get('missing_identity')}")
+        vs = load(b6dir / "verify-state.json") if (b6dir / "verify-state.json").is_file() else {}
+        if not vs:
+            errors.append("B6 收尾验证 verify-state.json 缺失")
+        else:
+            if vs.get("pin_mismatches") or vs.get("unexpected_export_nets") or vs.get("identity_missing"):
+                errors.append(f"B6 候选读回有缺口：mismatch={len(vs.get('pin_mismatches') or [])}, "
+                              f"unexpected={len(vs.get('unexpected_export_nets') or [])}, "
+                              f"identity={len(vs.get('identity_missing') or [])}")
+            if vs.get("exported_refs") != model_n:
+                errors.append(f"B6 导出位号 {vs.get('exported_refs')} ≠ 模型 {model_n}")
         drc = load(b6dir / "drc-summary.json") if (b6dir / "drc-summary.json").is_file() else {}
         if not drc:
             errors.append("B6 ERC 摘要缺失")

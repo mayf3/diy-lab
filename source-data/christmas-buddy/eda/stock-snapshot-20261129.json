@@ -223,7 +223,8 @@
       "stock": 291870,
       "url": "https://www.lcsc.com/product-detail/C15127.html",
       "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b295f14f381aa4c.pdf?productCode=C15127",
-      "ratings": "-30V/-4A; RDS 60mΩ@-4.5V"
+      "ratings": "-30V/-4A; RDS 60mΩ@-4.5V",
+      "note": "AO3401A：B7 候选比较后未采用（无受控斜率/SOA 数据）——保留查询证据"
     },
     "C7393991": {
       "mpn": "TCC1206X7R226M100HT",
@@ -238,6 +239,29 @@
       "stock": 4965700,
       "url": "https://www.lcsc.com/product-detail/C8545.html",
       "ratings": "60V; 115mA; Vgs ±20V"
+    },
+    "C122837": {
+      "mpn": "TPS22965DSGR",
+      "package": "UDFN-8-EP(2x2)",
+      "stock": 7335,
+      "url": "https://www.lcsc.com/product-detail/C122837.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0f9926a3ea29a9b4c253723ba056a8f9.pdf?productCode=C122837",
+      "ratings": "5.7V; 6A; RON 16mΩ typ/25mΩ max; CT slew; QOD 225Ω"
+    },
+    "C70167": {
+      "mpn": "SL1206200",
+      "package": "1206",
+      "stock": 3877,
+      "url": "https://www.lcsc.com/product-detail/C70167.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/ffdf7c415b0d2193734fa083b4e63df7.pdf?productCode=C70170",
+      "ratings": "6V; 2A hold; 4A trip; 50°C 1.5A"
+    },
+    "C106205": {
+      "mpn": "CC0402KRX7R9BB102",
+      "package": "0402",
+      "stock": 10054500,
+      "url": "https://www.lcsc.com/product-detail/C106205.html",
+      "ratings": "1nF; 50V; X7R"
     }
   }
 }

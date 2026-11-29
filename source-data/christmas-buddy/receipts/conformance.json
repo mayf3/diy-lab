@@ -21,15 +21,15 @@
     "source-data/christmas-buddy/receipts/"
   ],
   "input_files": 21,
-  "input_digest": "7c2d4a2dbc384a4405df55aa72a278d040ced090924f62b1cb4a76cf79d27909",
-  "post_input_digest": "7c2d4a2dbc384a4405df55aa72a278d040ced090924f62b1cb4a76cf79d27909",
+  "input_digest": "cf53c24b5e593dc8ffab188fba3a8b28bd961497b3a885b80cab44797bf5a2a8",
+  "post_input_digest": "cf53c24b5e593dc8ffab188fba3a8b28bd961497b3a885b80cab44797bf5a2a8",
   "outputs_declared": [],
   "external": [],
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-11-29T06:42:30+00:00",
-  "duration_s": 0.05,
+  "started_at": "2026-11-29T08:56:49+00:00",
+  "duration_s": 0.06,
   "counts": null,
   "output_sha256": "34a69ee1ef5203600b96e72d564db4cf6fc793559fb2fffdf4590c5f77268b38",
   "output_tail": "scope: 引用存在性 + 证据现势性（不声称全部代码被数学模型证明）\ntraceability: 0 error(s), 0 warning(s)\n结果: PASS"
