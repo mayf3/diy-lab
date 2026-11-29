@@ -33,17 +33,21 @@ for (const cid of queries) {
   const dev = Array.isArray(devices) ? devices[0] : null;
   if (!dev) { out[cid] = {error: "no device"}; continue; }
   const lib = dev.libraryUuid;
-  let symGeo = null, fpGeo = null, err = null;
+  let symGeo = null, fpGeo = null, fpMeta = null, err = null;
   try {
     if (dev.symbolUuid) symGeo = await eda.lib_Symbol.getGeometry(dev.symbolUuid, lib);
   } catch (e) { err = "symbol: " + String(e && e.message || e).slice(0, 120); }
   try {
-    if (dev.footprintUuid) fpGeo = await eda.lib_Footprint.getGeometry(dev.footprintUuid, lib);
+    if (dev.footprintUuid) {
+      fpGeo = await eda.lib_Footprint.getGeometry(dev.footprintUuid, lib);
+      fpMeta = await eda.lib_Footprint.get(dev.footprintUuid, lib);
+    }
   } catch (e) { err = (err || "") + " footprint: " + String(e && e.message || e).slice(0, 120); }
   out[cid] = {
     device: {uuid: dev.uuid, name: dev.name, libraryUuid: lib,
              symbolName: dev.symbolName, symbolUuid: dev.symbolUuid,
-             footprintName: dev.footprintName, footprintUuid: dev.footprintUuid},
+             footprintName: (fpMeta && fpMeta.name) || dev.footprintName,
+             footprintUuid: dev.footprintUuid},
     symbolPins: symGeo ? symGeo.pins : null,
     footprintPads: fpGeo ? fpGeo.pads : null,
     error: err,

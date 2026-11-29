@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import json
+import secrets
 from pathlib import Path
 
 from .util import atomic_write_json, read_json, utc_now
@@ -269,7 +270,8 @@ def make_receipt(project: str, gate: str, choice: str, *, note: str = "",
         authorized = bool(((state.get("release") or {}).get("manufacturing") or {}).get("authorized"))
     return {
         "schema": "decision-receipt/1.0",
-        "id": f"dr-{utc_now().replace(':', '').replace('-', '')}-{gate}",
+        # 秒级时间戳会让同秒同门禁的两张回执撞 ID；加短随机后缀保证唯一
+        "id": f"dr-{utc_now().replace(':', '').replace('-', '')}-{gate}-{secrets.token_hex(3)}",
         "project": project,
         "gate": gate,
         "choice": choice,

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29T06:42:46+00:00",
+  "generated_at": "2026-11-29T07:42:04+00:00",
   "generated_by": "workbench/build_data.py",
   "notice": "派生视图：请勿手工编辑；状态由 kernel 从工件/回执/决策推导。",
   "today": "2026-11-29",
@@ -16,7 +16,7 @@
       "editor_round_trip": "passed"
     },
     "probe": {
-      "checked_at": "2026-11-29T06:42:46+00:00",
+      "checked_at": "2026-11-29T07:42:04+00:00",
       "contract": "workbench/env-contract.json",
       "components": [
         {
@@ -193,8 +193,8 @@
       "id": "christmas-buddy",
       "title": "Christmas Buddy 圣诞精灵机器人",
       "kind": "m5-release",
-      "state": "in_progress",
-      "state_detail": "预研工件与证明已绑定；真实 EDA 工程连接、制造包与批准尚未完成",
+      "state": "stale",
+      "state_detail": "Manifest 与实时工件不一致，旧证据必须重跑",
       "sources": {
         "manifest": {
           "value": null,
@@ -233,7 +233,7 @@
           "source": "source-data/christmas-buddy/eda/netlist.json",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
-          "sha256": "03a41421d34a110cd0781a9ada81ecb65197cd7c46bf9ce7d674edc865c38d02",
+          "sha256": "06d8711091c0adb85353629d82637116ea1c645d116c77021b1e5a198845afa9",
           "note": null
         },
         "m5_authority": {
@@ -242,7 +242,7 @@
           "as_of": null,
           "evidence": "TESTED",
           "sha256": null,
-          "detail": "verifier exit=0"
+          "detail": "verifier exit=1"
         }
       },
       "release": {
@@ -281,11 +281,21 @@
           "stale": false,
           "detail": "精确匹配=False"
         },
-        "release_hash": "8353fd004382ef7ee529634412a2a49af6a38fe393d0a126a41a8154819f6ebe",
+        "release_hash": "403ab164ff8b2d93d4f475862f36816efa2b0b0d12050b9e60d993c02fd94b36",
         "manifest_hash": "9b55d909a240a79e889f1a90466592652886f2b73354240e9a4d44f68dc29d90",
         "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
-        "drift": [],
-        "manifest_stale": false,
+        "drift": [
+          "artifacts[bom.csv].sha256: 登记'178273adc358ea055f12c137e5f5c6ec0875c1a8a5dde434c6a277846e921e43' ≠ 实时'4c62eec2b4aa3a25bb38aad17a933913c77879fa01aad872157fff8299245b6d'",
+          "artifacts[bom.csv].bytes: 登记6308 ≠ 实时4672",
+          "artifacts[eda/erc_report.md].sha256: 登记'1ca039c5abe4e8aba36ffdd75e91f64a3a4a9c80a6543c92b6e9765667690a2d' ≠ 实时'd50e1fedc7f393c50f32dee1d1c471a75a9c08f2cdcd81003f9ebaa107035af5'",
+          "artifacts[eda/erc_report.md].bytes: 登记1198 ≠ 实时2762",
+          "artifacts[eda/netlist.json].sha256: 登记'03a41421d34a110cd0781a9ada81ecb65197cd7c46bf9ce7d674edc865c38d02' ≠ 实时'06d8711091c0adb85353629d82637116ea1c645d116c77021b1e5a198845afa9'",
+          "artifacts[eda/netlist.json].bytes: 登记79361 ≠ 实时107568",
+          "artifacts[eda/netlist.py].sha256: 登记'198cdcafccea5ab423ebabbeeb35e1341a7195f4843e4ee82c8fc147a3139d7a' ≠ 实时'7b34f45e7afbe0411e039b813f88aaaf4da6b118a5b600c3ce296b75532a156e'",
+          "artifacts[eda/netlist.py].bytes: 登记29314 ≠ 实时38989",
+          "权威验证器运行失败:   ! release_hash 不一致：登记 8353fd004382… ≠ 实时重算 403ab164ff8b…（内容或四元组已变 → 旧批准失效，须重建并重新 GATE）"
+        ],
+        "manifest_stale": true,
         "manufacturing": {
           "authorized": false,
           "order_allowed": false,
@@ -293,12 +303,13 @@
           "power_on_observed": false,
           "available": true,
           "verifier": {
-            "exit_code": 0,
-            "pass": true,
+            "exit_code": 1,
+            "pass": false,
             "cmd": "python3 source-data/christmas-buddy/m5_manifest.py check",
-            "tail": "m5_manifest check: PASS — 26 BOUND / 10 NOT_YET，release_hash=8353fd004382… manifest_hash=9b55d909a240… UNAPPROVED"
+            "tail": "  ! bom.csv: 哈希漂移（→ 新 release 候选，须重建 + 重新门禁）\n  ! eda/erc_report.md: 哈希漂移（→ 新 release 候选，须重建 + 重新门禁）\n  ! eda/netlist.json: 哈希漂移（→ 新 release 候选，须重建 + 重新门禁）\n  ! eda/netlist.py: 哈希漂移（→ 新 release 候选，须重建 + 重新门禁）\n  ! ARTIFACT_INVENTORY_MISMATCH: artifacts[bom.csv].sha256: 登记'178273adc358ea055f12c137e5f5c6ec0875c1a8a5dde434c6a277846e921e43' ≠ 实时'4c62eec2b4aa3a25bb38aad17a933913c77879fa01aad872157fff8299245b6d'; artifacts[bom.csv].bytes: 登记6308 ≠ 实时4672; artifacts[eda/erc_report.md].sha256: 登记'1ca039c5abe4e8aba36ffdd75e91f64a3a4a9c80a6543c92b6e9765667690a2d' ≠ 实时'd50e1fedc7f393c50f32dee1d1c471a75a9c08f2cdcd81003f9ebaa107035af5'; artifacts[eda/erc_report.md].bytes: 登记1198 ≠ 实时2762; artifacts[eda/netlist.json].sha256: 登记'03a41421d34a110cd0781a9ada81ecb65197cd7c46bf9ce7d674edc865c38d02' ≠ 实时'06d8711091c0adb85353629d82637116ea1c645d116c77021b1e5a198845afa9'（共 8 项差异）\n  ! release_hash 不一致：登记 8353fd004382… ≠ 实时重算 403ab164ff8b…（内容或四元组已变 → 旧批准失效，须重建并重新 GATE）"
           },
           "reasons": [
+            "verification_passed: artifacts[bom.csv].sha256: 登记'178273adc358ea055f12c137e5f5c6ec0875c1a8a5dde434c6a277846e921e43' ≠ 实时'4c62eec2b4aa3a25bb38aad17a933913c77879fa01aad872157fff8299245b6d'；artifacts[bom.csv].bytes: 登记6308 ≠ 实时4672；artifacts[eda/erc_report.md].sha256: 登记'1ca039c5abe4e8aba36ffdd75e91f64a3a4a9c80a6543c92b6e9765667690a2d' ≠ 实时'd50e1fedc7f393c50f32dee1d1c471a75a9c08f2cdcd81003f9ebaa107035af5'；artifacts[eda/erc_report.md].bytes: 登记1198 ≠ 实时2762；artifacts[eda/netlist.json].sha256: 登记'03a41421d34a110cd0781a9ada81ecb65197cd7c46bf9ce7d674edc865c38d02' ≠ 实时'06d8711091c0adb85353629d82637116ea1c645d116c77021b1e5a198845afa9'",
             "frozen: 四元组完整=False，在册=False",
             "approved: state=UNAPPROVED",
             "order_allowed: 制造包缺件: manufacturing/gerber/, manufacturing/bom.xlsx, manufacturing/cpl.xlsx, manufacturing/pcb.step"
@@ -346,9 +357,15 @@
           "detail": "26 BOUND / 10 NOT_YET"
         },
         "verification_passed": {
-          "value": true,
+          "value": false,
           "basis": "m5_manifest.py check（工件/清单/覆盖/Gerber/封套）",
-          "detail": "全部一致"
+          "detail": [
+            "artifacts[bom.csv].sha256: 登记'178273adc358ea055f12c137e5f5c6ec0875c1a8a5dde434c6a277846e921e43' ≠ 实时'4c62eec2b4aa3a25bb38aad17a933913c77879fa01aad872157fff8299245b6d'",
+            "artifacts[bom.csv].bytes: 登记6308 ≠ 实时4672",
+            "artifacts[eda/erc_report.md].sha256: 登记'1ca039c5abe4e8aba36ffdd75e91f64a3a4a9c80a6543c92b6e9765667690a2d' ≠ 实时'd50e1fedc7f393c50f32dee1d1c471a75a9c08f2cdcd81003f9ebaa107035af5'",
+            "artifacts[eda/erc_report.md].bytes: 登记1198 ≠ 实时2762",
+            "artifacts[eda/netlist.json].sha256: 登记'03a41421d34a110cd0781a9ada81ecb65197cd7c46bf9ce7d674edc865c38d02' ≠ 实时'06d8711091c0adb85353629d82637116ea1c645d116c77021b1e5a198845afa9'"
+          ]
         },
         "frozen": {
           "value": false,
@@ -435,7 +452,7 @@
           "detail": null
         },
         "drift_count": {
-          "value": 0,
+          "value": 9,
           "source": "source-data/christmas-buddy/m5_manifest.json",
           "source_sha256": "2795866fb30320d48f439a73832fff19872c22364be4a505daa93af173148856",
           "as_of": "2026-11-29",
@@ -453,27 +470,27 @@
       },
       "bom": {
         "total": {
-          "value": 28,
+          "value": 38,
           "source": "source-data/christmas-buddy/bom.csv",
-          "source_sha256": "178273adc358ea055f12c137e5f5c6ec0875c1a8a5dde434c6a277846e921e43",
+          "source_sha256": "4c62eec2b4aa3a25bb38aad17a933913c77879fa01aad872157fff8299245b6d",
           "as_of": null,
           "evidence": "ARTIFACT",
           "stale": false,
           "detail": null
         },
         "check": {
-          "value": 16,
+          "value": 28,
           "source": "source-data/christmas-buddy/bom.csv",
-          "source_sha256": "178273adc358ea055f12c137e5f5c6ec0875c1a8a5dde434c6a277846e921e43",
+          "source_sha256": "4c62eec2b4aa3a25bb38aad17a933913c77879fa01aad872157fff8299245b6d",
           "as_of": null,
           "evidence": "DECLARED",
           "stale": false,
           "detail": "数据手册已核，立创编号未定"
         },
         "hold": {
-          "value": 12,
+          "value": 10,
           "source": "source-data/christmas-buddy/bom.csv",
-          "source_sha256": "178273adc358ea055f12c137e5f5c6ec0875c1a8a5dde434c6a277846e921e43",
+          "source_sha256": "4c62eec2b4aa3a25bb38aad17a933913c77879fa01aad872157fff8299245b6d",
           "as_of": null,
           "evidence": "DECLARED",
           "stale": false,
@@ -500,57 +517,57 @@
           },
           {
             "id": "B03",
-            "类别": "主控",
-            "材料": "单板机",
+            "类别": "模块",
+            "材料": "主控模块",
             "型号或规格": "Raspberry Pi Zero 2 W（512MB 无线）",
             "数量": "1",
             "采购状态": "HOLD",
-            "采购链接或来源": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/（官方产品页 2026-11-28 curl 403 反爬，浏览器可达）；云库未精确匹配 → HOLD（2026-11-29，不得编造编号）"
+            "采购链接或来源": "官方/代理渠道；非立创 SMT"
           },
           {
             "id": "B04",
-            "类别": "音频",
-            "材料": "功放",
-            "型号或规格": "MAX98357A（I2S Class-D 3W@4Ω）",
+            "类别": "SMT",
+            "材料": "音频功放",
+            "型号或规格": "MAX98357AETE+T（C910544，TQFN-16 EP）",
             "数量": "1",
             "采购状态": "CHECK",
-            "采购链接或来源": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf（已核验 200）；立创编号 C20745475（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）"
+            "采购链接或来源": "https://www.lcsc.com/product-detail/C910544.html"
           },
           {
             "id": "B05",
-            "类别": "协处理器",
-            "材料": "WiFi/BLE 模块",
-            "型号或规格": "ESP32-S3-WROOM-1-N8R2",
+            "类别": "SMT",
+            "材料": "协处理器模块",
+            "型号或规格": "ESP32-S3-WROOM-1-N8R2（C2913204）",
             "数量": "1",
             "采购状态": "CHECK",
-            "采购链接或来源": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1-u_datasheet_en.pdf（302 重定向可达；）；立创编号 C2913204（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）"
+            "采购链接或来源": "https://www.lcsc.com/product-detail/C2913204.html"
           },
           {
             "id": "B06",
-            "类别": "电源",
-            "材料": "buck 转换器",
-            "型号或规格": "TPS563201（5V→3.3V 主选）",
+            "类别": "SMT",
+            "材料": "降压 IC",
+            "型号或规格": "TPS563201DDCR（C116592）",
             "数量": "1",
             "采购状态": "CHECK",
-            "采购链接或来源": "https://www.ti.com/lit/ds/symlink/tps563201.pdf（已核验 200）；立创编号 C9900089303（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）"
+            "采购链接或来源": "https://www.lcsc.com/product-detail/C116592.html"
           },
           {
             "id": "B07",
-            "类别": "电源",
-            "材料": "LDO 备选",
-            "型号或规格": "AMS1117-3.3（方案 B 低负载路径备选 DNP）",
-            "数量": "1",
-            "采购状态": "CHECK",
-            "采购链接或来源": "立创商城搜索 AMS1117-3.3；立创编号 C2891839（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）"
+            "类别": "DNP",
+            "材料": "备选 LDO",
+            "型号或规格": "AMS1117-3.3（方案 B 备选，V1 DNP）",
+            "数量": "0",
+            "采购状态": "HOLD",
+            "采购链接或来源": "不贴装；仅记录备选"
           },
           {
             "id": "B08",
-            "类别": "传感",
+            "类别": "SMT",
             "材料": "MEMS 麦克风",
-            "型号或规格": "INMP441（I2S 底端口）",
+            "型号或规格": "ICS-43434（C5656610，LGA-6 3.5×2.7）",
             "数量": "1",
             "采购状态": "CHECK",
-            "采购链接或来源": "https://invensense.tdk.com/wp-content/uploads/2015/02/INMP441.pdf（已核验 301，2026-11-29）；立创编号 C5438445（嘉立创贴片库，2026-11-29 云库检索，库存/价格未核）"
+            "采购链接或来源": "https://www.lcsc.com/product-detail/C5656610.html（INMP441 库存 0，已电气复核替换）"
           }
         ]
       },
@@ -558,7 +575,7 @@
         "netlist_erc_errors": {
           "value": 0,
           "source": "source-data/christmas-buddy/eda/netlist.json",
-          "source_sha256": "03a41421d34a110cd0781a9ada81ecb65197cd7c46bf9ce7d674edc865c38d02",
+          "source_sha256": "06d8711091c0adb85353629d82637116ea1c645d116c77021b1e5a198845afa9",
           "as_of": "2026-11-29",
           "evidence": "TESTED",
           "stale": false,
@@ -620,40 +637,40 @@
           "detail": "待人工打印实测（C1/C2/C3 STL + 切片设置 + 材料≈12g + 测量说明）"
         },
         "physical_netlist": {
-          "value": 36,
+          "value": 62,
           "source": null,
           "source_sha256": null,
           "as_of": null,
           "evidence": "TESTED",
           "stale": false,
-          "detail": "物理网表 36 位号；阻塞 9；错误 0"
+          "detail": "物理网表 62 位号；阻塞 0；错误 0"
         },
         "selection": {
-          "value": 39,
+          "value": 62,
           "source": null,
           "source_sha256": null,
           "as_of": null,
           "evidence": "TESTED",
           "stale": false,
-          "detail": "就绪 26；阻塞 {'blocked_stock': 4, 'custom_jumper': 3, 'ready': 19, 'blocked_value': 3, 'blocked_c': 3, 'ready_stock_unverified': 7}"
+          "detail": "就绪 60；阻塞 {'ready': 60, 'dnp': 2}"
         },
         "pad_map": {
-          "value": 36,
+          "value": 62,
           "source": null,
           "source_sha256": null,
           "as_of": null,
           "evidence": "TESTED",
           "stale": false,
-          "detail": "verified 36/39 位号"
+          "detail": "verified 62/62 位号"
         },
         "formal_candidate": {
-          "value": 0,
+          "value": 62,
           "source": null,
           "source_sha256": null,
           "as_of": null,
           "evidence": "TESTED",
           "stale": false,
-          "detail": "replace 路径已证伪（Footprint 未持久化）；add 路径试验 U4/J10 封装已持久化，正式重建待进行"
+          "detail": "B6 add 路径正式候选：62 器件，231 焊盘连线，52 NC，pin-net 差异 0，意外网络 0；真实 ERC 0 error / 15 warning"
         },
         "dual_path": {
           "value": "MODEL_AHEAD",
@@ -699,12 +716,17 @@
       "checks": {
         "summary": {
           "checks_total": 16,
-          "checks_pass": 15,
-          "checks_stale": [],
-          "checks_failed": [
-            "eda_netlist_consistency"
+          "checks_pass": 10,
+          "checks_stale": [
+            "component_selection",
+            "conformance",
+            "eda_netlist_consistency",
+            "m5_check",
+            "netlist_erc",
+            "product_evidence"
           ],
-          "derived_cases": 91
+          "checks_failed": [],
+          "derived_cases": 90
         },
         "receipts": {
           "adversarial": {
@@ -722,8 +744,8 @@
             "source_sha256": null,
             "as_of": "2026-11-29T04:31:39+00:00",
             "evidence": "TESTED",
-            "stale": false,
-            "detail": "1 用例; 0.04s"
+            "stale": true,
+            "detail": "输入内容身份变化"
           },
           "conformance": {
             "value": "PASS",
@@ -731,8 +753,8 @@
             "source_sha256": null,
             "as_of": "2026-11-29T06:42:30+00:00",
             "evidence": "TESTED",
-            "stale": false,
-            "detail": "0.05s"
+            "stale": true,
+            "detail": "输入内容身份变化"
           },
           "eda_connectivity_probe": {
             "value": "PASS",
@@ -749,8 +771,8 @@
             "source_sha256": null,
             "as_of": "2026-11-29T06:41:43+00:00",
             "evidence": "TESTED",
-            "stale": false,
-            "detail": "2 用例; 4.29s"
+            "stale": true,
+            "detail": "输入内容身份变化"
           },
           "eda_schematic": {
             "value": "PASS",
@@ -785,8 +807,8 @@
             "source_sha256": null,
             "as_of": "2026-11-29T06:41:17+00:00",
             "evidence": "TESTED",
-            "stale": false,
-            "detail": "0.08s"
+            "stale": true,
+            "detail": "输入内容身份变化"
           },
           "mech_assembly": {
             "value": "PASS",
@@ -812,8 +834,8 @@
             "source_sha256": null,
             "as_of": "2026-11-29T02:18:03+00:00",
             "evidence": "TESTED",
-            "stale": false,
-            "detail": "0.04s"
+            "stale": true,
+            "detail": "输入内容身份变化"
           },
           "product_evidence": {
             "value": "PASS",
@@ -821,8 +843,8 @@
             "source_sha256": null,
             "as_of": "2026-11-29T06:42:30+00:00",
             "evidence": "TESTED",
-            "stale": false,
-            "detail": "0.04s"
+            "stale": true,
+            "detail": "scope 与当前声明不一致（不得复用其他检查的 scope）；输入内容身份变化"
           },
           "site_check": {
             "value": "PASS",
@@ -1294,11 +1316,11 @@
           "acceptance": "关键器件有立创 C 编号与官方数据手册；未核实项标 HOLD",
           "acceptance_check": "component_selection",
           "authorization": "none",
-          "status": "done",
-          "reasons": [],
-          "evidence": [
-            "TESTED:component_selection@2026-11-29T04:31:39+00:00"
+          "status": "stale",
+          "reasons": [
+            "component_selection 回执已过期（源码树变化）"
           ],
+          "evidence": [],
           "risk": "凭概率下单 → 封装/极性错误；不确定即 HOLD"
         },
         "T-ELEC-2": {
@@ -1541,11 +1563,11 @@
           "acceptance": "每条映射的定理/源码/工件都能解析；抽掉任一项负向测试必须失败",
           "acceptance_check": "conformance",
           "authorization": "none",
-          "status": "done",
-          "reasons": [],
-          "evidence": [
-            "TESTED:conformance@2026-11-29T06:42:30+00:00"
+          "status": "stale",
+          "reasons": [
+            "conformance 回执已过期（源码树变化）"
           ],
+          "evidence": [],
           "risk": "只改一侧语义 → conformance 抓住"
         },
         "T-SW-1": {
@@ -1751,29 +1773,29 @@
       },
       "summary": {
         "total": 21,
-        "done": 9,
+        "done": 7,
         "ready": 0,
-        "blocked": 12,
+        "blocked": 14,
         "done_ids": [
           "T-ADT-1",
           "T-REQ-1",
-          "T-ELEC-1",
           "T-MEC-1",
           "T-VIS-1",
           "T-MDL-1",
           "T-MDL-2",
-          "T-MDL-3",
           "T-SW-1"
         ],
         "ready_ids": [],
         "blocked_ids": [
           "T-ARC-1",
+          "T-ELEC-1",
           "T-ELEC-2",
           "T-ELEC-3",
           "T-ELEC-4",
           "T-MEC-2",
           "T-MEC-3",
           "T-VIS-2",
+          "T-MDL-3",
           "T-SW-2",
           "T-MFG-1",
           "T-BLD-1",
@@ -2030,7 +2052,7 @@
         {
           "id": "TR-005",
           "claim": "未批准/未冻结/未登记的候选一律不可制造；旧批准不随内容变化生效",
-          "conclusion": "script-verified",
+          "conclusion": "unknown",
           "layers": {
             "spec": [
               {
@@ -2083,7 +2105,7 @@
               "kind": "script",
               "receipt": "m5_check",
               "receipt_status": "PASS",
-              "receipt_stale": false,
+              "receipt_stale": true,
               "as_of": "2026-11-29T06:41:17+00:00",
               "reason": null,
               "note": "Python 层真实文件绑定"
@@ -2219,7 +2241,7 @@
         {
           "id": "TR-008",
           "claim": "网表 ERC 0 error（模型层），且与 BOM 关键器件一致",
-          "conclusion": "script-verified",
+          "conclusion": "unknown",
           "layers": {
             "spec": [
               {
@@ -2268,7 +2290,7 @@
               "kind": "script",
               "receipt": "netlist_erc",
               "receipt_status": "PASS",
-              "receipt_stale": false,
+              "receipt_stale": true,
               "as_of": "2026-11-29T02:18:03+00:00",
               "reason": null,
               "note": "模型层 ERC；不等于 EDA 客户端 DRC"
@@ -2780,7 +2802,7 @@
         "total": 15,
         "not_yet": 5,
         "simulation_only": 2,
-        "script_verified": 8,
+        "script_verified": 6,
         "human_accepted": 0,
         "runtime_verified": 0
       }
@@ -4108,6 +4130,12 @@
       {
         "project": "christmas-buddy",
         "kind": "manufacturing",
+        "reason": "verification_passed: artifacts[bom.csv].sha256: 登记'178273adc358ea055f12c137e5f5c6ec0875c1a8a5dde434c6a277846e921e43' ≠ 实时'4c62eec2b4aa3a25bb38aad17a933913c77879fa01aad872157fff8299245b6d'；artifacts[bom.csv].bytes: 登记6308 ≠ 实时4672；artifacts[eda/erc_report.md].sha256: 登记'1ca039c5abe4e8aba36ffdd75e91f64a3a4a9c80a6543c92b6e9765667690a2d' ≠ 实时'd50e1fedc7f393c50f32dee1d1c471a75a9c08f2cdcd81003f9ebaa107035af5'；artifacts[eda/erc_report.md].bytes: 登记1198 ≠ 实时2762；artifacts[eda/netlist.json].sha256: 登记'03a41421d34a110cd0781a9ada81ecb65197cd7c46bf9ce7d674edc865c38d02' ≠ 实时'06d8711091c0adb85353629d82637116ea1c645d116c77021b1e5a198845afa9'",
+        "evidence": "derived"
+      },
+      {
+        "project": "christmas-buddy",
+        "kind": "manufacturing",
         "reason": "frozen: 四元组完整=False，在册=False",
         "evidence": "derived"
       },
@@ -4149,6 +4177,12 @@
       },
       {
         "project": "christmas-buddy",
+        "kind": "task-stale",
+        "reason": "T-ELEC-1 元件选型与立创编号核实：component_selection 回执已过期（源码树变化）",
+        "evidence": "dag"
+      },
+      {
+        "project": "christmas-buddy",
         "kind": "task-blocked",
         "reason": "T-ELEC-3 PCB 布局与 DRC/DFM：未运行验收检查 pcb_drc（该检查器尚未实现：先建立证据通道）；等待依赖：T-ELEC-2",
         "evidence": "dag"
@@ -4163,6 +4197,12 @@
         "project": "christmas-buddy",
         "kind": "task-blocked",
         "reason": "T-MEC-3 板壳联合装配：未运行验收检查 joint_assembly（该检查器尚未实现：先建立证据通道）；等待依赖：T-ELEC-3, T-MEC-2",
+        "evidence": "dag"
+      },
+      {
+        "project": "christmas-buddy",
+        "kind": "task-stale",
+        "reason": "T-MDL-3 模型↔实现↔工件一致性（MAP）：conformance 回执已过期（源码树变化）",
         "evidence": "dag"
       },
       {

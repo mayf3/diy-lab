@@ -85,7 +85,9 @@ def _product_evidence_records(root: Path) -> dict:
     eda = root / "source-data/christmas-buddy/eda"
     table = _json_or_none(eda / "selection-table-v2.json") or {}
     padmap = _json_or_none(eda / "pad-map-v2.json") or {}
-    formal = _json_or_none(eda / "formal-candidate/receipt.json") or {}
+    formal_old = _json_or_none(eda / "formal-candidate/receipt.json") or {}
+    formal = _json_or_none(eda / "formal-candidate-b6/receipt.json") or formal_old
+    drc = _json_or_none(eda / "formal-candidate-b6/drc-summary.json") or {}
     dual = _json_or_none(eda / "dual-path-receipt.json") or {}
     slicing = _json_or_none(root / "source-data/christmas-buddy/mech/outputs/print-coupon/sliced/slicing-receipt.json") or {}
     voice = _json_or_none(root / "source-data/christmas-buddy/ai/demo-output/receipt.json") or {}
@@ -103,8 +105,16 @@ def _product_evidence_records(root: Path) -> dict:
                              detail=(f"就绪 {ready}；阻塞 {counts}" if table else "选型表缺失")),
         "pad_map": derived(pads.get("verified", 0), None, evidence="TESTED",
                            detail=f"verified {pads.get('verified', 0)}/{pads.get('devices', 0)} 位号"),
-        "formal_candidate": derived(len(formal.get("replaced") or []), None, evidence="TESTED",
-                                    detail=("replace 路径已证伪（Footprint 未持久化）；"
+        "formal_candidate": derived(formal.get("devices") or len(formal.get("replaced") or []),
+                                    None, evidence="TESTED",
+                                    detail=("B6 add 路径正式候选："
+                                            f"{formal.get('devices')} 器件，{formal.get('wired_pads')} 焊盘连线，"
+                                            f"{formal.get('nc_pads')} NC，"
+                                            f"pin-net 差异 {len(formal.get('pin_mismatches') or [])}，"
+                                            f"意外网络 {len(formal.get('unexpected_export_nets') or [])}；"
+                                            f"真实 ERC {drc.get('errors', '?')} error / {drc.get('warnings', '?')} warning"
+                                            if formal.get("schema") == "cbu-formal-b6/1.0" else
+                                            "replace 路径已证伪（Footprint 未持久化）；"
                                             "add 路径试验 U4/J10 封装已持久化，正式重建待进行"
                                             if formal.get("result") == "INVALID" else
                                             f"库替换 {len(formal.get('replaced') or [])} 位号，"

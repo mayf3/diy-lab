@@ -99,6 +99,39 @@ def main() -> int:
         checks["formal_trial"] = {"footprints": {k: (v.get("FootprintName") or "")[:32]
                                                  for k, v in exp.items()}}
 
+    # B6：add 路径正式候选 + 真实导出 + ERC 摘要（不要求 warning=0）
+    b6dir = EDA / "formal-candidate-b6"
+    b6 = load(b6dir / "receipt.json") if (b6dir / "receipt.json").is_file() else {}
+    if not b6:
+        errors.append("缺少 B6 正式候选回执")
+    else:
+        if b6.get("result") != "PASS":
+            errors.append(f"B6 正式候选未 PASS（{b6.get('result')}）")
+        if b6.get("devices") != 62:
+            errors.append(f"B6 器件数 {b6.get('devices')} ≠ 62")
+        for key in ("pin_mismatches", "unexpected_export_nets", "add_failures"):
+            if b6.get(key):
+                errors.append(f"B6 {key} 非空（{len(b6[key])}）")
+        if not (b6dir / "formal-netlist.enet").is_file():
+            errors.append("B6 真实导出 formal-netlist.enet 缺失")
+        if not (b6dir / "project-snapshot.zip").is_file():
+            errors.append("B6 候选快照缺失")
+        ident = load(b6dir / "device-identity.json") if (b6dir / "device-identity.json").is_file() else {}
+        if not ident:
+            errors.append("B6 逐器件 Device/Footprint 身份证据缺失")
+        elif len(ident.get("devices") or {}) != 62 or ident.get("missing_identity"):
+            errors.append(f"B6 器件身份不完整：{len(ident.get('devices') or {})}/62，"
+                          f"missing={ident.get('missing_identity')}")
+        drc = load(b6dir / "drc-summary.json") if (b6dir / "drc-summary.json").is_file() else {}
+        if not drc:
+            errors.append("B6 ERC 摘要缺失")
+        elif drc.get("errors") != 0:
+            errors.append(f"B6 ERC 有 {drc.get('errors')} 个 error")
+        checks["formal_b6"] = {"result": b6.get("result"), "devices": b6.get("devices"),
+                               "wired_pads": b6.get("wired_pads"), "nc_pads": b6.get("nc_pads"),
+                               "erc_errors": (drc or {}).get("errors"),
+                               "erc_warnings": (drc or {}).get("warnings")}
+
     # J10 选型必须为 6P 真料，且焊盘 8（6 信号 + 2 安装）
     j10row = next((r for r in table["designators"] if r["ref"] == "J10"), {})
     if j10row.get("c_number") != "C22448402":

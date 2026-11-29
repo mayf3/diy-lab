@@ -152,9 +152,14 @@ def main() -> int:
     ok = (p1.get("ok") and p1.get("compare", {}).get("pass")
           and p2.get("ok") and p2.get("compare", {}).get("pass"))
     if model_ahead:
+        pm = p1.get("compare", {}).get("model_pins", "?")
+        sm = p1.get("compare", {}).get("matched", "?")
+        pm2 = p2.get("compare", {}).get("model_pins", "?")
+        sm2 = p2.get("compare", {}).get("matched", "?")
         receipt["model_ahead_reason"] = (
-            "基线快照仍为旧引脚集（150）；模型已含新增/修改（如 C_BULK、反馈分压、排母映射）→ 152。"
-            "快照需在真实工程同步模型变更后重新导出；不以此强行要求快照回退。")
+            f"基线快照仅覆盖 {sm}/{pm} 模型引脚；B6 已按 datasheet 新增必要外围件，"
+            f"路径2 从 netlist.json 重新生成 {sm2}/{pm2} 全匹配。"
+            "快照需在正式 add 路径工程同步模型变更后重新导出；不以旧快照逼迫模型回退。")
         receipt["result"] = "MODEL_AHEAD"
     receipt["result"] = "PASS" if ok else ("MODEL_AHEAD" if model_ahead else "FAIL")
     OUT.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

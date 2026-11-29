@@ -3,305 +3,306 @@
   "generated_on": "2026-11-29",
   "method": "以嘉立创云库符号引脚编号 + 封装焊盘编号逐项对齐；引脚名称用于 datasheet 复核，BCM/GPIO 逻辑名不得当作焊盘号。",
   "counts": {
-    "verified": 36,
-    "hold": 3,
-    "devices": 39
+    "verified": 62,
+    "hold": 0,
+    "devices": 62
   },
   "devices": [
     {
       "ref": "U1",
       "status": "verified",
       "part": "2×20P 2.54 排母（Pi 载板接口）",
-      "c_number": "C19679440",
+      "c_number": "C5124634",
       "device": {
-        "uuid": "b17ff5dacafd4dfeafdb2e8e12f1cbaf",
-        "name": "2222",
+        "uuid": "8ba907a55a0e41bca986f706082a3798",
+        "name": "2.54-2*20P",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "c696572e850c4eef88ba2bbf937171c9",
-        "footprintUuid": "eaa2d315afeb4090a4cc997793c80d81"
+        "symbolUuid": "ab3bff2382014140946a36245b3c9619",
+        "footprintName": "HDR-TH_40P-P2.54-V-F-R2-C20-S2.54-2",
+        "footprintUuid": "38fdf8963eea4357b74f8731ccc366be"
       },
       "symbol_pins": 40,
       "footprint_pads": 40,
       "mapping": {
-        "e3": {
-          "pinName": "2",
-          "padNumber": "2",
-          "padIds": [
-            "e48"
-          ]
-        },
-        "e7": {
-          "pinName": "39",
-          "padNumber": "39",
-          "padIds": [
-            "e85"
-          ]
-        },
-        "e11": {
-          "pinName": "4",
-          "padNumber": "4",
-          "padIds": [
-            "e50"
-          ]
-        },
-        "e15": {
-          "pinName": "37",
-          "padNumber": "37",
-          "padIds": [
-            "e83"
-          ]
-        },
-        "e19": {
-          "pinName": "6",
-          "padNumber": "6",
-          "padIds": [
-            "e52"
-          ]
-        },
-        "e23": {
-          "pinName": "35",
-          "padNumber": "35",
-          "padIds": [
-            "e81"
-          ]
-        },
-        "e27": {
-          "pinName": "8",
-          "padNumber": "8",
-          "padIds": [
-            "e54"
-          ]
-        },
-        "e31": {
-          "pinName": "33",
-          "padNumber": "33",
-          "padIds": [
-            "e79"
-          ]
-        },
-        "e35": {
-          "pinName": "10",
-          "padNumber": "10",
-          "padIds": [
-            "e56"
-          ]
-        },
-        "e39": {
-          "pinName": "31",
-          "padNumber": "31",
-          "padIds": [
-            "e77"
-          ]
-        },
-        "e43": {
-          "pinName": "12",
-          "padNumber": "12",
-          "padIds": [
-            "e58"
-          ]
-        },
-        "e47": {
-          "pinName": "29",
-          "padNumber": "29",
-          "padIds": [
-            "e75"
-          ]
-        },
-        "e51": {
-          "pinName": "14",
-          "padNumber": "14",
-          "padIds": [
-            "e60"
-          ]
-        },
-        "e55": {
-          "pinName": "27",
-          "padNumber": "27",
-          "padIds": [
-            "e73"
-          ]
-        },
-        "e59": {
-          "pinName": "16",
-          "padNumber": "16",
-          "padIds": [
-            "e62"
-          ]
-        },
-        "e63": {
-          "pinName": "25",
-          "padNumber": "25",
-          "padIds": [
-            "e71"
-          ]
-        },
-        "e67": {
-          "pinName": "18",
-          "padNumber": "18",
-          "padIds": [
-            "e64"
-          ]
-        },
-        "e71": {
-          "pinName": "23",
-          "padNumber": "23",
-          "padIds": [
-            "e69"
-          ]
-        },
-        "e75": {
-          "pinName": "20",
-          "padNumber": "20",
-          "padIds": [
-            "e66"
-          ]
-        },
-        "e79": {
-          "pinName": "21",
-          "padNumber": "21",
-          "padIds": [
-            "e67"
-          ]
-        },
-        "e83": {
-          "pinName": "22",
-          "padNumber": "22",
-          "padIds": [
-            "e68"
-          ]
-        },
-        "e87": {
-          "pinName": "19",
-          "padNumber": "19",
-          "padIds": [
-            "e65"
-          ]
-        },
-        "e91": {
-          "pinName": "24",
-          "padNumber": "24",
-          "padIds": [
-            "e70"
-          ]
-        },
-        "e95": {
-          "pinName": "17",
-          "padNumber": "17",
-          "padIds": [
-            "e63"
-          ]
-        },
-        "e99": {
-          "pinName": "26",
-          "padNumber": "26",
-          "padIds": [
-            "e72"
-          ]
-        },
-        "e103": {
-          "pinName": "15",
-          "padNumber": "15",
-          "padIds": [
-            "e61"
-          ]
-        },
-        "e107": {
-          "pinName": "28",
-          "padNumber": "28",
-          "padIds": [
-            "e74"
-          ]
-        },
-        "e111": {
-          "pinName": "13",
-          "padNumber": "13",
-          "padIds": [
-            "e59"
-          ]
-        },
-        "e115": {
-          "pinName": "30",
-          "padNumber": "30",
-          "padIds": [
-            "e76"
-          ]
-        },
-        "e119": {
-          "pinName": "11",
-          "padNumber": "11",
-          "padIds": [
-            "e57"
-          ]
-        },
-        "e123": {
-          "pinName": "32",
-          "padNumber": "32",
-          "padIds": [
-            "e78"
-          ]
-        },
-        "e127": {
-          "pinName": "9",
-          "padNumber": "9",
-          "padIds": [
-            "e55"
-          ]
-        },
-        "e131": {
-          "pinName": "34",
-          "padNumber": "34",
-          "padIds": [
-            "e80"
-          ]
-        },
-        "e135": {
-          "pinName": "7",
-          "padNumber": "7",
-          "padIds": [
-            "e53"
-          ]
-        },
-        "e139": {
-          "pinName": "36",
-          "padNumber": "36",
-          "padIds": [
-            "e82"
-          ]
-        },
-        "e143": {
-          "pinName": "5",
-          "padNumber": "5",
-          "padIds": [
-            "e51"
-          ]
-        },
-        "e147": {
-          "pinName": "38",
-          "padNumber": "38",
-          "padIds": [
-            "e84"
-          ]
-        },
-        "e151": {
-          "pinName": "3",
-          "padNumber": "3",
+        "e5": {
+          "pinName": "1",
+          "padNumber": "1",
           "padIds": [
             "e49"
           ]
         },
-        "e155": {
+        "e9": {
           "pinName": "40",
           "padNumber": "40",
+          "padIds": [
+            "e88"
+          ]
+        },
+        "e13": {
+          "pinName": "3",
+          "padNumber": "3",
+          "padIds": [
+            "e51"
+          ]
+        },
+        "e17": {
+          "pinName": "38",
+          "padNumber": "38",
           "padIds": [
             "e86"
           ]
         },
-        "e159": {
-          "pinName": "1",
-          "padNumber": "1",
+        "e21": {
+          "pinName": "5",
+          "padNumber": "5",
           "padIds": [
-            "e47"
+            "e53"
+          ]
+        },
+        "e25": {
+          "pinName": "36",
+          "padNumber": "36",
+          "padIds": [
+            "e84"
+          ]
+        },
+        "e29": {
+          "pinName": "7",
+          "padNumber": "7",
+          "padIds": [
+            "e55"
+          ]
+        },
+        "e33": {
+          "pinName": "34",
+          "padNumber": "34",
+          "padIds": [
+            "e82"
+          ]
+        },
+        "e37": {
+          "pinName": "9",
+          "padNumber": "9",
+          "padIds": [
+            "e57"
+          ]
+        },
+        "e41": {
+          "pinName": "32",
+          "padNumber": "32",
+          "padIds": [
+            "e80"
+          ]
+        },
+        "e45": {
+          "pinName": "11",
+          "padNumber": "11",
+          "padIds": [
+            "e59"
+          ]
+        },
+        "e49": {
+          "pinName": "30",
+          "padNumber": "30",
+          "padIds": [
+            "e78"
+          ]
+        },
+        "e53": {
+          "pinName": "13",
+          "padNumber": "13",
+          "padIds": [
+            "e61"
+          ]
+        },
+        "e57": {
+          "pinName": "28",
+          "padNumber": "28",
+          "padIds": [
+            "e76"
+          ]
+        },
+        "e61": {
+          "pinName": "15",
+          "padNumber": "15",
+          "padIds": [
+            "e63"
+          ]
+        },
+        "e65": {
+          "pinName": "26",
+          "padNumber": "26",
+          "padIds": [
+            "e74"
+          ]
+        },
+        "e69": {
+          "pinName": "17",
+          "padNumber": "17",
+          "padIds": [
+            "e65"
+          ]
+        },
+        "e73": {
+          "pinName": "24",
+          "padNumber": "24",
+          "padIds": [
+            "e72"
+          ]
+        },
+        "e77": {
+          "pinName": "19",
+          "padNumber": "19",
+          "padIds": [
+            "e67"
+          ]
+        },
+        "e81": {
+          "pinName": "22",
+          "padNumber": "22",
+          "padIds": [
+            "e70"
+          ]
+        },
+        "e85": {
+          "pinName": "21",
+          "padNumber": "21",
+          "padIds": [
+            "e69"
+          ]
+        },
+        "e89": {
+          "pinName": "20",
+          "padNumber": "20",
+          "padIds": [
+            "e68"
+          ]
+        },
+        "e93": {
+          "pinName": "23",
+          "padNumber": "23",
+          "padIds": [
+            "e71"
+          ]
+        },
+        "e97": {
+          "pinName": "18",
+          "padNumber": "18",
+          "padIds": [
+            "e66"
+          ]
+        },
+        "e101": {
+          "pinName": "25",
+          "padNumber": "25",
+          "padIds": [
+            "e73"
+          ]
+        },
+        "e105": {
+          "pinName": "16",
+          "padNumber": "16",
+          "padIds": [
+            "e64"
+          ]
+        },
+        "e109": {
+          "pinName": "27",
+          "padNumber": "27",
+          "padIds": [
+            "e75"
+          ]
+        },
+        "e113": {
+          "pinName": "14",
+          "padNumber": "14",
+          "padIds": [
+            "e62"
+          ]
+        },
+        "e117": {
+          "pinName": "29",
+          "padNumber": "29",
+          "padIds": [
+            "e77"
+          ]
+        },
+        "e121": {
+          "pinName": "12",
+          "padNumber": "12",
+          "padIds": [
+            "e60"
+          ]
+        },
+        "e125": {
+          "pinName": "31",
+          "padNumber": "31",
+          "padIds": [
+            "e79"
+          ]
+        },
+        "e129": {
+          "pinName": "10",
+          "padNumber": "10",
+          "padIds": [
+            "e58"
+          ]
+        },
+        "e133": {
+          "pinName": "33",
+          "padNumber": "33",
+          "padIds": [
+            "e81"
+          ]
+        },
+        "e137": {
+          "pinName": "8",
+          "padNumber": "8",
+          "padIds": [
+            "e56"
+          ]
+        },
+        "e141": {
+          "pinName": "35",
+          "padNumber": "35",
+          "padIds": [
+            "e83"
+          ]
+        },
+        "e145": {
+          "pinName": "6",
+          "padNumber": "6",
+          "padIds": [
+            "e54"
+          ]
+        },
+        "e149": {
+          "pinName": "37",
+          "padNumber": "37",
+          "padIds": [
+            "e85"
+          ]
+        },
+        "e153": {
+          "pinName": "4",
+          "padNumber": "4",
+          "padIds": [
+            "e52"
+          ]
+        },
+        "e157": {
+          "pinName": "39",
+          "padNumber": "39",
+          "padIds": [
+            "e87"
+          ]
+        },
+        "e161": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e50"
           ]
         }
       },
@@ -313,15 +314,16 @@
     {
       "ref": "U2",
       "status": "verified",
-      "part": "MAX98357AETE",
-      "c_number": "C20745475",
+      "part": "MAX98357AETE+T",
+      "c_number": "C910544",
       "device": {
-        "uuid": "0642cd5cd7b94feba2c01639e11ec327",
-        "name": "MAX98357AETE+T_C20745475",
+        "uuid": "cd7363eaedd94bee8c1772e3f4515a6e",
+        "name": "MAX98357AETE+T",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "33b29e24a5b84df0ba839617d3964159",
-        "footprintUuid": "e3b9f56a9bc64e3fb6b09092f47f1e70"
+        "symbolUuid": "fb3ae3814d444a5a8ceae26b84ba8f8c",
+        "footprintName": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5",
+        "footprintUuid": "6ccf392f5a0d435dad03396810446e53"
       },
       "symbol_pins": 17,
       "footprint_pads": 17,
@@ -453,107 +455,101 @@
     },
     {
       "ref": "U7",
-      "status": "verified_custom",
-      "part": "GAIN 脚接地带",
-      "c_number": null,
+      "status": "verified",
+      "part": "0Ω ±1% 0402",
+      "c_number": "C17168",
+      "device": {
+        "uuid": "b4609725881a44fab1d65d4001f053a7",
+        "name": "0402WGF0000TCE",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "13048fe3791f4b6ea5c5c81b44a8b641",
+        "footprintName": "R0402",
+        "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
+      },
       "symbol_pins": 2,
       "footprint_pads": 2,
       "mapping": {
-        "1": {
-          "pinName": "1",
-          "padNumber": "1"
-        },
-        "2": {
+        "e3": {
           "pinName": "2",
-          "padNumber": "2"
+          "padNumber": "2",
+          "padIds": [
+            "e12"
+          ]
+        },
+        "e7": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e13"
+          ]
         }
       },
       "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
       "reason": null,
-      "device": {
-        "footprintName": "SMD-2P bridge (custom footprint)",
-        "symbolName": "2-pin bridge (custom)"
-      },
-      "evidence": "自绘 2 焊盘桥接/接地带（非库件；焊盘 1/2 由 PCB 封装定义）"
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
     },
     {
       "ref": "U5",
       "status": "verified",
-      "part": "INMP441",
-      "c_number": "C5438445",
+      "part": "ICS-43434",
+      "c_number": "C5656610",
       "device": {
-        "uuid": "c596b36fe9284e04bd25adeae4cfbf23",
-        "name": "INMP441",
+        "uuid": "690ced618d6440b481eddb3b2a7dea1e",
+        "name": "ICS-43434_C5656610",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "3e0709f001644a999ffeed64e192b22a",
-        "footprintUuid": "b59edcb4487a416b973f1f085d98ccc6"
+        "symbolUuid": "0d43066c40af4345bc24571a822344dd",
+        "footprintName": "MIC-SMD_6P-L3.5-W2.7-P0.90-BL",
+        "footprintUuid": "50b2e2d0d071403ab05b3135decebb1d"
       },
-      "symbol_pins": 9,
-      "footprint_pads": 10,
+      "symbol_pins": 6,
+      "footprint_pads": 9,
       "mapping": {
         "e5": {
-          "pinName": "SCK",
+          "pinName": "WS",
           "padNumber": "1",
           "padIds": [
             "e13"
           ]
         },
         "e9": {
-          "pinName": "SD",
+          "pinName": "LR",
           "padNumber": "2",
           "padIds": [
-            "e12"
+            "e14"
           ]
         },
         "e13": {
-          "pinName": "WS",
+          "pinName": "GND",
           "padNumber": "3",
           "padIds": [
-            "e11"
+            "e18",
+            "e19",
+            "e20",
+            "e21"
           ]
         },
         "e17": {
-          "pinName": "L/R",
+          "pinName": "SCK",
           "padNumber": "4",
           "padIds": [
-            "e10"
+            "e15"
           ]
         },
         "e21": {
-          "pinName": "GND",
+          "pinName": "VDD",
           "padNumber": "5",
           "padIds": [
-            "e4",
-            "e5"
+            "e16"
           ]
         },
         "e25": {
-          "pinName": "GND",
+          "pinName": "SD",
           "padNumber": "6",
           "padIds": [
-            "e9"
-          ]
-        },
-        "e29": {
-          "pinName": "VDD",
-          "padNumber": "7",
-          "padIds": [
-            "e8"
-          ]
-        },
-        "e33": {
-          "pinName": "CHIPEN",
-          "padNumber": "8",
-          "padIds": [
-            "e7"
-          ]
-        },
-        "e37": {
-          "pinName": "GND",
-          "padNumber": "9",
-          "padIds": [
-            "e6"
+            "e17"
           ]
         }
       },
@@ -573,6 +569,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "a9fe7eb0894448088104ef8eb5f6697f",
+        "footprintName": "WIRELM-SMD_ESP32-S3-WROOM-1",
         "footprintUuid": "bacdc9b3530d4b9ca5f35adac008b474"
       },
       "symbol_pins": 41,
@@ -890,6 +887,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "b95812dad0c545beadc157afa3b850f1",
+        "footprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
         "footprintUuid": "47d9e12405e949c2b190fdcf22199fbb"
       },
       "symbol_pins": 6,
@@ -954,6 +952,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "c4f119a0088b4132bdc9bf3b99ecd08d",
+        "footprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
         "footprintUuid": "47d9e12405e949c2b190fdcf22199fbb"
       },
       "symbol_pins": 6,
@@ -1010,15 +1009,16 @@
     {
       "ref": "L1",
       "status": "verified",
-      "part": "4.7µH/3A 一体成型（7.3×7.3mm）",
-      "c_number": "C9900003590",
+      "part": "4.7µH/4.5A 一体成型（6×6mm）",
+      "c_number": "C520360",
       "device": {
-        "uuid": "c35e244fb1184bc9a2c1693bec4c69d3",
-        "name": "4.7uH 3A",
+        "uuid": "a2217e06a89241d1bb4d04a45204d323",
+        "name": "CR6045-4R7N",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "9494f0bcd18d4a3cb63a2f8195668522",
-        "footprintUuid": "a6d86d1e39c542e5b84f63629ad0362e"
+        "symbolUuid": "03ea05e012044cbe95065dbc5099f5a1",
+        "footprintName": "IND-SMD_L6.0-W6.0",
+        "footprintUuid": "a43ef6f12a7e4cd590c7efb8b97768e6"
       },
       "symbol_pins": 2,
       "footprint_pads": 2,
@@ -1027,14 +1027,14 @@
           "pinName": "1",
           "padNumber": "1",
           "padIds": [
-            "e4"
+            "e6"
           ]
         },
         "e11": {
           "pinName": "2",
           "padNumber": "2",
           "padIds": [
-            "e3"
+            "e5"
           ]
         }
       },
@@ -1045,24 +1045,114 @@
     },
     {
       "ref": "F1",
-      "status": "HOLD",
-      "reason": "无已验证 C 号",
-      "part": "PTC 3A hold",
-      "c_number": null
+      "status": "verified",
+      "part": "PTC 4A hold / 8A trip（6V，1206）",
+      "c_number": "C70173",
+      "device": {
+        "uuid": "175dbf73a03b4ee4a24423c0b1972421",
+        "name": "SL1206400",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "bb30deec3d574f3c81ec334411b3e00a",
+        "footprintName": "F1206",
+        "footprintUuid": "bceff88935294c458669a62ec8559940"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e3"
+          ]
+        },
+        "e8": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e4"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
     },
     {
       "ref": "F2",
-      "status": "HOLD",
-      "reason": "无已验证 C 号",
-      "part": "PTC 1.6A hold",
-      "c_number": null
+      "status": "verified",
+      "part": "PTC 1.5A hold / 3.5A trip（6V，1206）",
+      "c_number": "C70083",
+      "device": {
+        "uuid": "c52cdfd2068e414880c69d032031a2e5",
+        "name": "nSMD150",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "45d4202f3d1d406b91fb1baa535d49ae",
+        "footprintName": "F1206",
+        "footprintUuid": "bceff88935294c458669a62ec8559940"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e7": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e3"
+          ]
+        },
+        "e11": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e4"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
     },
     {
       "ref": "F3",
-      "status": "HOLD",
-      "reason": "无已验证 C 号",
-      "part": "PTC 0.75A hold",
-      "c_number": null
+      "status": "verified",
+      "part": "PTC 1.0A hold / 1.8A trip（6V，1206）",
+      "c_number": "C66453",
+      "device": {
+        "uuid": "e18bf27e2db24823ada7259402aefe32",
+        "name": "nSMD100",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "34ff39ddba17409c8fb67b452e94067a",
+        "footprintName": "F1206",
+        "footprintUuid": "bceff88935294c458669a62ec8559940"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e7": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e3"
+          ]
+        },
+        "e11": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e4"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
     },
     {
       "ref": "D1",
@@ -1075,6 +1165,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "e73352383bea414d9f92fb884d397321",
+        "footprintName": "SMA_L4.3-W2.6-LS5.2-RD",
         "footprintUuid": "ae5b4041eac34ae3a0a27232f2a98886"
       },
       "symbol_pins": 2,
@@ -1103,7 +1194,7 @@
     {
       "ref": "SW5",
       "status": "verified",
-      "part": "SS-12D00-G3",
+      "part": "SS-12D00-G3（500mA/24V）",
       "c_number": "C22355741",
       "device": {
         "uuid": "45ee71bd0f8f476aab3d9b1d51b55ec7",
@@ -1111,6 +1202,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "abad9393c8394f959aa1d7e524164638",
+        "footprintName": "SW-TH_3P-L8.8-W3.9-P2.50_SS12D00G3",
         "footprintUuid": "12adcaa9dcfa4654a09d5910d4309098"
       },
       "symbol_pins": 3,
@@ -1154,6 +1246,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "a474db24931a45b693a727f1543689da",
+        "footprintName": "R0402",
         "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
       },
       "symbol_pins": 2,
@@ -1182,7 +1275,7 @@
     {
       "ref": "R_G",
       "status": "verified",
-      "part": "100kΩ 0402",
+      "part": "100kΩ ±1% 0402",
       "c_number": "C25741",
       "device": {
         "uuid": "acc294b6661948399f609b41c77ed19f",
@@ -1190,6 +1283,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "5b6d839cb6dd45f8bc4194b8b542e63d",
+        "footprintName": "R0402",
         "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
       },
       "symbol_pins": 2,
@@ -1226,6 +1320,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "65262e964a954b63a27fe858d18f82a0",
+        "footprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
         "footprintUuid": "bdad16194d454cb292a50525f39c3ffd"
       },
       "symbol_pins": 3,
@@ -1261,7 +1356,7 @@
     {
       "ref": "R_EN",
       "status": "verified",
-      "part": "10kΩ 0402",
+      "part": "10kΩ ±1% 0402",
       "c_number": "C25744",
       "device": {
         "uuid": "c3b9baa5ef2e4070a4c0f9e9cd04fe6e",
@@ -1269,6 +1364,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "b4bb0b94f5d04a92a4e5542845335d53",
+        "footprintName": "R0402",
         "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
       },
       "symbol_pins": 2,
@@ -1297,27 +1393,28 @@
     {
       "ref": "C_EN",
       "status": "verified",
-      "part": "1µF 0402",
-      "c_number": "C14445",
+      "part": "1µF 16V X7R 0402",
+      "c_number": "C49210445",
       "device": {
-        "uuid": "6c5c16d8a39f4eba8c2fb5b6a22aafaa",
-        "name": "CL05A105KP5NNNC",
+        "uuid": "a9d1be60eb614dcbb2c7a1a32eb1103b",
+        "name": "TCC0402X7R105K160AT",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "05656240d8c046c1bdbbc9fa0a233a31",
+        "symbolUuid": "4743290c70314a7db04cd4066431b3c2",
+        "footprintName": "C0402",
         "footprintUuid": "14a08379d3874582bdd84020bde81eba"
       },
       "symbol_pins": 2,
       "footprint_pads": 2,
       "mapping": {
-        "e5": {
+        "e1": {
           "pinName": "1",
           "padNumber": "1",
           "padIds": [
             "e8"
           ]
         },
-        "e9": {
+        "e7": {
           "pinName": "2",
           "padNumber": "2",
           "padIds": [
@@ -1333,7 +1430,7 @@
     {
       "ref": "R_EN2",
       "status": "verified",
-      "part": "100kΩ 0402",
+      "part": "100kΩ ±1% 0402",
       "c_number": "C25741",
       "device": {
         "uuid": "acc294b6661948399f609b41c77ed19f",
@@ -1341,6 +1438,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "5b6d839cb6dd45f8bc4194b8b542e63d",
+        "footprintName": "R0402",
         "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
       },
       "symbol_pins": 2,
@@ -1369,7 +1467,7 @@
     {
       "ref": "R_CC1",
       "status": "verified",
-      "part": "5.1kΩ 0402",
+      "part": "5.1kΩ ±1% 0402",
       "c_number": "C25905",
       "device": {
         "uuid": "ef1f93374e0c4079b48a2d1a3cec8f6b",
@@ -1377,6 +1475,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "9807320b9dfe4ddb9f43a24d13de0ff6",
+        "footprintName": "R0402",
         "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
       },
       "symbol_pins": 2,
@@ -1405,7 +1504,7 @@
     {
       "ref": "R_CC2",
       "status": "verified",
-      "part": "5.1kΩ 0402",
+      "part": "5.1kΩ ±1% 0402",
       "c_number": "C25905",
       "device": {
         "uuid": "ef1f93374e0c4079b48a2d1a3cec8f6b",
@@ -1413,6 +1512,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "9807320b9dfe4ddb9f43a24d13de0ff6",
+        "footprintName": "R0402",
         "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
       },
       "symbol_pins": 2,
@@ -1441,7 +1541,7 @@
     {
       "ref": "J1",
       "status": "verified",
-      "part": "USB-C 16P 卧贴",
+      "part": "TYPE-C-31-M-12（16P/5A）",
       "c_number": "C165948",
       "device": {
         "uuid": "74d31c19993b4b9581f3175a7da4b280",
@@ -1449,6 +1549,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "8de51be61d8845edaaae6c1109a76c83",
+        "footprintName": "USB-C_SMD-TYPE-C-31-M-12_1",
         "footprintUuid": "6be549a13f5d4c07a7d9efa614d32ed9"
       },
       "symbol_pins": 16,
@@ -1575,27 +1676,28 @@
     {
       "ref": "R_FBH",
       "status": "verified",
-      "part": "TPS563201 反馈分压上臂（值待计算）",
-      "c_number": "C325521",
+      "part": "33kΩ ±1% 0402",
+      "c_number": "C25779",
       "device": {
-        "uuid": "e6b74a8e960840dba5a2a19f389fa1b4",
-        "name": "RMC04025.1K1%N",
+        "uuid": "08b197522781475f849d9fa87638d7b9",
+        "name": "0402WGF3302TCE",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "4e7fc35b340148be97eb60b86937039b",
+        "symbolUuid": "ce7c71bd01f24d80bbdeaf83605efb76",
+        "footprintName": "R0402",
         "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
       },
       "symbol_pins": 2,
       "footprint_pads": 2,
       "mapping": {
-        "e4": {
+        "e3": {
           "pinName": "2",
           "padNumber": "2",
           "padIds": [
             "e12"
           ]
         },
-        "e8": {
+        "e7": {
           "pinName": "1",
           "padNumber": "1",
           "padIds": [
@@ -1611,27 +1713,28 @@
     {
       "ref": "R_FBL",
       "status": "verified",
-      "part": "TPS563201 反馈分压下臂（值待计算）",
-      "c_number": "C325521",
+      "part": "10kΩ ±1% 0402",
+      "c_number": "C25744",
       "device": {
-        "uuid": "e6b74a8e960840dba5a2a19f389fa1b4",
-        "name": "RMC04025.1K1%N",
+        "uuid": "c3b9baa5ef2e4070a4c0f9e9cd04fe6e",
+        "name": "0402WGF1002TCE",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "4e7fc35b340148be97eb60b86937039b",
+        "symbolUuid": "b4bb0b94f5d04a92a4e5542845335d53",
+        "footprintName": "R0402",
         "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
       },
       "symbol_pins": 2,
       "footprint_pads": 2,
       "mapping": {
-        "e4": {
+        "e3": {
           "pinName": "2",
           "padNumber": "2",
           "padIds": [
             "e12"
           ]
         },
-        "e8": {
+        "e7": {
           "pinName": "1",
           "padNumber": "1",
           "padIds": [
@@ -1646,96 +1749,121 @@
     },
     {
       "ref": "S1",
-      "status": "verified_custom",
-      "part": "焊桥 方案A",
-      "c_number": null,
+      "status": "verified",
+      "part": "0Ω ±1% 0402（方案 A 贴装）",
+      "c_number": "C17168",
+      "device": {
+        "uuid": "b4609725881a44fab1d65d4001f053a7",
+        "name": "0402WGF0000TCE",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "13048fe3791f4b6ea5c5c81b44a8b641",
+        "footprintName": "R0402",
+        "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
+      },
       "symbol_pins": 2,
       "footprint_pads": 2,
       "mapping": {
-        "1": {
-          "pinName": "1",
-          "padNumber": "1"
-        },
-        "2": {
+        "e3": {
           "pinName": "2",
-          "padNumber": "2"
+          "padNumber": "2",
+          "padIds": [
+            "e12"
+          ]
+        },
+        "e7": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e13"
+          ]
         }
       },
       "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
       "reason": null,
-      "device": {
-        "footprintName": "SMD-2P bridge (custom footprint)",
-        "symbolName": "2-pin bridge (custom)"
-      },
-      "evidence": "自绘 2 焊盘桥接/接地带（非库件；焊盘 1/2 由 PCB 封装定义）"
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
     },
     {
       "ref": "S2",
-      "status": "verified_custom",
-      "part": "焊桥 方案B",
-      "c_number": null,
+      "status": "verified",
+      "part": "0Ω ±1% 0402（方案 B，DNP）",
+      "c_number": "C17168",
+      "device": {
+        "uuid": "b4609725881a44fab1d65d4001f053a7",
+        "name": "0402WGF0000TCE",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "13048fe3791f4b6ea5c5c81b44a8b641",
+        "footprintName": "R0402",
+        "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
+      },
       "symbol_pins": 2,
       "footprint_pads": 2,
       "mapping": {
-        "1": {
-          "pinName": "1",
-          "padNumber": "1"
-        },
-        "2": {
+        "e3": {
           "pinName": "2",
-          "padNumber": "2"
+          "padNumber": "2",
+          "padIds": [
+            "e12"
+          ]
+        },
+        "e7": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e13"
+          ]
         }
       },
       "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
       "reason": null,
-      "device": {
-        "footprintName": "SMD-2P bridge (custom footprint)",
-        "symbolName": "2-pin bridge (custom)"
-      },
-      "evidence": "自绘 2 焊盘桥接/接地带（非库件；焊盘 1/2 由 PCB 封装定义）"
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
     },
     {
       "ref": "SW1",
       "status": "verified",
-      "part": "TS-1187A-B-E-B",
-      "c_number": "C2885180",
+      "part": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_number": "C318884",
       "device": {
-        "uuid": "c18fad70bdbe459ba661765fe729dd03",
-        "name": "TS-1187A-B-E-B",
+        "uuid": "9b1d934c3e3a4920af227bab22a915b2",
+        "name": "TS-1187A-B-A-B",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "604b8475580049b9806946c2c2001b46",
-        "footprintUuid": "f9fd0079d6254793a72b1896da4e0e81"
+        "symbolUuid": "491952e4d57b4ee4a524a485d9ced403",
+        "footprintName": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+        "footprintUuid": "854f05672a2643598f85fa536d86e40f"
       },
       "symbol_pins": 4,
       "footprint_pads": 4,
       "mapping": {
-        "e3": {
-          "pinName": "C",
-          "padNumber": "3",
-          "padIds": [
-            "e3"
-          ]
-        },
-        "e7": {
-          "pinName": "D",
-          "padNumber": "4",
-          "padIds": [
-            "e4"
-          ]
-        },
-        "e11": {
-          "pinName": "A",
-          "padNumber": "1",
-          "padIds": [
-            "e1"
-          ]
-        },
-        "e15": {
+        "e10": {
           "pinName": "B",
           "padNumber": "2",
           "padIds": [
-            "e2"
+            "e21"
+          ]
+        },
+        "e14": {
+          "pinName": "A",
+          "padNumber": "1",
+          "padIds": [
+            "e20"
+          ]
+        },
+        "e18": {
+          "pinName": "D",
+          "padNumber": "4",
+          "padIds": [
+            "e23"
+          ]
+        },
+        "e22": {
+          "pinName": "C",
+          "padNumber": "3",
+          "padIds": [
+            "e22"
           ]
         }
       },
@@ -1747,45 +1875,46 @@
     {
       "ref": "SW2",
       "status": "verified",
-      "part": "TS-1187A-B-E-B",
-      "c_number": "C2885180",
+      "part": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_number": "C318884",
       "device": {
-        "uuid": "c18fad70bdbe459ba661765fe729dd03",
-        "name": "TS-1187A-B-E-B",
+        "uuid": "9b1d934c3e3a4920af227bab22a915b2",
+        "name": "TS-1187A-B-A-B",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "604b8475580049b9806946c2c2001b46",
-        "footprintUuid": "f9fd0079d6254793a72b1896da4e0e81"
+        "symbolUuid": "491952e4d57b4ee4a524a485d9ced403",
+        "footprintName": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+        "footprintUuid": "854f05672a2643598f85fa536d86e40f"
       },
       "symbol_pins": 4,
       "footprint_pads": 4,
       "mapping": {
-        "e3": {
-          "pinName": "C",
-          "padNumber": "3",
-          "padIds": [
-            "e3"
-          ]
-        },
-        "e7": {
-          "pinName": "D",
-          "padNumber": "4",
-          "padIds": [
-            "e4"
-          ]
-        },
-        "e11": {
-          "pinName": "A",
-          "padNumber": "1",
-          "padIds": [
-            "e1"
-          ]
-        },
-        "e15": {
+        "e10": {
           "pinName": "B",
           "padNumber": "2",
           "padIds": [
-            "e2"
+            "e21"
+          ]
+        },
+        "e14": {
+          "pinName": "A",
+          "padNumber": "1",
+          "padIds": [
+            "e20"
+          ]
+        },
+        "e18": {
+          "pinName": "D",
+          "padNumber": "4",
+          "padIds": [
+            "e23"
+          ]
+        },
+        "e22": {
+          "pinName": "C",
+          "padNumber": "3",
+          "padIds": [
+            "e22"
           ]
         }
       },
@@ -1797,45 +1926,46 @@
     {
       "ref": "SW3",
       "status": "verified",
-      "part": "TS-1187A-B-E-B",
-      "c_number": "C2885180",
+      "part": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_number": "C318884",
       "device": {
-        "uuid": "c18fad70bdbe459ba661765fe729dd03",
-        "name": "TS-1187A-B-E-B",
+        "uuid": "9b1d934c3e3a4920af227bab22a915b2",
+        "name": "TS-1187A-B-A-B",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "604b8475580049b9806946c2c2001b46",
-        "footprintUuid": "f9fd0079d6254793a72b1896da4e0e81"
+        "symbolUuid": "491952e4d57b4ee4a524a485d9ced403",
+        "footprintName": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+        "footprintUuid": "854f05672a2643598f85fa536d86e40f"
       },
       "symbol_pins": 4,
       "footprint_pads": 4,
       "mapping": {
-        "e3": {
-          "pinName": "C",
-          "padNumber": "3",
-          "padIds": [
-            "e3"
-          ]
-        },
-        "e7": {
-          "pinName": "D",
-          "padNumber": "4",
-          "padIds": [
-            "e4"
-          ]
-        },
-        "e11": {
-          "pinName": "A",
-          "padNumber": "1",
-          "padIds": [
-            "e1"
-          ]
-        },
-        "e15": {
+        "e10": {
           "pinName": "B",
           "padNumber": "2",
           "padIds": [
-            "e2"
+            "e21"
+          ]
+        },
+        "e14": {
+          "pinName": "A",
+          "padNumber": "1",
+          "padIds": [
+            "e20"
+          ]
+        },
+        "e18": {
+          "pinName": "D",
+          "padNumber": "4",
+          "padIds": [
+            "e23"
+          ]
+        },
+        "e22": {
+          "pinName": "C",
+          "padNumber": "3",
+          "padIds": [
+            "e22"
           ]
         }
       },
@@ -1847,45 +1977,46 @@
     {
       "ref": "SW4",
       "status": "verified",
-      "part": "TS-1187A-B-E-B",
-      "c_number": "C2885180",
+      "part": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_number": "C318884",
       "device": {
-        "uuid": "c18fad70bdbe459ba661765fe729dd03",
-        "name": "TS-1187A-B-E-B",
+        "uuid": "9b1d934c3e3a4920af227bab22a915b2",
+        "name": "TS-1187A-B-A-B",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "604b8475580049b9806946c2c2001b46",
-        "footprintUuid": "f9fd0079d6254793a72b1896da4e0e81"
+        "symbolUuid": "491952e4d57b4ee4a524a485d9ced403",
+        "footprintName": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+        "footprintUuid": "854f05672a2643598f85fa536d86e40f"
       },
       "symbol_pins": 4,
       "footprint_pads": 4,
       "mapping": {
-        "e3": {
-          "pinName": "C",
-          "padNumber": "3",
-          "padIds": [
-            "e3"
-          ]
-        },
-        "e7": {
-          "pinName": "D",
-          "padNumber": "4",
-          "padIds": [
-            "e4"
-          ]
-        },
-        "e11": {
-          "pinName": "A",
-          "padNumber": "1",
-          "padIds": [
-            "e1"
-          ]
-        },
-        "e15": {
+        "e10": {
           "pinName": "B",
           "padNumber": "2",
           "padIds": [
-            "e2"
+            "e21"
+          ]
+        },
+        "e14": {
+          "pinName": "A",
+          "padNumber": "1",
+          "padIds": [
+            "e20"
+          ]
+        },
+        "e18": {
+          "pinName": "D",
+          "padNumber": "4",
+          "padIds": [
+            "e23"
+          ]
+        },
+        "e22": {
+          "pinName": "C",
+          "padNumber": "3",
+          "padIds": [
+            "e22"
           ]
         }
       },
@@ -1897,45 +2028,46 @@
     {
       "ref": "SW6",
       "status": "verified",
-      "part": "TS-1187A-B-E-B",
-      "c_number": "C2885180",
+      "part": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_number": "C318884",
       "device": {
-        "uuid": "c18fad70bdbe459ba661765fe729dd03",
-        "name": "TS-1187A-B-E-B",
+        "uuid": "9b1d934c3e3a4920af227bab22a915b2",
+        "name": "TS-1187A-B-A-B",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "604b8475580049b9806946c2c2001b46",
-        "footprintUuid": "f9fd0079d6254793a72b1896da4e0e81"
+        "symbolUuid": "491952e4d57b4ee4a524a485d9ced403",
+        "footprintName": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+        "footprintUuid": "854f05672a2643598f85fa536d86e40f"
       },
       "symbol_pins": 4,
       "footprint_pads": 4,
       "mapping": {
-        "e3": {
-          "pinName": "C",
-          "padNumber": "3",
-          "padIds": [
-            "e3"
-          ]
-        },
-        "e7": {
-          "pinName": "D",
-          "padNumber": "4",
-          "padIds": [
-            "e4"
-          ]
-        },
-        "e11": {
-          "pinName": "A",
-          "padNumber": "1",
-          "padIds": [
-            "e1"
-          ]
-        },
-        "e15": {
+        "e10": {
           "pinName": "B",
           "padNumber": "2",
           "padIds": [
-            "e2"
+            "e21"
+          ]
+        },
+        "e14": {
+          "pinName": "A",
+          "padNumber": "1",
+          "padIds": [
+            "e20"
+          ]
+        },
+        "e18": {
+          "pinName": "D",
+          "padNumber": "4",
+          "padIds": [
+            "e23"
+          ]
+        },
+        "e22": {
+          "pinName": "C",
+          "padNumber": "3",
+          "padIds": [
+            "e22"
           ]
         }
       },
@@ -1947,15 +2079,16 @@
     {
       "ref": "J4",
       "status": "verified",
-      "part": "PH2.0-2P 卧贴",
-      "c_number": "C3029431",
+      "part": "WAFER-PH2.0-2PWB（2P 卧贴）",
+      "c_number": "C3029440",
       "device": {
-        "uuid": "b08044f7dc1d4ca3a1753af54075e0f1",
-        "name": "WAFER-PH2.0-2PLB",
+        "uuid": "605225c6eb7e49aba083a4d88afbcc9c",
+        "name": "WAFER-PH2.0-2PWB",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "97904bda5cd64241940ecbad7b59ceea",
-        "footprintUuid": "eb860805583f49fdad28a516f539a029"
+        "symbolUuid": "3579ccdf1de54e868067cf3144017a58",
+        "footprintName": "CONN-SMD_2P-P2.00_XUNPU_WAFER-PH2.0-2PWB",
+        "footprintUuid": "3656b7b94e614eb59fe42f9c2735fd84"
       },
       "symbol_pins": 4,
       "footprint_pads": 4,
@@ -1964,28 +2097,28 @@
           "pinName": "1",
           "padNumber": "1",
           "padIds": [
-            "e7"
+            "e20"
           ]
         },
         "e9": {
           "pinName": "2",
           "padNumber": "2",
           "padIds": [
-            "e6"
+            "e21"
           ]
         },
         "e13": {
-          "pinName": "3",
-          "padNumber": "3",
-          "padIds": [
-            "e4"
-          ]
-        },
-        "e17": {
           "pinName": "4",
           "padNumber": "4",
           "padIds": [
-            "e5"
+            "e23"
+          ]
+        },
+        "e17": {
+          "pinName": "3",
+          "padNumber": "3",
+          "padIds": [
+            "e22"
           ]
         }
       },
@@ -1997,45 +2130,60 @@
     {
       "ref": "J5",
       "status": "verified",
-      "part": "PH2.0-4P 卧贴",
-      "c_number": "C722763",
+      "part": "PH2.0-4PWB-WT（4P 卧贴）",
+      "c_number": "C722764",
       "device": {
-        "uuid": "98d8cf77c1264f029d39b6050314c391",
-        "name": "PH2.0-4P_C722763",
+        "uuid": "3b06b489fb5b4f29854bdad61e79006a",
+        "name": "PH2.0-4PWB-WT",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "0a5517dc208d4c3ab9f3330e6883bb2c",
-        "footprintUuid": "a07c94866d7f42b9a387ae8e8b11820e"
+        "symbolUuid": "66089775ab124f11b333397f0753cf04",
+        "footprintName": "CONN-SMD_2.0-4PWB-WT",
+        "footprintUuid": "68828f6a1e494bf0b8c09f1a1109cc21"
       },
-      "symbol_pins": 4,
-      "footprint_pads": 4,
+      "symbol_pins": 6,
+      "footprint_pads": 6,
       "mapping": {
         "e5": {
           "pinName": "1",
           "padNumber": "1",
           "padIds": [
-            "e22"
+            "e15"
           ]
         },
         "e9": {
           "pinName": "2",
           "padNumber": "2",
           "padIds": [
-            "e23"
+            "e14"
           ]
         },
         "e13": {
           "pinName": "3",
           "padNumber": "3",
           "padIds": [
-            "e24"
+            "e13"
           ]
         },
         "e17": {
           "pinName": "4",
           "padNumber": "4",
           "padIds": [
-            "e25"
+            "e12"
+          ]
+        },
+        "e21": {
+          "pinName": "5",
+          "padNumber": "5",
+          "padIds": [
+            "e11"
+          ]
+        },
+        "e25": {
+          "pinName": "6",
+          "padNumber": "6",
+          "padIds": [
+            "e10"
           ]
         }
       },
@@ -2047,45 +2195,60 @@
     {
       "ref": "J6",
       "status": "verified",
-      "part": "PH2.0-4P 卧贴",
-      "c_number": "C722763",
+      "part": "PH2.0-4PWB-WT（4P 卧贴）",
+      "c_number": "C722764",
       "device": {
-        "uuid": "98d8cf77c1264f029d39b6050314c391",
-        "name": "PH2.0-4P_C722763",
+        "uuid": "3b06b489fb5b4f29854bdad61e79006a",
+        "name": "PH2.0-4PWB-WT",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "0a5517dc208d4c3ab9f3330e6883bb2c",
-        "footprintUuid": "a07c94866d7f42b9a387ae8e8b11820e"
+        "symbolUuid": "66089775ab124f11b333397f0753cf04",
+        "footprintName": "CONN-SMD_2.0-4PWB-WT",
+        "footprintUuid": "68828f6a1e494bf0b8c09f1a1109cc21"
       },
-      "symbol_pins": 4,
-      "footprint_pads": 4,
+      "symbol_pins": 6,
+      "footprint_pads": 6,
       "mapping": {
         "e5": {
           "pinName": "1",
           "padNumber": "1",
           "padIds": [
-            "e22"
+            "e15"
           ]
         },
         "e9": {
           "pinName": "2",
           "padNumber": "2",
           "padIds": [
-            "e23"
+            "e14"
           ]
         },
         "e13": {
           "pinName": "3",
           "padNumber": "3",
           "padIds": [
-            "e24"
+            "e13"
           ]
         },
         "e17": {
           "pinName": "4",
           "padNumber": "4",
           "padIds": [
-            "e25"
+            "e12"
+          ]
+        },
+        "e21": {
+          "pinName": "5",
+          "padNumber": "5",
+          "padIds": [
+            "e11"
+          ]
+        },
+        "e25": {
+          "pinName": "6",
+          "padNumber": "6",
+          "padIds": [
+            "e10"
           ]
         }
       },
@@ -2097,45 +2260,60 @@
     {
       "ref": "J7",
       "status": "verified",
-      "part": "PH2.0-4P 卧贴",
-      "c_number": "C722763",
+      "part": "PH2.0-4PWB-WT（4P 卧贴）",
+      "c_number": "C722764",
       "device": {
-        "uuid": "98d8cf77c1264f029d39b6050314c391",
-        "name": "PH2.0-4P_C722763",
+        "uuid": "3b06b489fb5b4f29854bdad61e79006a",
+        "name": "PH2.0-4PWB-WT",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "0a5517dc208d4c3ab9f3330e6883bb2c",
-        "footprintUuid": "a07c94866d7f42b9a387ae8e8b11820e"
+        "symbolUuid": "66089775ab124f11b333397f0753cf04",
+        "footprintName": "CONN-SMD_2.0-4PWB-WT",
+        "footprintUuid": "68828f6a1e494bf0b8c09f1a1109cc21"
       },
-      "symbol_pins": 4,
-      "footprint_pads": 4,
+      "symbol_pins": 6,
+      "footprint_pads": 6,
       "mapping": {
         "e5": {
           "pinName": "1",
           "padNumber": "1",
           "padIds": [
-            "e22"
+            "e15"
           ]
         },
         "e9": {
           "pinName": "2",
           "padNumber": "2",
           "padIds": [
-            "e23"
+            "e14"
           ]
         },
         "e13": {
           "pinName": "3",
           "padNumber": "3",
           "padIds": [
-            "e24"
+            "e13"
           ]
         },
         "e17": {
           "pinName": "4",
           "padNumber": "4",
           "padIds": [
-            "e25"
+            "e12"
+          ]
+        },
+        "e21": {
+          "pinName": "5",
+          "padNumber": "5",
+          "padIds": [
+            "e11"
+          ]
+        },
+        "e25": {
+          "pinName": "6",
+          "padNumber": "6",
+          "padIds": [
+            "e10"
           ]
         }
       },
@@ -2147,45 +2325,60 @@
     {
       "ref": "J8",
       "status": "verified",
-      "part": "PH2.0-4P 卧贴（V1 不装配）",
-      "c_number": "C722763",
+      "part": "PH2.0-4PWB-WT（4P 卧贴）",
+      "c_number": "C722764",
       "device": {
-        "uuid": "98d8cf77c1264f029d39b6050314c391",
-        "name": "PH2.0-4P_C722763",
+        "uuid": "3b06b489fb5b4f29854bdad61e79006a",
+        "name": "PH2.0-4PWB-WT",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "0a5517dc208d4c3ab9f3330e6883bb2c",
-        "footprintUuid": "a07c94866d7f42b9a387ae8e8b11820e"
+        "symbolUuid": "66089775ab124f11b333397f0753cf04",
+        "footprintName": "CONN-SMD_2.0-4PWB-WT",
+        "footprintUuid": "68828f6a1e494bf0b8c09f1a1109cc21"
       },
-      "symbol_pins": 4,
-      "footprint_pads": 4,
+      "symbol_pins": 6,
+      "footprint_pads": 6,
       "mapping": {
         "e5": {
           "pinName": "1",
           "padNumber": "1",
           "padIds": [
-            "e22"
+            "e15"
           ]
         },
         "e9": {
           "pinName": "2",
           "padNumber": "2",
           "padIds": [
-            "e23"
+            "e14"
           ]
         },
         "e13": {
           "pinName": "3",
           "padNumber": "3",
           "padIds": [
-            "e24"
+            "e13"
           ]
         },
         "e17": {
           "pinName": "4",
           "padNumber": "4",
           "padIds": [
-            "e25"
+            "e12"
+          ]
+        },
+        "e21": {
+          "pinName": "5",
+          "padNumber": "5",
+          "padIds": [
+            "e11"
+          ]
+        },
+        "e25": {
+          "pinName": "6",
+          "padNumber": "6",
+          "padIds": [
+            "e10"
           ]
         }
       },
@@ -2197,59 +2390,60 @@
     {
       "ref": "J9",
       "status": "verified",
-      "part": "SH1.0-4P 卧贴",
-      "c_number": "C22448318",
+      "part": "ZX-SH1.0-4PWT（4P 卧贴）",
+      "c_number": "C7430446",
       "device": {
-        "uuid": "3579cdfe50054dc88d43e49c347364ff",
-        "name": "WAFER-SH1.0-4PLT-W1-P_C22448318",
+        "uuid": "5005b0fd8a6c4d58802ff67947f3e3dd",
+        "name": "ZX-SH1.0-4PWT",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "d90f4660ee2d46269cbd1e71dfdc995c",
-        "footprintUuid": "2b1fa5edd0ea497ab534417264299ec3"
+        "symbolUuid": "48886a6a4fb64d67af752cda9103a2ab",
+        "footprintName": "CONN-SMD_4P-P1.00_MEGASTAR_ZX-SH1.0-4PWT",
+        "footprintUuid": "d12a06b05e194ec48cb7acc9a3515876"
       },
       "symbol_pins": 6,
       "footprint_pads": 6,
       "mapping": {
-        "e2": {
-          "pinName": "1",
-          "padNumber": "1",
-          "padIds": [
-            "e22"
-          ]
-        },
-        "e6": {
-          "pinName": "2",
-          "padNumber": "2",
-          "padIds": [
-            "e23"
-          ]
-        },
-        "e10": {
-          "pinName": "3",
-          "padNumber": "3",
-          "padIds": [
-            "e24"
-          ]
-        },
-        "e14": {
-          "pinName": "4",
-          "padNumber": "4",
-          "padIds": [
-            "e25"
-          ]
-        },
-        "e18": {
-          "pinName": "5",
-          "padNumber": "5",
-          "padIds": [
-            "e26"
-          ]
-        },
-        "e22": {
+        "e3": {
           "pinName": "6",
           "padNumber": "6",
           "padIds": [
-            "e27"
+            "e18"
+          ]
+        },
+        "e7": {
+          "pinName": "5",
+          "padNumber": "5",
+          "padIds": [
+            "e17"
+          ]
+        },
+        "e11": {
+          "pinName": "4",
+          "padNumber": "4",
+          "padIds": [
+            "e13"
+          ]
+        },
+        "e15": {
+          "pinName": "3",
+          "padNumber": "3",
+          "padIds": [
+            "e16"
+          ]
+        },
+        "e19": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e15"
+          ]
+        },
+        "e23": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e14"
           ]
         }
       },
@@ -2269,6 +2463,7 @@
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
         "symbolUuid": "baf50d786718469eb699cd361a3d846f",
+        "footprintName": "CONN-SMD_6P-P2.00_WAFER-PH2.0-6PWT-W1-P",
         "footprintUuid": "46bdffb48a9b48a394da9ff1518999ce"
       },
       "symbol_pins": 8,
@@ -2337,17 +2532,247 @@
       "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
     },
     {
-      "ref": "C_BULK",
+      "ref": "U8",
       "status": "verified",
-      "part": "470µF/6.3V 固态或铝电解",
-      "c_number": "C970704",
+      "part": "AO3401A",
+      "c_number": "C15127",
       "device": {
-        "uuid": "4d471151f75647599a60a86e16461a21",
-        "name": "RVT0J471M0607 470UF 6.3V",
+        "uuid": "96dbfcb23d59420482fe6fc2a046d110",
+        "name": "AO3401A_P",
         "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
         "symbolName": "",
-        "symbolUuid": "9b363278c91e4ddea9d6d1744d70c7e8",
-        "footprintUuid": "a8d660646e954707960dfbc6710bd327"
+        "symbolUuid": "9efd8e56ba804afe99bfdfdb95cc4bad",
+        "footprintName": "AO3401A_SOT-23-3",
+        "footprintUuid": "69e5e1972b49471f803fa0849368e119"
+      },
+      "symbol_pins": 3,
+      "footprint_pads": 3,
+      "mapping": {
+        "e16": {
+          "pinName": "S",
+          "padNumber": "2",
+          "padIds": [
+            "e1"
+          ]
+        },
+        "e28": {
+          "pinName": "G",
+          "padNumber": "1",
+          "padIds": [
+            "e3"
+          ]
+        },
+        "e40": {
+          "pinName": "D",
+          "padNumber": "3",
+          "padIds": [
+            "e2"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "R_LOAD_PU",
+      "status": "verified",
+      "part": "100kΩ ±1% 0402",
+      "c_number": "C25741",
+      "device": {
+        "uuid": "acc294b6661948399f609b41c77ed19f",
+        "name": "0402WGF1003TCE",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5b6d839cb6dd45f8bc4194b8b542e63d",
+        "footprintName": "R0402",
+        "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e3": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e12"
+          ]
+        },
+        "e7": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e13"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "R_LOAD_SW",
+      "status": "verified",
+      "part": "10kΩ ±1% 0402",
+      "c_number": "C25744",
+      "device": {
+        "uuid": "c3b9baa5ef2e4070a4c0f9e9cd04fe6e",
+        "name": "0402WGF1002TCE",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "b4bb0b94f5d04a92a4e5542845335d53",
+        "footprintName": "R0402",
+        "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e3": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e12"
+          ]
+        },
+        "e7": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e13"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_LOAD_SS",
+      "status": "verified",
+      "part": "1µF 16V X7R 0402",
+      "c_number": "C49210445",
+      "device": {
+        "uuid": "a9d1be60eb614dcbb2c7a1a32eb1103b",
+        "name": "TCC0402X7R105K160AT",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "4743290c70314a7db04cd4066431b3c2",
+        "footprintName": "C0402",
+        "footprintUuid": "14a08379d3874582bdd84020bde81eba"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e1": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        },
+        "e7": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "R_BLEED",
+      "status": "verified",
+      "part": "10kΩ ±1% 0402",
+      "c_number": "C25744",
+      "device": {
+        "uuid": "c3b9baa5ef2e4070a4c0f9e9cd04fe6e",
+        "name": "0402WGF1002TCE",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "b4bb0b94f5d04a92a4e5542845335d53",
+        "footprintName": "R0402",
+        "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e3": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e12"
+          ]
+        },
+        "e7": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e13"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_BST",
+      "status": "verified",
+      "part": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "device": {
+        "uuid": "87bb635d0b2f489a9f60e7cd225beb3c",
+        "name": "CL05B104KO5NNNC",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5d54ad1e3ff64cdb9e7c9f449679d79f",
+        "footprintName": "C0402",
+        "footprintUuid": "14a08379d3874582bdd84020bde81eba"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        },
+        "e10": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_IN",
+      "status": "verified",
+      "part": "10µF 16V X7R 0805",
+      "c_number": "C326595",
+      "device": {
+        "uuid": "ff4ba161042f474fa731519ceb222eb1",
+        "name": "CC0805KKX7R7BB106",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "c83e01e1263e4ff78a88fd3b0dbc0b51",
+        "footprintName": "C0805",
+        "footprintUuid": "ccb32feceadc4298b406326a506ce8e7"
       },
       "symbol_pins": 2,
       "footprint_pads": 2,
@@ -2356,14 +2781,643 @@
           "pinName": "1",
           "padNumber": "1",
           "padIds": [
+            "e16"
+          ]
+        },
+        "e10": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e15"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_INHF",
+      "status": "verified",
+      "part": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "device": {
+        "uuid": "87bb635d0b2f489a9f60e7cd225beb3c",
+        "name": "CL05B104KO5NNNC",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5d54ad1e3ff64cdb9e7c9f449679d79f",
+        "footprintName": "C0402",
+        "footprintUuid": "14a08379d3874582bdd84020bde81eba"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
             "e7"
+          ]
+        },
+        "e10": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_OUT1",
+      "status": "verified",
+      "part": "22µF 10V X7R 1206",
+      "c_number": "C7393991",
+      "device": {
+        "uuid": "8164634de0bd4baf859fea59c06bec1c",
+        "name": "TCC1206X7R226M100HT",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "27e4454c70194013b8e65dc02d8af13e",
+        "footprintName": "C1206",
+        "footprintUuid": "f9883b5edc654f83a19cf28e812ef37d"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        },
+        "e10": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_OUT2",
+      "status": "verified",
+      "part": "22µF 10V X7R 1206",
+      "c_number": "C7393991",
+      "device": {
+        "uuid": "8164634de0bd4baf859fea59c06bec1c",
+        "name": "TCC1206X7R226M100HT",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "27e4454c70194013b8e65dc02d8af13e",
+        "footprintName": "C1206",
+        "footprintUuid": "f9883b5edc654f83a19cf28e812ef37d"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        },
+        "e10": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_BULK",
+      "status": "verified",
+      "part": "470µF/10V 铝电解",
+      "c_number": "C46550459",
+      "device": {
+        "uuid": "81318f432a8f4ce78761b1f9140e1e52",
+        "name": "MA10V470M6X8",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "63e678c53e6047a5ac05d7f057732e10",
+        "footprintName": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.3-FD-H7.7",
+        "footprintUuid": "bb26ca146d0d40a3a30535cfbc9a9939"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
           ]
         },
         "e8": {
           "pinName": "2",
           "padNumber": "2",
           "padIds": [
-            "e6"
+            "e9"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_AMP1",
+      "status": "verified",
+      "part": "10µF 16V X7R 0805",
+      "c_number": "C326595",
+      "device": {
+        "uuid": "ff4ba161042f474fa731519ceb222eb1",
+        "name": "CC0805KKX7R7BB106",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "c83e01e1263e4ff78a88fd3b0dbc0b51",
+        "footprintName": "C0805",
+        "footprintUuid": "ccb32feceadc4298b406326a506ce8e7"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e16"
+          ]
+        },
+        "e10": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e15"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_AMP2",
+      "status": "verified",
+      "part": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "device": {
+        "uuid": "87bb635d0b2f489a9f60e7cd225beb3c",
+        "name": "CL05B104KO5NNNC",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5d54ad1e3ff64cdb9e7c9f449679d79f",
+        "footprintName": "C0402",
+        "footprintUuid": "14a08379d3874582bdd84020bde81eba"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        },
+        "e10": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_MIC",
+      "status": "verified",
+      "part": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "device": {
+        "uuid": "87bb635d0b2f489a9f60e7cd225beb3c",
+        "name": "CL05B104KO5NNNC",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5d54ad1e3ff64cdb9e7c9f449679d79f",
+        "footprintName": "C0402",
+        "footprintUuid": "14a08379d3874582bdd84020bde81eba"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        },
+        "e10": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "R_MIC_SD",
+      "status": "verified",
+      "part": "100kΩ ±1% 0402",
+      "c_number": "C25741",
+      "device": {
+        "uuid": "acc294b6661948399f609b41c77ed19f",
+        "name": "0402WGF1003TCE",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5b6d839cb6dd45f8bc4194b8b542e63d",
+        "footprintName": "R0402",
+        "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e3": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e12"
+          ]
+        },
+        "e7": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e13"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_ESP1",
+      "status": "verified",
+      "part": "10µF 16V X7R 0805",
+      "c_number": "C326595",
+      "device": {
+        "uuid": "ff4ba161042f474fa731519ceb222eb1",
+        "name": "CC0805KKX7R7BB106",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "c83e01e1263e4ff78a88fd3b0dbc0b51",
+        "footprintName": "C0805",
+        "footprintUuid": "ccb32feceadc4298b406326a506ce8e7"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e16"
+          ]
+        },
+        "e10": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e15"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_ESP2",
+      "status": "verified",
+      "part": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "device": {
+        "uuid": "87bb635d0b2f489a9f60e7cd225beb3c",
+        "name": "CL05B104KO5NNNC",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5d54ad1e3ff64cdb9e7c9f449679d79f",
+        "footprintName": "C0402",
+        "footprintUuid": "14a08379d3874582bdd84020bde81eba"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        },
+        "e10": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "R_BOOT",
+      "status": "verified",
+      "part": "10kΩ ±1% 0402",
+      "c_number": "C25744",
+      "device": {
+        "uuid": "c3b9baa5ef2e4070a4c0f9e9cd04fe6e",
+        "name": "0402WGF1002TCE",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "b4bb0b94f5d04a92a4e5542845335d53",
+        "footprintName": "R0402",
+        "footprintUuid": "df9dfd54cabd403f88cae9927dcd418d"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e3": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e12"
+          ]
+        },
+        "e7": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e13"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_U6A",
+      "status": "verified",
+      "part": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "device": {
+        "uuid": "87bb635d0b2f489a9f60e7cd225beb3c",
+        "name": "CL05B104KO5NNNC",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5d54ad1e3ff64cdb9e7c9f449679d79f",
+        "footprintName": "C0402",
+        "footprintUuid": "14a08379d3874582bdd84020bde81eba"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        },
+        "e10": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_U6B",
+      "status": "verified",
+      "part": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "device": {
+        "uuid": "87bb635d0b2f489a9f60e7cd225beb3c",
+        "name": "CL05B104KO5NNNC",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5d54ad1e3ff64cdb9e7c9f449679d79f",
+        "footprintName": "C0402",
+        "footprintUuid": "14a08379d3874582bdd84020bde81eba"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        },
+        "e10": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_LED1",
+      "status": "verified",
+      "part": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "device": {
+        "uuid": "87bb635d0b2f489a9f60e7cd225beb3c",
+        "name": "CL05B104KO5NNNC",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5d54ad1e3ff64cdb9e7c9f449679d79f",
+        "footprintName": "C0402",
+        "footprintUuid": "14a08379d3874582bdd84020bde81eba"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        },
+        "e10": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_LED2",
+      "status": "verified",
+      "part": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "device": {
+        "uuid": "87bb635d0b2f489a9f60e7cd225beb3c",
+        "name": "CL05B104KO5NNNC",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5d54ad1e3ff64cdb9e7c9f449679d79f",
+        "footprintName": "C0402",
+        "footprintUuid": "14a08379d3874582bdd84020bde81eba"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        },
+        "e10": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_LED3",
+      "status": "verified",
+      "part": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "device": {
+        "uuid": "87bb635d0b2f489a9f60e7cd225beb3c",
+        "name": "CL05B104KO5NNNC",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5d54ad1e3ff64cdb9e7c9f449679d79f",
+        "footprintName": "C0402",
+        "footprintUuid": "14a08379d3874582bdd84020bde81eba"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        },
+        "e10": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
+          ]
+        }
+      },
+      "missing_pads_for_pins": [],
+      "pads_without_symbol_pin": [],
+      "reason": null,
+      "evidence": "嘉立创云库 lib_Symbol/lib_Footprint getGeometry（引脚编号=焊盘编号核对）"
+    },
+    {
+      "ref": "C_LED4",
+      "status": "verified",
+      "part": "0.1µF 16V X7R 0402",
+      "c_number": "C1525",
+      "device": {
+        "uuid": "87bb635d0b2f489a9f60e7cd225beb3c",
+        "name": "CL05B104KO5NNNC",
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "symbolName": "",
+        "symbolUuid": "5d54ad1e3ff64cdb9e7c9f449679d79f",
+        "footprintName": "C0402",
+        "footprintUuid": "14a08379d3874582bdd84020bde81eba"
+      },
+      "symbol_pins": 2,
+      "footprint_pads": 2,
+      "mapping": {
+        "e4": {
+          "pinName": "2",
+          "padNumber": "2",
+          "padIds": [
+            "e7"
+          ]
+        },
+        "e10": {
+          "pinName": "1",
+          "padNumber": "1",
+          "padIds": [
+            "e8"
           ]
         }
       },

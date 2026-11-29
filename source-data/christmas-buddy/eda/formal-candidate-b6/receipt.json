@@ -1,0 +1,16 @@
+{
+  "schema": "cbu-formal-b6/1.0",
+  "generated_at": "2026-11-29T07:31:49+00:00",
+  "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-073149",
+  "lease": "32dafbbba22025f820f366863a30dc92",
+  "method": "add + wire(net) per physical pad; no replace",
+  "devices": 62,
+  "wired_pads": 231,
+  "nc_pads": 52,
+  "add_failures": [],
+  "pin_mismatches": [],
+  "missing_export_pins": [],
+  "unexpected_export_nets": [],
+  "result": "PASS",
+  "candidate_snapshot": "source-data/christmas-buddy/eda/formal-candidate-b6/project-snapshot.zip"
+}

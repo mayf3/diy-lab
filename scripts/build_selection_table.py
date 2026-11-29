@@ -87,7 +87,7 @@ def cloud_entry(selection: dict, bom_id: str | None) -> dict | None:
     return None
 
 
-def classify(entry: dict, sourcing: dict, selection: dict, padmap: dict) -> dict:
+def classify(entry: dict, sourcing: dict, selection: dict, padmap: dict, snapshot: dict) -> dict:
     ref = entry["ref"]
     mapping = entry["mapping"]
     kind = mapping.get("class", "unknown")
@@ -100,8 +100,8 @@ def classify(entry: dict, sourcing: dict, selection: dict, padmap: dict) -> dict
         "ref": ref, "part": entry["part"], "class": kind, "bom_id": bom_id,
         "mpn": mapping.get("mpn") or entry["part"],
         "manufacturer": manufacturer_from_url((stock or {}).get("url")),
-        "c_number": None, "stock": None, "library": None,
-        "alternates": [], "symbol": None, "footprint": None,
+        "c_number": None, "stock": None, "stock_url": None, "datasheet": None,
+        "library": None, "alternates": [], "symbol": None, "footprint": None,
         "pad_status": (padmap.get("devices", {}).get(ref) or {}).get("status", "unknown"),
         "source": [], "blockers": [], "status": "ready",
     }
@@ -118,7 +118,7 @@ def classify(entry: dict, sourcing: dict, selection: dict, padmap: dict) -> dict
         result["source"].append("#47 SMT 库存检索")
         if stock.get("stock") == 0:
             result["blockers"].append("真实库存为 0")
-    if cloud and cloud.get("chosen"):
+    if cloud and cloud.get("chosen") and not override:
         chosen = cloud["chosen"]
         result["symbol"] = chosen.get("symbol")
         result["footprint"] = chosen.get("footprint")
@@ -134,9 +134,32 @@ def classify(entry: dict, sourcing: dict, selection: dict, padmap: dict) -> dict
             })
             if not result["c_number"]:
                 result["c_number"] = cloud_c
+    # 位号级 footprint/symbol 覆盖优先于云库旧检索（J10 旧 2P 证据不得再显示）
+    if mapping.get("footprint_override"):
+        result["footprint"] = mapping["footprint_override"]
+    if mapping.get("symbol_override"):
+        result["symbol"] = mapping["symbol_override"]
+    # 查询日库存快照（LCSC/JLC，按 C 号；未采购/未下单）
+    snap = (snapshot.get("parts") or {}).get(result["c_number"] or "")
+    if snap:
+        result["stock"] = snap.get("stock")
+        result["stock_url"] = snap.get("url")
+        result["datasheet"] = snap.get("datasheet") or snap.get("url")
+        result["package"] = snap.get("package")
+        if not result["footprint"]:
+            result["footprint"] = snap.get("package")
+        if result["stock"] == 0:
+            result["blockers"].append("查询日库存为 0")
+        else:
+            # 旧 #47 检索的“库存 0”若已被查询日快照推翻，不得继续阻塞
+            result["blockers"] = [b for b in result["blockers"]
+                                  if "库存=0" not in b and "库存 0" not in b]
     # 状态裁决
-    if kind in {"external", "external_module", "external_power", "mechanical", "consumable",
-                "cable", "pcb_fab", "smt_service", "dnp"}:
+    if mapping.get("dnp") or kind.endswith("_dnp") or kind == "dnp":
+        result["status"] = "dnp"
+        result["blockers"].append("V1 不贴装（DNP），保留焊盘/方案")
+    elif kind in {"external", "external_module", "external_power", "mechanical", "consumable",
+                  "cable", "pcb_fab", "smt_service"}:
         result["status"] = "external" if kind.startswith("external") else kind
     elif kind in {"custom_jumper"}:
         result["status"] = "custom_jumper"
@@ -152,6 +175,8 @@ def classify(entry: dict, sourcing: dict, selection: dict, padmap: dict) -> dict
         result["blockers"].append("反馈分压值待计算，封装可先占位")
     elif result["stock"] == 0 or any("库存=0" in b for b in result["blockers"]):
         result["status"] = "blocked_stock"
+    elif result["c_number"] and result["stock"] is not None:
+        result["status"] = "ready"
     elif override:
         result["status"] = "ready_stock_unverified"
         result["blockers"].append("位号级覆盖 C 号；真实库存/价格未核")
@@ -171,7 +196,9 @@ def bom_coverage(rows: list[dict], map_data: dict) -> dict:
     missing = []
     for row in rows:
         rid = row["id"]
-        if rid in prefixes or rid in classified or any(b.startswith(rid + "-") for b in designator_boms):
+        if (rid in designator_boms or rid in prefixes or rid in classified
+                or any(b.startswith(rid + "-") for b in designator_boms)
+                or any(rid.startswith(b + "-") for b in designator_boms)):
             continue
         info = (map_data.get("bom_only") or {}).get(rid, {})
         missing.append({
@@ -194,6 +221,7 @@ def main(argv: list[str]) -> int:
     mapping = load(EDA / "designator-map.json", {})
     sourcing = load(EDA / "sourcing-verified.json", {})
     selection = load(EDA / "component-selection.json", {})
+    snapshot = load(EDA / "stock-snapshot-20261129.json", {})
     padmap_raw = load(EDA / "pad-map-v2.json") or load(EDA / "pad-map.json", {})
     if isinstance(padmap_raw.get("devices"), list):
         padmap = {"devices": {d["ref"]: d for d in padmap_raw["devices"]}}
@@ -207,7 +235,7 @@ def main(argv: list[str]) -> int:
         ref = dev["ref"]
         entry = {"ref": ref, "part": dev["part"],
                  "mapping": entries.get(ref, {"bom": None, "class": "unmapped"})}
-        table.append(classify(entry, sourcing, selection, padmap))
+        table.append(classify(entry, sourcing, selection, padmap, snapshot))
 
     counts = {}
     for item in table:
@@ -232,14 +260,14 @@ def main(argv: list[str]) -> int:
     target.write_text(text, encoding="utf-8")
     lines = ["# Christmas Buddy 逐位号选型表 v2（生成文件，勿手改）", "",
              f"生成于 {out['generated_on']}；位号 {len(table)}；状态统计：{json.dumps(counts, ensure_ascii=False)}", "",
-             "| 位号 | 型号 | 类别 | C 号 | 库存 | 封装 | 焊盘映射 | 状态 | 阻塞 |",
-             "|---|---|---|---|---|---|---|---|---|"]
+             "| 位号 | 型号 | 类别 | C 号 | 库存 | 封装 | 焊盘映射 | 状态 | 数据手册 | 阻塞 |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for item in table:
         lines.append("| " + " | ".join([
             item["ref"], item["mpn"][:36], item["class"], item["c_number"] or "—",
             "—" if item["stock"] is None else str(item["stock"]),
             (item["footprint"] or "—")[:28], item["pad_status"], item["status"],
-            "；".join(item["blockers"])[:60] or "—"]) + " |")
+            (item["datasheet"] or "—")[:60], "；".join(item["blockers"])[:60] or "—"]) + " |")
     lines += ["", "## BOM 项无对应位号/分类", ""]
     for item in coverage["bom_without_designator"]:
         lines.append(f"- {item['bom_id']}（{item['class']}）：{item['note']}")

@@ -3,12 +3,8 @@
   "generated_on": "2026-11-29",
   "rule": "每行必须能回答：位号/型号/C 号/库存/封装/焊盘映射/阻塞原因；云库存在与真实库存分开记录；不得编造 C 号。",
   "counts": {
-    "blocked_stock": 4,
-    "custom_jumper": 3,
-    "ready": 19,
-    "blocked_value": 3,
-    "blocked_c": 3,
-    "ready_stock_unverified": 7
+    "ready": 60,
+    "dnp": 2
   },
   "designators": [
     {
@@ -18,98 +14,90 @@
       "bom_id": "B16",
       "mpn": "2×20P 2.54 排母（Pi 载板接口）",
       "manufacturer": null,
-      "c_number": "C19679440",
-      "stock": null,
+      "c_number": "C5124634",
+      "stock": 6085,
+      "stock_url": "https://www.lcsc.com/product-detail/C5124634.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/0d896bd5467e9ba0b8083551187b82d9.pdf?productCode=C5124634",
       "library": null,
       "alternates": [],
       "symbol": null,
-      "footprint": null,
+      "footprint": "THT 2×20P 2.54mm",
       "pad_status": "verified",
       "source": [
         "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "#47 SMT 库存=0：2×20P 排母：检索项库存 0 → HOLD"
-      ],
-      "status": "blocked_stock"
+      "blockers": [],
+      "status": "ready",
+      "package": "THT 2×20P 2.54mm"
     },
     {
       "ref": "U2",
       "part": "MAX98357A",
       "class": "onboard_smt",
       "bom_id": "B04",
-      "mpn": "MAX98357AETE",
+      "mpn": "MAX98357AETE+T",
       "manufacturer": null,
-      "c_number": "C20745475",
-      "stock": null,
-      "library": null,
-      "alternates": [
-        {
-          "c_number": "C20745475",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "仅云库存在，库存未核",
-          "stock": null
-        }
-      ],
-      "symbol": "MAX98357AETE+T_C20745475",
-      "footprint": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1",
-      "pad_status": "verified",
-      "source": [
-        "#45 云库检索"
-      ],
-      "blockers": [
-        "#47 SMT 库存=0：MAX98357AETE：检索到同型号但库存 0/无 C 链接 → HOLD（需替代来源或改版核对）"
-      ],
-      "status": "blocked_stock"
-    },
-    {
-      "ref": "U7",
-      "part": "GAIN 脚接地带",
-      "class": "custom_jumper",
-      "bom_id": null,
-      "mpn": "GAIN 脚接地带",
-      "manufacturer": null,
-      "c_number": null,
-      "stock": null,
+      "c_number": "C910544",
+      "stock": 19770,
+      "stock_url": "https://www.lcsc.com/product-detail/C910544.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/9dd365a93d191d8d6f09766b0e3ea172.pdf?productCode=C910544",
       "library": null,
       "alternates": [],
       "symbol": null,
-      "footprint": null,
-      "pad_status": "HOLD",
-      "source": [],
-      "blockers": [
-        "自绘桥接/接地带：由 PCB 焊盘与走线实现，不采购"
+      "footprint": "TQFN-16-EP(3x3)",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "status": "custom_jumper"
+      "blockers": [],
+      "status": "ready",
+      "package": "TQFN-16-EP(3x3)"
+    },
+    {
+      "ref": "U7",
+      "part": "0Ω 增益选择",
+      "class": "onboard_smt",
+      "bom_id": "B20-R0402-0R",
+      "mpn": "0Ω ±1% 0402",
+      "manufacturer": null,
+      "c_number": "C17168",
+      "stock": 3424800,
+      "stock_url": "https://www.lcsc.com/product-detail/C17168.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C17168.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
     },
     {
       "ref": "U5",
-      "part": "INMP441",
+      "part": "ICS-43434",
       "class": "onboard_smt",
       "bom_id": "B08",
-      "mpn": "INMP441",
+      "mpn": "ICS-43434",
       "manufacturer": null,
-      "c_number": "C5438445",
-      "stock": null,
+      "c_number": "C5656610",
+      "stock": 9312,
+      "stock_url": "https://www.lcsc.com/product-detail/C5656610.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/71ad5077f354aad3d252d8bdaf2401d5.pdf?productCode=C5656610",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C5438445",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "仅云库存在，库存未核",
-          "stock": null
-        }
-      ],
-      "symbol": "INMP441",
-      "footprint": "MIC-SMD_INMP441",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "LGA-6 3.5×2.7",
       "pad_status": "verified",
       "source": [
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "#47 SMT 库存=0：INMP441：库存 0 → HOLD（考虑 ICS-43434 替代评估）"
-      ],
-      "status": "blocked_stock"
+      "blockers": [],
+      "status": "ready",
+      "package": "LGA-6 3.5×2.7"
     },
     {
       "ref": "U3",
@@ -119,7 +107,9 @@
       "mpn": "ESP32-S3-WROOM-1-N8R2",
       "manufacturer": "Espressif Systems Esp32 S3 Wroom 1",
       "c_number": "C2913204",
-      "stock": 8282,
+      "stock": 4278,
+      "stock_url": "https://www.lcsc.com/product-detail/C2913204.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/24a44651a4767a6582addcdaa9cab2ca.pdf?productCode=C2913204",
       "library": "expand",
       "alternates": [],
       "symbol": "ESP32-S3-WROOM-1(N8R2)",
@@ -130,7 +120,8 @@
         "#45 云库检索"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "SMD 25.5×18"
     },
     {
       "ref": "U6",
@@ -140,7 +131,9 @@
       "mpn": "SN74LVC1T45DBVR",
       "manufacturer": "Texas Instruments",
       "c_number": "C7843",
-      "stock": 248643,
+      "stock": 245200,
+      "stock_url": "https://www.lcsc.com/product-detail/C7843.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C7843.html",
       "library": "expand",
       "alternates": [],
       "symbol": "SN74LVC1T45DBVR",
@@ -151,17 +144,20 @@
         "#45 云库检索"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "SOT-23-6"
     },
     {
       "ref": "U4",
-      "part": "TPS563201（候选主选）",
+      "part": "TPS563201",
       "class": "onboard_smt",
       "bom_id": "B06",
       "mpn": "TPS563201DDCR",
       "manufacturer": "Texas Instruments",
       "c_number": "C116592",
-      "stock": 116970,
+      "stock": 113730,
+      "stock_url": "https://www.lcsc.com/product-detail/C116592.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/011482f3226d434d8b6476947a806782.pdf?productCode=C116592",
       "library": "expand",
       "alternates": [
         {
@@ -179,89 +175,100 @@
         "#45 云库检索"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "SOT-23-THIN-6"
     },
     {
       "ref": "L1",
-      "part": "4.7µH/2A 一体成型（计算值 4.7µH，Isat≥2.5A）",
+      "part": "功率电感 4.7µH/4.5A",
       "class": "onboard_smt",
       "bom_id": "B19",
-      "mpn": "4.7µH/3A 一体成型（7.3×7.3mm）",
+      "mpn": "4.7µH/4.5A 一体成型（6×6mm）",
       "manufacturer": null,
-      "c_number": "C9900003590",
-      "stock": null,
+      "c_number": "C520360",
+      "stock": 7460,
+      "stock_url": "https://www.lcsc.com/product-detail/C520360.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/1d417c98c543d3c5b231d56428a59204.pdf?productCode=C520360",
       "library": null,
       "alternates": [],
       "symbol": null,
-      "footprint": null,
-      "pad_status": "HOLD",
+      "footprint": "SMD 6×6mm",
+      "pad_status": "verified",
       "source": [
         "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "电感值/饱和电流待 datasheet 公式核定"
-      ],
-      "status": "blocked_value"
+      "blockers": [],
+      "status": "ready",
+      "package": "SMD 6×6mm"
     },
     {
       "ref": "F1",
-      "part": "PTC 3A hold",
+      "part": "PTC 4A hold（50°C 3.0A）",
       "class": "onboard_smt",
       "bom_id": "B12",
-      "mpn": "PTC 3A hold",
+      "mpn": "PTC 4A hold / 8A trip（6V，1206）",
       "manufacturer": null,
-      "c_number": null,
-      "stock": null,
+      "c_number": "C70173",
+      "stock": 1315,
+      "stock_url": "https://www.lcsc.com/product-detail/C70173.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/ffdf7c415b0d2193734fa083b4e63df7.pdf?productCode=C70173",
       "library": null,
       "alternates": [],
       "symbol": null,
-      "footprint": null,
-      "pad_status": "HOLD",
-      "source": [],
-      "blockers": [
-        "无已验证 C 号（不得编造）"
+      "footprint": "1206",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "status": "blocked_c"
+      "blockers": [],
+      "status": "ready",
+      "package": "1206"
     },
     {
       "ref": "F2",
-      "part": "PTC 1.6A hold",
+      "part": "PTC 1.5A hold（50°C 1.17A）",
       "class": "onboard_smt",
       "bom_id": "B12",
-      "mpn": "PTC 1.6A hold",
+      "mpn": "PTC 1.5A hold / 3.5A trip（6V，1206）",
       "manufacturer": null,
-      "c_number": null,
-      "stock": null,
+      "c_number": "C70083",
+      "stock": 3990,
+      "stock_url": "https://www.lcsc.com/product-detail/C70083.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f635f8e6eef84c3fbd82883b9e6c8a6f.pdf?productCode=C70083",
       "library": null,
       "alternates": [],
       "symbol": null,
-      "footprint": null,
-      "pad_status": "HOLD",
-      "source": [],
-      "blockers": [
-        "无已验证 C 号（不得编造）"
+      "footprint": "1206",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "status": "blocked_c"
+      "blockers": [],
+      "status": "ready",
+      "package": "1206"
     },
     {
       "ref": "F3",
-      "part": "PTC 0.75A hold",
+      "part": "PTC 1.0A hold（50°C 0.77A）",
       "class": "onboard_smt",
       "bom_id": "B12",
-      "mpn": "PTC 0.75A hold",
+      "mpn": "PTC 1.0A hold / 1.8A trip（6V，1206）",
       "manufacturer": null,
-      "c_number": null,
-      "stock": null,
+      "c_number": "C66453",
+      "stock": 4440,
+      "stock_url": "https://www.lcsc.com/product-detail/C66453.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/f635f8e6eef84c3fbd82883b9e6c8a6f.pdf?productCode=C66453",
       "library": null,
       "alternates": [],
       "symbol": null,
-      "footprint": null,
-      "pad_status": "HOLD",
-      "source": [],
-      "blockers": [
-        "无已验证 C 号（不得编造）"
+      "footprint": "1206",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "status": "blocked_c"
+      "blockers": [],
+      "status": "ready",
+      "package": "1206"
     },
     {
       "ref": "D1",
@@ -271,109 +278,89 @@
       "mpn": "SMAJ5.0A",
       "manufacturer": "Ruilon Shenzhen Ruilongyuan Elec Smaj5",
       "c_number": "C10758",
-      "stock": 10844,
-      "library": "expand",
-      "alternates": [
-        {
-          "c_number": "C143135",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "SMAJ5.0A_C143135",
-      "footprint": "SMA_L4.4-W2.6-LS5.0-RD",
+      "stock": 9380,
+      "stock_url": "https://www.lcsc.com/product-detail/C10758.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C10758.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMA",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "SMA"
     },
     {
       "ref": "SW5",
-      "part": "电源侧键",
+      "part": "电源侧键（栅极信号）",
       "class": "onboard_tht",
       "bom_id": "B13",
-      "mpn": "SS-12D00-G3",
+      "mpn": "SS-12D00-G3（500mA/24V）",
       "manufacturer": "Sofng Ss 12d00",
       "c_number": "C22355741",
-      "stock": 21345,
-      "library": "expand",
-      "alternates": [
-        {
-          "c_number": "C50377146",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "SS12D00G2",
-      "footprint": "SW-TH_SS12D00G2",
+      "stock": 20587,
+      "stock_url": "https://www.lcsc.com/product-detail/C22355741.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/7357551f1ab94cd5763cc9d7033faef8.pdf?productCode=C22355741",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "THT 3P 8.8×3.9",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "THT 3P 8.8×3.9"
     },
     {
       "ref": "R_MODE",
       "part": "620kΩ ±1% ((L+R)/2 模式电阻)",
       "class": "onboard_smt",
-      "bom_id": "B20-R620K",
+      "bom_id": "B20-R0402-620K",
       "mpn": "620kΩ ±1% 0402",
       "manufacturer": null,
       "c_number": "C137952",
-      "stock": 206650,
+      "stock": 193300,
+      "stock_url": "https://www.lcsc.com/product-detail/C137952.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C137952.html",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C325521",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "RMC04025.1K1%N",
-      "footprint": "R0402",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "0402"
     },
     {
       "ref": "R_G",
       "part": "100kΩ 下拉",
       "class": "onboard_smt",
-      "bom_id": "B20-R100K",
-      "mpn": "100kΩ 0402",
-      "manufacturer": "Uni Royal Uniroyal Elec",
+      "bom_id": "B20-R0402-100K",
+      "mpn": "100kΩ ±1% 0402",
+      "manufacturer": null,
       "c_number": "C25741",
-      "stock": 10787559,
-      "library": "base",
-      "alternates": [
-        {
-          "c_number": "C325521",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "RMC04025.1K1%N",
-      "footprint": "R0402",
+      "stock": 2749400,
+      "stock_url": "https://www.lcsc.com/product-detail/C25741.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C25741.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "0402"
     },
     {
       "ref": "Q1",
@@ -383,606 +370,507 @@
       "mpn": "2N7002",
       "manufacturer": "Jiangsu Changjing Electronics Technology Co Ltd",
       "c_number": "C8545",
-      "stock": 5598173,
-      "library": "base",
-      "alternates": [
-        {
-          "c_number": "C727149",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "2N7002_C727149",
-      "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "stock": 4965700,
+      "stock_url": "https://www.lcsc.com/product-detail/C8545.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C8545.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SOT-23",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "SOT-23"
     },
     {
       "ref": "R_EN",
       "part": "10kΩ 上拉",
       "class": "onboard_smt",
-      "bom_id": "B20-R10K",
-      "mpn": "10kΩ 0402",
+      "bom_id": "B20-R0402-10K",
+      "mpn": "10kΩ ±1% 0402",
       "manufacturer": null,
       "c_number": "C25744",
-      "stock": 30734561,
+      "stock": 7804900,
+      "stock_url": "https://www.lcsc.com/product-detail/C25744.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C25744.html",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C325521",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "RMC04025.1K1%N",
-      "footprint": "R0402",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "0402"
     },
     {
       "ref": "C_EN",
       "part": "1µF",
       "class": "onboard_smt",
-      "bom_id": "B20-C1U",
-      "mpn": "1µF 0402",
-      "manufacturer": "Samsung Electro Mechanics",
-      "c_number": "C14445",
-      "stock": 7758854,
-      "library": "expand",
-      "alternates": [
-        {
-          "c_number": "C325521",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "RMC04025.1K1%N",
-      "footprint": "R0402",
+      "bom_id": "B20-C0402-1U",
+      "mpn": "1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C49210445",
+      "stock": 107800,
+      "stock_url": "https://www.lcsc.com/product-detail/C49210445.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C49210445.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "0402"
     },
     {
       "ref": "R_EN2",
       "part": "100kΩ",
       "class": "onboard_smt",
-      "bom_id": "B20-R100K",
-      "mpn": "100kΩ 0402",
-      "manufacturer": "Uni Royal Uniroyal Elec",
+      "bom_id": "B20-R0402-100K",
+      "mpn": "100kΩ ±1% 0402",
+      "manufacturer": null,
       "c_number": "C25741",
-      "stock": 10787559,
-      "library": "base",
-      "alternates": [
-        {
-          "c_number": "C325521",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "RMC04025.1K1%N",
-      "footprint": "R0402",
+      "stock": 2749400,
+      "stock_url": "https://www.lcsc.com/product-detail/C25741.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C25741.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "0402"
     },
     {
       "ref": "R_CC1",
       "part": "5.1kΩ Rd",
       "class": "onboard_smt",
-      "bom_id": "B20-R5K1",
-      "mpn": "5.1kΩ 0402",
-      "manufacturer": "Uni Royal Uniroyal Elec",
+      "bom_id": "B20-R0402-5K1",
+      "mpn": "5.1kΩ ±1% 0402",
+      "manufacturer": null,
       "c_number": "C25905",
-      "stock": 5130239,
-      "library": "base",
-      "alternates": [
-        {
-          "c_number": "C325521",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "RMC04025.1K1%N",
-      "footprint": "R0402",
+      "stock": 1634900,
+      "stock_url": "https://www.lcsc.com/product-detail/C25905.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C25905.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "0402"
     },
     {
       "ref": "R_CC2",
       "part": "5.1kΩ Rd",
       "class": "onboard_smt",
-      "bom_id": "B20-R5K1",
-      "mpn": "5.1kΩ 0402",
-      "manufacturer": "Uni Royal Uniroyal Elec",
+      "bom_id": "B20-R0402-5K1",
+      "mpn": "5.1kΩ ±1% 0402",
+      "manufacturer": null,
       "c_number": "C25905",
-      "stock": 5130239,
-      "library": "base",
-      "alternates": [
-        {
-          "c_number": "C325521",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "RMC04025.1K1%N",
-      "footprint": "R0402",
+      "stock": 1634900,
+      "stock_url": "https://www.lcsc.com/product-detail/C25905.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C25905.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "0402"
     },
     {
       "ref": "J1",
       "part": "USB-C 16pin 母座",
       "class": "onboard_smd_conn",
       "bom_id": "B15",
-      "mpn": "USB-C 16P 卧贴",
+      "mpn": "TYPE-C-31-M-12（16P/5A）",
       "manufacturer": null,
       "c_number": "C165948",
-      "stock": null,
+      "stock": 370340,
+      "stock_url": "https://www.lcsc.com/product-detail/C165948.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf?productCode=C165948",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C165948",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "仅云库存在，库存未核",
-          "stock": null
-        }
-      ],
-      "symbol": "TYPE-C-31-M-12",
-      "footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD 16P right-angle",
       "pad_status": "verified",
       "source": [
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "#47 SMT 库存=0：USB-C 16P 母座：检索项库存 0 → HOLD（选型轮锁定）"
-      ],
-      "status": "blocked_stock"
+      "blockers": [],
+      "status": "ready",
+      "package": "SMD 16P right-angle"
     },
     {
       "ref": "R_FBH",
-      "part": "33kΩ ±1% 0402（TPS563201 反馈上臂，Vout=3.30V）",
+      "part": "33kΩ ±1% 分压上臂",
       "class": "onboard_smt",
-      "bom_id": "B20-RFB",
-      "mpn": "TPS563201 反馈分压上臂（值待计算）",
+      "bom_id": "B20-R0402-33K",
+      "mpn": "33kΩ ±1% 0402",
       "manufacturer": null,
-      "c_number": "C325521",
-      "stock": null,
+      "c_number": "C25779",
+      "stock": 1202700,
+      "stock_url": "https://www.lcsc.com/product-detail/C25779.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C25779.html",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C325521",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "仅云库存在，库存未核",
-          "stock": null
-        }
-      ],
-      "symbol": "RMC04025.1K1%N",
-      "footprint": "R0402",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
       "pad_status": "verified",
       "source": [
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "反馈分压值待计算，封装可先占位"
-      ],
-      "status": "blocked_value"
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
     },
     {
       "ref": "R_FBL",
-      "part": "10kΩ ±1% 0402（反馈下臂）",
+      "part": "10kΩ ±1% 分压下臂",
       "class": "onboard_smt",
-      "bom_id": "B20-RFB",
-      "mpn": "TPS563201 反馈分压下臂（值待计算）",
+      "bom_id": "B20-R0402-10K",
+      "mpn": "10kΩ ±1% 0402",
       "manufacturer": null,
-      "c_number": "C325521",
-      "stock": null,
+      "c_number": "C25744",
+      "stock": 7804900,
+      "stock_url": "https://www.lcsc.com/product-detail/C25744.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C25744.html",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C325521",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "仅云库存在，库存未核",
-          "stock": null
-        }
-      ],
-      "symbol": "RMC04025.1K1%N",
-      "footprint": "R0402",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
       "pad_status": "verified",
       "source": [
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "反馈分压值待计算，封装可先占位"
-      ],
-      "status": "blocked_value"
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
     },
     {
       "ref": "S1",
-      "part": "焊桥（方案A：ESP32 驱动 LED）",
-      "class": "custom_jumper",
-      "bom_id": null,
-      "mpn": "焊桥 方案A",
+      "part": "方案 A 选择 0Ω（ESP32 驱动 LED）",
+      "class": "onboard_smt",
+      "bom_id": "B20-R0402-0R",
+      "mpn": "0Ω ±1% 0402（方案 A 贴装）",
       "manufacturer": null,
-      "c_number": null,
-      "stock": null,
+      "c_number": "C17168",
+      "stock": 3424800,
+      "stock_url": "https://www.lcsc.com/product-detail/C17168.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C17168.html",
       "library": null,
       "alternates": [],
       "symbol": null,
-      "footprint": null,
-      "pad_status": "HOLD",
-      "source": [],
-      "blockers": [
-        "自绘桥接/接地带：由 PCB 焊盘与走线实现，不采购"
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "status": "custom_jumper"
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
     },
     {
       "ref": "S2",
-      "part": "焊桥（方案B：Pi 驱动 LED）",
-      "class": "custom_jumper",
-      "bom_id": null,
-      "mpn": "焊桥 方案B",
+      "part": "方案 B 选择 0Ω（Pi 驱动 LED，V1 DNP）",
+      "class": "onboard_smt",
+      "bom_id": "B20-R0402-0R",
+      "mpn": "0Ω ±1% 0402（方案 B，DNP）",
       "manufacturer": null,
-      "c_number": null,
-      "stock": null,
+      "c_number": "C17168",
+      "stock": 3424800,
+      "stock_url": "https://www.lcsc.com/product-detail/C17168.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C17168.html",
       "library": null,
       "alternates": [],
       "symbol": null,
-      "footprint": null,
-      "pad_status": "HOLD",
-      "source": [],
-      "blockers": [
-        "自绘桥接/接地带：由 PCB 焊盘与走线实现，不采购"
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "status": "custom_jumper"
+      "blockers": [
+        "V1 不贴装（DNP），保留焊盘/方案"
+      ],
+      "status": "dnp",
+      "package": "0402"
     },
     {
       "ref": "SW1",
       "part": "轻触开关 K1 说话",
       "class": "onboard_smt",
       "bom_id": "B14",
-      "mpn": "TS-1187A-B-E-B",
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
       "manufacturer": null,
-      "c_number": "C2885180",
-      "stock": null,
+      "c_number": "C318884",
+      "stock": 314880,
+      "stock_url": "https://www.lcsc.com/product-detail/C318884.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C2885180",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "仅云库存在，库存未核",
-          "stock": null
-        }
-      ],
-      "symbol": "TS-1187A-B-E-B",
-      "footprint": "SW-SMD_TS-1187A-B-E-B",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD-4P 5.1×5.1",
       "pad_status": "verified",
       "source": [
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "C 号来自云库；真实库存/价格未核"
-      ],
-      "status": "ready_stock_unverified"
+      "blockers": [],
+      "status": "ready",
+      "package": "SMD-4P 5.1×5.1"
     },
     {
       "ref": "SW2",
       "part": "轻触开关 K2 重复",
       "class": "onboard_smt",
       "bom_id": "B14",
-      "mpn": "TS-1187A-B-E-B",
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
       "manufacturer": null,
-      "c_number": "C2885180",
-      "stock": null,
+      "c_number": "C318884",
+      "stock": 314880,
+      "stock_url": "https://www.lcsc.com/product-detail/C318884.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C2885180",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "仅云库存在，库存未核",
-          "stock": null
-        }
-      ],
-      "symbol": "TS-1187A-B-E-B",
-      "footprint": "SW-SMD_TS-1187A-B-E-B",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD-4P 5.1×5.1",
       "pad_status": "verified",
       "source": [
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "C 号来自云库；真实库存/价格未核"
-      ],
-      "status": "ready_stock_unverified"
+      "blockers": [],
+      "status": "ready",
+      "package": "SMD-4P 5.1×5.1"
     },
     {
       "ref": "SW3",
       "part": "轻触开关 K3 魔法灯效",
       "class": "onboard_smt",
       "bom_id": "B14",
-      "mpn": "TS-1187A-B-E-B",
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
       "manufacturer": null,
-      "c_number": "C2885180",
-      "stock": null,
+      "c_number": "C318884",
+      "stock": 314880,
+      "stock_url": "https://www.lcsc.com/product-detail/C318884.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C2885180",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "仅云库存在，库存未核",
-          "stock": null
-        }
-      ],
-      "symbol": "TS-1187A-B-E-B",
-      "footprint": "SW-SMD_TS-1187A-B-E-B",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD-4P 5.1×5.1",
       "pad_status": "verified",
       "source": [
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "C 号来自云库；真实库存/价格未核"
-      ],
-      "status": "ready_stock_unverified"
+      "blockers": [],
+      "status": "ready",
+      "package": "SMD-4P 5.1×5.1"
     },
     {
       "ref": "SW4",
       "part": "轻触开关 K4 晚安",
       "class": "onboard_smt",
       "bom_id": "B14",
-      "mpn": "TS-1187A-B-E-B",
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
       "manufacturer": null,
-      "c_number": "C2885180",
-      "stock": null,
+      "c_number": "C318884",
+      "stock": 314880,
+      "stock_url": "https://www.lcsc.com/product-detail/C318884.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C2885180",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "仅云库存在，库存未核",
-          "stock": null
-        }
-      ],
-      "symbol": "TS-1187A-B-E-B",
-      "footprint": "SW-SMD_TS-1187A-B-E-B",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD-4P 5.1×5.1",
       "pad_status": "verified",
       "source": [
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "C 号来自云库；真实库存/价格未核"
-      ],
-      "status": "ready_stock_unverified"
+      "blockers": [],
+      "status": "ready",
+      "package": "SMD-4P 5.1×5.1"
     },
     {
       "ref": "SW6",
       "part": "BOOT 轻触",
       "class": "onboard_smt",
       "bom_id": "B14",
-      "mpn": "TS-1187A-B-E-B",
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
       "manufacturer": null,
-      "c_number": "C2885180",
-      "stock": null,
+      "c_number": "C318884",
+      "stock": 314880,
+      "stock_url": "https://www.lcsc.com/product-detail/C318884.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C2885180",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "仅云库存在，库存未核",
-          "stock": null
-        }
-      ],
-      "symbol": "TS-1187A-B-E-B",
-      "footprint": "SW-SMD_TS-1187A-B-E-B",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD-4P 5.1×5.1",
       "pad_status": "verified",
       "source": [
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "C 号来自云库；真实库存/价格未核"
-      ],
-      "status": "ready_stock_unverified"
+      "blockers": [],
+      "status": "ready",
+      "package": "SMD-4P 5.1×5.1"
     },
     {
       "ref": "J4",
       "part": "PH2.0-2P 扬声器座",
       "class": "onboard_smd_conn",
       "bom_id": "B17-2P",
-      "mpn": "PH2.0-2P 卧贴",
+      "mpn": "WAFER-PH2.0-2PWB（2P 卧贴）",
       "manufacturer": null,
-      "c_number": "C3029431",
-      "stock": 20718,
+      "c_number": "C3029440",
+      "stock": 140430,
+      "stock_url": "https://www.lcsc.com/product-detail/C3029440.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/b0101c2a639809a747923fd20c981bad.pdf?productCode=C3029440",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C9900095162",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "PH2.0-2P_C9900095162",
-      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD 2P 2.0mm right-angle",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "SMD 2P 2.0mm right-angle"
     },
     {
       "ref": "J5",
       "part": "PH2.0-4P 左眼模组（链级1）",
       "class": "onboard_smd_conn",
       "bom_id": "B17-4P",
-      "mpn": "PH2.0-4P 卧贴",
+      "mpn": "PH2.0-4PWB-WT（4P 卧贴）",
       "manufacturer": "Cax Ph2 0",
-      "c_number": "C722763",
-      "stock": 58000,
-      "library": "expand",
-      "alternates": [
-        {
-          "c_number": "C9900095162",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "PH2.0-2P_C9900095162",
-      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "c_number": "C722764",
+      "stock": 11532,
+      "stock_url": "https://www.lcsc.com/product-detail/C722764.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/a90d4c5c37d2919b4c53f0d64e6710c0.pdf?productCode=C722764",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD 4P 2.0mm right-angle",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "SMD 4P 2.0mm right-angle"
     },
     {
       "ref": "J6",
       "part": "PH2.0-4P 右眼模组（链级2）",
       "class": "onboard_smd_conn",
       "bom_id": "B17-4P",
-      "mpn": "PH2.0-4P 卧贴",
+      "mpn": "PH2.0-4PWB-WT（4P 卧贴）",
       "manufacturer": "Cax Ph2 0",
-      "c_number": "C722763",
-      "stock": 58000,
-      "library": "expand",
-      "alternates": [
-        {
-          "c_number": "C9900095162",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "PH2.0-2P_C9900095162",
-      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "c_number": "C722764",
+      "stock": 11532,
+      "stock_url": "https://www.lcsc.com/product-detail/C722764.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/a90d4c5c37d2919b4c53f0d64e6710c0.pdf?productCode=C722764",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD 4P 2.0mm right-angle",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "SMD 4P 2.0mm right-angle"
     },
     {
       "ref": "J7",
       "part": "PH2.0-4P 星星灯（链级3）",
       "class": "onboard_smd_conn",
       "bom_id": "B17-4P",
-      "mpn": "PH2.0-4P 卧贴",
+      "mpn": "PH2.0-4PWB-WT（4P 卧贴）",
       "manufacturer": "Cax Ph2 0",
-      "c_number": "C722763",
-      "stock": 58000,
-      "library": "expand",
-      "alternates": [
-        {
-          "c_number": "C9900095162",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "PH2.0-2P_C9900095162",
-      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "c_number": "C722764",
+      "stock": 11532,
+      "stock_url": "https://www.lcsc.com/product-detail/C722764.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/a90d4c5c37d2919b4c53f0d64e6710c0.pdf?productCode=C722764",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD 4P 2.0mm right-angle",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "SMD 4P 2.0mm right-angle"
     },
     {
       "ref": "J8",
-      "part": "PH2.0-4P 树灯扩展（链级4，V1 不装配）",
+      "part": "PH2.0-4P 树灯扩展（链级4，DNP）",
       "class": "onboard_smd_conn_dnp",
       "bom_id": "B17-4P",
-      "mpn": "PH2.0-4P 卧贴（V1 不装配）",
+      "mpn": "PH2.0-4PWB-WT（4P 卧贴）",
       "manufacturer": "Cax Ph2 0",
-      "c_number": "C722763",
-      "stock": 58000,
-      "library": "expand",
-      "alternates": [
-        {
-          "c_number": "C9900095162",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "PH2.0-2P_C9900095162",
-      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "c_number": "C722764",
+      "stock": 11532,
+      "stock_url": "https://www.lcsc.com/product-detail/C722764.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/a90d4c5c37d2919b4c53f0d64e6710c0.pdf?productCode=C722764",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD 4P 2.0mm right-angle",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [],
-      "status": "ready"
+      "blockers": [
+        "V1 不贴装（DNP），保留焊盘/方案"
+      ],
+      "status": "dnp",
+      "package": "SMD 4P 2.0mm right-angle"
     },
     {
       "ref": "J9",
       "part": "SH1.0-4P 调试座",
       "class": "onboard_smd_conn",
       "bom_id": "B18",
-      "mpn": "SH1.0-4P 卧贴",
+      "mpn": "ZX-SH1.0-4PWT（4P 卧贴）",
       "manufacturer": null,
-      "c_number": "C22448318",
-      "stock": null,
+      "c_number": "C7430446",
+      "stock": 213640,
+      "stock_url": "https://www.lcsc.com/product-detail/C7430446.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/af14ea09a440f8ce0f3837294226d426.pdf?productCode=C7430446",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C22448318",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "仅云库存在，库存未核",
-          "stock": null
-        }
-      ],
-      "symbol": "WAFER-SH1.0-4PLT-W1-P_C22448318",
-      "footprint": "CONN-SMD_4P-P1.00_WAFER-SH1.0-4PLT-W1-P",
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD 4P 1.0mm right-angle",
       "pad_status": "verified",
       "source": [
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "C 号来自云库；真实库存/价格未核"
-      ],
-      "status": "ready_stock_unverified"
+      "blockers": [],
+      "status": "ready",
+      "package": "SMD 4P 1.0mm right-angle"
     },
     {
       "ref": "J10",
@@ -992,55 +880,572 @@
       "mpn": "WAFER-PH2.0-6PWT-W1-P（6P 卧贴）",
       "manufacturer": null,
       "c_number": "C22448402",
-      "stock": null,
+      "stock": 690,
+      "stock_url": "https://www.lcsc.com/product-detail/C22448402.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/5e0b4442cf7926f6796384a5ada329da.pdf?productCode=C22448402",
       "library": null,
-      "alternates": [
-        {
-          "c_number": "C9900095162",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "PH2.0-2P_C9900095162",
-      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "alternates": [],
+      "symbol": "WAFER-PH2.0-6PWT-W1-P",
+      "footprint": "CONN-SMD_6P-P2.00_WAFER-PH2.0-6PWT-W1-P",
       "pad_status": "verified",
       "source": [
-        "位号级 C 覆盖（designator-map，带理由）",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "blockers": [
-        "位号级覆盖 C 号；真实库存/价格未核"
+      "blockers": [],
+      "status": "ready",
+      "package": "SMD 6P 2.0mm right-angle"
+    },
+    {
+      "ref": "U8",
+      "part": "AO3401A P-MOS 负载开关",
+      "class": "unknown",
+      "bom_id": "B29",
+      "mpn": "AO3401A",
+      "manufacturer": null,
+      "c_number": "C15127",
+      "stock": 291870,
+      "stock_url": "https://www.lcsc.com/product-detail/C15127.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b295f14f381aa4c.pdf?productCode=C15127",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SOT-23",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
-      "status": "ready_stock_unverified"
+      "blockers": [],
+      "status": "ready",
+      "package": "SOT-23"
+    },
+    {
+      "ref": "R_LOAD_PU",
+      "part": "100kΩ 栅极上拉（默认关断）",
+      "class": "unknown",
+      "bom_id": "B20-R0402-100K",
+      "mpn": "100kΩ ±1% 0402",
+      "manufacturer": null,
+      "c_number": "C25741",
+      "stock": 2749400,
+      "stock_url": "https://www.lcsc.com/product-detail/C25741.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C25741.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "R_LOAD_SW",
+      "part": "10kΩ 栅极开关电阻",
+      "class": "unknown",
+      "bom_id": "B20-R0402-10K",
+      "mpn": "10kΩ ±1% 0402",
+      "manufacturer": null,
+      "c_number": "C25744",
+      "stock": 7804900,
+      "stock_url": "https://www.lcsc.com/product-detail/C25744.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C25744.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "C_LOAD_SS",
+      "part": "1µF 软启动电容",
+      "class": "unknown",
+      "bom_id": "B20-C0402-1U",
+      "mpn": "1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C49210445",
+      "stock": 107800,
+      "stock_url": "https://www.lcsc.com/product-detail/C49210445.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C49210445.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "R_BLEED",
+      "part": "10kΩ 主轨泄放",
+      "class": "unknown",
+      "bom_id": "B20-R0402-10K",
+      "mpn": "10kΩ ±1% 0402",
+      "manufacturer": null,
+      "c_number": "C25744",
+      "stock": 7804900,
+      "stock_url": "https://www.lcsc.com/product-detail/C25744.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C25744.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "C_BST",
+      "part": "0.1µF 自举电容",
+      "class": "unknown",
+      "bom_id": "B20-C0402-100N",
+      "mpn": "0.1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C1525",
+      "stock": 1964900,
+      "stock_url": "https://www.lcsc.com/product-detail/C1525.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C1525.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "C_IN",
+      "part": "10µF 输入去耦",
+      "class": "unknown",
+      "bom_id": "B20-C0805-10U",
+      "mpn": "10µF 16V X7R 0805",
+      "manufacturer": null,
+      "c_number": "C326595",
+      "stock": 179420,
+      "stock_url": "https://www.lcsc.com/product-detail/C326595.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C326595.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0805",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0805"
+    },
+    {
+      "ref": "C_INHF",
+      "part": "0.1µF 输入高频去耦",
+      "class": "unknown",
+      "bom_id": "B20-C0402-100N",
+      "mpn": "0.1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C1525",
+      "stock": 1964900,
+      "stock_url": "https://www.lcsc.com/product-detail/C1525.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C1525.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "C_OUT1",
+      "part": "22µF 输出去耦 1",
+      "class": "unknown",
+      "bom_id": "B20-C1206-22U",
+      "mpn": "22µF 10V X7R 1206",
+      "manufacturer": null,
+      "c_number": "C7393991",
+      "stock": 7345,
+      "stock_url": "https://www.lcsc.com/product-detail/C7393991.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C7393991.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "1206",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "1206"
+    },
+    {
+      "ref": "C_OUT2",
+      "part": "22µF 输出去耦 2",
+      "class": "unknown",
+      "bom_id": "B20-C1206-22U",
+      "mpn": "22µF 10V X7R 1206",
+      "manufacturer": null,
+      "c_number": "C7393991",
+      "stock": 7345,
+      "stock_url": "https://www.lcsc.com/product-detail/C7393991.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C7393991.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "1206",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "1206"
     },
     {
       "ref": "C_BULK",
-      "part": "470µF/6.3V 固态或铝电解（5V 主轨 bulk）",
+      "part": "470µF/10V 主轨 bulk",
       "class": "onboard_smt",
       "bom_id": "B21",
-      "mpn": "470µF/6.3V 固态或铝电解",
+      "mpn": "470µF/10V 铝电解",
       "manufacturer": "Dmbj Rvt0j471m0607 470uf 6",
-      "c_number": "C970704",
-      "stock": 2546,
-      "library": "expand",
-      "alternates": [
-        {
-          "c_number": "C494546",
-          "source": "嘉立创客户端云库（贴片库编号）",
-          "note": "与 #47 SMT 库存编号不同：云库存在 ≠ 有库存",
-          "stock": null
-        }
-      ],
-      "symbol": "SHW470UF6.3V6.3X11",
-      "footprint": "CAP-TH_BD6.3-P2.50-D1.0-FD",
+      "c_number": "C46550459",
+      "stock": 58110,
+      "stock_url": "https://www.lcsc.com/product-detail/C46550459.html",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/3f7d3c65a6b7cb0d54b3964c549a0a12.pdf?productCode=C46550459",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "SMD 6.3×7.7",
       "pad_status": "verified",
       "source": [
-        "#47 SMT 库存检索",
-        "#45 云库检索"
+        "位号级 C 覆盖（designator-map，带理由）"
       ],
       "blockers": [],
-      "status": "ready"
+      "status": "ready",
+      "package": "SMD 6.3×7.7"
+    },
+    {
+      "ref": "C_AMP1",
+      "part": "10µF 功放电源 bulk",
+      "class": "unknown",
+      "bom_id": "B20-C0805-10U",
+      "mpn": "10µF 16V X7R 0805",
+      "manufacturer": null,
+      "c_number": "C326595",
+      "stock": 179420,
+      "stock_url": "https://www.lcsc.com/product-detail/C326595.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C326595.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0805",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0805"
+    },
+    {
+      "ref": "C_AMP2",
+      "part": "0.1µF 功放高频去耦",
+      "class": "unknown",
+      "bom_id": "B20-C0402-100N",
+      "mpn": "0.1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C1525",
+      "stock": 1964900,
+      "stock_url": "https://www.lcsc.com/product-detail/C1525.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C1525.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "C_MIC",
+      "part": "0.1µF 麦克风去耦",
+      "class": "unknown",
+      "bom_id": "B20-C0402-100N",
+      "mpn": "0.1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C1525",
+      "stock": 1964900,
+      "stock_url": "https://www.lcsc.com/product-detail/C1525.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C1525.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "R_MIC_SD",
+      "part": "100kΩ 麦克风 SD 下拉",
+      "class": "unknown",
+      "bom_id": "B20-R0402-100K",
+      "mpn": "100kΩ ±1% 0402",
+      "manufacturer": null,
+      "c_number": "C25741",
+      "stock": 2749400,
+      "stock_url": "https://www.lcsc.com/product-detail/C25741.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C25741.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "C_ESP1",
+      "part": "10µF ESP32 电源 bulk",
+      "class": "unknown",
+      "bom_id": "B20-C0805-10U",
+      "mpn": "10µF 16V X7R 0805",
+      "manufacturer": null,
+      "c_number": "C326595",
+      "stock": 179420,
+      "stock_url": "https://www.lcsc.com/product-detail/C326595.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C326595.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0805",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0805"
+    },
+    {
+      "ref": "C_ESP2",
+      "part": "0.1µF ESP32 引脚去耦",
+      "class": "unknown",
+      "bom_id": "B20-C0402-100N",
+      "mpn": "0.1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C1525",
+      "stock": 1964900,
+      "stock_url": "https://www.lcsc.com/product-detail/C1525.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C1525.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "R_BOOT",
+      "part": "10kΩ GPIO0 上拉",
+      "class": "unknown",
+      "bom_id": "B20-R0402-10K",
+      "mpn": "10kΩ ±1% 0402",
+      "manufacturer": null,
+      "c_number": "C25744",
+      "stock": 7804900,
+      "stock_url": "https://www.lcsc.com/product-detail/C25744.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C25744.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "C_U6A",
+      "part": "0.1µF VCCA 去耦",
+      "class": "unknown",
+      "bom_id": "B20-C0402-100N",
+      "mpn": "0.1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C1525",
+      "stock": 1964900,
+      "stock_url": "https://www.lcsc.com/product-detail/C1525.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C1525.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "C_U6B",
+      "part": "0.1µF VCCB 去耦",
+      "class": "unknown",
+      "bom_id": "B20-C0402-100N",
+      "mpn": "0.1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C1525",
+      "stock": 1964900,
+      "stock_url": "https://www.lcsc.com/product-detail/C1525.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C1525.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "C_LED1",
+      "part": "0.1µF 左眼接口去耦",
+      "class": "unknown",
+      "bom_id": "B20-C0402-100N",
+      "mpn": "0.1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C1525",
+      "stock": 1964900,
+      "stock_url": "https://www.lcsc.com/product-detail/C1525.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C1525.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "C_LED2",
+      "part": "0.1µF 右眼接口去耦",
+      "class": "unknown",
+      "bom_id": "B20-C0402-100N",
+      "mpn": "0.1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C1525",
+      "stock": 1964900,
+      "stock_url": "https://www.lcsc.com/product-detail/C1525.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C1525.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "C_LED3",
+      "part": "0.1µF 星灯接口去耦",
+      "class": "unknown",
+      "bom_id": "B20-C0402-100N",
+      "mpn": "0.1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C1525",
+      "stock": 1964900,
+      "stock_url": "https://www.lcsc.com/product-detail/C1525.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C1525.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
+    },
+    {
+      "ref": "C_LED4",
+      "part": "0.1µF 树灯扩展接口去耦",
+      "class": "unknown",
+      "bom_id": "B20-C0402-100N",
+      "mpn": "0.1µF 16V X7R 0402",
+      "manufacturer": null,
+      "c_number": "C1525",
+      "stock": 1964900,
+      "stock_url": "https://www.lcsc.com/product-detail/C1525.html",
+      "datasheet": "https://www.lcsc.com/product-detail/C1525.html",
+      "library": null,
+      "alternates": [],
+      "symbol": null,
+      "footprint": "0402",
+      "pad_status": "verified",
+      "source": [
+        "位号级 C 覆盖（designator-map，带理由）"
+      ],
+      "blockers": [],
+      "status": "ready",
+      "package": "0402"
     }
   ],
   "bom_coverage": {
