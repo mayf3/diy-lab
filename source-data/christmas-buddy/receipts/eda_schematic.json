@@ -9,19 +9,19 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T03:32:47+00:00",
-  "duration_s": 7.66,
+  "started_at": "2026-11-29T05:04:57+00:00",
+  "duration_s": 6.59,
   "counts": {
     "passed": 1,
     "failed": 0,
     "total": 1
   },
-  "tree_digest": "416cc66aa3a122e538eb143fdbb24ad3a029ca4850b9b995a26cb698e4b8b120",
+  "tree_digest": "ed462562ae3365f47b41c9ed0bd3885347702634b6614e30b996544c2509314a",
   "tree_files": 3,
   "scope": [
     "eda/netlist.py",
     "eda/netlist.json",
-    "scripts/eda_probe.py"
+    "../scripts/eda_probe.py"
   ],
   "python": "/opt/homebrew/bin/python3.14",
   "output_sha256": "7554a213e624afd0db81ae0c0e8c32f36c1be7284bbcf27454bd2b7abbf80106",

@@ -1,0 +1,248 @@
+{
+  "schema": "cbu-physical-map/1.0",
+  "date": "2026-11-29",
+  "inputs": {
+    "export": "eda/exports/netlist-from-eda.json",
+    "matrix": "eda/selection-matrix.json",
+    "pad_map": "eda/pad-map.json"
+  },
+  "physical_netlist": {
+    "U4": {
+      "3": "5V_MAIN",
+      "5": "BUCK_EN",
+      "1": "GND",
+      "2": "BUCK_SW",
+      "4": "BUCK_FB",
+      "6": "BUCK_BOOT"
+    },
+    "U6": {
+      "1": "3V3_MCU",
+      "3": "BUF_A",
+      "2": "GND",
+      "5": "3V3_MCU",
+      "6": "5V_LED",
+      "4": "LED_DIN"
+    },
+    "U7": {
+      "1": "GAIN_STRAP",
+      "2": "GND"
+    },
+    "D1": {
+      "1": "5V_IN",
+      "2": "GND"
+    },
+    "R_MODE": {
+      "1": "AMP_EN_PI",
+      "2": "AMP_SD"
+    },
+    "R_G": {
+      "1": "AMP_FORCE_GATE",
+      "2": "GND"
+    },
+    "Q1": {
+      "1": "AMP_FORCE_GATE",
+      "3": "AMP_SD",
+      "2": "GND"
+    },
+    "R_EN": {
+      "1": "3V3_MCU",
+      "2": "MCU_EN"
+    },
+    "C_EN": {
+      "1": "MCU_EN",
+      "2": "GND"
+    },
+    "R_EN2": {
+      "1": "5V_MAIN",
+      "2": "BUCK_EN"
+    },
+    "R_CC1": {
+      "1": "CC1_RD",
+      "2": "GND"
+    },
+    "R_CC2": {
+      "1": "CC2_RD",
+      "2": "GND"
+    },
+    "R_FBH": {
+      "1": "3V3_MCU",
+      "2": "BUCK_FB"
+    },
+    "R_FBL": {
+      "1": "BUCK_FB",
+      "2": "GND"
+    },
+    "J4": {
+      "1": "SPK_P",
+      "2": "SPK_N"
+    },
+    "J5": {
+      "1": "5V_LED",
+      "2": "GND",
+      "3": "LED_DIN",
+      "4": "LED_CHAIN1"
+    },
+    "J6": {
+      "1": "5V_LED",
+      "2": "GND",
+      "3": "LED_CHAIN1",
+      "4": "LED_CHAIN2"
+    },
+    "J7": {
+      "1": "5V_LED",
+      "2": "GND",
+      "3": "LED_CHAIN2",
+      "4": "LED_CHAIN3"
+    },
+    "J8": {
+      "1": "5V_LED_EXT",
+      "2": "GND",
+      "3": "LED_CHAIN3",
+      "4": "LED_CHAIN_END"
+    }
+  },
+  "unmapped": {
+    "U1": [
+      "P5V1",
+      "P5V2",
+      "GND1",
+      "BCM18",
+      "BCM19",
+      "BCM20",
+      "BCM21",
+      "BCM25",
+      "BCM23",
+      "BCM24",
+      "BCM8",
+      "BCM7",
+      "BCM14",
+      "BCM15",
+      "BCM10",
+      "BCM6",
+      "BCM2",
+      "BCM3",
+      "BCM5",
+      "BCM26",
+      "P3V3"
+    ],
+    "U2": [
+      "VDD",
+      "GND",
+      "SD_MODE",
+      "GAIN",
+      "DIN",
+      "BCLK",
+      "LRC",
+      "OUTP",
+      "OUTN"
+    ],
+    "U3": [
+      "3V3",
+      "EN",
+      "GND",
+      "RXD0",
+      "TXD0",
+      "IO4",
+      "IO6",
+      "IO7",
+      "IO15",
+      "IO16",
+      "IO17",
+      "IO18",
+      "IO0",
+      "IO9",
+      "IO10",
+      "IO11",
+      "IO12",
+      "IO13",
+      "IO14"
+    ],
+    "U5": [
+      "VDD",
+      "GND",
+      "SCK",
+      "WS",
+      "SD",
+      "LRSL"
+    ],
+    "L1": [
+      "1",
+      "2"
+    ],
+    "F1": [
+      "1",
+      "2"
+    ],
+    "F2": [
+      "1",
+      "2"
+    ],
+    "F3": [
+      "1",
+      "2"
+    ],
+    "SW5": [
+      "1",
+      "2"
+    ],
+    "J1": [
+      "VBUS",
+      "GND",
+      "CC1",
+      "CC2",
+      "DP",
+      "DN"
+    ],
+    "S1": [
+      "1",
+      "2"
+    ],
+    "S2": [
+      "1",
+      "2"
+    ],
+    "SW1": [
+      "1",
+      "2"
+    ],
+    "SW2": [
+      "1",
+      "2"
+    ],
+    "SW3": [
+      "1",
+      "2"
+    ],
+    "SW4": [
+      "1",
+      "2"
+    ],
+    "SW6": [
+      "1",
+      "2"
+    ],
+    "J9": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "J10": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  "defects": [],
+  "boundary": "只验证逻辑名→焊盘号闭合与无冲突；不证明 footprint 几何/焊盘尺寸正确（无库封装）。",
+  "summary": {
+    "devices_total": 38,
+    "devices_with_pad_map": 19,
+    "pins_mapped": 55,
+    "pins_unmapped": 95,
+    "defects": 0
+  }
+}

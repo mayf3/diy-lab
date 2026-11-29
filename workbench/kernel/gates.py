@@ -101,6 +101,52 @@ GATES = {
 }
 
 
+def _derive_project_options() -> None:
+    """产品决策语义（PR #47 Review 修复）：
+    - 架构 A/B 选项从权威 architecture.json 派生（B = Pi Zero 2 W 单主控，非 ESP32 单主控）；
+    - 外观盲评使用真实 V1/V2 编号，绑定实际匿名渲染图及其内容哈希。"""
+    import hashlib
+    root = Path(__file__).resolve().parents[2]
+    arch = root / "source-data/christmas-buddy/architecture/architecture.json"
+    try:
+        data = __import__("json").loads(arch.read_text(encoding="utf-8"))
+        pa, pb = data["plan_a"], data["plan_b"]
+        scores = {}
+        try:
+            for row in data.get("weighted_scores", []):
+                if isinstance(row, dict) and "name" in row:
+                    scores[row["name"]] = row
+        except Exception:
+            pass
+        verdict = str(data.get("verdict") or "")
+        GATES["architecture"]["options"] = [
+            {"id": "A", "label": f"A：{pa.get('name', '')}",
+             "recommended": "A" in verdict,
+             "detail": "Pi 负责云端/音频；ESP32 负责 LED/按键/看护 —— " +
+                       str(pa.get("esp_role", ""))[:80]},
+            {"id": "B", "label": f"B：{pb.get('name', '')}",
+             "recommended": "B" in verdict and "A" not in verdict,
+             "detail": "Pi 单主控（" + str(pb.get("esp_role", ""))[:60] + "）；无第二 MCU"},
+        ]
+    except (OSError, ValueError, KeyError):
+        pass  # 模型缺失时保留静态占位（不得伪造）
+    media = root / "public/media/christmas-buddy"
+    def sha(p: Path) -> str:
+        return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+    v1, v2 = media / "blind-v1.png", media / "blind-v2.png"
+    GATES["visual_blind"]["options"] = [
+        {"id": "V1", "label": "V1（匿名渲染 01）", "recommended": False,
+         "detail": f"blind-v1.png · sha256 {sha(v1)[:16]}"},
+        {"id": "V2", "label": "V2（匿名渲染 02）", "recommended": False,
+         "detail": f"blind-v2.png · sha256 {sha(v2)[:16]}"},
+    ]
+    GATES["visual_blind"]["candidate_sources"] = [
+        "public/media/christmas-buddy/blind-v1.png",
+        "public/media/christmas-buddy/blind-v2.png",
+        "source-data/christmas-buddy/visual/visual-specs.json",
+    ]
+
+
 class DecisionStore:
     def __init__(self, path: Path | None = None):
         self.path = Path(path).expanduser() if path else DEFAULT_PATH
@@ -245,3 +291,6 @@ def evaluate_gates(project: str, receipts: list[dict], state: dict,
             "stale": stale,
         }
     return result
+
+
+_derive_project_options()

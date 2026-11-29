@@ -1,0 +1,24 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "m5_build",
+  "description": "重建 M5 候选（lean_proof 改写 verification.json 后的必要步骤）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "source-data/christmas-buddy/m5_manifest.py",
+    "build"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-11-29T05:03:22+00:00",
+  "duration_s": 0.14,
+  "counts": null,
+  "tree_digest": "641781566951c304c5f507790c8707b58a5e3c8303d33f5919ae9c8df5c36602",
+  "tree_files": 193,
+  "scope": [
+    "*"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "963d2adbbf63b650730cbfb35c091c77d91dd8410cd115f8bf38f4879325f79a",
+  "output_tail": "m5_manifest build: 26 BOUND, 10 NOT_YET, release_hash=52179a3dc1a3…, manifest_hash=07ead6a7660e…, UNAPPROVED"
+}

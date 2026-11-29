@@ -9,20 +9,20 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T03:32:47+00:00",
-  "duration_s": 0.06,
+  "started_at": "2026-11-29T05:04:57+00:00",
+  "duration_s": 0.03,
   "counts": {
     "passed": 1,
     "failed": 0,
     "total": 1
   },
-  "tree_digest": "ef3b1a87b281bf98bcd5f8712a577457eeb93c911ca26e5567636b04725ced47",
+  "tree_digest": "9692adbd921b677dbc46b9e69121d50a4998a9926ae164d2c5dda7662e70f80f",
   "tree_files": 2,
   "scope": [
     "bom.csv",
     "../scripts/check_component_selection.py"
   ],
   "python": "/opt/homebrew/bin/python3.14",
-  "output_sha256": "ecf6db639b10af73614e19b94fd336f5f94d3baf572854de608d83e8bf4bc52b",
-  "output_tail": "[PASS] 元件选型：verified=11 hold=17 missing=0\n结果: ALL PASS"
+  "output_sha256": "dc01f53cc0035c56c58ee28f62c2f95db243ff9cb275551c2227549501037918",
+  "output_tail": "[PASS] 元件选型：verified=13 hold=15 missing=0\n结果: ALL PASS"
 }

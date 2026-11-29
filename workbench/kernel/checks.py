@@ -43,6 +43,12 @@ CHECKS: dict[str, dict[str, dict]] = {
             "description": "Lean 编译 + 公理白名单审计（含生成文件）",
             "scope": ["proof/"],
         },
+        "m5_build": {
+            "cmd": ["{py}", "source-data/christmas-buddy/m5_manifest.py", "build"],
+            "timeout": 120,
+            "description": "重建 M5 候选（lean_proof 改写 verification.json 后的必要步骤）",
+            "scope": ["*"],
+        },
         "m5_check": {
             "cmd": ["{py}", "source-data/christmas-buddy/m5_manifest.py", "check"],
             "timeout": 300,
@@ -89,7 +95,15 @@ CHECKS: dict[str, dict[str, dict]] = {
             "cmd": ["{py}", "scripts/eda_probe.py"],
             "timeout": 300,
             "description": "真实 EDA 工程只读探针（器件/导线/网表/DRC）",
-            "scope": ["eda/netlist.py", "eda/netlist.json", "scripts/eda_probe.py"],
+            "scope": ["eda/netlist.py", "eda/netlist.json", "../scripts/eda_probe.py"],
+        },
+        "selection_matrix": {
+            "cmd": ["{py}", "scripts/check_selection_matrix.py"],
+            "timeout": 60,
+            "description": "选型矩阵 38/38 与四视图 C 号一致性",
+            "scope": ["eda/selection-matrix.json", "eda/pad-map.json",
+                      "eda/selection-table.json", "eda/sourcing-verified.json",
+                      "eda/netlist.json", "bom.csv", "../scripts/check_selection_matrix.py"],
         },
         "netlist_erc": {
             "cmd": ["{py}", "source-data/christmas-buddy/eda/netlist.py"],

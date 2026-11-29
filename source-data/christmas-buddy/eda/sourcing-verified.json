@@ -1,192 +1,195 @@
 {
   "schema": "cbu-sourcing-verified/1.0",
   "date": "2026-11-29",
-  "api": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList（官方 SMT 组件检索）",
-  "method": "逐关键词检索→按型号过滤→提取 LCSC 商品链接中的 C 编号与库存；未编造任何 C 号",
+  "derived_from": "eda/selection-matrix.json",
+  "api": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+  "stock_note": "库存为 2026-11-29 检索快照，下单前须复核。",
   "verified": {
-    "B05": {
-      "ref": [
-        "U3"
-      ],
-      "c_number": "C2913204",
-      "model": "ESP32-S3-WROOM-1-N8R2",
-      "stock": 8282,
-      "library": "expand",
-      "url": "https://www.lcsc.com/product-detail/wifi-modules_espressif-systems-esp32-s3-wroom-1-n8r2_C2913204.html"
-    },
-    "B06": {
-      "ref": [
-        "U4"
-      ],
-      "c_number": "C116592",
-      "model": "TPS563201DDCR",
-      "stock": 116970,
-      "library": "expand",
-      "url": "https://www.lcsc.com/product-detail/dc-dc-converters_texas-instruments-tps563201ddcr_C116592.html"
-    },
-    "B09": {
-      "ref": [
-        "U6"
-      ],
-      "c_number": "C7843",
-      "model": "SN74LVC1T45DBVR",
-      "stock": 248643,
-      "library": "expand",
-      "url": "https://www.lcsc.com/product-detail/translators-level-shifters_texas-instruments-sn74lvc1t45dbvr_C7843.html"
-    },
-    "B10": {
-      "ref": [
-        "Q1"
-      ],
-      "c_number": "C8545",
-      "model": "2N7002",
-      "stock": 5598173,
-      "library": "base",
-      "url": "https://www.lcsc.com/product-detail/mosfets_jiangsu-changjing-electronics-technology-co-ltd-2n7002_C8545.html"
-    },
-    "B11": {
-      "ref": [
+    "C10758": {
+      "refs": [
         "D1"
       ],
-      "c_number": "C10758",
       "model": "SMAJ5.0A",
       "stock": 10844,
-      "library": "expand",
-      "url": "https://www.lcsc.com/product-detail/esd-and-surge-protection-tvs-esd_ruilon-shenzhen-ruilongyuan-elec-smaj5-0a_C10758.html"
+      "url": "https://www.lcsc.com/product-detail/_C10758.html"
     },
-    "B13": {
-      "ref": [
+    "C116592": {
+      "refs": [
+        "U4"
+      ],
+      "model": "TPS563201DDCR",
+      "stock": 116970,
+      "url": "https://www.lcsc.com/product-detail/_C116592.html"
+    },
+    "C137952": {
+      "refs": [
+        "R_MODE"
+      ],
+      "model": "620kΩ 0402 1%",
+      "stock": 206650,
+      "url": "https://www.lcsc.com/product-detail/_C137952.html"
+    },
+    "C14445": {
+      "refs": [
+        "C_EN"
+      ],
+      "model": "1µF 0402 X5R 16V",
+      "stock": 7758854,
+      "url": "https://www.lcsc.com/product-detail/_C14445.html"
+    },
+    "C165948": {
+      "refs": [
+        "J1"
+      ],
+      "model": "TYPE-C-31-M-12（16P 母座）",
+      "stock": 389447,
+      "url": "https://www.lcsc.com/product-detail/_C165948.html"
+    },
+    "C17168": {
+      "refs": [
+        "U7"
+      ],
+      "model": "0Ω 0402 (GAIN strap)",
+      "stock": 11839107,
+      "url": "https://www.lcsc.com/product-detail/_C17168.html"
+    },
+    "C22355741": {
+      "refs": [
         "SW5"
       ],
-      "c_number": "C22355741",
       "model": "SS-12D00-G3",
       "stock": 21345,
-      "library": "expand",
-      "url": "https://www.lcsc.com/product-detail/slide-switches_sofng-ss-12d00-g3_C22355741.html"
+      "url": "https://www.lcsc.com/product-detail/_C22355741.html"
     },
-    "B17": {
-      "ref": [
+    "C25741": {
+      "refs": [
+        "R_G",
+        "R_EN2"
+      ],
+      "model": "100kΩ 0402 1%",
+      "stock": 10787559,
+      "url": "https://www.lcsc.com/product-detail/_C25741.html"
+    },
+    "C25744": {
+      "refs": [
+        "R_EN"
+      ],
+      "model": "10kΩ 0402 1%",
+      "stock": 30734561,
+      "url": "https://www.lcsc.com/product-detail/_C25744.html"
+    },
+    "C25905": {
+      "refs": [
+        "R_CC1",
+        "R_CC2"
+      ],
+      "model": "5.1kΩ 0402 1%",
+      "stock": 5130239,
+      "url": "https://www.lcsc.com/product-detail/_C25905.html"
+    },
+    "C2913204": {
+      "refs": [
+        "U3"
+      ],
+      "model": "ESP32-S3-WROOM-1-N8R2",
+      "stock": 8282,
+      "url": "https://www.lcsc.com/product-detail/_C2913204.html"
+    },
+    "C3029431": {
+      "refs": [
+        "J4"
+      ],
+      "model": "WAFER-PH2.0-2PLB",
+      "stock": 20718,
+      "url": "https://www.lcsc.com/product-detail/_C3029431.html"
+    },
+    "C5149201": {
+      "refs": [
+        "B23",
+        "B23"
+      ],
+      "model": "3×3 SK6812MINI-E 眼灯模组",
+      "stock": 139422,
+      "url": "https://www.lcsc.com/product-detail/_C5149201.html"
+    },
+    "C5378720": {
+      "refs": [
+        "B24",
+        "B24"
+      ],
+      "model": "SK6812 星形模组",
+      "stock": 96544,
+      "url": "https://www.lcsc.com/product-detail/_C5378720.html"
+    },
+    "C722763": {
+      "refs": [
         "J5",
         "J6",
         "J7",
         "J8"
       ],
-      "c_number": "C722763",
       "model": "PH2.0-4P",
       "stock": 58000,
-      "library": "expand",
-      "url": "https://www.lcsc.com/product-detail/wire-to-board-connector_cax-ph2-0-4p_C722763.html"
+      "url": "https://www.lcsc.com/product-detail/_C722763.html"
     },
-    "J4": {
-      "ref": [
-        "J4"
+    "C7843": {
+      "refs": [
+        "U6"
       ],
-      "c_number": "C3029431",
-      "model": "WAFER-PH2.0-2PLB",
-      "stock": 20718,
-      "library": null,
-      "url": "https://www.lcsc.com/product-detail/_C3029431.html"
+      "model": "SN74LVC1T45DBVR",
+      "stock": 248643,
+      "url": "https://www.lcsc.com/product-detail/_C7843.html"
     },
-    "B20-5.1k": {
-      "ref": [
-        "R_CC1",
-        "R_CC2"
+    "C8545": {
+      "refs": [
+        "Q1"
       ],
-      "c_number": "C25905",
-      "model": "0402WGF5101TCE",
-      "stock": 5130239,
-      "library": "base",
-      "url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0402wgf5101tce_C25905.html"
+      "model": "2N7002",
+      "stock": 5598173,
+      "url": "https://www.lcsc.com/product-detail/_C8545.html"
     },
-    "B20-100k": {
-      "ref": [
-        "R_G",
-        "R_EN2"
+    "C910544": {
+      "refs": [
+        "U2"
       ],
-      "c_number": "C25741",
-      "model": "0402WGF1003TCE",
-      "stock": 10787559,
-      "library": "base",
-      "url": "https://www.lcsc.com/product-detail/chip-resistor-surface-mount_uni-royal-uniroyal-elec-0402wgf1003tce_C25741.html"
+      "model": "MAX98357AETE+T",
+      "stock": 19761,
+      "url": "https://www.lcsc.com/product-detail/_C910544.html"
     },
-    "B20-10k": {
-      "ref": [
-        "R_EN"
+    "C970704": {
+      "refs": [
+        "B21",
+        "B21"
       ],
-      "c_number": "C25744",
-      "model": "0402WGF1002TCE",
-      "stock": 30734561,
-      "library": null,
-      "url": "https://www.lcsc.com/product-detail/_C25744.html"
-    },
-    "B20-1uF": {
-      "ref": [
-        "C_EN"
-      ],
-      "c_number": "C14445",
-      "model": "CL05A105KP5NNNC",
-      "stock": 7758854,
-      "library": "expand",
-      "url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_samsung-electro-mechanics-cl05a105kp5nnnc_C14445.html"
-    },
-    "B20-100nF": {
-      "ref": [],
-      "c_number": "C1525",
-      "model": "CL05B104KO5NNNC",
-      "stock": 27660842,
-      "library": "base",
-      "url": "https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_samsung-electro-mechanics-cl05b104ko5nnnc_C1525.html"
-    },
-    "R_MODE": {
-      "ref": [
-        "R_MODE"
-      ],
-      "c_number": "C137952",
-      "model": "RC0402FR-07620KL",
-      "stock": 206650,
-      "library": null,
-      "url": "https://www.lcsc.com/product-detail/_C137952.html"
-    },
-    "B21": {
-      "ref": [],
-      "c_number": "C970704",
-      "model": "RVT0J471M0607 470µF/6.3V",
+      "model": "470µF/6.3V 固态电解（5V 主轨）",
       "stock": 2546,
-      "library": "expand",
-      "url": "https://www.lcsc.com/product-detail/aluminum-electrolytic-capacitors-smd_dmbj-rvt0j471m0607-470uf-6-3v_C970704.html"
-    },
-    "B23": {
-      "ref": [],
-      "c_number": "C5149201",
-      "model": "SK6812MINI-E",
-      "stock": 139422,
-      "library": null,
-      "url": "https://www.lcsc.com/product-detail/rgb-leds-built-in-ic_opsco-optoelectronics-sk6812mini-e_C5149201.html"
-    },
-    "B24": {
-      "ref": [],
-      "c_number": "C5378720",
-      "model": "SK6812",
-      "stock": 96544,
-      "library": null,
-      "url": "https://www.lcsc.com/product-detail/rgb-leds-built-in-ic_opsco-optoelectronics-sk6812_C5378720.html"
+      "url": "https://www.lcsc.com/product-detail/_C970704.html"
     }
   },
   "hold": {
-    "B03": "Raspberry Pi Zero 2 W：非立创商城渠道（官方/代理采购），保持 HOLD 待供应方案",
-    "B04": "MAX98357AETE：检索到同型号但库存 0/无 C 链接 → HOLD（需替代来源或改版核对）",
-    "B07": "AMS1117-3.3：备选 DNP，未核 → HOLD",
-    "B08": "INMP441：库存 0 → HOLD（考虑 ICS-43434 替代评估）",
-    "B12": "PTC F1/F2/F3：未核 → HOLD",
-    "B14": "TS-1187A-S16：JLC 有库存但无 LCSC C 链接 → HOLD（需 C 号身份）",
-    "B15": "USB-C 16P 母座：检索项库存 0 → HOLD（选型轮锁定）",
-    "B16": "2×20P 排母：检索项库存 0 → HOLD",
-    "B18": "SH1.0-4P：有库存但无 C 链接 → HOLD",
-    "B19": "4.7µH 功率电感：C17460656 库存仅 15 且电感值待核 → HOLD",
-    "B22": "28mm 4Ω/3W 喇叭：非立创 SMT 库存件 → HOLD（声学轮定）",
-    "B25": "M2.5 螺钉：结构件 → HOLD",
-    "B27": "5V/3A 认证电源：外置件 → HOLD",
-    "B28": "PLA 耗材：外置件 → HOLD"
+    "U1": "采购走官方/代理渠道（非立创 SMT）；40P 物理引脚映射与排母选型待落图（B16 排母 HOLD）",
+    "U5": "INMP441 SMT 库存 0；ICS-43434 为 datasheet 级替代候选（引脚功能对应 WS/SCK/SD/VDD/GND/LR，落图前须以替代手册复核焊盘与方向）；声孔朝外壳 Ø2.2 孔",
+    "L1": "候选库存过低且电感值待核；需重新检索 4.7µH/≥2A/0630",
+    "F1": "PTC 选型未核（B12）",
+    "F2": "PTC 选型未核（B12）",
+    "F3": "PTC 选型未核（B12）",
+    "R_FBH": "封装已定（0402），阻值 CALC 待定稿（此前 pad-map 遗漏此件，已补齐）",
+    "R_FBL": "封装已定（0402），阻值待与 R_FBH 联立定稿",
+    "SW1": "K1 说话；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+    "SW2": "K2 重复；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+    "SW3": "K3 魔法；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+    "SW4": "K4 晚安；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+    "SW6": "BOOT；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+    "J9": "调试 UART 座；需重新检索有 C 号供货",
+    "J10": "按键卫星板座；B17 仅覆盖 4P，6P 需单独核",
+    "B01": "板框待机械冻结；非元件",
+    "B02": "报价需 BOM 冻结",
+    "B22": "非立创 SMT 库存件；声学轮定腔体",
+    "B25": "结构件",
+    "B27": "外置件",
+    "B28": "外置件"
   },
-  "note": "库存为查询时刻快照；下单前须复核。B19 等低库存/值未定项保持 HOLD。"
+  "alternates": {
+    "U5": "ICS-43434 C5656610 库存 9734（datasheet 级替代候选，落图前复核 L/R 与焊盘）"
+  }
 }

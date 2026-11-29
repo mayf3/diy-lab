@@ -270,6 +270,25 @@ class Recorder:
                 self._proc = None
 
 
+def wait_or_stop(player: "Player", thread: threading.Thread,
+                  poll: float = 0.2) -> str:
+    """播放期间等待：播放结束返回 'finished'；回车/任意输入返回 'stopped'
+    （消费该行输入，绝不残留为下一轮录音的触发）。真实 stdin；测试可注入。"""
+    import select
+    try:
+        while thread.is_alive():
+            ready, _, _ = select.select([sys.stdin], [], [], poll)
+            if ready:
+                sys.stdin.readline()          # 消费停止键，防止误触发下一次录音
+                player.stop()
+                thread.join(timeout=3)
+                return "stopped"
+        return "finished"
+    except (OSError, ValueError):
+        thread.join(timeout=60)
+        return "finished"
+
+
 # ---------------- LLM Provider 接口 ----------------
 
 class LLMProvider:
@@ -336,7 +355,7 @@ class Turn:
 
 def process_utterance(wav: Path, parental: Parental, provider: LLMProvider,
                       session: VoiceSession, player: "Player",
-                      keep_audio: bool = False) -> Turn:
+                      keep_audio: bool = False, play: bool = True) -> Turn:
     """单轮（状态机驱动）：
     LISTENING→THINKING（本地安全门先裁决；就寝/静音在 **LLM 之前**判定）
     →CLOUD_DONE→SPEAKING（播放前 **再次复核** 状态与就寝）→SPEAK_DONE。
@@ -390,6 +409,10 @@ def process_utterance(wav: Path, parental: Parental, provider: LLMProvider,
         session.speak_done()
         return Turn(transcript, action, reply, bedtime_limited=bedtime_post,
                     muted=session.muted)
+    if not play:                    # 交互模式：播放交给调用方（可中断）
+        session.speak_done()
+        return Turn(transcript, action, reply, bedtime_limited=bedtime_post,
+                    muted=session.muted, audio=str(out_wav))
     played = player.play(out_wav)
     session.speak_done()
     return Turn(transcript, action, reply, bedtime_limited=bedtime_post,
@@ -470,7 +493,8 @@ def talk() -> int:
                 print("录音失败:", e)
                 continue
             try:
-                turn = process_utterance(wav, parental, provider, session, player)
+                turn = process_utterance(wav, parental, provider, session, player,
+                                         play=False)
             except KeyboardInterrupt:
                 player.stop()
                 print("\n已停止。")
@@ -481,7 +505,13 @@ def talk() -> int:
             print("你说:", turn.transcript)
             print("精灵:", turn.reply,
                   f"（动作={turn.action} 状态={session.state.value} "
-                  f"就寝限制={turn.bedtime_limited} 音量系数={turn.volume_factor}）")
+                  f"就寝限制={turn.bedtime_limited}）")
+            if turn.audio:
+                print("[播放中] 回车=停止播放")
+                th = player.play_async(Path(turn.audio))
+                outcome = wait_or_stop(player, th)
+                if outcome == "stopped":
+                    print("（已停止播放）")
     return 0
 
 

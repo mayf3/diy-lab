@@ -1,0 +1,951 @@
+{
+  "schema": "cbu-selection-matrix/1.0",
+  "date": "2026-11-29",
+  "principle": "唯一权威：所有派生视图（BOM/selection-table/sourcing-verified/pad-map）由本文件生成，禁止多套事实。",
+  "counts": {
+    "total": 38,
+    "verified": 21,
+    "hold": 15,
+    "na": 2
+  },
+  "rows": [
+    {
+      "ref": "U1",
+      "logical_model": "Raspberry Pi Zero 2 W",
+      "final_mpn": "Raspberry Pi Zero 2 W (512MB)",
+      "identity": "module:official",
+      "c_number": null,
+      "package": "65×30mm module · 2×20P 2.54 header",
+      "assembly": "module+2×20 排母(THT)",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "P5V1",
+        "P5V2",
+        "GND1",
+        "BCM18",
+        "BCM19",
+        "BCM20",
+        "BCM21",
+        "BCM25",
+        "BCM23",
+        "BCM24",
+        "BCM8",
+        "BCM7",
+        "BCM14",
+        "BCM15",
+        "BCM10",
+        "BCM6",
+        "BCM2",
+        "BCM3",
+        "BCM5",
+        "BCM26",
+        "P3V3"
+      ],
+      "pad_map": {},
+      "datasheet": "raspberrypi.com 产品页（官方 pinout：BCM≠物理引脚序号）",
+      "model_3d": "65×30×5(含针)",
+      "note": "采购走官方/代理渠道（非立创 SMT）；40P 物理引脚映射与排母选型待落图（B16 排母 HOLD）"
+    },
+    {
+      "ref": "U2",
+      "logical_model": "MAX98357A",
+      "final_mpn": "MAX98357AETE+T",
+      "identity": "ic",
+      "c_number": "C910544",
+      "package": "TQFN-16 3×3",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "hold",
+      "pins": [
+        "VDD",
+        "GND",
+        "SD_MODE",
+        "GAIN",
+        "DIN",
+        "BCLK",
+        "LRC",
+        "OUTP",
+        "OUTN"
+      ],
+      "pad_map": {},
+      "datasheet": "Analog Devices MAX98357A datasheet",
+      "model_3d": "3×3×0.75",
+      "note": "库存 19761（SMT 检索 2026-11-29）；焊盘 1..16 映射待 datasheet 封装表落图"
+    },
+    {
+      "ref": "U3",
+      "logical_model": "ESP32-S3-WROOM-1-N8R2",
+      "final_mpn": "ESP32-S3-WROOM-1-N8R2",
+      "identity": "module:jlc-smt",
+      "c_number": "C2913204",
+      "package": "18×25.5×3.1 module 44 pad",
+      "assembly": "SMT (module)",
+      "status": "VERIFIED",
+      "pad_map_status": "hold",
+      "pins": [
+        "3V3",
+        "EN",
+        "GND",
+        "RXD0",
+        "TXD0",
+        "IO4",
+        "IO6",
+        "IO7",
+        "IO15",
+        "IO16",
+        "IO17",
+        "IO18",
+        "IO0",
+        "IO9",
+        "IO10",
+        "IO11",
+        "IO12",
+        "IO13",
+        "IO14"
+      ],
+      "pad_map": {},
+      "datasheet": "Espressif ESP32-S3-WROOM-1 datasheet",
+      "model_3d": "18×25.5×3.1",
+      "note": "天线净空：模块天线端下方/前方禁铜禁器件（datasheet 布局要求）；焊盘号映射待 datasheet 引脚表落图"
+    },
+    {
+      "ref": "U4",
+      "logical_model": "TPS563201（候选主选）",
+      "final_mpn": "TPS563201DDCR",
+      "identity": "ic",
+      "c_number": "C116592",
+      "package": "SOT-23-6 (DDC)",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "VIN",
+        "EN",
+        "GND",
+        "SW",
+        "FB",
+        "BOOT"
+      ],
+      "pad_map": {
+        "VIN": "3",
+        "EN": "5",
+        "GND": "1",
+        "SW": "2",
+        "FB": "4",
+        "BOOT": "6"
+      },
+      "datasheet": "TI TPS563201 datasheet（pin6 数据手册名 VBST；本表逻辑名 BOOT→焊盘 6）",
+      "model_3d": "2.9×1.6×1.1",
+      "note": "统一最终型号 TPS563201DDCR；BOOT/VBST 命名已核对（逻辑 BOOT = 物理 pad6）"
+    },
+    {
+      "ref": "U5",
+      "logical_model": "INMP441",
+      "final_mpn": "INMP441（HOLD；替代候选 ICS-43434 C5656610 库存 9734）",
+      "identity": "ic:alternate-candidate",
+      "c_number": null,
+      "package": "LGA-9（底端口）",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "VDD",
+        "GND",
+        "SCK",
+        "WS",
+        "SD",
+        "LRSL"
+      ],
+      "pad_map": {},
+      "datasheet": "TDK InvenSense INMP441 datasheet；ICS-43434 替代需先核 L/R 与焊盘",
+      "model_3d": "",
+      "note": "INMP441 SMT 库存 0；ICS-43434 为 datasheet 级替代候选（引脚功能对应 WS/SCK/SD/VDD/GND/LR，落图前须以替代手册复核焊盘与方向）；声孔朝外壳 Ø2.2 孔"
+    },
+    {
+      "ref": "U6",
+      "logical_model": "SN74LVC1T45",
+      "final_mpn": "SN74LVC1T45DBVR",
+      "identity": "ic",
+      "c_number": "C7843",
+      "package": "SOT-23-6 (DBV)",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "VCCA",
+        "A",
+        "GND",
+        "DIR",
+        "VCCB",
+        "B"
+      ],
+      "pad_map": {
+        "VCCA": "1",
+        "GND": "2",
+        "A": "3",
+        "B": "4",
+        "DIR": "5",
+        "VCCB": "6"
+      },
+      "datasheet": "TI SN74LVC1T45 datasheet DBV pinout",
+      "model_3d": "2.9×1.6×1.1",
+      "note": ""
+    },
+    {
+      "ref": "U7",
+      "logical_model": "GAIN 脚接地带",
+      "final_mpn": "0Ω 0402 (GAIN strap)",
+      "identity": "resistor:0R",
+      "c_number": "C17168",
+      "package": "0402",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "0402 无极性",
+      "model_3d": "1.0×0.5×0.35",
+      "note": ""
+    },
+    {
+      "ref": "L1",
+      "logical_model": "功率电感 4.7µH/2A",
+      "final_mpn": "4.7µH/2A 一体成型（候选 C17460656 库存 15，值待核）",
+      "identity": "inductor:hold",
+      "c_number": null,
+      "package": "0630",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {},
+      "datasheet": "TPS563201 datasheet 推荐电感范围",
+      "model_3d": "",
+      "note": "候选库存过低且电感值待核；需重新检索 4.7µH/≥2A/0630"
+    },
+    {
+      "ref": "F1",
+      "logical_model": "PTC 3A hold",
+      "final_mpn": "PTC 3A hold",
+      "identity": "fuse:hold",
+      "c_number": null,
+      "package": "1206/1812",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {},
+      "datasheet": "",
+      "model_3d": "",
+      "note": "PTC 选型未核（B12）"
+    },
+    {
+      "ref": "F2",
+      "logical_model": "PTC 1.6A hold",
+      "final_mpn": "PTC 1.6A hold",
+      "identity": "fuse:hold",
+      "c_number": null,
+      "package": "1206/1812",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {},
+      "datasheet": "",
+      "model_3d": "",
+      "note": "PTC 选型未核（B12）"
+    },
+    {
+      "ref": "F3",
+      "logical_model": "PTC 0.75A hold",
+      "final_mpn": "PTC 0.75A hold",
+      "identity": "fuse:hold",
+      "c_number": null,
+      "package": "1206/1812",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {},
+      "datasheet": "",
+      "model_3d": "",
+      "note": "PTC 选型未核（B12）"
+    },
+    {
+      "ref": "D1",
+      "logical_model": "TVS SMAJ5.0A",
+      "final_mpn": "SMAJ5.0A",
+      "identity": "tvs",
+      "c_number": "C10758",
+      "package": "SMA (DO-214AC)",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "K",
+        "A"
+      ],
+      "pad_map": {
+        "K": "1",
+        "A": "2"
+      },
+      "datasheet": "SMAJ datasheet（K=1,A=2）",
+      "model_3d": "4.3×2.6×2.1",
+      "note": ""
+    },
+    {
+      "ref": "SW5",
+      "logical_model": "电源侧键",
+      "final_mpn": "SS-12D00-G3",
+      "identity": "switch:toggle",
+      "c_number": "C22355741",
+      "package": "SS-12D00（3 脚插件）",
+      "assembly": "THT",
+      "status": "VERIFIED",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {},
+      "datasheet": "SS-12D00 datasheet（1/2/3 脚与拨向关系待封装图核对）",
+      "model_3d": "",
+      "note": "电源硬断电拨动；3 脚映射待落图"
+    },
+    {
+      "ref": "R_MODE",
+      "logical_model": "620kΩ ±1% ((L+R)/2 模式电阻)",
+      "final_mpn": "620kΩ 0402 1%",
+      "identity": "resistor",
+      "c_number": "C137952",
+      "package": "0402",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "0402 无极性",
+      "model_3d": "1.0×0.5×0.35",
+      "note": ""
+    },
+    {
+      "ref": "R_G",
+      "logical_model": "100kΩ 下拉",
+      "final_mpn": "100kΩ 0402 1%",
+      "identity": "resistor",
+      "c_number": "C25741",
+      "package": "0402",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "0402 无极性",
+      "model_3d": "",
+      "note": ""
+    },
+    {
+      "ref": "Q1",
+      "logical_model": "2N7002",
+      "final_mpn": "2N7002",
+      "identity": "mosfet",
+      "c_number": "C8545",
+      "package": "SOT-23",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "G",
+        "D",
+        "S"
+      ],
+      "pad_map": {
+        "G": "1",
+        "S": "2",
+        "D": "3"
+      },
+      "datasheet": "2N7002 SOT-23 标准",
+      "model_3d": "2.9×1.3×1.0",
+      "note": ""
+    },
+    {
+      "ref": "R_EN",
+      "logical_model": "10kΩ 上拉",
+      "final_mpn": "10kΩ 0402 1%",
+      "identity": "resistor",
+      "c_number": "C25744",
+      "package": "0402",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "0402 无极性",
+      "model_3d": "",
+      "note": ""
+    },
+    {
+      "ref": "C_EN",
+      "logical_model": "1µF",
+      "final_mpn": "1µF 0402 X5R 16V",
+      "identity": "capacitor",
+      "c_number": "C14445",
+      "package": "0402",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "0402 无极性",
+      "model_3d": "",
+      "note": ""
+    },
+    {
+      "ref": "R_EN2",
+      "logical_model": "100kΩ",
+      "final_mpn": "100kΩ 0402 1%",
+      "identity": "resistor",
+      "c_number": "C25741",
+      "package": "0402",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "0402 无极性",
+      "model_3d": "",
+      "note": ""
+    },
+    {
+      "ref": "R_CC1",
+      "logical_model": "5.1kΩ Rd",
+      "final_mpn": "5.1kΩ 0402 1%",
+      "identity": "resistor",
+      "c_number": "C25905",
+      "package": "0402",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "0402 无极性",
+      "model_3d": "",
+      "note": ""
+    },
+    {
+      "ref": "R_CC2",
+      "logical_model": "5.1kΩ Rd",
+      "final_mpn": "5.1kΩ 0402 1%",
+      "identity": "resistor",
+      "c_number": "C25905",
+      "package": "0402",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "0402 无极性",
+      "model_3d": "",
+      "note": ""
+    },
+    {
+      "ref": "J1",
+      "logical_model": "USB-C 16pin 母座",
+      "final_mpn": "TYPE-C-31-M-12（16P 母座）",
+      "identity": "connector:usb-c",
+      "c_number": "C165948",
+      "package": "USB-C 16P SMT 母座",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "hold",
+      "pins": [
+        "VBUS",
+        "GND",
+        "CC1",
+        "CC2",
+        "DP",
+        "DN"
+      ],
+      "pad_map": {},
+      "datasheet": "16P USB-C 座（A1..B12 焊盘；按座 datasheet 与极性核对）",
+      "model_3d": "",
+      "note": "库存 389447；16P 焊盘-网络映射落图前核对"
+    },
+    {
+      "ref": "R_FBH",
+      "logical_model": "分压上臂（CALC）",
+      "final_mpn": "0402 电阻（分压上臂，值 CALC≈33kΩ 待按 TPS 公式定稿）",
+      "identity": "resistor:calc",
+      "c_number": null,
+      "package": "0402",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "TPS563201 datasheet FB 分压公式",
+      "model_3d": "",
+      "note": "封装已定（0402），阻值 CALC 待定稿（此前 pad-map 遗漏此件，已补齐）"
+    },
+    {
+      "ref": "R_FBL",
+      "logical_model": "分压下臂（CALC）",
+      "final_mpn": "0402 电阻（分压下臂，值 CALC=10kΩ）",
+      "identity": "resistor:calc",
+      "c_number": null,
+      "package": "0402",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "TPS563201 datasheet FB 分压公式",
+      "model_3d": "",
+      "note": "封装已定（0402），阻值待与 R_FBH 联立定稿"
+    },
+    {
+      "ref": "S1",
+      "logical_model": "焊桥（方案A：ESP32 驱动 LED）",
+      "final_mpn": "PCB 焊桥（方案A：ESP32 驱动 LED）",
+      "identity": "pcb_feature",
+      "c_number": null,
+      "package": "焊桥",
+      "assembly": "PCB",
+      "status": "NOT_APPLICABLE",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {},
+      "datasheet": "",
+      "model_3d": "",
+      "note": "PCB 铜箔桥，无采购件"
+    },
+    {
+      "ref": "S2",
+      "logical_model": "焊桥（方案B：Pi 驱动 LED）",
+      "final_mpn": "PCB 焊桥（方案B：Pi 驱动 LED）",
+      "identity": "pcb_feature",
+      "c_number": null,
+      "package": "焊桥",
+      "assembly": "PCB",
+      "status": "NOT_APPLICABLE",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {},
+      "datasheet": "",
+      "model_3d": "",
+      "note": "同 S1；与 S1 互斥焊接"
+    },
+    {
+      "ref": "SW1",
+      "logical_model": "轻触开关 K1 说话",
+      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "identity": "switch:tactile:hold",
+      "c_number": null,
+      "package": "6×6 SMT",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {},
+      "datasheet": "TS-1187A 6×6 轻触",
+      "model_3d": "",
+      "note": "K1 说话；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）"
+    },
+    {
+      "ref": "SW2",
+      "logical_model": "轻触开关 K2 重复",
+      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "identity": "switch:tactile:hold",
+      "c_number": null,
+      "package": "6×6 SMT",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {},
+      "datasheet": "TS-1187A 6×6 轻触",
+      "model_3d": "",
+      "note": "K2 重复；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）"
+    },
+    {
+      "ref": "SW3",
+      "logical_model": "轻触开关 K3 魔法灯效",
+      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "identity": "switch:tactile:hold",
+      "c_number": null,
+      "package": "6×6 SMT",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {},
+      "datasheet": "TS-1187A 6×6 轻触",
+      "model_3d": "",
+      "note": "K3 魔法；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）"
+    },
+    {
+      "ref": "SW4",
+      "logical_model": "轻触开关 K4 晚安",
+      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "identity": "switch:tactile:hold",
+      "c_number": null,
+      "package": "6×6 SMT",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {},
+      "datasheet": "TS-1187A 6×6 轻触",
+      "model_3d": "",
+      "note": "K4 晚安；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）"
+    },
+    {
+      "ref": "SW6",
+      "logical_model": "BOOT 轻触",
+      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "identity": "switch:tactile:hold",
+      "c_number": null,
+      "package": "6×6 SMT",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {},
+      "datasheet": "TS-1187A 6×6 轻触",
+      "model_3d": "",
+      "note": "BOOT；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）"
+    },
+    {
+      "ref": "J4",
+      "logical_model": "PH2.0-2P 扬声器座",
+      "final_mpn": "WAFER-PH2.0-2PLB",
+      "identity": "connector",
+      "c_number": "C3029431",
+      "package": "PH2.0-2P 卧式",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "PH2.0 座（焊盘=引脚序号）",
+      "model_3d": "",
+      "note": ""
+    },
+    {
+      "ref": "J5",
+      "logical_model": "PH2.0-4P 左眼模组（链级1）",
+      "final_mpn": "PH2.0-4P",
+      "identity": "connector",
+      "c_number": "C722763",
+      "package": "PH2.0-4P",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      },
+      "datasheet": "PH2.0 座",
+      "model_3d": "",
+      "note": "左眼模组链级1"
+    },
+    {
+      "ref": "J6",
+      "logical_model": "PH2.0-4P 右眼模组（链级2）",
+      "final_mpn": "PH2.0-4P",
+      "identity": "connector",
+      "c_number": "C722763",
+      "package": "PH2.0-4P",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      },
+      "datasheet": "PH2.0 座",
+      "model_3d": "",
+      "note": "右眼模组链级2"
+    },
+    {
+      "ref": "J7",
+      "logical_model": "PH2.0-4P 星星灯（链级3）",
+      "final_mpn": "PH2.0-4P",
+      "identity": "connector",
+      "c_number": "C722763",
+      "package": "PH2.0-4P",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      },
+      "datasheet": "PH2.0 座",
+      "model_3d": "",
+      "note": "星星灯链级3"
+    },
+    {
+      "ref": "J8",
+      "logical_model": "PH2.0-4P 树灯扩展（链级4，V1 不装配）",
+      "final_mpn": "PH2.0-4P",
+      "identity": "connector",
+      "c_number": "C722763",
+      "package": "PH2.0-4P",
+      "assembly": "SMT",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "pad_map": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      },
+      "datasheet": "PH2.0 座",
+      "model_3d": "",
+      "note": "树灯扩展链级4（V1 不装配）"
+    },
+    {
+      "ref": "J9",
+      "logical_model": "SH1.0-4P 调试座",
+      "final_mpn": "SH1.0-4P（SMT 库存 0 → HOLD）",
+      "identity": "connector:hold",
+      "c_number": null,
+      "package": "SH1.0-4P",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "pad_map": {},
+      "datasheet": "SH1.0 座",
+      "model_3d": "",
+      "note": "调试 UART 座；需重新检索有 C 号供货"
+    },
+    {
+      "ref": "J10",
+      "logical_model": "PH2.0-6P 按键卫星板座",
+      "final_mpn": "PH2.0-6P（未核）",
+      "identity": "connector:hold",
+      "c_number": null,
+      "package": "PH2.0-6P",
+      "assembly": "SMT",
+      "status": "HOLD",
+      "pad_map_status": "hold",
+      "pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "pad_map": {},
+      "datasheet": "PH2.0 座",
+      "model_3d": "",
+      "note": "按键卫星板座；B17 仅覆盖 4P，6P 需单独核"
+    }
+  ],
+  "non_devices": [
+    {
+      "bom_id": "B01",
+      "item": "PCB 打样（2层 1.6mm）",
+      "status": "HOLD",
+      "c_number": null,
+      "note": "板框待机械冻结；非元件"
+    },
+    {
+      "bom_id": "B02",
+      "item": "SMT 贴片加工",
+      "status": "HOLD",
+      "c_number": null,
+      "note": "报价需 BOM 冻结"
+    },
+    {
+      "bom_id": "B21",
+      "item": "470µF/6.3V 固态电解（5V 主轨）",
+      "status": "VERIFIED",
+      "c_number": "C970704",
+      "stock": 2546,
+      "note": "RVT0J471M0607"
+    },
+    {
+      "bom_id": "B22",
+      "item": "28mm 4Ω/3W 扬声器",
+      "status": "HOLD",
+      "c_number": null,
+      "note": "非立创 SMT 库存件；声学轮定腔体"
+    },
+    {
+      "bom_id": "B23",
+      "item": "3×3 SK6812MINI-E 眼灯模组",
+      "status": "VERIFIED",
+      "c_number": "C5149201",
+      "stock": 139422,
+      "note": "经 J4-J8 链级连接，非板载贴片"
+    },
+    {
+      "bom_id": "B24",
+      "item": "SK6812 星形模组",
+      "status": "VERIFIED",
+      "c_number": "C5378720",
+      "stock": 96544,
+      "note": "星灯模组"
+    },
+    {
+      "bom_id": "B25",
+      "item": "M2.5 螺钉/脚垫",
+      "status": "HOLD",
+      "c_number": null,
+      "note": "结构件"
+    },
+    {
+      "bom_id": "B27",
+      "item": "5V/3A 认证电源",
+      "status": "HOLD",
+      "c_number": null,
+      "note": "外置件"
+    },
+    {
+      "bom_id": "B28",
+      "item": "PLA 耗材",
+      "status": "HOLD",
+      "c_number": null,
+      "note": "外置件"
+    }
+  ]
+}
