@@ -1,0 +1,23 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "lean_proof",
+  "description": "Lean 编译 + 公理白名单审计（含生成文件）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "source-data/christmas-buddy/proof/verify_proof.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-11-29T01:23:36+00:00",
+  "duration_s": 0.99,
+  "counts": null,
+  "tree_digest": "61a5da99eea9c4ba6a19d5290295430a08b02d520a5138c1726ed1cfba744207",
+  "tree_files": 14,
+  "scope": [
+    "proof/"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "c07a8ae0ceed2cc72500cd7f0c19ca5e1eb5496f684e806d5f87c0c056ce36fd",
+  "output_tail": "lean verification: PASS — 52 theorems, 0 violations"
+}

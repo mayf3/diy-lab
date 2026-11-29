@@ -32,3 +32,41 @@
 
 - 本文件 + `eda/environment-status.json`（CLI/invoke 实测）
 - 会话 id：1eb7e16f-7ca8-46f9-9449-1393eead7ddc（已干净关闭）；SpaceBuddy 会话为其他会话资产，未动
+
+---
+
+## 2026-11-29 工作台 V2 轮：真实工程探针（只读）
+
+本轮不做工程写入，先用机器探针把“工程里到底有什么”变成可复核证据。
+
+| 项 | 实测 | 证据 |
+|---|---|---|
+| 本地工程 | `/Users/yanfenma/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3` 存在，4 个文件 | `eda/eda-project.json → project.files`（逐文件 SHA256） |
+| 原理图图页 | 1 页（P1） | `schematic.pages` |
+| 器件 | **38 个**（U1 Pi Zero 2 W、U2 MAX98357A、U3 ESP32-S3-WROOM-1、U4 TPS563201、U5 INMP441、U6 SN74LVC1T45、J1 USB-C、SW1–SW4、J4–J10 等） | `schematic.designators` |
+| 导线图元 | 150 | `schematic.wires` |
+| **导出网表 net 数** | **0** | `schematic.nets` / `eda/eda-netlist-export.json` |
+| 器件封装 | 38 个器件均无 footprint（自绘符号 v0.1） | `schematic.components_without_footprint` |
+| `sch_Drc.check()` | 返回 `false` | `drc.sch_return`；**未**解释为通过 |
+
+结论：这是**已放置 38 个符号、但尚未连接的原理图草案**（不是可制造原理图）。器件以网格排布，
+每个器件是独立符号块；导出网表 0 net 与 `wires=150` 并不矛盾（导线在符号内部/未形成网络命名）。
+因此 T-ELEC-2 的“网表已连接”验收**未达成**，工作台 `eda_schematic` 检查如实 FAIL。
+
+### 本轮尝试但未完成的写入
+
+尝试在 Board Outline Layer（id=11）用 `pcb_PrimitiveLine.create(layer, x1, y1, x2, y2, width)` 画
+58×66mm 板框，返回 `EXECUTION_ERROR: Cannot read properties of undefined (reading 'primitiveId')`。
+随后 `getAll()` 复核 lines=0 / polys=0，**工程未被修改**；会话已 `--destroy` 关闭。
+结论：该 API 的位置参数语义未在公开文档中给出，需先用 `doc api`/SDK 类型或官方示例确认后再写入；
+在此之前不猜参数。
+
+### 下一步（真实路径）
+
+1. 先解决“连接”而不是继续堆符号：按 `eda/netlist.json` 的网名，用网络标签/导线把电源链
+   （J1→F1→SW5→D1→U4→3V3）、按键（SW1–SW4→ESP32 GPIO）、I2S（U3↔U2/U5）逐段连起来；
+   每连一段重新导出网表，net 数必须单调增加。
+2. 连接前先确认 `sch_PrimitiveAttribute` 的 NetLabel 选项签名，避免再次失败写入。
+3. 网表 net>0 后，再确认 `sch_Drc.check()` 的返回语义（false 是“无错误”还是“未通过”），
+   必要时读取 DRC 面板/错误列表 API；不得以 `false` 宣称通过。
+4. 板框写入需先取得 `pcb_PrimitiveLine.create` 的官方参数约定。

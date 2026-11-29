@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -233,13 +234,32 @@ def run_checks(scheme: str, solids: dict, core: dict) -> list[dict]:
 
 # ---------------------------------------------------------------------------
 
+FIXED_STEP_TIME = "1970-01-01T00:00:00"
+
+
+def normalize_step(path: Path) -> None:
+    """去掉 OCCT 写入的导出时刻，使同一几何的 STEP 字节可复现。
+
+    只替换 FILE_NAME 的第二个字段（时间戳）；几何数据不动。
+    没有这一步，每次重建都会产生“新工件”，Manifest 将永远漂移。
+    """
+    text = path.read_text(encoding="utf-8")
+    text, count = re.subn(r"(FILE_NAME\('[^']*',\s*')[^']*(')",
+                          rf"\g<1>{FIXED_STEP_TIME}\g<2>", text, count=1)
+    if count != 1:
+        raise ValueError(f"STEP header not normalized: {path}")
+    path.write_text(text, encoding="utf-8")
+
+
 def export(solids: dict, outdir: Path) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
     for name, wp in solids.items():
         if name == "cavity":
             continue
         try:
-            cq.exporters.export(wp, str(outdir / f"{name}.step"))
+            step_path = outdir / f"{name}.step"
+            cq.exporters.export(wp, str(step_path))
+            normalize_step(step_path)
             cq.exporters.export(wp, str(outdir / f"{name}.stl"), tolerance=0.08, angularTolerance=0.25)
         except Exception as e:  # 单件失败不阻塞整体
             print(f"  export fail: {name}: {e}")

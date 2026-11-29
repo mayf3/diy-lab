@@ -1,0 +1,23 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "visual_specs",
+  "description": "视觉约束（四色/尺寸/披露）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "source-data/christmas-buddy/visual/visual_specs.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-11-29T01:23:36+00:00",
+  "duration_s": 0.04,
+  "counts": null,
+  "tree_digest": "229e084a26fa72c2e81dd1e2c2bb1e66e6c0b2c9cad67aa35070a52abc6b75e4",
+  "tree_files": 6,
+  "scope": [
+    "visual/"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "957287f4134decf0f81ac2c3a7f0b98355a7561db6b74a67a8834fc0024ec7aa",
+  "output_tail": "visual specs: 12/12 PASS"
+}
