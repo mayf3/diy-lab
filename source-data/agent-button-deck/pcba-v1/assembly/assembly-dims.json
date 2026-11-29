@@ -77,6 +77,16 @@
     "src": "G4-0 推导（连接器中心 4.6 + 让位）",
     "confidence": "placeholder",
     "measure": "awaiting"
+   },
+   "key_layout": {
+    "v": {
+     "x": 21.1,
+     "y": 14.5
+    },
+    "tol": 0.2,
+    "src": "G4-2：x 由 16.5→21.1（MX 针脚避开母排插座体）；y 由 16.5→14.5（针脚焊点包络避开镶件平台）；键距 42.2×29.0（壳体键孔联动，checkbox 未冻结）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
    }
   },
   "base": {
@@ -131,6 +141,24 @@
     "src": "G4-0（插头包络 10.6+2×1.5）",
     "confidence": "placeholder",
     "measure": "awaiting"
+   },
+   "pocket_radius": {
+    "v": 10.5,
+    "tol": 0.2,
+    "src": "= 主体 R10 + 0.5 间隙（消除 6.1mm³ 角部重叠）",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "skirt_notch": {
+    "v": {
+     "w": 11.0,
+     "front_only": true,
+     "pillar": 1.5
+    },
+    "tol": 0.2,
+    "src": "G4-1 修复：原 13.6×2 在 12.5 中心距下重叠 1.1（无中柱）→ 11.0×2 留 1.5 中柱；只切前壁不贯穿后壁",
+    "confidence": "placeholder",
+    "measure": "awaiting"
    }
   },
   "carrier": {
@@ -144,17 +172,17 @@
    "outline": {
     "v": [
      62.0,
-     73.0
+     72.0
     ],
     "tol": 0.2,
-    "src": "G4-0 草案（内腔 73.2−0.2）",
+    "src": "G4-1 公差修正：内腔 73.2 深，73.0 只剩 0.2 总余量 → 72.0（每侧 0.6，最坏 0.4 仍正）",
     "confidence": "placeholder",
     "measure": "awaiting"
    },
    "mount_hole": {
-    "v": 3.4,
+    "v": 3.6,
     "tol": 0.08,
-    "src": "M3 自由配合过孔（原 2.7 为 M2.5 过孔，M3 杆 Ø3.0 会干涉——G4-1 修正）",
+    "src": "M3 自由配合 + 位置误差余量（G4-1 建议 Ø3.6）",
     "confidence": "standard",
     "measure": "pending-factory"
    }
@@ -179,6 +207,30 @@
     "tol": 0.1,
     "src": "官方 PDF 推导 25.40−2×1.27（SHA256 3f6716…）",
     "confidence": "official",
+    "measure": "awaiting"
+   },
+   "body": {
+    "v": [
+     8.5,
+     55.0,
+     8.5
+    ],
+    "tol": 0.3,
+    "src": "推导：22×2.54=55.88 减端部倒角≈0.9；G4-1 发现旧 51.4 < 焊盘首末中心 53.34（缺陷修复）。**待 BX-PM2.54-1-22PY datasheet/官方 STEP 回填**",
+    "confidence": "placeholder",
+    "measure": "awaiting"
+   },
+   "pin": {
+    "v": {
+     "dia": 0.8,
+     "tail_above_pcb": 1.0,
+     "fillet_r": 0.5,
+     "socket_bore": 1.1,
+     "accept_depth": 6.0
+    },
+    "tol": 0.1,
+    "src": "方形针≈0.64 取 Ø0.8 包络；焊脚/锡量包络为占位（待 datasheet/工艺确认）",
+    "confidence": "placeholder",
     "measure": "awaiting"
    }
   },
@@ -260,6 +312,66 @@
     "src": "MX 上盖通称 10.2 方；下部 15.6×15.6×3.5 为定位/弹片座（键帽行程只与上盖配合——G4-1 检查器发现的模型修正）",
     "confidence": "assumed",
     "measure": "awaiting"
+   },
+   "pins": {
+    "v": {
+     "a": [
+      -3.81,
+      -2.54
+     ],
+     "b": [
+      2.54,
+      -5.08
+     ],
+     "dia": 1.5,
+     "pcb_hole": 1.5
+    },
+    "tol": 0.08,
+    "src": "QMK 通用 MX 封装（Cherry/Kailh datasheet 兼容）；**样轴到货后逐项核对**",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "pegs": {
+    "v": {
+     "center_dia": 4.0,
+     "side": [
+      [
+       5.08,
+       0
+      ],
+      [
+       -5.08,
+       0
+      ]
+     ],
+     "side_dia": 1.7,
+     "pcb_hole_center": 4.2,
+     "pcb_hole_side": 2.0
+    },
+    "tol": 0.1,
+    "src": "MX 五脚定位（中心大脚+两侧小脚）；**待 datasheet**",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "rotation_rule": {
+    "v": "左列 0°，右列 180°",
+    "src": "G4-1 发现：0° 时右列 MX 针落在母排孔径向 0.53 < 焊盘半径和 → 右列旋转 180° 后 2.53 ✓（键盘常用列交替方向）",
+    "confidence": "standard",
+    "measure": "awaiting"
+   },
+   "stem": {
+    "v": {
+     "cross": [
+      4.1,
+      1.1
+     ],
+     "height": 3.0,
+     "rest_protrude": 2.8
+    },
+    "tol": 0.1,
+    "src": "MX 十字轴公称；**待样轴实测**",
+    "confidence": "assumed",
+    "measure": "awaiting"
    }
   },
   "cap": {
@@ -281,10 +393,10 @@
     "v": [
      16.8,
      16.8,
-     8.0
+     5.0
     ],
     "tol": 0.2,
-    "src": "G4-1 修正：内部空腔使按压行程不与轴体碰撞（真实键帽结构）",
+    "src": "G4-2：空腔自裙底(−1.2)向上 5.0（全压 4mm 时上盖 10.2² 进入 4.2，余 0.8）；帽顶壁 2.2",
     "confidence": "assumed",
     "measure": "awaiting"
    },
@@ -303,6 +415,17 @@
     "v": 2.0,
     "tol": 0.5,
     "src": "stub 进入轴顶深度（假设）",
+    "confidence": "assumed",
+    "measure": "awaiting"
+   },
+   "cross_hole": {
+    "v": {
+     "w": 4.5,
+     "h": 1.3,
+     "depth": 6.5
+    },
+    "tol": 0.1,
+    "src": "十字孔包络：行程 4.0 + 静态啮合 2.0 < 6.5 不提前触底",
     "confidence": "assumed",
     "measure": "awaiting"
    }
@@ -388,6 +511,22 @@
     "confidence": "assumed",
     "measure": "pending-factory"
    }
+  },
+  "plate": {
+   "v": {
+    "t": 1.5,
+    "outline": [
+     60.0,
+     70.0
+    ],
+    "key_open": 14.0,
+    "tail_relief_dia": 2.5,
+    "mount_hole": 4.0
+   },
+   "tol": 0.2,
+   "src": "G4-1 新增加固件：母排顶面焊脚(≤1.5)与轴体底面冲突 → 1.5mm 支撑板（键盘标准做法）兼轴体定位板；尾部过孔 Ø2.5 让焊脚穿过",
+   "confidence": "placeholder",
+   "measure": "awaiting"
   }
  },
  "pending_research": [

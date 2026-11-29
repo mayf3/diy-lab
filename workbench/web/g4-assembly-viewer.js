@@ -175,15 +175,15 @@ setTimeout(()=>{const chk=document.getElementById('clipchk'); if(chk) chk.onchan
   rows.push('<table><caption>逐步装配路径验证（0.5mm 保守采样；check_assembly.py v2 生成）</caption>'+steps+'</table>');
 
   let clr='<tr><th>接口</th><th>最小间隙 mm</th></tr>';
-  for(const k in (M.min_clearance_mm||{})) clr+=tr(['<th>'+k+'</th><td>'+M.min_clearance_mm[k]+'</td>']);
+  for(const k in (M.clearances||{})) clr+=tr(['<th>'+k+'</th><td>'+M.clearances[k]+'</td>']);
   rows.push('<table><caption>关键最小间隙（STEP 实算）</caption>'+clr+'</table>');
 
   let tol='<tr><th>配合</th><th>名义</th><th>最坏情况</th><th>结论</th></tr>';
   const T=M.tolerance_tables||{};
-  tol+=tr(['<th>键帽×键孔（每侧）</th>','<td>'+(T.keycap_side_clearance||{}).nominal_mm_per_side+'mm</td>','<td>'+(T.keycap_side_clearance||{}).worst_case_mm_per_side+'mm</td>','<td>'+(T.keycap_side_clearance||{}).verdict+'</td>']);
-  tol+=tr(['<th>壳×底座托盘（每侧）</th>','<td>'+(T.body_pocket_clearance||{}).nominal_mm_per_side+'mm</td>','<td>'+(T.body_pocket_clearance||{}).worst_case_mm_per_side+'mm</td>','<td>'+(T.body_pocket_clearance||{}).verdict+'</td>']);
+  tol+=tr(['<th>载板×内腔（每侧）</th>','<td>'+(T.carrier_to_case||{}).nominal_per_side+'mm</td>','<td>'+(T.carrier_to_case||{}).worst_per_side+'mm</td>','<td>'+(T.carrier_to_case||{}).verdict+'</td>']);
+  tol+=tr(['<th>键帽×键孔（每侧）</th>','<td>'+(T.cap_hole||{}).nominal_per_side+'mm</td>','<td>'+(T.cap_hole||{}).worst_per_side+'mm</td>','<td>'+(T.cap_hole||{}).verdict+'</td>']);
   tol+=tr(['<th>USB 插头对中裕量</th>','<td>'+(T.usb_plug_alignment||{}).nominal_margin_mm+'mm</td>','<td>公差和 '+(T.usb_plug_alignment||{}).tol_sum_contributors_mm+'mm</td>','<td>'+(T.usb_plug_alignment||{}).note+'</td>']);
-  tol+=tr(['<th>螺丝位置堆叠</th>','<td>径向 '+(T.screw_position||{}).carrier_hole_radial_mm+'mm</td>','<td>位置误差 '+(T.screw_position||{}).position_error_worst_mm+'mm</td>','<td>'+(T.screw_position||{}).verdict+'</td>']);
+  tol+=tr(['<th>镶件孔壁</th>','<td>名义 '+(T.boss||{}).wall+'mm</td>','<td>最坏 '+(T.boss||{}).worst_wall+'mm</td>','<td>'+(T.boss||{}).verdict+'</td>']);
   rows.push('<table><caption>最坏情况公差（公差为假设值，待厂家规范/实测）</caption>'+tol+'</table>');
 
   const MC=M.monte_carlo||{};

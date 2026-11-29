@@ -254,7 +254,7 @@
         "排距实测终判"
       ],
       "assembly_g4": {
-        "status": "G4-1 完整数字样机与虚拟装机验证完成（DRAFT-UNFROZEN；22 零件/6 步路径/公差+MC；装配契约 geom-validated，制造评审被占位门禁阻断——预期）",
+        "status": "G4-2 真实配合验证完成（DRAFT-UNFROZEN；29 零件/405 对干涉=0/12 步装配+拆卸全过/键帽 4mm 全区间+偏心 0 穿模；装配契约 geom-validated）",
         "entry": "source-data/agent-button-deck/pcba-v1/assembly/g4-assembly-r1.py",
         "checker": "source-data/agent-button-deck/pcba-v1/assembly/check_assembly.py",
         "outputs": [
@@ -278,7 +278,7 @@
           "支承柱 4×Ø6 至 z=19.2（=载板底）",
           "载板 62×73.0×1.6 草案板框"
         ],
-        "model": "g4-assembly-r2.py（读 assembly-dims.json）+ check_assembly.py v2",
+        "model": "g4-assembly-r3.py（真实配合 v3：44 针/焊脚/板孔/十字轴/支撑板/浮雕/FCStd）",
         "steps_result": "S1–S6 + USB 连接步骤全部 pass（0.5mm 保守采样）",
         "findings_this_round": [
           "底座内腔 0 间隙→每侧 +0.5（打印公差下原设计不可装配）",
@@ -292,7 +292,18 @@
         ],
         "contract": "hardware/assembly-contract.json + check_assembly_contract.py（状态机/步骤 DAG/无遗漏/占位门禁/免焊/授权）",
         "manufacturing_package": "source-data/agent-button-deck/pcba-v1/manufacturing/package/（57 文件 1.0MB；manifest 全哈希；缺 Gerber 等——见 missing-items）",
-        "route_comparison": "source-data/agent-button-deck/pcba-v1/switch-route-comparison.md（A 直焊 vs B 热插拔座；倾向 B 不冻结）"
+        "route_comparison": "source-data/agent-button-deck/pcba-v1/switch-route-comparison.md（A 直焊 vs B 热插拔座；倾向 B 不冻结）",
+        "receipt": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/receipt.json",
+        "findings_g42": [
+          "母排 51.4→55.0（22 针跨度 53.34 缺陷修复）；44 针+焊脚+锡包络+插座孔建模",
+          "裙壁缺口 13.6×2(重叠)→11.0×2 留 1.5 中柱、仅前壁（缺陷修复）",
+          "底座内腔 +0.5/R10.5 → 主体零重叠；浮雕裁剪至裙壁顶以上",
+          "键位 ±16.5→(21.1,14.5)：MX 针脚避开母排插座体与镶件平台；右列 180°",
+          "键帽 stub→MX 十字轴+十字孔+轴芯滑槽（4mm 全压进上盖 4.2，余 0.8）",
+          "新增 1.5mm 轴支撑/定位板：母排顶面焊脚(≤1.5)从轴底冲突中隔离",
+          "反插：翻转 180° 后 44 针与座孔最小错位 1.02mm → 几何上插不进（针距不对称 1.4/7.96）",
+          "键帽漂移/浮高：裙底距壳顶 0.4（按下）~4.4（静止）→ H=30 保持，外观项登记"
+        ]
       }
     }
   },

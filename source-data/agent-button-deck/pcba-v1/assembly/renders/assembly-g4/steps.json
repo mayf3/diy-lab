@@ -1,5 +1,5 @@
 {
- "generated_by": "check_assembly.py v2",
+ "generated_by": "check_assembly.py v3",
  "steps": [
   {
    "id": "S1",
@@ -13,7 +13,7 @@
     "base"
    ],
    "pre": [],
-   "note": "工装面；无运动",
+   "op": "工厂+用户台面",
    "status": "static",
    "max_interference": 0.0
   },
@@ -48,7 +48,8 @@
     "switch-k2": 40.0,
     "switch-k3": 40.0,
     "switch-k4": 40.0,
-    "devkitc": 15.0
+    "devkitc": 15.0,
+    "plate": 40.0
    },
    "present": [
     "base",
@@ -59,21 +60,21 @@
     "switch-k1",
     "switch-k2",
     "switch-k3",
-    "switch-k4"
+    "switch-k4",
+    "plate"
    ],
    "pre": [
     "S1"
    ],
-   "note": "DevKitC 自下（+15→+40）插入抬升 40mm 的载板子组件",
+   "op": "用户（断电插接）",
    "status": "pass",
    "max_interference": 0.0,
    "worst_pair": null,
-   "worst_t": 0.0,
-   "worst_z": null
+   "worst_t": null
   },
   {
    "id": "S3",
-   "name": "载板子组件整体落入底座（坐上支承柱）",
+   "name": "电子组件放入底座（坐上支承柱）",
    "parts": [
     "carrier",
     "header-j1",
@@ -93,7 +94,8 @@
      "switch-k1",
      "switch-k2",
      "switch-k3",
-     "switch-k4"
+     "switch-k4",
+     "plate"
     ],
     "vector": [
      0,
@@ -105,11 +107,12 @@
     "carrier": 20.0,
     "header-j1": 20.0,
     "header-j3": 20.0,
+    "devkitc": 20.0,
     "switch-k1": 20.0,
     "switch-k2": 20.0,
     "switch-k3": 20.0,
     "switch-k4": 20.0,
-    "devkitc": 20.0
+    "plate": 20.0
    },
    "present": [
     "base",
@@ -120,21 +123,21 @@
     "switch-k1",
     "switch-k2",
     "switch-k3",
-    "switch-k4"
+    "switch-k4",
+    "plate"
    ],
    "pre": [
     "S2"
    ],
-   "note": "子组件自 +20 下行 20mm；检查与底座/柱/墙碰撞",
+   "op": "用户",
    "status": "pass",
    "max_interference": 0.0,
    "worst_pair": null,
-   "worst_t": 0.0,
-   "worst_z": null
+   "worst_t": null
   },
   {
    "id": "S4",
-   "name": "M3×20 螺丝 ×4（自底向上）",
+   "name": "M3×20 螺丝 ×4（自底向上入镶件）",
    "parts": [
     "screw-1",
     "screw-2",
@@ -170,6 +173,7 @@
     "switch-k2",
     "switch-k3",
     "switch-k4",
+    "plate",
     "screw-1",
     "screw-2",
     "screw-3",
@@ -182,76 +186,14 @@
    "pre": [
     "S3"
    ],
-   "note": "螺丝自 −20 上行至最终；批头通道 Ø8×25 另验",
+   "op": "用户（PH1）",
    "status": "pass",
    "max_interference": 0.0,
    "worst_pair": null,
-   "worst_t": 0.0,
-   "worst_z": null
+   "worst_t": null
   },
   {
    "id": "S5",
-   "name": "键帽 ×4 压装",
-   "parts": [
-    "cap-a",
-    "cap-b",
-    "cap-c",
-    "cap-d"
-   ],
-   "move": {
-    "of": [
-     "cap-a",
-     "cap-b",
-     "cap-c",
-     "cap-d"
-    ],
-    "vector": [
-     0,
-     0,
-     -8.0
-    ]
-   },
-   "shift": {
-    "cap-a": 8.0,
-    "cap-b": 8.0,
-    "cap-c": 8.0,
-    "cap-d": 8.0
-   },
-   "present": [
-    "base",
-    "carrier",
-    "header-j1",
-    "header-j3",
-    "devkitc",
-    "switch-k1",
-    "switch-k2",
-    "switch-k3",
-    "switch-k4",
-    "screw-1",
-    "screw-2",
-    "screw-3",
-    "screw-4",
-    "insert-1",
-    "insert-2",
-    "insert-3",
-    "insert-4",
-    "cap-a",
-    "cap-b",
-    "cap-c",
-    "cap-d"
-   ],
-   "pre": [
-    "S3"
-   ],
-   "note": "键帽自 +8 下压入轴；壳体尚未装上",
-   "status": "pass",
-   "max_interference": 0.0,
-   "worst_pair": null,
-   "worst_t": 0.0,
-   "worst_z": null
-  },
-  {
-   "id": "S6",
    "name": "上壳罩合并下扣",
    "parts": [
     "body"
@@ -279,6 +221,7 @@
     "switch-k2",
     "switch-k3",
     "switch-k4",
+    "plate",
     "screw-1",
     "screw-2",
     "screw-3",
@@ -287,26 +230,82 @@
     "insert-2",
     "insert-3",
     "insert-4",
-    "cap-a",
-    "cap-b",
-    "cap-c",
-    "cap-d",
     "body"
    ],
    "pre": [
-    "S5",
     "S4"
    ],
-   "note": "键孔越过键帽（24.4 vs 24.0）；检查沿途",
+   "op": "用户",
    "status": "pass",
    "max_interference": 0.0,
    "worst_pair": null,
-   "worst_t": 0.0,
-   "worst_z": null
+   "worst_t": null
+  },
+  {
+   "id": "S6",
+   "name": "键帽 ×4 压装（穿过键孔压入十字轴）",
+   "parts": [
+    "cap-a",
+    "cap-b",
+    "cap-c",
+    "cap-d"
+   ],
+   "move": {
+    "of": [
+     "cap-a",
+     "cap-b",
+     "cap-c",
+     "cap-d"
+    ],
+    "vector": [
+     0,
+     0,
+     -10.0
+    ]
+   },
+   "shift": {
+    "cap-a": 10.0,
+    "cap-b": 10.0,
+    "cap-c": 10.0,
+    "cap-d": 10.0
+   },
+   "present": [
+    "base",
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4",
+    "plate",
+    "screw-1",
+    "screw-2",
+    "screw-3",
+    "screw-4",
+    "insert-1",
+    "insert-2",
+    "insert-3",
+    "insert-4",
+    "body",
+    "cap-a",
+    "cap-b",
+    "cap-c",
+    "cap-d"
+   ],
+   "pre": [
+    "S5"
+   ],
+   "op": "用户",
+   "status": "pass",
+   "max_interference": 0.0,
+   "worst_pair": null,
+   "worst_t": null
   },
   {
    "id": "S7",
-   "name": "USB 插头接入（连接验证，不属于产品装配）",
+   "name": "USB 插头接入（连接验证）",
    "parts": [],
    "move": {
     "of": [
@@ -326,10 +325,255 @@
    "pre": [
     "S6"
    ],
-   "note": "插头 +y 18mm；检查壳体开孔/裙壁缺口/线缆包络",
+   "op": "用户",
    "status": "pass",
    "max_interference": 0.0,
    "worst_pair": null
+  },
+  {
+   "id": "S8",
+   "name": "拆卸1：拔键帽 ×4",
+   "parts": [
+    "cap-a",
+    "cap-b",
+    "cap-c",
+    "cap-d"
+   ],
+   "move": {
+    "of": [
+     "cap-a",
+     "cap-b",
+     "cap-c",
+     "cap-d"
+    ],
+    "vector": [
+     0,
+     0,
+     12.0
+    ]
+   },
+   "shift": {},
+   "present": [
+    "base",
+    "body",
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4",
+    "cap-a",
+    "cap-b",
+    "cap-c",
+    "cap-d"
+   ],
+   "pre": [
+    "S7"
+   ],
+   "op": "用户（维修）",
+   "status": "pass",
+   "max_interference": 0.0,
+   "worst_pair": null,
+   "worst_t": null
+  },
+  {
+   "id": "S9",
+   "name": "拆卸2：取上壳",
+   "parts": [
+    "body"
+   ],
+   "move": {
+    "of": [
+     "body"
+    ],
+    "vector": [
+     0,
+     0,
+     15.0
+    ]
+   },
+   "shift": {},
+   "present": [
+    "base",
+    "body",
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4"
+   ],
+   "pre": [
+    "S8"
+   ],
+   "op": "用户（维修）",
+   "status": "pass",
+   "max_interference": 0.0,
+   "worst_pair": null,
+   "worst_t": null
+  },
+  {
+   "id": "S10",
+   "name": "拆卸3：拆螺丝 ×4",
+   "parts": [
+    "screw-1",
+    "screw-2",
+    "screw-3",
+    "screw-4"
+   ],
+   "move": {
+    "of": [
+     "screw-1",
+     "screw-2",
+     "screw-3",
+     "screw-4"
+    ],
+    "vector": [
+     0,
+     0,
+     -20.0
+    ]
+   },
+   "shift": {},
+   "present": [
+    "base",
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4",
+    "screw-1",
+    "screw-2",
+    "screw-3",
+    "screw-4",
+    "insert-1",
+    "insert-2",
+    "insert-3",
+    "insert-4"
+   ],
+   "pre": [
+    "S9"
+   ],
+   "op": "用户（维修）",
+   "status": "pass",
+   "max_interference": 0.0,
+   "worst_pair": null,
+   "worst_t": null
+  },
+  {
+   "id": "S11",
+   "name": "拆卸4：电子组件抬出",
+   "parts": [
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4"
+   ],
+   "move": {
+    "of": [
+     "carrier",
+     "header-j1",
+     "header-j3",
+     "devkitc",
+     "switch-k1",
+     "switch-k2",
+     "switch-k3",
+     "switch-k4",
+     "plate"
+    ],
+    "vector": [
+     0,
+     0,
+     20.0
+    ]
+   },
+   "shift": {},
+   "present": [
+    "base",
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4",
+    "plate"
+   ],
+   "pre": [
+    "S10"
+   ],
+   "op": "用户（维修）",
+   "status": "pass",
+   "max_interference": 0.0,
+   "worst_pair": null,
+   "worst_t": null
+  },
+  {
+   "id": "S12",
+   "name": "拆卸5：DevKitC 脱出母排",
+   "parts": [
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4"
+   ],
+   "move": {
+    "of": [
+     "devkitc"
+    ],
+    "vector": [
+     0,
+     0,
+     -25.0
+    ]
+   },
+   "shift": {
+    "carrier": 40.0,
+    "header-j1": 40.0,
+    "header-j3": 40.0,
+    "switch-k1": 40.0,
+    "switch-k2": 40.0,
+    "switch-k3": 40.0,
+    "switch-k4": 40.0,
+    "plate": 40.0,
+    "devkitc": 40.0
+   },
+   "present": [
+    "base",
+    "carrier",
+    "header-j1",
+    "header-j3",
+    "devkitc",
+    "switch-k1",
+    "switch-k2",
+    "switch-k3",
+    "switch-k4",
+    "plate"
+   ],
+   "pre": [
+    "S11"
+   ],
+   "op": "用户（维修）",
+   "status": "pass",
+   "max_interference": 0.0,
+   "worst_pair": null,
+   "worst_t": null
   }
  ]
 }

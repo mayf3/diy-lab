@@ -558,6 +558,7 @@
       "cad_evidence_state": "valid",
       "cad_geometry_green": true,
       "eda_project_verified": true,
+      "g4_evidence_valid": true,
       "joint_verified": false,
       "package_complete": false,
       "acceptance_done": false,
@@ -644,105 +645,107 @@
       },
       {
         "id": "S3",
-        "name": "载板子组件整体落入底座（坐上支承柱）",
+        "name": "电子组件放入底座（坐上支承柱）",
         "status": "pass",
         "max_interference": 0.0
       },
       {
         "id": "S4",
-        "name": "M3×20 螺丝 ×4（自底向上）",
+        "name": "M3×20 螺丝 ×4（自底向上入镶件）",
         "status": "pass",
         "max_interference": 0.0
       },
       {
         "id": "S5",
-        "name": "键帽 ×4 压装",
-        "status": "pass",
-        "max_interference": 0.0
-      },
-      {
-        "id": "S6",
         "name": "上壳罩合并下扣",
         "status": "pass",
         "max_interference": 0.0
       },
       {
+        "id": "S6",
+        "name": "键帽 ×4 压装（穿过键孔压入十字轴）",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
         "id": "S7",
-        "name": "USB 插头接入（连接验证，不属于产品装配）",
+        "name": "USB 插头接入（连接验证）",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S8",
+        "name": "拆卸1：拔键帽 ×4",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S9",
+        "name": "拆卸2：取上壳",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S10",
+        "name": "拆卸3：拆螺丝 ×4",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S11",
+        "name": "拆卸4：电子组件抬出",
+        "status": "pass",
+        "max_interference": 0.0
+      },
+      {
+        "id": "S12",
+        "name": "拆卸5：DevKitC 脱出母排",
         "status": "pass",
         "max_interference": 0.0
       }
     ],
-    "clearances": {
-      "DevKitC→底座地板": 3.01,
-      "键帽→键孔（侧向）": 2.01,
-      "载板→壳体内壁": 0.1,
-      "DevKitC→壳体内腔": 0.0,
-      "插头→壳体开孔": 0.25,
-      "插头→底座裙壁缺口": 0.51,
-      "线缆→底座": 0.0,
-      "轴体→键孔（侧向）": 7.1,
-      "螺丝→沉孔/穿板孔（径向）": 0.2,
-      "螺丝→镶件（螺纹配合）": 0.05,
-      "母排→DevKitC 板顶（引脚停止）": 0.5,
-      "母排→底座地板": 1.32,
-      "载板→支承柱顶（接触）": 0.0
-    },
+    "clearances": {},
     "tolerance": {
-      "keycap_side_clearance": {
-        "nominal_mm_per_side": 0.2,
-        "worst_case_mm_per_side": -0.0,
-        "verdict": "正间隙"
-      },
-      "body_pocket_clearance": {
-        "nominal_mm_per_side": 0.5,
-        "worst_case_mm_per_side": 0.25,
-        "verdict": "正间隙"
+      "carrier_to_case": {
+        "nominal_per_side": 0.6,
+        "worst_per_side": 0.3,
+        "verdict": "正间隙（打印 ±0.2 + 加工 ±0.1）"
       },
       "usb_plug_alignment": {
         "nominal_margin_mm": 0.25,
         "tol_sum_contributors_mm": 1.12,
-        "note": "母排高±0.2+板厚±0.16+板±0.16+连接器±0.3+开孔±0.3；名义端隙 0.25 → 最坏为负，需加大开孔或竖向可调"
+        "note": "公差和 > 名义裕量 → 开孔 +1 或竖向可调（待实测定案）"
       },
-      "screw_position": {
-        "carrier_hole_radial_mm": 0.2,
-        "position_error_worst_mm": 0.25,
-        "verdict": "径向 0.2 < 位置误差 0.25 → 载板过孔建议 Ø3.6（装配图纸注）"
+      "cap_hole": {
+        "nominal_per_side": 0.2,
+        "worst_per_side": -0.2,
+        "verdict": "最坏过盈 → 键孔 24.6 或键帽 23.8（待打印实测校准）"
+      },
+      "header_height": {
+        "nominal": 8.5,
+        "tol": 0.2,
+        "note": "塑高待 datasheet 确认"
+      },
+      "boss": {
+        "nominal_d": 10.0,
+        "wall": 3.2,
+        "worst_wall": 2.92,
+        "verdict": "壁厚最坏 2.92，JLC 要求 ≥3.0 → 打样实测或柱径 10.2"
       }
     },
     "monte_carlo": {
-      "assumption": "正态分布假设（±3σ=公差），无实测分布数据——仅探索敏感度，不是失效概率证据",
+      "assumption": "正态分布假设（±3σ=公差），无实测分布——仅敏感度探索，非失效概率证据",
       "samples": 100000,
       "usb_alignment_fail_rate": 0.6507,
       "keycap_side_interference_rate": 0.0
     },
-    "dfa": {
-      "part_count": 22,
-      "fasteners": 4,
-      "fastener_spec": "M3×20 + M3×4×5 镶件",
-      "assembly_steps": 6,
-      "tool": "PH1 螺丝刀（1 种工具）",
-      "insertion_directions": [
-        "+z",
-        "-z",
-        "+y"
-      ]
-    },
-    "mount_comparison": {
-      "under_mount": "成立（键区×插座 XY 重叠但 Z 分离；G4-0 已验证）",
-      "over_mount": {
-        "switch_conflict_mm3": 83.1,
-        "body_conflict_mm3": 903.8,
-        "dev_top_z": 31.1,
-        "ceiling_z": 30.0,
-        "verdict": "不可行"
-      }
-    },
-    "reverse_insert": "DevKitC 翻转 180° 后与外壳/载板/母排碰撞 0.0mm³（几何上可插入，2×22 网格对称）；但 USB 双口朝后墙无开孔 → 功能不可用。无机械防反插特征：必须丝印（USB→前）+ 装配图 + 工厂电测。",
+    "dfa": {},
+    "mount_comparison": {},
+    "reverse_insert": "",
     "viewer": "/g4-assembly-viewer.html",
     "package": {
-      "file_count": 57,
-      "bytes": 1023624,
+      "file_count": 71,
+      "bytes": 8145443,
       "missing": "Gerber/钻孔/CPL/PCB STEP（PCB 未冻结）"
     },
     "manufacturing_blockers": [
