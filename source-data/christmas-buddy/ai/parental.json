@@ -1,0 +1,14 @@
+{
+  "schema": "cbu-parental/0.1",
+  "owner": "家长（GATE 控制）",
+  "volume_max_percent": 60,
+  "bedtime_window": {"start": "21:00", "end": "07:00", "mode": "仅晚安互动，不主动说话"},
+  "recording_retention": "off",
+  "cloud_audio_upload": false,
+  "offline_behavior": "本地提示「我现在听不太清，请爸爸妈妈帮帮我」",
+  "content_filter": {
+    "blocked_topics": ["暴力", "恐怖", "成人内容", "个人隐私索取"],
+    "escalation": "涉及安全/危险话题 → 提醒找家长"
+  },
+  "note": "本文件为原型默认值；真实儿童使用前必须由家长确认。"
+}
