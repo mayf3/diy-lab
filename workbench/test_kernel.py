@@ -15,6 +15,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from workbench.kernel import checks as checks_mod  # noqa: E402
 from workbench.kernel import checks, conformance, dag, derive, gates, ops, receipts, sources, verify  # noqa: E402
 from workbench.kernel.util import read_json  # noqa: E402
 
@@ -111,7 +112,7 @@ class GateTests(unittest.TestCase):
                                      state=self._state(False, False), authorization_kind="manufacturing")
         result = gates.evaluate_gates("christmas-buddy", [receipt], self._state(False, False))
         self.assertFalse(result["fabrication"]["closed"])
-        self.assertIn("候选未满足制造条件", result["fabrication"]["reason"])
+        self.assertIn("候选未获发布批准", result["fabrication"]["reason"])
 
     def test_manufacturing_receipt_closes_only_matching_candidate(self):
         state = self._state(True, True)
@@ -131,26 +132,105 @@ class GateTests(unittest.TestCase):
 
 
 class ReceiptFreshnessTests(unittest.TestCase):
-    def test_receipt_becomes_stale_when_tree_changes(self):
-        with tempfile.TemporaryDirectory() as td:
-            root = Path(td)
-            (root / "source-data/christmas-buddy").mkdir(parents=True)
-            (root / "source-data/christmas-buddy/a.txt").write_text("one")
-            receipt = {
-                "schema": receipts.RECEIPT_SCHEMA, "project": "christmas-buddy",
-                "check": "demo", "status": "PASS", "started_at": "2026-01-01T00:00:00Z",
-                "tree_digest": receipts.project_tree_digest(root, "christmas-buddy")[0],
-            }
-            target = receipts.receipt_dir(root, "christmas-buddy") / "demo.json"
-            target.parent.mkdir(parents=True)
-            target.write_text(json.dumps(receipt))
-            self.assertFalse(receipts.load_receipts(root, "christmas-buddy")["demo"]["stale"])
-            (root / "source-data/christmas-buddy/a.txt").write_text("two")
-            self.assertTrue(receipts.load_receipts(root, "christmas-buddy")["demo"]["stale"])
+    """A4：内容身份新鲜度、身份校验、outputs 不自失效、外部工件快照。"""
 
     def test_counts_come_from_output(self):
         text = "[PASS] a\n[PASS] b\n[FAIL] c\n"
         self.assertEqual(receipts.parse_counts(text), {"passed": 2, "failed": 1, "total": 3})
+
+    def _write_receipt(self, root: Path, check: str, **overrides):
+        snapshot = receipts.input_snapshot(root, "christmas-buddy", check)
+        receipt = {
+            "schema": receipts.RECEIPT_SCHEMA, "project": "christmas-buddy",
+            "check": check, "status": "PASS", "started_at": "2026-01-01T00:00:00Z",
+            "inputs": snapshot["declared"], "input_digest": snapshot["digest"],
+            "input_changed": False, "toolchain": receipts.toolchain_fingerprint(["python"]),
+            "exit_code": 0, "duration_s": 0.1, "counts": None,
+        }
+        receipt.update(overrides)
+        target = receipts.receipt_dir(root, "christmas-buddy") / f"{check}.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(receipt), encoding="utf-8")
+        return target
+
+    def test_input_change_makes_receipt_stale_and_identity_is_checked(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "source-data/christmas-buddy/firmware").mkdir(parents=True)
+            (root / "source-data/christmas-buddy/firmware/state_machine.py").write_text("x=1")
+            self._write_receipt(root, "firmware_smoke")
+            fresh = receipts.load_receipts(root, "christmas-buddy")["firmware_smoke"]
+            self.assertFalse(fresh["stale"], "输入未变时回执应当现势")
+            # 输入变化 → 过期
+            (root / "source-data/christmas-buddy/firmware/state_machine.py").write_text("x=2")
+            stale = receipts.load_receipts(root, "christmas-buddy")["firmware_smoke"]
+            self.assertTrue(stale["stale"])
+            self.assertTrue(any("内容身份" in r for r in stale["stale_reasons"]))
+            # 身份不符 → 过期原因
+            receipt = json.loads((receipts.receipt_dir(root, "christmas-buddy") / "firmware_smoke.json").read_text())
+            receipt["project"] = "space-buddy-r1"
+            (receipts.receipt_dir(root, "christmas-buddy") / "firmware_smoke.json").write_text(
+                json.dumps(receipt), encoding="utf-8")
+            bad = receipts.load_receipts(root, "christmas-buddy")["firmware_smoke"]
+            self.assertTrue(any("project" in r for r in bad["stale_reasons"]))
+
+    def test_toolchain_change_invalidates_receipt(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "source-data/christmas-buddy/firmware").mkdir(parents=True)
+            (root / "source-data/christmas-buddy/firmware/state_machine.py").write_text("x=1")
+            self._write_receipt(root, "firmware_smoke",
+                                toolchain={"python": "other-interpreter@3.9"})
+            stale = receipts.load_receipts(root, "christmas-buddy")["firmware_smoke"]
+            self.assertTrue(any("工具链" in r for r in stale["stale_reasons"]))
+
+    def test_scope_reuse_is_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "source-data/christmas-buddy/firmware").mkdir(parents=True)
+            (root / "source-data/christmas-buddy/firmware/state_machine.py").write_text("x=1")
+            # 用 mech_assembly 的 scope 冒充 firmware_smoke 回执 → 必须拒绝
+            mech_inputs = checks_mod.CHECKS["christmas-buddy"]["mech_assembly"]["inputs"]
+            self._write_receipt(root, "firmware_smoke", inputs=mech_inputs)
+            bad = receipts.load_receipts(root, "christmas-buddy")["firmware_smoke"]
+            self.assertTrue(any("scope" in r for r in bad["stale_reasons"]))
+
+    def test_lean_receipt_does_not_self_invalidate_on_output_rewrite(self):
+        root = Path(__file__).resolve().parents[1]
+        snapshot = receipts.input_snapshot(root, "christmas-buddy", "lean_proof")
+        self.assertNotIn("cb/proof/verification.json", snapshot["snapshot"],
+                         "verification.json 是 lean 检查的输出，不得作为自己的输入")
+        self.assertIn("cb/proof/src", " ".join(snapshot["snapshot"].keys()))
+
+    def test_manifest_is_real_input_of_m5_check(self):
+        root = Path(__file__).resolve().parents[1]
+        snapshot = receipts.input_snapshot(root, "christmas-buddy", "m5_check")
+        self.assertIn("cb/m5_manifest.json", snapshot["snapshot"],
+                      "Manifest 是 M5 check 的真实输入，不得全局排除")
+        self.assertIn("cb/m5_manifest.py", snapshot["snapshot"],
+                      "修改检查器本身必须使 M5 回执失效")
+        self.assertIn("cb/bom.csv", snapshot["snapshot"])
+
+    def test_external_eda_snapshot_changes_invalidate_evidence(self):
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as td:
+            fake_ext = Path(td) / "fake-project"
+            fake_ext.mkdir()
+            (fake_ext / "a.eprj3").write_text("v1")
+            original = receipts._external_targets
+
+            def fake_targets(r, project, keys):
+                return {"eda_project": fake_ext}
+
+            receipts._external_targets = fake_targets
+            try:
+                before = receipts.input_snapshot(root, "christmas-buddy", "eda_schematic")
+                (fake_ext / "a.eprj3").write_text("v2-edited")
+                after = receipts.input_snapshot(root, "christmas-buddy", "eda_schematic")
+            finally:
+                receipts._external_targets = original
+            self.assertNotEqual(before["digest"], after["digest"],
+                                "真实 EDA 工程变化必须使 EDA 证据失效")
 
 
 class TraceabilityTests(unittest.TestCase):
@@ -239,18 +319,16 @@ class DecisionHttpTests(unittest.TestCase):
         self.assertEqual(len(stored["receipts"]), 1)
         self.assertTrue(result["gates"]["christmas-buddy"]["gates"]["architecture"]["closed"])
 
-    def test_manufacturing_requires_explicit_confirmation(self):
-        with self.assertRaises(self.error) as ctx:
-            self.app.save_decision({"project": "christmas-buddy", "gate": "fabrication",
-                                    "choice": "authorize"})
-        self.assertEqual(ctx.exception.code, "manufacturing_confirmation_required")
-
-    def test_manufacturing_receipt_does_not_close_incomplete_candidate(self):
-        result = self.app.save_decision({
-            "project": "christmas-buddy", "gate": "fabrication", "choice": "authorize",
-            "confirm_manufacturing": True, "acknowledge_irreversible": True})
-        self.assertFalse(result["gates"]["christmas-buddy"]["gates"]["fabrication"]["closed"])
-        self.assertFalse(result["receipt"]["authorizes_manufacturing"])
+    def test_manufacturing_approval_is_disabled_over_http(self):
+        """A 轨收口：制造批准不开放 HTTP；必须走隔离验收 + freeze.py 显式执行。"""
+        for payload in (
+            {"project": "christmas-buddy", "gate": "fabrication", "choice": "authorize"},
+            {"project": "christmas-buddy", "gate": "fabrication", "choice": "authorize",
+             "confirm_manufacturing": True, "acknowledge_irreversible": True},
+        ):
+            with self.assertRaises(self.error) as ctx:
+                self.app.save_decision(payload)
+            self.assertEqual(ctx.exception.code, "manufacturing_approval_disabled")
 
     def test_wrong_gate_for_project_rejected(self):
         with self.assertRaises(self.error) as ctx:

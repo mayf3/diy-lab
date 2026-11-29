@@ -1,5 +1,5 @@
 {
-  "schema": "check-receipt/1.0",
+  "schema": "check-receipt/2.0",
   "project": "christmas-buddy",
   "check": "eda_schematic",
   "description": "真实 EDA 工程只读探针（器件/导线/网表/DRC）",
@@ -9,21 +9,31 @@
   ],
   "exit_code": 1,
   "status": "FAIL",
-  "started_at": "2026-11-29T01:26:12+00:00",
-  "duration_s": 4.25,
+  "input_changed": false,
+  "inputs": [
+    "scripts/eda_probe.py",
+    "source-data/christmas-buddy/eda/workspace-register.json"
+  ],
+  "input_files": 3,
+  "input_digest": "d454e6c6524440a2197d5f27884be378d84e037ad5ad521b1434e27f6d6829e9",
+  "post_input_digest": "d454e6c6524440a2197d5f27884be378d84e037ad5ad521b1434e27f6d6829e9",
+  "outputs_declared": [
+    "source-data/christmas-buddy/eda/eda-project.json",
+    "source-data/christmas-buddy/eda/eda-netlist-export.json"
+  ],
+  "external": [
+    "eda_project"
+  ],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-11-29T03:03:15+00:00",
+  "duration_s": 12.07,
   "counts": {
     "passed": 0,
     "failed": 1,
     "total": 1
   },
-  "tree_digest": "416cc66aa3a122e538eb143fdbb24ad3a029ca4850b9b995a26cb698e4b8b120",
-  "tree_files": 3,
-  "scope": [
-    "eda/netlist.py",
-    "eda/netlist.json",
-    "scripts/eda_probe.py"
-  ],
-  "python": "/opt/homebrew/bin/python3.14",
-  "output_sha256": "fceb4e135009cd095b851b98ba84907070a46ec63d121123b4a5122035a8cfa5",
-  "output_tail": "[FAIL] EDA project: 38 器件 / 150 导线 / 0 网\n  证据: source-data/christmas-buddy/eda/eda-project.json\n  网表摘要: source-data/christmas-buddy/eda/eda-netlist-export.json\n  状态: partial — 仅放置器件、未连接（导出网表 net=0）"
+  "output_sha256": "72ff5987235c8b4493490b8c875bb7117699511a2a2a131e0ea31dd01a3ae66b",
+  "output_tail": "[FAIL] EDA project: 40 器件 / 页级导线 150 / 0 网 / 网络符号 0\n  证据: source-data/christmas-buddy/eda/eda-project.json\n  网表摘要: source-data/christmas-buddy/eda/eda-netlist-export.json\n  状态: partial — 仅放置器件、未连接（导出网表 net=0）"
 }

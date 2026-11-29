@@ -136,6 +136,7 @@ def christmas_sources(root: Path) -> ProjectSources:
     src.load("netlist_trace", f"{b}/proof/traceability.json")
     src.load("env", f"{b}/eda/environment-status.json")
     src.load("eda_project", f"{b}/eda/eda-project.json")
+    src.load("workspace", f"{b}/eda/workspace-register.json")
     src.load_text("bom", f"{b}/bom.csv")
     return src
 

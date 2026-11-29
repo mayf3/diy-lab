@@ -1,8 +1,8 @@
 {
-  "schema": "check-receipt/1.0",
+  "schema": "check-receipt/2.0",
   "project": "christmas-buddy",
   "check": "conformance",
-  "description": "模型↔实现↔工件 MAP 一致性",
+  "description": "追溯引用与证据现势性校验（引用存在 ≠ 全代码符合数学模型）",
   "cmd": [
     "/opt/homebrew/bin/python3.14",
     "workbench/kernel/conformance.py",
@@ -10,18 +10,27 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T01:25:22+00:00",
-  "duration_s": 0.05,
-  "counts": null,
-  "tree_digest": "a7aa4d87499c8d1ecaa94b939d847a7f15b4e0a4a0991c6e9d3ec065e8fa70ed",
-  "tree_files": 6,
-  "scope": [
-    "proof/traceability.json",
-    "proof/verification.json",
-    "m5_manifest.json",
-    "tasks/"
+  "input_changed": false,
+  "inputs": [
+    "source-data/christmas-buddy/proof/traceability.json",
+    "source-data/christmas-buddy/proof/verification.json",
+    "source-data/christmas-buddy/m5_manifest.json",
+    "source-data/christmas-buddy/tasks/product-spec.json",
+    "workbench/kernel/conformance.py",
+    "workbench/kernel/gates.py",
+    "source-data/christmas-buddy/receipts/"
   ],
-  "python": "/opt/homebrew/bin/python3.14",
-  "output_sha256": "a6e9dd68ac79819f57db8fd1d5b175361f0397dd7225c3fe1f13b63d07e65e62",
-  "output_tail": "traceability: 0 error(s), 0 warning(s)\n结果: PASS"
+  "input_files": 18,
+  "input_digest": "3003793f601fbc6927b458bd0fe2329794757cdfdc40a66a94ac92d408d073d3",
+  "post_input_digest": "3003793f601fbc6927b458bd0fe2329794757cdfdc40a66a94ac92d408d073d3",
+  "outputs_declared": [],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-11-29T03:04:28+00:00",
+  "duration_s": 0.19,
+  "counts": null,
+  "output_sha256": "34a69ee1ef5203600b96e72d564db4cf6fc793559fb2fffdf4590c5f77268b38",
+  "output_tail": "scope: 引用存在性 + 证据现势性（不声称全部代码被数学模型证明）\ntraceability: 0 error(s), 0 warning(s)\n结果: PASS"
 }

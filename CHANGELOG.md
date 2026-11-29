@@ -1,5 +1,26 @@
 # 版本记录
 
+## 工作台 V2 收口 + Christmas Buddy 选型/连接推进（2026-11-29 第二轮，PR #45 Review 修复）
+
+四项 Codex Review Findings 全部修复：
+
+- **#4729587868（批准资格错误）**：删除 `derive.py` 的第二套制造资格规则；新增 `kernel/adapters/m5.py` 以 importlib 加载 `m5_manifest.py` 本体，调用其真实的 scan/artifact_inventory/coverage/release_hash/approval_consistency/manifest_hash 函数，输出七态阶梯（存在→验证→冻结→批准→下单→通电→实测）。验证器不可用即整体 HOLD。
+- **#4729587872（Lean 回执自我失效）**：回执模型重构（A4）——检查显式声明 inputs/outputs/external/toolchain；`verification.json` 是 lean 检查的**输出**，不参与新鲜度；`ReleaseCurrent.lean` 是**输入**，候选重建即失效；Manifest 通过 `m5_dynamic` 成为 M5 回执的真实输入，不再全局排除。
+- **#4729587874（freeze 生成非法批准记录）**：`freeze.py` 重写——`ApprovalRecord.release` 必须是四元组 dict、`releaseHash` 由 M5 自己的 `release_hash()` 对冻结后候选计算（不允许产品名/null）；`--approve` 要求四元组完整、已在 frozen_registry、且存在绑定当前候选的人工制造授权回执；隔离全链测试 `test_freeze_flow.py`（冻结→确切候选→旧授权不升级→回执→build/check→Lean→Gate 关闭→生产文件零改动）。
+- **#4729587875（Lean 新鲜度纪元错误）**：删除 `toordinal()` vs `st_mtime` 的错误比较；Lean 现势性由 `lean_proof` 回执（内容身份绑定）判定，不再使用 mtime。
+
+其他 A 轨：回执校验 project/check 身份与 scope 声明（不得复用）；运行前后输入摘要不一致 → `INPUT_CHANGED` 不算 PASS；realpath 修复 /tmp 符号链接误判；conformance 增加**证据现势性**校验与 `scope_limitation` 声明（引用存在 ≠ 全代码被数学模型证明）；HTTP 制造批准入口禁用（`manufacturing_approval_disabled`），`workbench/ROLLBACK.md` 提供旧版回滚。
+
+B 轨（Christmas Buddy）：
+
+- **PR #44 并入**（merge，保留 source_commit 可达）：AI 语音回执/打印入口/EDA 工程登记进入工作台（DECLARED/RUNTIME 证据分层展示）。
+- **元件选型（T-ELEC-1 完成）**：`scripts/component_select.py` 用嘉立创客户端云库 `lib_Device.search` 核实 **14 行**（MAX98357A C20745475、ESP32-S3-WROOM-1-N8R2 C2913204、TPS563201 C9900089303、INMP441 C5438445、SN74LVC1T45 C7843、2N7002 C727149、SMAJ5.0A C143135、SS-12D00 C50377146、TS-1187A C2885180、SH1.0-4P C22448318、PH2.0 C9900095162、470µF C3148160、SK6812 星形 C9900014122、40P 排母候选→HOLD），**13 行诚实 HOLD**（整机/五金/声学/耗材/待定参数；不编造编号）；库存与价格未核，禁止据此下单。
+- **连接机制验证（B3）**：解析 P1.esch2 的 81 个嵌套文档，证明「150 导线」全在符号内部、页面级 0 连接——0 网表根因落定；`addNetFlag` 真实写入 GND@J1.GND、3V3_MCU@J9.1（落盘 ticket 5345/5348，器件数 38→40）；但 4.1.105 的 SourceNetlist/SourceDrc/SourceNet 全部 UNSUPPORTED，机读网表导出仍需 GUI「更新网表」（不得用 setNetlist 冒充导出）。
+- **并行写入事故（B1 红线）**：检测到另一会话在同一工程交错写入（ticket 5295–5302/5342）；本会话立即停写并建立 `writer_lock` 协议（写前登记持锁者）。
+- **PCB 板框（B4 阻断）**：反推出 `pcb_PrimitiveLine.create(layer,net,x1,y1,x2,y2,width,lock)` 参数序，但参数合法时编辑器内部抛 `undefined.primitiveId`；命令组内外、全变体探测均零污染（getAll 复核 + rollback）。58×66 参数已备好，等 API 修复或人工 GUI 画线。
+
+验证：130+2 项单测（新增 A4 失效传播 7 例 + 隔离批准全链）；m5 check PASS（release_hash=c0882287…，UNAPPROVED）；对抗矩阵 61/61；真实浏览器四页回归（制造批准按钮禁用 + API 403）。
+
 ## 硬件工作台 V2 + Christmas Buddy 真实采用（2026-11-29）
 
 - **单一权威来源**：新增 `workbench/kernel`（sources / receipts / derive / dag / verify / gates / envprobe / ops / conformance）。`web/workbench.json` 降级为可重建派生视图，`test_consistency` 逐字段重建比对，手工编辑即失败；`catalog.json` 只剩身份/文案/文档白名单，状态字段回归测试禁止。

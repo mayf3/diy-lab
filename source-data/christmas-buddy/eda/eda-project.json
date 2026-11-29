@@ -1,7 +1,7 @@
 {
   "schema": "eda-project-evidence/1.0",
   "product": "christmas-buddy-v1",
-  "probed_at": "2026-11-29T01:26:17+00:00",
+  "probed_at": "2026-11-29T03:03:27+00:00",
   "tool": "lceda-pro",
   "project": {
     "path": "/Users/yanfenma/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3",
@@ -10,7 +10,7 @@
       {
         "path": "ChristmasBuddy-V1.eprj3",
         "bytes": 2152,
-        "sha256": "813afe7db185e1ae8e2e2f620dd04de5b329e4ab1cde8ee80a5219adddb52be6"
+        "sha256": "88bce7d509e0ad944926d073c159592e70c3660ad330699d35f20a449d401b59"
       },
       {
         "path": "pcb/PCB1.epcb2",
@@ -19,8 +19,8 @@
       },
       {
         "path": "sch/Schematic1/P1.esch2",
-        "bytes": 508933,
-        "sha256": "4aa092d90fdd65d47861a981c95d4a6bac853b49d3bff09e175a77601b08e95a"
+        "bytes": 530248,
+        "sha256": "fe89fd2e4770f7a95de6c899ba7d6acdaed7c1f4d526269c0fe0bcfa9e1b7e52"
       },
       {
         "path": "sch/Schematic1/Schematic1.ecfg",
@@ -36,11 +36,13 @@
         "name": "P1"
       }
     ],
-    "components": 38,
+    "components": 40,
     "wires": 150,
+    "page_wires": 150,
+    "net_flags": [],
     "nets": 0,
     "net_names": [],
-    "netlist_sha256": "90175b2ce4e358086b9bc06bacc4d8b8062b3e4e21a98320cc8f91f574788d57",
+    "netlist_sha256": "6384059c12aed1871cf82e0dbcf3a57ea351a16e736e76efd2ff867af72d4d5a",
     "designators": [
       "C_EN",
       "D1",
@@ -81,7 +83,7 @@
       "U6",
       "U7"
     ],
-    "components_without_footprint": 38
+    "components_without_footprint": 40
   },
   "drc": {
     "sch_return": false,

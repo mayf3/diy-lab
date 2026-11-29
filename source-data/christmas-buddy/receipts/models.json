@@ -1,5 +1,5 @@
 {
-  "schema": "check-receipt/1.0",
+  "schema": "check-receipt/2.0",
   "project": "christmas-buddy",
   "check": "models",
   "description": "电源/接口/架构/机械参数模型检查",
@@ -9,22 +9,38 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T01:23:36+00:00",
-  "duration_s": 0.22,
+  "input_changed": false,
+  "inputs": [
+    "scripts/check_models.py",
+    "source-data/christmas-buddy/power/power_budget.py",
+    "source-data/christmas-buddy/interfaces/interfaces.py",
+    "source-data/christmas-buddy/architecture/architecture.py",
+    "source-data/christmas-buddy/mech/params.py"
+  ],
+  "input_files": 5,
+  "input_digest": "8771eb1e7a3a8d9ccee5f42a118b19b444976e98363e08e35d4982ce9580c3fb",
+  "post_input_digest": "8771eb1e7a3a8d9ccee5f42a118b19b444976e98363e08e35d4982ce9580c3fb",
+  "outputs_declared": [
+    "source-data/christmas-buddy/power/budget.json",
+    "source-data/christmas-buddy/interfaces/interfaces.json",
+    "source-data/christmas-buddy/architecture/architecture.json",
+    "source-data/christmas-buddy/mech/mech_params.json",
+    "source-data/christmas-buddy/power/budget.md",
+    "source-data/christmas-buddy/interfaces/interfaces.md",
+    "source-data/christmas-buddy/architecture/architecture.md"
+  ],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7",
+    "cadquery": "2.8.0"
+  },
+  "started_at": "2026-11-29T02:16:45+00:00",
+  "duration_s": 0.18,
   "counts": {
     "passed": 4,
     "failed": 0,
     "total": 4
   },
-  "tree_digest": "4abeaa6446b19f8ffdb7e176a8a487f87b464b945164fbfc6c1691c3f87b5bd0",
-  "tree_files": 10,
-  "scope": [
-    "power/",
-    "interfaces/",
-    "architecture/",
-    "mech/params.py"
-  ],
-  "python": "/opt/homebrew/bin/python3.14",
   "output_sha256": "1ceba9ef613004369655e567d7b84916559b53f3961cd797f0ab4b87b23770fd",
   "output_tail": "[PASS] 电源预算: power_budget: 6/6 PASS\n[PASS] 接口定义: interfaces: 9 connectors, 12 test points, 80 pins\n[PASS] 架构比较: architecture: A=4.15 B=3.43, recommended=A\n[PASS] 机械参数: mech_params.json written\n结果: ALL PASS"
 }

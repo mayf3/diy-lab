@@ -2,7 +2,7 @@
   "schema": "m5-release-manifest/3.0",
   "product": "christmas-buddy-v1",
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T01:20:00Z",
+  "generated_at": "2026-11-29T03:04:26Z",
   "release_candidate": {
     "product": "christmas-buddy-v1",
     "tuple": {
@@ -13,8 +13,8 @@
     },
     "tuple_state": "preresearch（版本由 release-spec.json 控制；冻结须 GATE 门禁人工批准）",
     "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
-    "release_hash": "086d47754b6bdc99f72c07f0122ee42d1739d71a6133286243654dfe2cca1d50",
-    "manifest_hash": "b5d01ea31bb4cf425e6207e40905a9315c8abfc4d7b937154e869553434d0a84",
+    "release_hash": "cc6fde64c66ab7a900345b20cec38854e1cd5d723669abb2c0314cdc8532abb2",
+    "manifest_hash": "3bb336219893f8be8736d55287e178c93dcea9689b3db041d2da471908909aad",
     "approval_state": "UNAPPROVED",
     "approver": null,
     "approval_records": [],
@@ -36,8 +36,8 @@
     {
       "path": "bom.csv",
       "logical_name": "采购 BOM",
-      "sha256": "622642d452eddd3a193b1e54a3009bdcf040dafddea2fe7c401aea6c52711cb3",
-      "bytes": 3933,
+      "sha256": "31efb54198969e103efbd40fd372353f98291e518e6cd23d1eda9781bc250437",
+      "bytes": 6247,
       "version_slot": "bom",
       "tool": "采购执行轮",
       "tool_version": "采购执行轮",
@@ -106,8 +106,8 @@
     {
       "path": "m5_manifest.py",
       "logical_name": "Manifest 检查器源码",
-      "sha256": "be6492bee9b139e7cf56e8cec12243269ec03f22e499408122706b44674537b1",
-      "bytes": 58934,
+      "sha256": "ffa1edf7d6e01ffdb2bd590a6aa3c5563f7e2aa49a7ad22ea5235dc1f45f2ff0",
+      "bytes": 59164,
       "version_slot": "bom",
       "tool": "python3",
       "tool_version": "python3",
@@ -187,8 +187,8 @@
       "path": "mech/outputs/print-coupon/",
       "logical_name": "试打印测件输出（C1-C3）",
       "kind": "directory",
-      "sha256": "2e593a7c79017fe772c5b4421b1766ea5b155cce70ca30b28edc1a2634c393ae",
-      "bytes": 190208,
+      "sha256": "04f9fb47b09364abf3ddaaa2cb8383dd162d8110c04c780050366c991d49ae63",
+      "bytes": 191857,
       "files": [
         {
           "path": "mech/outputs/print-coupon/C1-pcb-slot.step",
@@ -229,6 +229,11 @@
           "path": "mech/outputs/print-coupon/measurement-record.csv",
           "bytes": 467,
           "sha256": "fbb5558096974bf60453fc9b10dee8b806d9f72592f7a1ca485cee9fea8f5c9b"
+        },
+        {
+          "path": "mech/outputs/print-coupon/slicing-settings.md",
+          "bytes": 1649,
+          "sha256": "4698265f685c71020d96efd0b36d3bc25a4ff394d7d32546f29f76c5f09d75db"
         }
       ],
       "skipped_symlinks": [],

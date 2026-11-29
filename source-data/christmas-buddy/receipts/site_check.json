@@ -1,5 +1,5 @@
 {
-  "schema": "check-receipt/1.0",
+  "schema": "check-receipt/2.0",
   "project": "christmas-buddy",
   "check": "site_check",
   "description": "教程站点内容与来源校验",
@@ -9,17 +9,26 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T01:25:22+00:00",
-  "duration_s": 0.09,
-  "counts": null,
-  "tree_digest": "9a43782db2d91ea964f2953924ff2812434f8aaddaa8244f559971c4990eb4fc",
-  "tree_files": 65,
-  "scope": [
-    "../content/",
-    "../data/",
-    "../scripts/check.py"
+  "input_changed": false,
+  "inputs": [
+    "content/",
+    "data/",
+    "scripts/check.py",
+    "scripts/render_diy_ir.py",
+    "scripts/prepare_remotion.py",
+    "scripts/video_from_storyboard.py"
   ],
-  "python": "/opt/homebrew/bin/python3.14",
+  "input_files": 68,
+  "input_digest": "a7f910cd5446252f9d6138c14f88b753604f8dd32e9205cff9b501fc5e5965db",
+  "post_input_digest": "a7f910cd5446252f9d6138c14f88b753604f8dd32e9205cff9b501fc5e5965db",
+  "outputs_declared": [],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-11-29T02:19:07+00:00",
+  "duration_s": 0.07,
+  "counts": null,
   "output_sha256": "5cb0d0030778d6f76ce9525f4acda516278068ef990b91972ebaf76bab5b12ab",
   "output_tail": "DIY IR: 5 project(s) consistent; two views per project.\nRemotion provenance: ChristmasTentG0: 8 scenes (digital-simulation), HachimoPrepurchase: 8 scenes (technical-schematic)\nContent validation passed: 7 projects, 62 pages, BOM/blockers/sources CSV OK."
 }

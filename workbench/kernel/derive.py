@@ -1,8 +1,12 @@
 """派生状态：一切数字与结论从真实工件计算，并携带来源/版本/时间/证据等级。
 
-禁止手工维护：测试通过数、定理数、工件数量、许可状态、阶段结论。
-每个 :class:`Derived` 都能回答：实际值、来源、版本、验证时间、证据等级、
-是否过期、当前阻塞、下一步动作。
+A2：制造资格**只有一条权威规则**——M5（``kernel/adapters/m5.py`` 直接调用
+``m5_manifest.py`` 的真实函数）。本文件不再自行判断“批准记录非空即可授权”之类
+的简化规则；验证器不可用或候选不匹配时，一切制造结论保持 HOLD。
+
+七态阶梯（不得相互冒充）：
+  1 工件存在 → 2 验证通过 → 3 候选冻结 → 4 发布批准 → 5 允许下单
+  → 6 允许首次通电 → 7 实际通电观察
 """
 from __future__ import annotations
 
@@ -10,20 +14,13 @@ import csv
 import io
 from pathlib import Path
 
+from .adapters import m5 as m5_adapter
 from . import receipts as receipts_mod
 from .sources import Fact, ProjectSources
-from .util import as_date, sha256_file
+from .util import read_json, sha256_file
 
 # 证据等级（与 governance 三层一致；不得互相冒充）
-EVIDENCE = {
-    "PROVEN": "Lean 定理，经公理白名单审计",
-    "TESTED": "脚本真实执行并通过，有回执",
-    "ARTIFACT": "文件存在且哈希绑定",
-    "RUNTIME": "真实设备/编辑器观察",
-    "HUMAN": "人工确认或批准回执",
-    "DECLARED": "作者声明，未经验证",
-    "NOT_YET": "尚不存在",
-}
+EVIDENCE_LEVELS = ("PROVEN", "TESTED", "ARTIFACT", "RUNTIME", "HUMAN", "DECLARED", "NOT_YET")
 
 ALLOWED_STATUS = {"done", "in_progress", "ready", "blocked", "gated", "failed", "unknown", "stale"}
 
@@ -46,82 +43,97 @@ def derived(value, fact: Fact | None, *, stale: bool = False, status: str | None
     return payload
 
 
-def _manifest_drift(root: Path, manifest: dict) -> list[dict]:
-    """逐工件重算哈希，返回漂移清单（只读；不修改工件）。"""
-    from .util import directory_manifest
-
-    base = root / "source-data/christmas-buddy"
-    drift = []
-    for entry in manifest.get("artifacts", []):
-        rel = entry.get("path", "")
-        target = base / rel
-        if entry.get("status") != "BOUND":
-            continue
-        if rel.endswith("/"):
-            if not target.is_dir():
-                drift.append({"path": rel, "reason": "missing_directory"})
-                continue
-            current = directory_manifest(target, base)["dir_sha256"]
-            if current != entry.get("sha256"):
-                drift.append({"path": rel, "reason": "directory_hash_changed"})
-        else:
-            if not target.is_file():
-                drift.append({"path": rel, "reason": "missing"})
-            elif sha256_file(target) != entry.get("sha256"):
-                drift.append({"path": rel, "reason": "hash_changed"})
-    declared_not_yet = {e.get("path") for e in manifest.get("not_yet", [])}
-    bound_paths = {e.get("path") for e in manifest.get("artifacts", [])}
-    for rel in declared_not_yet:
-        target = base / rel
-        exists = target.is_dir() if rel.endswith("/") else target.is_file()
-        if exists:
-            drift.append({"path": rel, "reason": "not_yet_but_exists"})
-    for rel in bound_paths:
-        if rel in declared_not_yet:
-            drift.append({"path": rel, "reason": "duplicate_registration"})
-    return drift
-
-
 def _bom_rows(text: str | None) -> list[dict]:
     if not text:
         return []
     return list(csv.DictReader(io.StringIO(text)))
 
 
+def _lean_currency(receipt_map: dict) -> tuple[bool, str | None]:
+    """Lean 证据是否现势：由 proof 回执（内容身份绑定）判定，不用文件 mtime。"""
+    receipt = receipt_map.get("lean_proof")
+    if receipt is None:
+        return False, "尚无 lean_proof 回执"
+    if receipt.get("status") != "PASS":
+        return False, f"lean_proof 回执状态 {receipt.get('status')}"
+    if receipt.get("stale"):
+        return False, "lean_proof 回执已过期: " + "; ".join(receipt.get("stale_reasons") or [])
+    return True, None
+
+
+def _product_records(root: Path, src: ProjectSources) -> dict:
+    """PR #44 带入的产品侧记录：EDA 工程登记 / AI 语音 / 打印入口（作者记录=DECLARED）。"""
+    register = src.get("register") or {}
+    phase5 = register.get("phase5_artifacts") or {}
+    workspace = src.get("workspace") or {}
+
+    ai_receipt = None
+    ai_path = root / "source-data/christmas-buddy/ai/demo-output/receipt.json"
+    if ai_path.is_file():
+        try:
+            payload = read_json(ai_path)
+            ai_receipt = {
+                "value": payload,
+                "source": "source-data/christmas-buddy/ai/demo-output/receipt.json",
+                "as_of": None,
+                "evidence": "RUNTIME",
+                "sha256": sha256_file(ai_path),
+                "detail": "本地 ASR+TTS 语音链路真实运行的回执（LLM 未接，属模拟角色回复）",
+            }
+        except (OSError, ValueError):
+            ai_receipt = {"value": None, "evidence": "NOT_YET", "detail": "回执不可读"}
+
+    return {
+        "eda_workspace": derived(
+            bool(workspace), src.fact("workspace", None, evidence="DECLARED"),
+            detail=(workspace or {}).get("schematic_status", {}).get("version")
+            or "EDA 工程登记缺失"),
+        "ai_voice": ai_receipt or derived(False, None, evidence="NOT_YET",
+                                          detail="无 AI 语音运行回执"),
+        "print_entry": derived(bool(phase5.get("print_entry")),
+                               src.fact("register", None, evidence="DECLARED"),
+                               detail=(phase5.get("print_entry") or {}).get("status")
+                               or "打印入口未登记"),
+    }
+
+
 def derive_christmas(root: Path, src: ProjectSources, receipt_map: dict) -> dict:
     manifest = src.get("manifest") or {}
     spec = src.get("release_spec") or {}
     verification = src.get("verification") or {}
-    tasks = src.get("tasks") or {}
-    workflow = src.get("workflow") or {}
     netlist = src.get("netlist") or {}
-    project_evidence = src.get("eda_project") or {}
     bom = _bom_rows(src.get("bom"))
 
-    drift = _manifest_drift(root, manifest)
-    manifest_fact = src.fact("manifest", None, evidence="TESTED")
-    manifest_fresh = not drift
+    # —— 唯一权威：M5 适配器（不可用 → 全部 HOLD） ——
+    m5 = m5_adapter.authoritative(root)
+    integrity = m5["integrity"]
+    identity = m5["identity"]
+    approval = m5["approval"]
+    ladder = m5["ladder"]
+    artifacts_live = m5["artifacts"]
 
-    release = manifest.get("release_candidate", {})
-    tuple_values = release.get("tuple") or spec.get("tuple") or {}
+    drift = list(integrity["errors"])
+    if m5["verifier_run"] and not m5["verifier_run"]["pass"]:
+        tail_lines = (m5["verifier_run"]["tail"] or "").splitlines()
+        drift.append("权威验证器运行失败: " + (tail_lines[-1] if tail_lines else "")[:160])
+    if not m5["available"]:
+        drift.append(f"M5 验证器不可用（一切制造结论 HOLD）: {m5['error']}")
+
+    tuple_values = identity.get("tuple") or spec.get("tuple") or {}
     complete_slots = [k for k, v in tuple_values.items() if v is not None]
-    approval_state = (spec.get("approval_state") or release.get("approval_state") or "UNKNOWN")
-    frozen = spec.get("frozen_registry") or []
-    records = spec.get("approval_records") or []
 
+    lean_current, lean_reason = _lean_currency(receipt_map)
     lean_theorems = verification.get("theorems") or {}
-    lean_result = verification.get("result")
-    lean_violations = verification.get("violations") or []
-    lean_date = as_date(verification.get("date"))
-    lean_src = root / "source-data/christmas-buddy/proof/src"
-    newest_lean = max((p.stat().st_mtime for p in lean_src.rglob("*.lean")), default=0) if lean_src.is_dir() else 0
-    lean_stale = bool(lean_date and newest_lean > (lean_date.toordinal() + 1) * 86400)
 
-    bound = [e for e in manifest.get("artifacts", []) if e.get("status") == "BOUND"]
-    not_yet = manifest.get("not_yet", [])
+    bound_count = artifacts_live.get("bound", 0)
+    not_yet_count = artifacts_live.get("not_yet", 0)
+    manifest_fact = src.fact("manifest", None, evidence="TESTED")
+    bound_entries = [e for e in manifest.get("artifacts", []) if e.get("status") == "BOUND"]
+    by_slot = {slot: sum(1 for e in bound_entries if e.get("version_slot") == slot)
+               for slot in ("pcb", "cad", "fw", "bom", "design")}
+
     bom_checked = sum(1 for row in bom if (row.get("采购状态") or "").upper() == "CHECK")
     bom_hold = sum(1 for row in bom if (row.get("采购状态") or "").upper() == "HOLD")
-    bom_total = len(bom)
 
     erc = netlist.get("erc") or {}
     erc_errors = erc.get("errors", erc.get("error_count"))
@@ -129,92 +141,114 @@ def derive_christmas(root: Path, src: ProjectSources, receipt_map: dict) -> dict
         erc_errors = len(erc_errors)
 
     rsummary = receipts_mod.summary("christmas-buddy", receipt_map)
-
     receipt_values = {}
     for name, item in receipt_map.items():
-        receipt_values[name] = derived(
-            item.get("status"), Fact(True, f"source-data/christmas-buddy/receipts/{name}.json",
-                                     item.get("started_at"), "TESTED"),
-            stale=bool(item.get("stale")),
-            detail=(f"{item.get('counts', {}).get('total', '')} 用例; {item.get('duration_s')}s"
-                    if item.get("counts") else f"{item.get('duration_s')}s"),
-        )
+        stale_reasons = item.get("stale_reasons") or []
+        detail = "；".join(stale_reasons) if stale_reasons else (
+            f"{(item.get('counts') or {}).get('total', '')} 用例; {item.get('duration_s')}s"
+            if item.get("counts") else f"{item.get('duration_s')}s")
+        receipt_values[name] = derived(item.get("status"),
+                                       Fact(True, f"source-data/christmas-buddy/receipts/{name}.json",
+                                            item.get("started_at"), "TESTED"),
+                                       stale=bool(item.get("stale")), detail=detail)
 
-    # 制造资格：结构推导，不由工作台自行授予
+    # 七态阶梯：power_on_allowed 由人工门禁回执推导（build_data 在 evaluate_gates 后回填）
+    ladder_out = {name: dict(step) for name, step in ladder.items()}
+    def _detail(step):
+        detail = step.get("detail")
+        if isinstance(detail, list):
+            return "；".join(str(x) for x in detail)
+        return str(detail) if detail else "见验证中心"
+
+    unmet = [f"{name}: {_detail(step)}"
+             for name, step in ladder.items()
+             if name in {"verification_passed", "frozen", "approved", "order_allowed"}
+             and not step["value"]]
     manufacturing = {
-        "authorized": (approval_state == "APPROVED" and len(complete_slots) == 4
-                       and bool(records) and manifest_fresh),
-        "reasons": [],
+        # 4 发布批准（结构事实，来自 approval_consistency），验证器不可用即 False
+        "authorized": bool(ladder["approved"]["value"]) and m5["available"],
+        "order_allowed": bool(ladder["order_allowed"]["value"]),
+        "power_on_allowed": False,   # build_data 结合制造授权回执回填
+        "power_on_observed": False,  # 仅 RUNTIME 观察
+        "available": m5["available"],
+        "verifier": m5["verifier_run"],
+        "reasons": unmet[:8],
     }
-    if approval_state != "APPROVED":
-        manufacturing["reasons"].append(f"候选状态为 {approval_state}，未获人工批准")
-    if len(complete_slots) != 4:
-        manufacturing["reasons"].append(f"版本四元组仅冻结 {len(complete_slots)}/4 段")
-    if not records:
-        manufacturing["reasons"].append("批准注册表为空")
-    if drift:
-        manufacturing["reasons"].append(f"Manifest 漂移 {len(drift)} 项")
 
-    if drift:
-        state = "stale"
-    elif approval_state == "APPROVED" and manufacturing["authorized"]:
-        state = "ready"
-    else:
-        state = "in_progress"
+    state = "stale" if drift else "in_progress"
+    state_detail = ("Manifest 与实时工件不一致，旧证据必须重跑" if drift
+                    else "预研工件与证明已绑定；真实 EDA 工程连接、制造包与批准尚未完成")
 
     return {
         "id": "christmas-buddy",
         "title": src.title,
         "kind": "m5-release",
         "state": state,
-        "state_detail": ("Manifest 与实时工件不一致，旧证据必须重跑" if drift
-                         else "预研工件与证明已绑定；真实 EDA 工程与制造包尚未完成"),
+        "state_detail": state_detail,
         "sources": {
             "manifest": manifest_fact.as_dict() if manifest_fact else None,
             "release_spec": src.fact("release_spec", None, evidence="TESTED").as_dict(),
             "verification": src.fact("verification", None, evidence="PROVEN").as_dict(),
             "tasks": src.fact("tasks", None, evidence="ARTIFACT").as_dict(),
             "netlist": src.fact("netlist", None, evidence="TESTED").as_dict(),
+            "m5_authority": {
+                "value": "m5_manifest.py",
+                "source": "workbench/kernel/adapters/m5.py",
+                "as_of": None,
+                "evidence": "TESTED",
+                "sha256": None,
+                "detail": (f"verifier exit={m5['verifier_run']['exit_code']}"
+                           if m5["verifier_run"] else (m5["error"] or "未运行")),
+            },
         },
         "release": {
-            "product": release.get("product") or spec.get("product"),
+            "product": identity.get("product") or spec.get("product"),
             "tuple": tuple_values,
             "tuple_complete": len(complete_slots),
-            "approval_state": derived(approval_state, src.fact("release_spec", approval_state,
-                                                               evidence="TESTED")),
-            "frozen_registry": derived(len(frozen), src.fact("release_spec", frozen,
-                                                             evidence="TESTED")),
-            "approval_records": derived(len(records), src.fact("release_spec", records,
-                                                               evidence="TESTED")),
-            "release_hash": release.get("release_hash"),
-            "manifest_hash": release.get("manifest_hash"),
-            "source_commit": release.get("source_commit") or spec.get("source_commit"),
+            "approval_state": derived(approval.get("state"),
+                                      src.fact("release_spec", approval.get("state"),
+                                               evidence="TESTED"),
+                                      detail="；".join(approval.get("errors") or []) or None),
+            "frozen_registry": derived(len(spec.get("frozen_registry") or []),
+                                       src.fact("release_spec", spec.get("frozen_registry"),
+                                                evidence="TESTED"),
+                                       detail=f"候选在册={approval.get('frozen_member')}"),
+            "approval_records": derived(approval.get("records", 0),
+                                        src.fact("release_spec", spec.get("approval_records"),
+                                                 evidence="TESTED"),
+                                        detail=f"精确匹配={approval.get('exact_match')}"),
+            "release_hash": identity.get("release_hash"),
+            "manifest_hash": identity.get("manifest_hash"),
+            "source_commit": identity.get("source_commit") or spec.get("source_commit"),
             "drift": drift,
-            "manifest_stale": not manifest_fresh,
+            "manifest_stale": bool(drift),
             "manufacturing": manufacturing,
         },
+        "ladder": ladder_out,
         "proof": {
-            "theorem_count": derived(len(lean_theorems), src.fact("verification", len(lean_theorems),
-                                                                  evidence="PROVEN"),
-                                     stale=lean_stale),
-            "result": derived(lean_result, src.fact("verification", lean_result, evidence="PROVEN"),
-                              stale=lean_stale),
-            "violations": derived(len(lean_violations), src.fact("verification", len(lean_violations),
-                                                                 evidence="PROVEN"),
-                                  stale=lean_stale),
+            "theorem_count": derived(len(lean_theorems),
+                                     src.fact("verification", len(lean_theorems), evidence="PROVEN"),
+                                     stale=not lean_current, detail=lean_reason),
+            "result": derived(verification.get("result"),
+                              src.fact("verification", verification.get("result"), evidence="PROVEN"),
+                              stale=not lean_current, detail=lean_reason),
+            "violations": derived(len(verification.get("violations") or []),
+                                  src.fact("verification", len(verification.get("violations") or []),
+                                           evidence="PROVEN"),
+                                  stale=not lean_current),
             "toolchain": verification.get("toolchain"),
             "axiom_whitelist": verification.get("axiom_whitelist", []),
             "as_of": verification.get("date"),
+            "currency_basis": "lean_proof 回执（输入内容身份绑定），非文件 mtime",
         },
         "artifacts": {
-            "bound": derived(len(bound), manifest_fact),
-            "not_yet": derived(len(not_yet), manifest_fact),
+            "bound": derived(bound_count, manifest_fact),
+            "not_yet": derived(not_yet_count, manifest_fact),
             "drift_count": derived(len(drift), manifest_fact),
-            "by_slot": {slot: sum(1 for e in bound if e.get("version_slot") == slot)
-                        for slot in ("pcb", "cad", "fw", "bom", "design")},
+            "by_slot": by_slot,
         },
         "bom": {
-            "total": derived(bom_total, src.fact("bom", bom_total, evidence="ARTIFACT")),
+            "total": derived(len(bom), src.fact("bom", len(bom), evidence="ARTIFACT")),
             "check": derived(bom_checked, src.fact("bom", bom_checked, evidence="DECLARED"),
                              detail="数据手册已核，立创编号未定"),
             "hold": derived(bom_hold, src.fact("bom", bom_hold, evidence="DECLARED"),
@@ -224,16 +258,16 @@ def derive_christmas(root: Path, src: ProjectSources, receipt_map: dict) -> dict
         "eda": {
             "netlist_erc_errors": derived(erc_errors, src.fact("netlist", erc_errors, evidence="TESTED"),
                                           detail="模型网表 ERC，不等于 EDA 工程 DRC"),
-            "project": derived(bool(project_evidence), src.fact("eda_project", None, evidence="RUNTIME"),
-                               detail=(project_evidence or {}).get("summary")),
+            "project": derived(None, src.fact("eda_project", None, evidence="RUNTIME"),
+                               detail=(src.get("eda_project") or {}).get("summary")),
         },
+        "product_records": _product_records(root, src),
         "checks": {
             "summary": rsummary,
             "receipts": receipt_values,
             "register": [c.get("name") for c in (src.get("register") or {}).get("checks", [])],
         },
         "issues": src.issues,
-        "today": None,
     }
 
 
@@ -245,20 +279,23 @@ def derive_space(root: Path, src: ProjectSources, checker: dict, receipt_map: di
     complete_slots = [k for k, v in quad.items() if v is not None]
     rsummary = receipts_mod.summary("space-buddy-r1", receipt_map)
     ok = bool(checker.get("ok"))
-    receipt_values = {
-        name: derived(item.get("status"),
-                      Fact(True, f"hardware/space-buddy-r1/receipts/{name}.json",
-                           item.get("started_at"), "TESTED"),
-                      stale=bool(item.get("stale")),
-                      detail=f"{item.get('duration_s')}s")
-        for name, item in receipt_map.items()
-    }
+    receipt_values = {}
+    for name, item in receipt_map.items():
+        stale_reasons = item.get("stale_reasons") or []
+        receipt_values[name] = derived(item.get("status"),
+                                       Fact(True, f"hardware/space-buddy-r1/receipts/{name}.json",
+                                            item.get("started_at"), "TESTED"),
+                                       stale=bool(item.get("stale")),
+                                       detail="；".join(stale_reasons) or f"{item.get('duration_s')}s")
+    nine = dict(project.get("workbench_nine") or {})
+    nine.setdefault("appearance_progress",
+                    (project.get("appearance") or {}).get("g2_3_refinements", "见项目记录"))
     return {
         "id": "space-buddy-r1",
         "title": src.title,
         "kind": "hardware-validator",
         "ok": ok,
-        "nine": _nine(project),
+        "nine": nine,
         "state": ("in_progress" if ok else "failed"),
         "state_detail": "四元组、CAD 回执与产品就绪由 hardware/check_project.py 单入口推导",
         "sources": {
@@ -266,7 +303,7 @@ def derive_space(root: Path, src: ProjectSources, checker: dict, receipt_map: di
             "checker": {
                 "value": "ok" if ok else "failed",
                 "source": "hardware/check_project.py",
-                "as_of": None,  # 校验器每次运行时间不同；版本以 project.json 哈希为准
+                "as_of": None,
                 "evidence": "TESTED",
                 "sha256": None,
                 "detail": checker.get("error"),
@@ -286,9 +323,14 @@ def derive_space(root: Path, src: ProjectSources, checker: dict, receipt_map: di
             "manifest_stale": False,
             "manufacturing": {
                 "authorized": bool(facts.get("manufacturing_authorized")),
+                "order_allowed": False,
+                "power_on_allowed": False,
+                "power_on_observed": False,
+                "available": ok,
                 "reasons": facts.get("product_ready_reasons") or [],
             },
         },
+        "ladder": {},
         "proof": {
             "theorem_count": derived(0, None, evidence="NOT_YET",
                                      detail="Space Buddy 无 Lean 合同；不伪造"),
@@ -297,15 +339,17 @@ def derive_space(root: Path, src: ProjectSources, checker: dict, receipt_map: di
             "toolchain": None,
             "axiom_whitelist": [],
             "as_of": None,
+            "currency_basis": None,
         },
         "artifacts": {
-            "bound": derived(len((project.get("domains") or {})), src.fact("project", None,
-                                                                            evidence="ARTIFACT")),
+            "bound": derived(len((project.get("domains") or {})),
+                             src.fact("project", None, evidence="ARTIFACT")),
             "not_yet": derived(len(facts.get("package_missing") or []), None, evidence="NOT_YET"),
             "drift_count": derived(len(facts.get("cad_evidence_diffs") or []), None, evidence="TESTED"),
             "by_slot": {slot: (1 if value is not None else 0) for slot, value in quad.items()},
         },
-        "bom": {"total": derived(0, None, evidence="NOT_YET"), "check": derived(0, None, evidence="NOT_YET"),
+        "bom": {"total": derived(0, None, evidence="NOT_YET"),
+                "check": derived(0, None, evidence="NOT_YET"),
                 "hold": derived(0, None, evidence="NOT_YET"), "sample": []},
         "eda": {
             "netlist_erc_errors": derived(0 if facts.get("eda_project_verified") else None, None,
@@ -326,19 +370,9 @@ def derive_space(root: Path, src: ProjectSources, checker: dict, receipt_map: di
     }
 
 
-def _nine(project: dict) -> dict:
-    nine = dict(project.get("workbench_nine") or {})
-    nine.setdefault("appearance_progress",
-                    (project.get("appearance") or {}).get("g2_3_refinements", "见项目记录"))
-    return nine
-
-
 def derive_environment(root: Path, env: dict | None, probe: dict | None) -> dict:
     env = env or {}
-    checks = []
-    if probe:
-        for item in probe.get("components", []):
-            checks.append(item)
+    checks = list((probe or {}).get("components", []))
     return {
         "record": {
             "date": env.get("date"),

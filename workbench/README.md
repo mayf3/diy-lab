@@ -34,6 +34,7 @@ Mac 桌面入口：`python3 workbench/install_macos.py`。
 | `kernel/verify.py` | Spec→Model→Proof→Impl→Artifact→Runtime→Human 七层追溯 |
 | `kernel/gates.py` | 人工门禁与决策回执；方案选择≠制造授权 |
 | `kernel/envprobe.py` | 环境合同与实时探针 |
+| `kernel/adapters/m5.py` | **唯一权威**制造资格：直接调用 m5_manifest.py 的真实函数，输出七态阶梯 |
 | `kernel/ops.py` | 只读 / 重新生成 / 正式冻结三级操作 |
 | `kernel/conformance.py` | 追溯映射的 MAP 校验与负向注入 |
 | `knowledge/lessons.json` | PR #28–#43 工程经验库（机器可读） |
@@ -65,10 +66,24 @@ HTTP **不提供任意命令执行**。页面能写的只有本人备注与人�
 
 制造授权额外要求 `confirm_manufacturing` 与 `acknowledge_irreversible`；回执绑定 `release_hash`，候选或内容变化后旧授权自动失效。**普通方案选择永远不会关闭制造门禁。**
 
-## 状态与证据规则
+## 状态与证据规则（A4 回执模型）
 
 - 派生值必须带 `source`、`as_of`、`evidence`、`stale`。
-- 回执绑定检查运行时的源码树摘要；源码变化 → 回执 `stale`，不得继续当当前证据。
+- 每个检查声明 `inputs / outputs / external / toolchain`：
+  新鲜度只看 **inputs 的内容身份**（不看 mtime）；outputs（如 `verification.json`）不参与，
+  防止检查自己的产物把自己作废；仓库外 EDA 工程按内容快照绑定；工具链版本变化即过期。
+- Manifest 通过 `m5_dynamic` 成为 M5 回执的真实输入；修改 Manifest 或检查器本身都会使回执失效。
+- 运行前后各算一次输入摘要：变化 → `INPUT_CHANGED`，不得记为有效 PASS。
+- 回执校验 project/check 身份与 scope 声明；不得复用其他检查的 scope。
+
+## 制造资格七态（A2，不得互相冒充）
+
+`工件存在 → 验证通过 → 候选冻结 → 发布批准 → 允许下单 → 允许首次通电 → 实际通电观察`
+
+- 全部由 `kernel/adapters/m5.py` 调用 `m5_manifest.py` 的真实函数推导；工作台**不维护第二套规则**。
+- 验证器不可用 / 证据缺失 / 候选不匹配 → 全部 HOLD。
+- **本版本 HTTP 层禁用制造批准**（`manufacturing_approval_disabled`）：隔离全链验收
+  `workbench/test_freeze_flow.py` 通过后，由本人在本机执行 `workbench/freeze.py --approve`。
 - Manifest 漂移由工作台逐工件重算哈希发现，不依赖手工登记。
 - 门禁状态来自 `~/Documents/DIY/eda-toolchain/workbench-decisions.json`（仓库外）。
 - 任务状态不写进任务书；`tasks/*.tasks.json` 只含验收判据（check 名/工件路径）。
@@ -81,6 +96,10 @@ python3 workbench/kernel/conformance.py --check --negative
 ```
 
 `test_consistency.py` 会重建 `workbench.json` 并逐字段比较，防止手工编辑派生视图；`test_kernel.py` 覆盖 DAG 不变量、门禁规则、回执过期与此负向注入。
+
+## 回滚
+
+见 `workbench/ROLLBACK.md`（旧版工作树、LaunchAgent 备份、制造批准禁用说明）。
 
 ## 已知边界
 

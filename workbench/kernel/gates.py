@@ -181,7 +181,11 @@ def evaluate_gates(project: str, receipts: list[dict], state: dict) -> dict:
                 if latest.get("authorization_kind") != "manufacturing":
                     reason = "该回执是普通选择，不构成制造授权"
                 elif not manufacturing.get("authorized"):
-                    reason = "候选未满足制造条件：" + "；".join(manufacturing.get("reasons") or [])
+                    # 门禁关闭 = 结构批准成立 + 人工授权回执绑定当前候选；
+                    # 是否“允许下单”还要看七态阶梯的制造包条件（derive.ladder），
+                    # 两者不得混用——授权记录不自动等于可下单。
+                    reason = "候选未获发布批准：" + "；".join(
+                        manufacturing.get("reasons") or [])[:400]
                 elif not same_candidate:
                     reason = "回执绑定的候选与当前候选不一致（旧授权失效）"
                 else:

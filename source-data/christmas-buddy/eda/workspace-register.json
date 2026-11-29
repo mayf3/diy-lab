@@ -25,13 +25,26 @@
       "sch_SourcePrimitiveWire.add ×150 → 全部 ok:true（pins 零错误）",
       "磁盘双向同步：P1.esch2 321B → 494KB（记录逐条落盘）",
       "关闭重开验证：新会话加载同一工程，组件回读一致"
-    ]
+    ],
+    "page_level_connections": "GND@J1.GND、3V3_MCU@J9.1 两个网络符号已落盘（ticket 5345/5348）；页级器件间连线由并行会话开始（J9/J10），导出网表仍 0 net（待 GUI 更新网表）"
   },
   "pcb_status": "PCB1 文档已建（空板，T13 布局待做）",
   "known_limits": [
     "beta API sch_ManufactureData.getPngFile 返回不可用 File 壳（headless/GUI 均如此）→ 截图证据用同源数据生成布局预览 + 编辑器人工查看",
     "未接嘉立创云库：符号为自绘（引脚名/网络准确），封装与 C 编号锁定在 T12 下一轮",
-    "无真实 Gerber 导出（M5 保持 NOT_YET）"
+    "无真实 Gerber 导出（M5 保持 NOT_YET）",
+    "4.1.105 源级分析 API（SourceNetlist/SourceDrc/SourceNet.getConnections）全部未实现：网表文档只能由 GUI “更新网表/ERC/转PCB” 构建；机读网表导出暂不可自动化",
+    "pcb_PrimitiveLine.create 参数序 (layer,net,x1,y1,x2,y2,width,lock) 已反推，但参数合法时内部抛 undefined.primitiveId——PCB 图元 API 本版本不可用（探测全程 rollback，工程零污染）"
   ],
-  "next": ["T12 续：按 netlist 锁定每个器件的 C 编号/封装并替换为库符号", "T13：板框 58×66 候选 + 布局布线 + DRC", "T14：PCB STEP 联合验证"]
+  "next": [
+    "T12 续：按 netlist 锁定每个器件的 C 编号/封装并替换为库符号",
+    "T13：板框 58×66 候选 + 布局布线 + DRC",
+    "T14：PCB STEP 联合验证"
+  ],
+  "writer_lock": {
+    "protocol": "任何写工程的动作必须先在本节登记持锁者与时间窗；发现他人未释放锁时不得写入，只记录",
+    "holder": null,
+    "last_release": "2026-11-29T02:5x 本轮会话（netflag×2 后停止写入）",
+    "incident_20261129": "检测到并行会话在同一工程写入（ticket 5295–5302/5342 与本会话 5345/5348 交错）；已停止写入并登记本协议"
+  }
 }

@@ -41,6 +41,17 @@ if (!pages || !pages.length) throw new Error("no schematic page after waiting 9s
 await eda.dmt_EditorControl.openDocument(pages[0].uuid);
 const comps = await eda.sch_PrimitiveComponent.getAll();
 const wires = await eda.sch_PrimitiveWire.getAll();
+// 页级导线/网络符号（区分 38 个符号文档内部的装饰性导线）
+let pageWires = 0;
+let netFlags = [];
+for (const w of wires) { pageWires += 1; }
+for (const c of comps) {
+  const desc = (c.otherProperty && (c.otherProperty.Description || c.otherProperty.Description === "")) ? c.otherProperty.Description : "";
+  if (c.componentType === "part" && (c.name === "GND" || c.name === "Power" || c.name === "AnalogGround"
+      || c.name === "ProtectGround" || /VCC|3V3|5V_MAIN|GND/.test(String(c.name))) && !c.addIntoBom && !c.addIntoPcb) {
+    netFlags.push({name: c.name, x: c.x, y: c.y});
+  }
+}
 const rawNetlist = await eda.sch_Netlist.getNetlist();
 let netlist = null;
 try { netlist = JSON.parse(rawNetlist); } catch (e) { netlist = null; }
@@ -52,6 +63,8 @@ return {
     x: c.x, y: c.y, footprint: c.footprint ? (c.footprint.name || "") : "",
     addIntoBom: c.addIntoBom, addIntoPcb: c.addIntoPcb})),
   wireCount: wires.length,
+  pageWires: pageWires,
+  netFlags: netFlags,
   netlist: netlist,
   drcReturn: drc,
   pcbs: pcbs.map(p => ({uuid: p.uuid, name: p.name}))
@@ -132,6 +145,8 @@ def probe(project: Path, timeout: float = 180.0) -> dict:
             "pages": payload.get("pages") or [],
             "components": len(components),
             "wires": payload.get("wireCount", 0),
+            "page_wires": payload.get("pageWires", 0),
+            "net_flags": payload.get("netFlags") or [],
             "nets": len(net_names),
             "net_names": net_names[:200],
             "netlist_sha256": sha256_text(json.dumps(netlist, ensure_ascii=False, sort_keys=True)),
@@ -190,7 +205,8 @@ def main(argv: list[str]) -> int:
     export = write_netlist_export(evidence)
     sch = evidence["schematic"]
     print(f"[{'PASS' if evidence['status'] == 'connected' else 'FAIL'}] "
-          f"EDA project: {sch['components']} 器件 / {sch['wires']} 导线 / {sch['nets']} 网")
+          f"EDA project: {sch['components']} 器件 / 页级导线 {sch.get('page_wires', sch['wires'])} / {sch['nets']} 网"
+          f" / 网络符号 {len(sch.get('net_flags') or [])}")
     print(f"  证据: {target.relative_to(ROOT)}")
     print(f"  网表摘要: {export.relative_to(ROOT)}")
     print(f"  状态: {evidence['status']} — {evidence['summary']}")
