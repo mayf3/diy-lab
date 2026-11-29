@@ -249,8 +249,9 @@
       line('制造准备与授权', facts.order_authorized ? '已授权' : '未授权（不付款不下单）', facts.order_authorized ? 'good' : 'attention'),
       line('制造包是否齐全', facts.package_complete ? '齐全' : `未齐全（缺：${(facts.package_missing || []).join('、')}）`, facts.package_complete ? 'good' : 'attention'),
       line('PCB 是否完成', facts.pcb_status, facts.pcb_frozen ? 'good' : 'attention'),
+      line('原生 PCB 布局', facts.pcb_layout_started ? `草案完成 · ${facts.pcb_drc} · 44 针映射 29/29 · PCB↔CAD ${facts.pcb_joint_geometry_ok ? '10/10' : '未过'}（轴体未定档，未冻结）` : '未开始', facts.pcb_layout_started ? 'good' : 'attention'),
       line('当前阻断', (nine.blockers || []).join('；'), 'attention'),
-      line('版本四元组', `R1.${quad.pcb || '未开始'}.${quad.cad}.${quad.fw}.${quad.bom}`),
+      line('版本四元组', `R1.${quad.pcb || (facts.pcb_layout_started ? 'draft' : '未开始')}.${quad.cad}.${quad.fw}.${quad.bom}`),
       line('产品是否就绪', facts.product_ready ? '就绪' : '未就绪', facts.product_ready ? 'good' : 'attention'),
     ];
     const ownerRows = (nine.next_owner || []).map(o => `<li>${escapeHtml(o.who)}：${escapeHtml(o.what)}</li>`).join('');

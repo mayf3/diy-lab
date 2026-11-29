@@ -266,6 +266,61 @@ class QuadPartialTests(unittest.TestCase):
         self.assertFalse(out["checks"]["quad_complete"])
 
 
+class G5NativePcbTests(unittest.TestCase):
+    """G5：嘉立创原生 PCB 布局、44 针映射、持久化与 PCB↔CAD 联合检查。"""
+
+    PCB = ROOT / "source-data/agent-button-deck/pcba-v1/pcb"
+    NATIVE = PCB / "native"
+
+    def test_pinmap_evidence_all_checks_pass(self):
+        pm = json.loads((self.PCB / "pinmap-r1.json").read_text(encoding="utf-8"))
+        self.assertTrue(pm["summary"]["ok"], f"失败项: {pm['summary']['failed']}")
+        self.assertEqual(len(pm["pinmap"]), 44)
+        by = {(m["header"], m["pin"]): m for m in pm["pinmap"]}
+        self.assertEqual(by[("J1", 4)]["net"], "GPIO4")
+        self.assertEqual(by[("J1", 7)]["net"], "GPIO7")
+        for key in (("J1", 22), ("J3", 1), ("J3", 21), ("J3", 22)):
+            self.assertEqual(by[key]["net"], "GND")
+        self.assertAlmostEqual(by[("J1", 1)]["pad_y_mil"], 972.4, places=1)
+        self.assertAlmostEqual(by[("J1", 22)]["pad_y_mil"], -1127.6, places=1)
+        self.assertLess(max(m["err_mil"] for m in pm["pinmap"]), 0.2,
+                        "44 针与官方 DXF 推导偏差超 0.2mil")
+
+    def test_native_files_and_persistence(self):
+        for f in ("space-buddy-carrier-r1.epcb2", "space-buddy-carrier-r1.step",
+                  "pcb-layout-top.png", "pcb-readback.json", "persist-test.json",
+                  "MANIFEST.json"):
+            self.assertTrue((self.NATIVE / f).is_file(), f"缺原生归档 {f}")
+        persist = json.loads((self.NATIVE / "persist-test.json").read_text(encoding="utf-8"))
+        self.assertTrue(persist["identical"], "保存→关闭→重开读回必须一致")
+        rb = json.loads((self.NATIVE / "pcb-readback.json").read_text(encoding="utf-8"))
+        self.assertEqual(rb["drc"], [], "DRC 必须 0 error")
+        self.assertEqual(len(rb["pads"]), 48)
+        self.assertEqual(len(rb["lines"]), 5)
+
+    def test_joint_check_and_fcstd(self):
+        jc = json.loads((self.PCB / "joint" / "pcb-cad-joint.json").read_text(encoding="utf-8"))
+        self.assertTrue(jc["ok"], f"联合检查失败: {jc['failed']}")
+        self.assertEqual(len(jc["checks"]), 10)
+        self.assertEqual(jc["measured"]["holes"], 44)
+        self.assertEqual(jc["measured"]["mount_holes"], 4)
+        fcstd = ROOT / "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g5/joint-model.FCStd"
+        self.assertTrue(fcstd.is_file(), "真实 PCB 联合工程必须存在")
+
+    def test_validator_reports_layout_started_not_verified(self):
+        code, out = run_validator()
+        self.assertEqual(code, 0, f"校验器失败: {out.get('failures')}")
+        facts = out["facts"]
+        self.assertTrue(facts["pcb_layout_started"])
+        self.assertFalse(facts["pcb_design_verified"], "轴体未定档不得标设计验证")
+        self.assertFalse(facts["pcb_frozen"])
+        self.assertTrue(facts["pcb_joint_geometry_ok"])
+
+    def test_no_manufacturing_export(self):
+        for suffix in (".gbr", ".gtl", ".gbl", ".gko", ".gml", ".drl", ".zip"):
+            self.assertEqual(list((self.PCB).rglob(f"*{suffix}")), [], f"不得出现制造文件 {suffix}")
+
+
 class WorkbenchHardwareCardTests(unittest.TestCase):
     """首屏卡：硬件校验结果与九问数据必须存在且如实。"""
 
@@ -275,7 +330,7 @@ class WorkbenchHardwareCardTests(unittest.TestCase):
         self.assertTrue(hw.get("ok"), f"校验未通过：{hw.get('failures')}")
         facts = hw.get("facts") or {}
         self.assertFalse(facts.get("product_ready"), "产品未完成不得标就绪")
-        self.assertEqual(facts.get("pcb_status"), "进行中（原生工程已建立，产物未齐）")
+        self.assertEqual(facts.get("pcb_status"), "进行中（原生布局草案完成，未冻结）")
         self.assertFalse(facts.get("package_complete"))
         nine = wb.get("hardware_next") or {}
         for key in ("looks_like", "appearance_progress", "blockers",
@@ -410,8 +465,9 @@ class EdaTypeContractTests(unittest.TestCase):
         # PCB 对象已核验但设计未完成 → 四态不应全部为 True
         self.assertTrue(facts.get("pcb_object_verified"),
                         "PCB 对象应有读回核验")
-        self.assertFalse(facts.get("pcb_layout_started"),
-                        "布局未开始")
+        self.assertTrue(facts.get("pcb_layout_started"),
+                        "G5 原生布局证据存在时应标记已开始")
+        self.assertEqual(facts.get("pcb_drc"), "0 error")
         self.assertFalse(facts.get("pcb_design_verified"),
                         "设计验证未完成")
         self.assertFalse(facts.get("pcb_frozen"),
@@ -698,12 +754,12 @@ class G4AssemblyTests(unittest.TestCase):
         self.assertGreaterEqual(checks["checks"]["static_pair_count"], 400,
                                 "静态对遍历数应随 29 零件自动增长")
         steps = json.loads((self.OUT / "steps.json").read_text(encoding="utf-8"))["steps"]
-        self.assertGreaterEqual(len(steps), 12, "装配+拆卸步数（≥12；含断电拔 USB 时 13）")
+        self.assertGreaterEqual(len(steps), 13, "装配+拆卸步数（含断电拔 USB 共 13）")
         self.assertTrue(all(s["status"] in ("pass", "static") for s in steps))
         M = checks["measured"]
         self.assertEqual(M["travel"]["worst"]["vol"], 0.0, "键帽全区间（含偏心）0 穿模")
         self.assertIn("几何上插不进", M["reverse_insert"]["verdict"])
-        self.assertGreaterEqual(M["reverse_insert"]["min_pin_to_socket_mismatch_mm"], 0.23)
+        self.assertGreaterEqual(M["reverse_insert"]["min_pin_to_socket_mismatch_mm"], 0.30)
         self.assertGreater(M["fit"]["min_cross_feature_hole_gap"], 0.29)
 
     def test_receipt_binds_v3_and_tools(self):
@@ -712,11 +768,9 @@ class G4AssemblyTests(unittest.TestCase):
 
         def sha(p):
             return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-        # 模型脚本可以是 r3 或 r4（收敛轮使用 r4）
+        # G5 起回执必须绑定 r4（旧 r3 已不满足官方 DXF 针位修正）
         model = receipt["inputs"]["model_script_sha256"]
-        r3_ok = model == sha(self.ASM / "g4-assembly-r3.py")
-        r4_ok = self.ASM.joinpath("g4-assembly-r4.py").is_file() and model == sha(self.ASM / "g4-assembly-r4.py")
-        self.assertTrue(r3_ok or r4_ok, f"model_script_sha256 不匹配任何已知版本")
+        self.assertEqual(model, sha(self.ASM / "g4-assembly-r4.py"), "model_script_sha256 必须绑定 r4")
         self.assertEqual(receipt["inputs"]["dims_sha256"], sha(self.ASM / "assembly-dims.json"))
         self.assertEqual(receipt["checks_sha256"], sha(self.OUT / "checks.json"))
         self.assertEqual(receipt["steps_sha256"], sha(self.OUT / "steps.json"))

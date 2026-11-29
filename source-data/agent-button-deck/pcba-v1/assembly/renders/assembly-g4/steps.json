@@ -462,9 +462,9 @@
    ],
    "op": "用户（维修）",
    "status": "pass",
-   "bound": "采样通过·界限充分（终点余隙 0.57 ≥ 步长 0.5）",
+   "bound": "采样通过·界限充分（终点余隙 0.60 ≥ 步长 0.5）",
    "max_interference": 0.0,
-   "final_clear": 0.57,
+   "final_clear": 0.6,
    "worst_pair": null
   },
   {

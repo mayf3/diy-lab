@@ -559,7 +559,7 @@
       "cad_geometry_green": true,
       "eda_project_verified": true,
       "g4_evidence_valid": true,
-      "joint_verified": false,
+      "joint_verified": true,
       "package_complete": false,
       "acceptance_done": false,
       "manual_vs_evidence_consistent": true,
@@ -587,13 +587,17 @@
         "keys",
         "boss"
       ],
-      "pcb_status": "进行中（原生工程已建立，产物未齐）",
+      "pcb_status": "进行中（原生布局草案完成，未冻结）",
+      "pcb_layout_evidence": "source-data/agent-button-deck/pcba-v1/pcb/pinmap-r1.json",
+      "pcb_joint_evidence": "source-data/agent-button-deck/pcba-v1/pcb/joint/pcb-cad-joint.json",
+      "pcb_drc": "0 error",
+      "pcb_joint_geometry_ok": true,
       "pcb_frozen": false,
       "pcb_object_uuid": "9c301e7941e42cc1",
       "pcb_object_verified": true,
-      "pcb_layout_started": false,
+      "pcb_layout_started": true,
       "pcb_design_verified": false,
-      "joint_status": "PCB 原生 J1/J3 焊盘已导入（112KB epcb2）；待定位/板框/布线 → STEP 导出 → FreeCAD 联合验证",
+      "joint_status": "已验证（source-data/agent-button-deck/pcba-v1/pcb/joint/pcb-cad-joint.json）",
       "package_complete": false,
       "package_missing": [
         "EDA 原生工程",
@@ -614,7 +618,6 @@
       "product_ready_reasons": [
         "CAD 设计检查未有效通过（尺寸存在占位/待实测项：connector_protrusion,board_envelope,usb_ports,usb_opening,usb_plug_envelope,skirt_usb_clearance,body,keys,boss）",
         "PCB 版本未冻结（需真实 PCB 对象+DRC 全绿+联合验证通过）",
-        "板壳联合验证未完成",
         "制造包缺件：EDA 原生工程、Gerber、BOM（LCSC 编号）、CPL、PCB STEP、外壳 STEP、分件 STL、外壳 3MF、装配说明、零件清单、版本清单"
       ],
       "design_ready": false,
@@ -752,8 +755,8 @@
     "reverse_insert": "",
     "viewer": "/g4-assembly-viewer.html",
     "package": {
-      "file_count": 71,
-      "bytes": 8083965,
+      "file_count": 87,
+      "bytes": 11828584,
       "missing": "Gerber/钻孔/CPL/PCB STEP（PCB 未冻结）"
     },
     "manufacturing_blockers": [
@@ -780,21 +783,22 @@
   },
   "hardware_next": {
     "looks_like": "/g4-assembly-viewer.html",
-    "cad_done": "G4-0 装配检查 checks.json 全绿（14 零件、105 对、STEP 实算）；壳体外观沿用 G2-3 冻结版",
+    "cad_done": "G4-2 装配检查 29 零件/405 对/13 步全绿；G5 真实 PCB STEP 联合检查 10/10",
     "factory_can": "待厂家书面答复（询问单 10 条已备：底面插件焊/镶件 M3/热插拔座/试装测试/报价）",
     "blockers": [
-      "PCB Layout 草案进行中（EDA 原生画布已解锁；2 母排焊盘已导入）",
-      "样轴/DevKitC 到货实测回填",
-      "USB 对中公差待实测；键帽孔公差待小样校准"
+      "轴体 SKU 定档 + 到货实测（真实 MX 封装/针长）",
+      "USB 对中公差/键帽孔公差待小样实测",
+      "工厂书面答复（底面插件焊/针脚 1.6 与 1.5 支撑板顺序/镶件/试装）",
+      "首批采购尚未付款授权"
     ],
     "next_owner": [
       {
         "who": "负责人",
-        "what": "第一批下单（清单已终版）+ PR #31 复核合并"
+        "what": "确认采购单并付款（清单含真实 SKU/包装/链接）+ PR #31 复核"
       },
       {
         "who": "Agent",
-        "what": "到货实测回填+样轴封装绑定+G4 联合检查+EDA 原生 PCB 放置"
+        "what": "补充厂商书面咨询材料、到货实测回填、轴封装绑定与轴区布线（等 SKU）"
       }
     ],
     "needs_user": [
@@ -803,9 +807,9 @@
       "第一批付款授权"
     ],
     "copy": {
-      "factory_can": "待 DFM 答复（话术已备，等轴体 SKU 定档）",
+      "factory_can": "已备可直接提交的嘉立创咨询材料（底面插件焊/支撑板顺序/热插拔/镶件/分色打印/整机试装）",
       "package_incomplete_note": "缺件报告见 PR-C",
-      "product_not_ready_note": "未就绪——PCB 未开始、实物未适配、制造未授权"
+      "product_not_ready_note": "未就绪——PCB 原生布局草案完成但轴体未定档、杆件未实测、制造未授权"
     },
     "appearance_progress": "本轮外观原型完成（头盔双环/椭圆面罩/圆肩双臂/舷窗十字框/五角星节奏），几何检查全绿；未单独升级为用户确认冻结"
   },

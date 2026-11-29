@@ -315,14 +315,29 @@ def validate(project_path: Path, changed: list[str] | None = None) -> dict:
     # pcb_design_verified: DRC 全绿 + 联合验证通过（等 PR-B/C 实现）
     # pcb_frozen: 版本数字 + 上述全部
     pcb_object_verified = eda_verified and bool(pcb_object_uuid)
-    pcb_layout_started = False   # PR-B DRC 后才可标记
-    pcb_design_verified = False  # PR-B ERC+DRC 全绿 + PR-C 联合验证后才可标记
+
+    # G5：原生布局证据（真实读回 + 44 针映射 + 保存/重开一致 + DRC 0 error）
+    layout_json = ROOT / "source-data/agent-button-deck/pcba-v1/pcb/pinmap-r1.json"
+    joint_json = ROOT / "source-data/agent-button-deck/pcba-v1/pcb/joint/pcb-cad-joint.json"
+    layout_doc = json.loads(layout_json.read_text(encoding="utf-8")) if layout_json.is_file() else {}
+    joint_doc = json.loads(joint_json.read_text(encoding="utf-8")) if joint_json.is_file() else {}
+    layout_ok = bool(layout_doc.get("summary", {}).get("ok")) and \
+        len(layout_doc.get("pcb", {}).get("components", [])) >= 2
+    joint_ok = bool(joint_doc.get("ok"))
+    pcb_layout_started = layout_ok
+    # design_verified 仍须等：机械轴封装定档 + 轴区真实焊盘/网络 + 完整 Gerber/DRC 评审
+    pcb_design_verified = False
     pcb_frozen = (isinstance(revs.get("pcb"), int)
                   and pcb_object_verified and pcb_design_verified)
     pcb_evidence = eda_verified and outputs_verified and bool(pcb_object_uuid)
 
     facts["pcb_status"] = ("已冻结（rev %s）" % revs["pcb"]) if pcb_frozen and pcb_evidence else (
-        "进行中（原生工程已建立，产物未齐）" if eda_project else "未开始（无 R1 原生 EDA 工程）")
+        "进行中（原生布局草案完成，未冻结）" if pcb_layout_started else (
+            "进行中（原生工程已建立，产物未齐）" if eda_project else "未开始（无 R1 原生 EDA 工程）"))
+    facts["pcb_layout_evidence"] = str(layout_json.relative_to(ROOT)) if layout_json.is_file() else None
+    facts["pcb_joint_evidence"] = str(joint_json.relative_to(ROOT)) if joint_json.is_file() else None
+    facts["pcb_drc"] = "0 error" if layout_ok else "未执行/未通过"
+    facts["pcb_joint_geometry_ok"] = joint_ok
     facts["pcb_frozen"] = pcb_frozen and pcb_evidence
     facts["pcb_object_uuid"] = pcb_object_uuid or None
     facts["pcb_object_verified"] = pcb_object_verified

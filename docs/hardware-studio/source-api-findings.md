@@ -47,3 +47,49 @@
 - 持久化：换件+隔离→异步落盘→会话关闭→工程重开→导出→再导出逐字节一致（d3f46041…）
 - 断言脚本：`hardware/space-buddy-r1/eda-assert-netlist.py`（--check 只断言；参数化
   --net/--json；check_project.py 已接入——哈希同步篡改仍会被语义断言拒绝）
+
+## G5 原生 PCB（2026-11-29，headless 会话 ac40c231…）
+
+### 解锁链路（按顺序）
+
+1. `pcb_Document.importChanges(schUuid, true)` —— **位置参数**，第二参 `force=true` 跳过交互；无参/仅 schUuid 返回 true 但 0 元件。
+2. `dmt_EditorControl.openDocument(pcbUuid)` —— **返回完整 tabId**（`uuid@工程hash…`），不是裸 uuid。
+3. `dmt_EditorControl.getDocumentReadyState(tabId)` === `"ready"` 才可读写（裸 uuid 报 notLoaded）。
+4. `dmt_Board.createBoard(schUuid, pcbUuid)` 建立关联（返回板名）。
+
+### 图元 API（全部**位置参数**；对象写法失败）
+
+| API | 签名（实测） | 备注 |
+| --- | --- | --- |
+| `pcb_PrimitiveLine.create` | `(net, layerId, startX, startY, endX, endY, lineWidth, primitiveLock)` | 单位 mil |
+| `pcb_PrimitivePad.create` | `(layer, padNumber, x, y, rotation, pad, net, hole, holeOffsetX, holeOffsetY, holeRotation, metallization, padType, specialPad, maskExpansion, heatWelding, primitiveLock)` | `pad=["RECT",w,h,0]`/`["ELLIPSE",w,h]`；`hole=["ROUND",dia]`；安装孔 layer=12、metallization=false |
+| `pcb_PrimitiveString.create` | `(layer, x, y, text, fontFamily, fontSize, …)` | 顺序错会报 undefined |
+| `pcb_PrimitivePolyline.create` | `(net, layerId, polygon, lineWidth, primitiveLock)` | polygon 必须是 `eda.pcb_MathPolygon.createPolygon([x0,y0,"L",x1,y1,…])` |
+| `pcb_PrimitiveComponent.modify` | `(id, {layer,x,y,rotation})` | layer=2 底面镜像；焊盘随动 |
+
+图层 id：1=Top、2=Bottom、3=TopSilk、4=BottomSilk、11=BoardOutline、12=Multi-Layer。
+画布单位 **mil**（100mil=2.54mm）；板框 62×72mm = 2440.94×2834.65mil（1mil 取整后实测 61.976×71.984）。
+
+### 镜像/针序（本轮关键）
+
+- 原生 STEP 实测 `y_eda(mm) = y_assembly(mm)`；**不要假设 EDA y 与 FreeCAD y 相反**。
+- 1×22P 母排放底面时：`rotation=90` 使 pad1 落在组件 y−1050mil（−y），`rotation=270` 使 pad1 落在 +1050mil（+y）。倒装 DevKitC 的 pin1 在 +y 远端 → 必须 **270**。
+- 官方尺寸 DXF（ESP32-S3-DevKitC-1 V1.1, 2022-04-29）焊盘中心：x=1.27/24.13、pin1 y=61.30、pin22 y=7.96、板 62.74×25.40。倒装变换 `x_carrier=25.40−x_local`。
+
+### 验证与导出
+
+| API | 用法 | 结果 |
+| --- | --- | --- |
+| `pcb_Drc.check(true,false,true)` | 详错模式 | 无错返回 `[]`；`(true,false,false)` 无错返回 `true` |
+| `pcb_Document.save()` | — | true |
+| `dmt_EditorControl.closeDocument(tabId)` | — | true；重开后读回逐字段一致 |
+| `pcb_ManufactureData.get3DFile(name,"step",["Component Model"],"Outfit",false)` | 返回 File | `.text()` 1.99MB；含板+母排 3D |
+| `dmt_EditorControl.zoomToAllPrimitives(tabId)` + `getCurrentRenderedAreaImage()` | 需先 openDocument | 返回 PNG Blob；未 open 时 undefined/空 |
+| `sys_FileManager.getDocumentSource()` | — | 返回原生 `.epcb2` 文本（DOCHEAD/CANVAS…行式） |
+
+### 坑
+
+- 任何测试图元都会留在真实 PCB 上；先记录特征再删除（本轮清除 lines:2/pads:1/strings:1/polyline）。
+- `getCurrentRenderedAreaImage` 必须在 `openDocument` 后用**无参或真实 tabId**；`activateDocument`/`zoomToAllPrimitives` 对裸 uuid 返回 false。
+- `RayTracerEngine.exportImage()` 在无 3D 视图时挂起超时，不可用。
+- 大文件（STEP/源码）经 invoke 分块取回（300–400KB/次）并写盘，避免上下文膨胀。

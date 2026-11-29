@@ -51,7 +51,17 @@ def gen_manifest() -> dict:
         files.append({"path": rel(f), "kind": "零件 STL（3D 打印分件）", "sha256": sha(f), "bytes": f.stat().st_size})
     for f in [BASE / "pcb/draft/pcb-draft-r1.json", BASE / "pcb/draft/pcb-draft-r1.svg"]:
         if f.is_file():
-            files.append({"path": rel(f), "kind": "PCB 布局草案", "sha256": sha(f), "bytes": f.stat().st_size})
+            files.append({"path": rel(f), "kind": "PCB 布局草案（G3 参数化）", "sha256": sha(f), "bytes": f.stat().st_size})
+    for f in sorted((BASE / "pcb/native").glob("*")):
+        if f.is_file():
+            files.append({"path": rel(f), "kind": "PCB 原生证据（G5 导出/截图/读回/官方 DXF）",
+                          "sha256": sha(f), "bytes": f.stat().st_size})
+    for f in [BASE / "pcb/pinmap-r1.json", BASE / "pcb/pinmap-r1.md",
+              BASE / "pcb/joint/pcb-cad-joint.json", BASE / "pcb/joint/pcb-cad-joint.md",
+              BASE / "assembly/renders/assembly-g5/joint-model.FCStd"]:
+        if f.is_file():
+            files.append({"path": rel(f), "kind": "PCB↔CAD 联合证据（G5）", "sha256": sha(f),
+                          "bytes": f.stat().st_size})
     fw = BASE / "firmware-hid"
     for name, kind in (("AgentButtonDeckHID.ino", "固件源码"),
                        ("build-evidence.json", "固件编译证据"),
@@ -69,12 +79,12 @@ def gen_manifest() -> dict:
         "package": "Space Buddy R1 · G4-1 制造评审包（不含 Gerber——PCB 未冻结）",
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "generated_by": "manufacturing/build_package.py",
-        "version": {"pcb": None, "cad": 3, "fw": "compiled-untested-1", "bom": "batch1-v3"},
+        "version": {"pcb": "layout-draft-g5", "cad": 4, "fw": "compiled-untested-1", "bom": "batch1-v3"},
         "eda_native_project": eda_ref,
         "files": files,
         "file_count": len(files),
         "total_bytes": sum(f["bytes"] for f in files),
-        "missing": "见 missing-items.md（Gerber/钻孔/CPL/PCB STEP 因 PCB 未冻结缺件）",
+        "missing": "见 missing-items.md（Gerber/钻孔/CPL 因 PCB 未冻结缺件；PCB STEP/截图/DRC 已有真实导出）",
         "order_authorized": False,
     }
     return manifest
@@ -143,7 +153,7 @@ def gen_insert_map() -> dict:
 def gen_docs(draft: dict, checks: dict) -> dict:
     M = checks["measured"]
     docs = {}
-    docs["assembly-sequence.md"] = f"""# 装配顺序（G4-1，DRAFT-UNFROZEN）
+    docs["assembly-sequence.md"] = f"""# 装配顺序（G5，DRAFT-UNFROZEN）
 
 按验证器逐步路径（0.5mm 保守采样，全部 0 干涉）排列：
 
@@ -157,7 +167,7 @@ def gen_docs(draft: dict, checks: dict) -> dict:
 | 用户 | 压键帽 ×4；合上壳 | 用户 |
 | 用户 | 插 USB 线 | 用户 |
 
-验证依据：steps.json（S1–S6 全部 pass）+ checks.json + receipt.json。
+验证依据：steps.json（S1–S13 全部 pass）+ checks.json + receipt.json；G5 联合检查见 pcb/joint/pcb-cad-joint.json。
 儿童场景：装配、通电、检查由成人完成（非玩具认证产品）。
 """
     docs["procurement-notes.md"] = f"""# 采购与工艺备注（不构成下单授权）
@@ -172,10 +182,12 @@ def gen_docs(draft: dict, checks: dict) -> dict:
     clr = M["clearances"]
     tol = M["tolerance_tables"]
     release = M.get("release_blockers", [])
-    docs["dfm-report.md"] = f"""# DFM 自检报告（G4-1；官方 DFM 工具待 Gerber）
+    docs["dfm-report.md"] = f"""# DFM 自检报告（G5；官方 DFM 工具待 Gerber）
 
 ## 已通过（机器验证）
-- 虚拟装机检查 checks.json: **{'OK' if checks['ok'] else 'FAILED'}**（29 零件 / 405 对静态干涉=0 / 12 步装配+拆卸路径 / 键帽全区间行程+偏心 / 孔阵 / 焊脚避让 / 反插几何阻断）
+- 虚拟装机检查 checks.json: **{'OK' if checks['ok'] else 'FAILED'}**（29 零件 / 405 对静态干涉=0 / 13 步装配+拆卸路径 / 键帽全区间行程+偏心 / 孔阵 / 焊脚避让 / 反插几何阻断）
+- **G5 原生 PCB**：44 个母排焊盘与官方 DevKitC-1 v1.1 DXF 逐针对应（最大偏差 0.041mil）；DRC 0 error；保存→关闭→重开读回一致；原理图-PCB-固件 GPIO4–7/GND 一致
+- **G5 PCB↔CAD 联合检查 10/10**：真实板框 61.951×71.959×1.600mm、44 孔零漂移、4×Ø3.6 安装孔、母排塑体 2.5×55.89×8.5/针脚 +1.6、支撑板 44×Ø2.5 避让全部对齐
 - 最小间隙（STEP 实算）：DevKitC→底座 {clr.get('devkitc_to_base')}mm；键帽→壳体 {clr.get('cap_to_body')}mm；载板→内壁 {clr.get('carrier_to_body')}mm；插头→壳体 {clr.get('plug_to_body')}mm
 - 公差最坏情况：载板-内腔 {tol['carrier_to_case']['worst_per_side']}mm（{tol['carrier_to_case']['verdict']}）；键帽孔 {tol['cap_hole']['worst_per_side']}mm（{tol['cap_hole']['verdict']}）
 - 制造放行阻断项（FAIL/UNKNOWN，{len(release)} 项）：{'; '.join(release)}
@@ -185,19 +197,34 @@ def gen_docs(draft: dict, checks: dict) -> dict:
 - **螺丝位置堆叠**：径向 0.2mm < 位置误差 0.25mm → 载板过孔建议 Ø3.6（装配图已注）
 - Monte Carlo（假设分布）：USB 对中失败率 {M['monte_carlo']['usb_alignment_fail_rate']*100:.1f}%、键帽侧向过盈率 {M['monte_carlo']['keycap_side_interference_rate']*100:.1f}% —— 分布未实测，仅敏感度探索
 - 母排底面插件焊、镶件安装、热插拔座（如选 B）均待厂家书面确认
+- **针脚/支撑板顺序**：原生 STEP 显示母排针脚高出版面 1.6mm > 支撑板 1.5mm；Ø2.5 过孔可容纳，但焊接必须在支撑板之前完成（见询问单第 3 条）
 
 ## 待办
+- 轴体定档后补齐四个轴区焊盘/走线，再冻结 PCB
 - PCB 冻结后：嘉立创官方 DFM（jlc-dfm.com，需 Gerber/源文件）完整检查
 - 小样实测：键帽十字孔 / 轴体定位 / USB 开口 / 螺母孔（见 reliability-matrix.md）
 """
-    docs["factory-inquiry.md"] = """# 工厂专项询问清单（可直接发送；回复请留档）
+    docs["factory-inquiry.md"] = """# 嘉立创制造咨询（可直接提交 · G5 · 2026-11-29）
 
 致嘉立创（PCB/PCBA + 3D 打印）：
+本单为首件样机（1–5 件），非量产；PCB 为原生布局草案（DRC 0 error，未冻结，轴体待定档）。
+请逐条书面回复（1–10），未回复项本团队保持 UNKNOWN，不据此下单。
 
-## PCB / PCBA
+**随附材料（可上传/邮件）**
+1. `pcb/native/pcb-layout-top.png` —— 嘉立创 EDA 原生布局截图（顶层视角）
+2. `pcb/native/space-buddy-carrier-r1.step` —— PCB 3D（含两枚母排模型）
+3. `pcb/pinmap-r1.md` —— 44 针官方映射与坐标
+4. `manufacturing/package/assembly-drawing.html` —— 装配示意（高度链/键位/镶件）
+5. `manufacturing/package/insert-map.json` —— M3 镶件位置图数据
+6. `manufacturing/package/process-color-list.md` —— 分件材料/颜色
+
+## PCB / PCBA（本轮已有原生布局草案，可附截图/STEP）
+0. 载板：2 层 FR4 1.6mm，62×72mm，绿油白字；44×Ø1.05 插件孔（1.60mm 方/圆焊盘）、4×Ø3.6 非金属化安装孔、底面 2×1×22P 母排、顶面 4 个 MX 轴区（待定档）。请确认最小线宽/间距（当前 GND 20mil）与孔环是否满足贵司标准工艺。
 1. 1×22P 2.54 母排（BX-PM2.54-1-22PY）采用**板底插件焊**（元件在底面、焊盘面过波峰）是否可承接？如需波峰治具请报价。
 2. 四键机械轴：路线 A 直焊 MX 轴（手插+厂焊）与路线 B 焊 Kailh 热插拔座（客供料或代购，请确认 CPG151101S11 对应 LCSC 编号与封装），两条路线分别报价与交期？
 3. 客供料（轴/热插拔座）邮寄通道与贴装费规则。
+3b. **焊接顺序**：母排针脚在载板顶面高 1.6mm，而轴支撑板厚 1.5mm（Ø2.5 过孔避让）。请确认先焊母排→再装支撑板→最后焊轴体的顺序与治具；若贵司要求支撑板一体回流，请说明可行工艺。
+3c. 板底母排塑体高 8.5mm，过波峰/回流时如何保护塑体与防止浮高？
 4. 板厚 1.6±0.16、母排塑高 8.5 的实际来料公差可否书面确认？
 5. 能否提供：AOI/飞针电测（含短路/开路）、上电功能测试（四键 F13–F16）？测试点建议见电测说明。
 
@@ -214,13 +241,14 @@ def gen_docs(draft: dict, checks: dict) -> dict:
 
 | 缺件 | 原因 | 前置条件 |
 | --- | --- | --- |
-| Gerber / 钻孔文件 | PCB 尚未在 EDA 原生画布完成布局（importChanges 需确认对话框，自动环境受阻） | PCB Layout 冻结 + 授权导出 |
-| CPL / 坐标文件 | 同上 | 同上 |
-| PCB STEP | 同上 | 同上 |
+| Gerber / 钻孔文件 | 原生布局草案已存在（DRC 0 error），但轴体未定档、未冻结 | 轴封装绑定 + 冻结 + 授权导出 |
+| CPL / 坐标文件 | 同上（且轴/母排插件坐标需工厂工艺确认） | 同上 |
+| PCB STEP | ✅ 已导出并归档：pcb/native/space-buddy-carrier-r1.step（1.99MB） | — |
 | 官方 DFM 报告（jlc-dfm.com） | 需 Gerber/源文件上传 | Gerber 生成后 |
 | 报价 / 交期 | 需厂家回复 factory-inquiry.md | 厂家书面回复 |
-| 小样实测证据 | 需负责人授权采购试印/试装 | Batch 5 授权 |
+| 小样实测证据 | 需负责人授权采购试印/试装 | 采购授权 |
 | 固件烧录与功能实测 | 需 DevKitC 到货 | 实物 |
+| 轴区焊盘/布线 | 轴体 SKU 未定档 | 样轴定档 |
 """
     docs["process-color-list.md"] = """# 工艺与颜色清单
 
@@ -242,15 +270,17 @@ def gen_docs(draft: dict, checks: dict) -> dict:
 | --- | --- | --- |
 | 原理图网表断言（GPIO/GND/隔离） | 软件 | ✅ 52 项全过（eda-assert-netlist.py） |
 | ERC 0 error | 软件 | ✅（2 组预期浮动，逐引脚分类） |
-| PCB DRC | 软件 | ⏳ 待 PCB Layout |
-| 原理图↔PCB 网表一致性 | 软件 | ⏳ 同上（PCB 未布局） |
+| PCB DRC | 软件 | ✅ 0 error（原生画布 pcb_Drc.check；轴区未布线） |
+| 原理图↔PCB 网表一致性 | 软件 | ✅ 44 针映射 29/29（官方 DXF，最大偏差 0.041mil） |
+| PCB↔CAD 几何一致性 | 软件 | ✅ 10/10（真实 STEP 替换占位） |
+| PCB 工程可恢复 | 软件 | ✅ 保存→关闭→重开读回一致（哈希相同） |
 | GPIO↔固件映射（K1–K4/F13–F16） | 软件 | ✅ check_firmware_mapping.py |
 | 开机按住不误触发 | 软件+实物 | ✅ 代码级（初态=digitalRead）；⏳ 实物 |
 | 去抖/连按 | 软件+实物 | ✅ 代码级（35ms）；⏳ 实物 |
 | 多键同时按压 | 软件+实物 | ✅ 代码级（逐键独立状态）；⏳ 实物 |
 | USB HID 枚举/重插恢复 | 软件+实物 | ✅ 代码级（USB.begin）；⏳ 实物 |
 | PCB 短路/开路 | 工厂 | ⏳ 待厂家 AOI/飞针（询问单第 5 条） |
-| 反插防护 | 设计+工厂 | ⚠️ 无机械键位（几何可反插）；缓解=丝印+装配图+出厂电测 |
+| 反插防护 | 设计+工厂 | ⚠️ 针位不对称使旋转/错行最小错位 0.30mm > 可插入 0.23mm；仍靠丝印+装配图+出厂电测 |
 | 裸露尖锐焊点 | 设计 | ⚠️ 母排焊脚位于载板底面（8.5mm 间隙内）；建议选用短脚或过孔封边——DFM 待确认 |
 | 键帽/小件固定 | 实物 | ⏳ 样轴摩擦配合实测 |
 

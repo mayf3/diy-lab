@@ -230,25 +230,25 @@
    },
    "body": {
     "v": [
-     8.5,
-     55.0,
+     2.5,
+     55.89,
      8.5
     ],
-    "tol": 0.3,
-    "src": "推导：22×2.54=55.88 减端部倒角≈0.9；G4-1 发现旧 51.4 < 焊盘首末中心 53.34（缺陷修复）。**待 BX-PM2.54-1-22PY datasheet/官方 STEP 回填**",
-    "confidence": "placeholder",
-    "measure": "awaiting"
+    "tol": 0.2,
+    "src": "嘉立创 EDA 原生 STEP 导出（9c301e7941e42cc1）solid1/solid2 bbox：宽 2.50、长 55.89、高 8.50；原占位 [8.5,55.0,8.5] 偏保守/偏短。非 datasheet，待工厂书面确认",
+    "confidence": "eda-3d-export",
+    "measure": "step-measured"
    },
    "pin": {
     "v": {
      "dia": 0.8,
-     "tail_above_pcb": 1.0,
+     "tail_above_pcb": 1.6,
      "fillet_r": 0.5,
      "socket_bore": 1.1,
      "accept_depth": 6.0
     },
     "tol": 0.1,
-    "src": "方形针≈0.64 取 Ø0.8 包络；焊脚/锡量包络为占位（待 datasheet/工艺确认）",
+    "src": "原生 STEP：针脚顶 z=3.2（板厚 1.6 上方 1.6）；方形针≈0.64 取 Ø0.8 包络；锡量仍为占位",
     "confidence": "placeholder",
     "measure": "awaiting"
    }
@@ -297,6 +297,13 @@
     "src": "Micro-USB 连接器公称外廓假设",
     "confidence": "assumed",
     "measure": "awaiting"
+   },
+   "pin_offset_from_usb_edge": {
+    "v": 7.96,
+    "tol": 0.15,
+    "src": "乐鑫官方尺寸 DXF（DXF_ESP32-S3-DevKitC-1_V1.1_20220429）：44 焊盘 SOLID 中心，pin1 y=61.30、pin22 y=7.96（板 62.74×25.40，自 USB 端计）；2026-11-29 复核",
+    "confidence": "official-drawing",
+    "measure": "drawing-read"
    }
   },
   "switch": {

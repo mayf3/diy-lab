@@ -1,4 +1,4 @@
-# 装配顺序（G4-1，DRAFT-UNFROZEN）
+# 装配顺序（G5，DRAFT-UNFROZEN）
 
 按验证器逐步路径（0.5mm 保守采样，全部 0 干涉）排列：
 
@@ -12,5 +12,5 @@
 | 用户 | 压键帽 ×4；合上壳 | 用户 |
 | 用户 | 插 USB 线 | 用户 |
 
-验证依据：steps.json（S1–S6 全部 pass）+ checks.json + receipt.json。
+验证依据：steps.json（S1–S13 全部 pass）+ checks.json + receipt.json；G5 联合检查见 pcb/joint/pcb-cad-joint.json。
 儿童场景：装配、通电、检查由成人完成（非玩具认证产品）。
