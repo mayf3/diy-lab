@@ -1,0 +1,43 @@
+{
+  "schema": "cbu-decision-e2e/1.0",
+  "date": "2026-11-29",
+  "port": 8136,
+  "steps": [
+    {
+      "step": "初始",
+      "ok": true,
+      "detail": "尚无回执"
+    },
+    {
+      "step": "提交 local（回执绑 digest）",
+      "ok": true,
+      "detail": "digest=c8dc28591e08"
+    },
+    {
+      "step": "修改候选→STALE",
+      "ok": true,
+      "detail": "a9bf695337→86e461bdf7"
+    },
+    {
+      "step": "改后重新确认→重新闭合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "恢复候选→再次 STALE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "最终确认→闭合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "隔离：真实库 0 条 / 临时库 3 条",
+      "ok": true,
+      "detail": "0/3"
+    }
+  ],
+  "result": "PASS"
+}

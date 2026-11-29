@@ -126,7 +126,8 @@ class Workbench:
             result[project] = {
                 "gates": gate_kernel.evaluate_gates(
                     project, relevant,
-                    next((p for p in self.catalog()["projects"] if p["id"] == project), {})),
+                    next((p for p in self.catalog()["projects"] if p["id"] == project), {}),
+                    root=self.repo_root),
                 "receipts": relevant,
                 "store": str(self.decisions.path),
             }
@@ -154,7 +155,7 @@ class Workbench:
         try:
             receipt = gate_kernel.make_receipt(
                 project, gate, choice, note=str(body.get("note") or ""),
-                state=state, authorization_kind=kind)
+                state=state, authorization_kind=kind, root=self.repo_root)
         except (KeyError, ValueError) as exc:
             raise WorkbenchError(400, "invalid_decision", str(exc)) from None
         receipt["recorded_via"] = "local-browser"
@@ -622,11 +623,14 @@ def main(argv=None):
     parser.add_argument("--host", type=loopback_host, default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8135)
     parser.add_argument("--state-file", type=Path, default=Path.home() / "Documents/DIY/eda-toolchain/workbench-state.json")
+    parser.add_argument("--decisions-file", type=Path, default=None,
+                        help="决策回执存储（默认 ~/Documents/DIY/eda-toolchain/workbench-decisions.json；验收时用临时文件隔离）")
     parser.add_argument("--check", action="store_true", help="检查文件、配置与实际 doctor，不启动 HTTP 服务")
     args = parser.parse_args(argv)
     if not 0 <= args.port <= 65535:
         parser.error("port 必须在 0–65535 范围内")
-    app = Workbench(Path(__file__).resolve().parent.parent, args.state_file)
+    app = Workbench(Path(__file__).resolve().parent.parent, args.state_file,
+                    decisions_file=args.decisions_file)
     try:
         app.catalog()
         if not (app.web_root / "index.html").is_file():

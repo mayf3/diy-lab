@@ -9,10 +9,10 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T03:32:55+00:00",
-  "duration_s": 0.1,
+  "started_at": "2026-11-29T05:05:04+00:00",
+  "duration_s": 0.06,
   "counts": null,
-  "tree_digest": "7cd88ce6d373a171ff8c55fb7cef24f1daac2f7833b408fa27a61282945ef42b",
+  "tree_digest": "ffc5c7466a0612dbf34f2e558ce8606cff8c94900b66933f73186f450b365893",
   "tree_files": 65,
   "scope": [
     "../content/",

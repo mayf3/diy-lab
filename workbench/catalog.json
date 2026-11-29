@@ -280,6 +280,31 @@
       "id": "cb-adversarial-audit",
       "path": "source-data/christmas-buddy/phase5/adversarial-audit.json",
       "name": "对抗用例计数审计（53/59/61 并集=61 零丢失）"
+    },
+    {
+      "id": "cb-selection-matrix",
+      "path": "source-data/christmas-buddy/eda/selection-matrix.json",
+      "name": "唯一权威选型矩阵（38/38，21 VERIFIED / 15 HOLD / 2 NA）"
+    },
+    {
+      "id": "cb-datasheet-review",
+      "path": "source-data/christmas-buddy/eda/datasheet-review.json",
+      "name": "数据手册复核（9 GAP / 8 PASS / 2 HOLD —— 网表修订依据）"
+    },
+    {
+      "id": "cb-physical-map",
+      "path": "source-data/christmas-buddy/eda/physical-map-receipt.json",
+      "name": "逻辑引脚→物理焊盘交叉验证（55 映射 / 0 缺陷 / 95 待封装）"
+    },
+    {
+      "id": "cb-pcb-attempt",
+      "path": "source-data/christmas-buddy/eda/pcb-outline-attempt.json",
+      "name": "PCB 板框 API 尝试回执（签名已实测；板框层语义未解，不盲写）"
+    },
+    {
+      "id": "cb-decision-e2e",
+      "path": "source-data/christmas-buddy/phase5/decision-e2e-receipt.json",
+      "name": "决策 STALE 全链 HTTP 验收（7/7，隔离 store）"
     }
   ],
   "resources": [
