@@ -1,0 +1,63 @@
+{
+    "error_string": "Success.",
+    "export_time": 0,
+    "layer_height": 0.20000000298023224,
+    "plate_index": 0,
+    "prepare_time": 10,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bottom surface": 32.71999740600586,
+                "Bridge": 17.01286506652832,
+                "Custom": 1.0823276042938232,
+                "Inner wall": 22.473285675048828,
+                "Internal solid infill": 36.5542106628418,
+                "Outer wall": 31.513187408447266,
+                "Skirt": 2.7421505451202393,
+                "Sparse infill": 21.662124633789063,
+                "Top surface": 18.636001586914063,
+                "Travel": 18.64313507080078,
+                "Undefined": 18.43292808532715
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "",
+                    "id": 1,
+                    "main_used_g": 0.0,
+                    "total_used_g": 0.0
+                }
+            ],
+            "generate_support_material_time": 13,
+            "id": 1,
+            "infill_time": 44,
+            "layer_filament_change": 0,
+            "main_predication": 201.95816040039063,
+            "make_perimeters_time": 41,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 12.0,
+                        "height": 3.0,
+                        "width": 39.999996185302734,
+                        "x": 79.99999237060547,
+                        "y": 94.0,
+                        "z": 0.0
+                    },
+                    "id": 5,
+                    "name": "C2-hole-gauge.stl",
+                    "triangle_count": 1036
+                }
+            ],
+            "sliced_time": 205,
+            "sliced_time_with_cache": 85,
+            "total_predication": 202.8302764892578,
+            "triangle_count": 1036,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 20.0,
+    "wall_loops": 2
+}

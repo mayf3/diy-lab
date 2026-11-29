@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""圣诞精灵语音原型 v0.2（Phase 5 §7/Batch 2）——修复 Review #4729502011 / #4729502012。
+"""圣诞精灵语音原型 v0.3（Phase 5 Batch 3 · Task E）——状态机驱动 + 双预检。
 
 v0.2 变更：
   - **parental.json 真实生效**：启动即加载+校验（结构/枚举/时段格式）；非法即拒绝运行。
@@ -40,6 +40,11 @@ from dataclasses import dataclass, field
 import time
 from datetime import datetime, time as dt_time
 from pathlib import Path
+
+_FW = Path(__file__).resolve().parents[1] / "firmware"
+if str(_FW) not in sys.path:
+    sys.path.insert(0, str(_FW))
+import state_machine as SM  # noqa: E402  （与 Lean ChristmasBuddy.StateMachine 逐分支镜像）
 
 HERE = Path(__file__).parent
 OUT = HERE / "demo-output"
@@ -107,9 +112,40 @@ SECURITY_RULES = [
 ]
 WAKE_RULES = (("醒来", "解除静音", "开机"), "WAKE")
 
-@dataclass
-class SessionState:
-    muted: bool = False
+class VoiceSession:
+    """会话行为：以固件状态机（Lean 镜像）为唯一转移模型。
+
+    - GOODNIGHT 态 ⇔ 静音/就寝生效：speaker_on=False（播放前复核）。
+    - 所有转移只经 SM.step；不得在语音层私自改状态。
+    """
+    def __init__(self):
+        self.state = SM.State.IDLE
+        self.history: list[tuple[str, str]] = []
+
+    def _go(self, event: SM.Event) -> None:
+        self.state = SM.step(self.state, event)
+        self.history.append((event.value, self.state.value))
+
+    def push_to_talk(self): self._go(SM.Event.PUSH_TO_TALK)
+    def release_talk(self): self._go(SM.Event.RELEASE_TALK)
+    def cloud_done(self): self._go(SM.Event.CLOUD_DONE)
+    def cloud_fail(self): self._go(SM.Event.CLOUD_FAIL)
+    def speak_done(self): self._go(SM.Event.SPEAK_DONE)
+    def sleep(self): self._go(SM.Event.SLEEP)
+    def wake(self): self._go(SM.Event.WAKE)
+    def fatal(self): self._go(SM.Event.FATAL)
+
+    @property
+    def muted(self) -> bool:
+        return self.state is SM.State.GOODNIGHT
+
+    @property
+    def speaker_on(self) -> bool:
+        return SM.speaker_on(self.state)
+
+
+class SessionState(VoiceSession):
+    """兼容旧名。"""
 
 def security_gate(text: str) -> tuple[str | None, str | None]:
     t = text.lower()
@@ -140,28 +176,99 @@ def tts(text: str, out: Path) -> Path:
     return out
 
 class Player:
-    """受控播放器：可终止当前播放；音量受 parental 限制。"""
+    """受控播放器：音量受 parental 限制；支持**播放期间**异步停止（真实子进程）。
+    play_async 返回 (线程, 句柄)；stop() 可在任意线程调用（同步 STOP 与异步停止同一实现）。"""
     def __init__(self, parental: Parental):
         self.parental = parental
         self._proc: subprocess.Popen | None = None
+        self._lock = threading.Lock()
 
     def play(self, wav: Path) -> dict:
         factor = self.parental.volume_factor
-        self._proc = subprocess.Popen(["afplay", "-v", f"{factor:.2f}", str(wav)])
-        self._proc.wait()
-        code = self._proc.returncode
-        self._proc = None
+        with self._lock:
+            self._proc = subprocess.Popen(["afplay", "-v", f"{factor:.2f}", str(wav)])
+            proc = self._proc
+        proc.wait()
+        code = proc.returncode
+        with self._lock:
+            if self._proc is proc:
+                self._proc = None
         return {"volume_factor": factor, "exit_code": code}
 
+    def play_async(self, wav: Path) -> threading.Thread:
+        th = threading.Thread(target=self.play, args=(wav,), daemon=True)
+        th.start()
+        return th
+
     def stop(self) -> bool:
-        if self._proc and self._proc.poll() is None:
-            self._proc.terminate()
+        with self._lock:
+            proc = self._proc
+        if proc and proc.poll() is None:
+            proc.terminate()
             try:
-                self._proc.wait(timeout=2)
+                proc.wait(timeout=2)
             except subprocess.TimeoutExpired:
-                self._proc.kill()
+                proc.kill()
             return True
         return False
+
+    @property
+    def playing(self) -> bool:
+        with self._lock:
+            return bool(self._proc and self._proc.poll() is None)
+
+class RecorderError(Exception):
+    pass
+
+
+class Recorder:
+    """真正的录音开始/结束控制（ffmpeg avfoundation；stop 通过向 ffmpeg 写入 'q'）。
+    失败时抛 RecorderError；进程生命周期由 stop()/abort() 的 try/finally 保证回收。"""
+    def __init__(self, out: Path, device: str = ":0"):
+        self.out = Path(out)
+        self.device = device
+        self._proc: subprocess.Popen | None = None
+
+    def start(self) -> None:
+        self._proc = subprocess.Popen(
+            ["ffmpeg", "-y", "-f", "avfoundation", "-i", self.device,
+             "-ar", "16000", str(self.out)],
+            stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        time.sleep(0.8)  # 让采集进入稳态
+        if self._proc.poll() is not None:
+            raise RecorderError("ffmpeg 录音进程提前退出（检查麦克风权限/设备索引）")
+
+    def stop(self) -> Path:
+        if not self._proc:
+            raise RecorderError("录音未开始")
+        try:
+            if self._proc.poll() is None:
+                try:
+                    self._proc.stdin.write(b"q")
+                    self._proc.stdin.flush()
+                except (BrokenPipeError, OSError):
+                    pass
+                try:
+                    self._proc.wait(timeout=4)
+                except subprocess.TimeoutExpired:
+                    self._proc.terminate()
+                    self._proc.wait(timeout=2)
+        finally:
+            self._proc = None
+        if not self.out.exists() or self.out.stat().st_size < 1000:
+            raise RecorderError("录音文件为空（麦克风权限或采集失败）")
+        return self.out
+
+    def abort(self) -> None:
+        if self._proc:
+            try:
+                self._proc.terminate()
+                self._proc.wait(timeout=2)
+            except (subprocess.TimeoutExpired, OSError):
+                self._proc.kill()
+            finally:
+                self._proc = None
+
 
 # ---------------- LLM Provider 接口 ----------------
 
@@ -203,7 +310,8 @@ def sweep_stale_temp(max_age: float = STALE_SECONDS) -> int:
     root = Path(tempfile.gettempdir())
     removed = 0
     now = time.time()
-    for pattern in ("cbu_talk_*", "cbu_voice_*", "cbu_restore_*", "cbu_gen_*"):
+    # 仅清理语音任务自有目录（不得触碰 EDA 的 cbu_restore_*/cbu_gen_* 工作目录）
+    for pattern in ("cbu_talk_*", "cbu_voice_*"):
         for d in root.glob(pattern):
             try:
                 if d.is_dir() and now - d.stat().st_mtime > max_age:
@@ -227,40 +335,67 @@ class Turn:
     play_exit: int | None = None
 
 def process_utterance(wav: Path, parental: Parental, provider: LLMProvider,
-                      session: SessionState, player: Player,
+                      session: VoiceSession, player: "Player",
                       keep_audio: bool = False) -> Turn:
-    """单轮：ASR →（本地安全门）→ LLM →（静音/就寝裁决）→ TTS → 播放。
-    临时文件由调用方的 TemporaryDirectory 统一清理（异常/取消/正常路径一致）。"""
+    """单轮（状态机驱动）：
+    LISTENING→THINKING（本地安全门先裁决；就寝/静音在 **LLM 之前**判定）
+    →CLOUD_DONE→SPEAKING（播放前 **再次复核** 状态与就寝）→SPEAK_DONE。
+    临时文件由调用方 TemporaryDirectory 统一清理。"""
+    session.push_to_talk()          # 外部已完成录音
     transcript = asr(wav)
+    session.release_talk()          # → THINKING
     action, local_reply = security_gate(transcript)
-    if action == "GOODNIGHT":
-        session.muted = True
-    elif action == "MUTE":
-        session.muted = True
-    if action in ("STOP", "GOODNIGHT", "MUTE"):
+    if action in ("GOODNIGHT", "MUTE", "STOP"):
         if action == "STOP":
             player.stop()
+        session.sleep()             # → GOODNIGHT（speaker_on=False）
         reply = local_reply
-        bedtime = False
-    elif session.muted:
+        # 静音/晚安/停止：完全静默——不 TTS、不播放（状态即事实，文本仅记录）
+        session.speak_done()
+        return Turn(transcript, action, reply, bedtime_limited=False,
+                    muted=session.muted)
+    if session.state is SM.State.GOODNIGHT:
         if wake_word(transcript):
-            session.muted = False
+            session.wake()          # → IDLE
             reply = "我醒啦！"
-            bedtime = False
-        else:
-            return Turn(transcript, action, "（静音中，不播放普通回复；说「醒来」恢复）",
-                        muted=True)
+            tts(reply, Path(wav).parent / "reply.wav")
+            played = player.play(Path(wav).parent / "reply.wav")
+            session.speak_done()
+            return Turn(transcript, action, reply, muted=False,
+                        audio=str(Path(wav).parent / "reply.wav") if keep_audio else None,
+                        volume_factor=played["volume_factor"],
+                        play_exit=played["exit_code"])
+        session.speak_done()        # 保持 GOODNIGHT
+        return Turn(transcript, action, "（静音中，不播放普通回复；说「醒来」恢复）", muted=True)
+    # 预 LLM 门控：就寝时段不调用云模型（严格模式）
+    bedtime_pre = parental.in_bedtime()
+    if bedtime_pre:
+        reply = "现在是休息时间，我先不说啦。晚安！"
+        session.cloud_done()
     else:
         reply = provider.reply(transcript)
-        bedtime = parental.in_bedtime()
-        if bedtime:
+        session.cloud_done()        # → SPEAKING
+    # 播放前复核：状态或就寝可能在 LLM 期间变化
+    bedtime_post = parental.in_bedtime()
+    if session.state is SM.State.GOODNIGHT or (bedtime_post and not bedtime_pre):
+        if not bedtime_pre:
             reply = "现在是休息时间，我先不说啦。晚安！"
-    out_wav = wav.parent / "reply.wav"
+            bedtime_pre = True
+        session.speak_done()
+        return Turn(transcript, action, reply, bedtime_limited=True,
+                    muted=session.muted)
+    out_wav = Path(wav).parent / "reply.wav"
     tts(reply, out_wav)
+    if not session.speaker_on:      # 最终播放复核（状态机语义）
+        session.speak_done()
+        return Turn(transcript, action, reply, bedtime_limited=bedtime_post,
+                    muted=session.muted)
     played = player.play(out_wav)
-    return Turn(transcript, action, reply, bedtime_limited=bedtime,
+    session.speak_done()
+    return Turn(transcript, action, reply, bedtime_limited=bedtime_post,
                 muted=session.muted, audio=str(out_wav) if keep_audio else None,
                 volume_factor=played["volume_factor"], play_exit=played["exit_code"])
+
 
 # ---------------- 自检 / 交互 ----------------
 
@@ -270,7 +405,7 @@ def selftest(keep_audio: bool = True) -> dict:
     OUT.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     provider = make_provider("template")
-    session = SessionState()
+    session = VoiceSession()
     player = Player(parental)
     question = "小精灵，今天可以给我讲一个星星的故事吗？"
     with tempfile.TemporaryDirectory(prefix="cbu_voice_") as td:
@@ -302,34 +437,53 @@ def selftest(keep_audio: bool = True) -> dict:
     return receipt
 
 def talk() -> int:
-    """切换式录音：回车开始 → 回车结束（真 PTT 需键盘按住事件驱动，标注待办）。"""
+    """交互对话：回车开始录音 → 回车结束录音（真起停，非定时）。
+    播放期间再次回车 = 停止当前播放（异步停止，与 STOP 口令同一实现）。"""
     parental = load_parental()
     sweep_stale_temp()
     provider = make_provider(os.environ.get("CBU_PROVIDER", "template"))
-    session = SessionState()
+    session = VoiceSession()
     player = Player(parental)
-    print("按回车开始录音（3 秒定时录制），再按回车结束等待…（切换式，非真 PTT）")
-    try:
-        with tempfile.TemporaryDirectory(prefix="cbu_talk_") as td:
-            work = Path(td)
-            wav = work / "utt.wav"
-            input()
-            r = subprocess.run(["ffmpeg", "-y", "-f", "avfoundation", "-i", ":0",
-                                "-t", "3", "-ar", "16000", str(wav)],
-                               capture_output=True, text=True)
-            if r.returncode != 0:
-                print("录音失败（需系统麦克风权限）:", r.stderr[-300:])
+    print("回车开始录音；回车结束录音；播放中回车可停止播放。")
+    with tempfile.TemporaryDirectory(prefix="cbu_talk_") as td:
+        work = Path(td)
+        while True:
+            try:
+                input("[回车] 开始录音（Ctrl-C 退出）…")
+            except (EOFError, KeyboardInterrupt):
+                break
+            wav = work / f"utt-{int(time.time() * 1000)}.wav"
+            rec = Recorder(wav)
+            try:
+                rec.start()
+            except RecorderError as e:
+                print("录音失败（需系统麦克风权限）:", e)
                 return 1
-            turn = process_utterance(wav, parental, provider, session, player)
+            try:
+                input("录音中… [回车] 结束")
+            except (EOFError, KeyboardInterrupt):
+                rec.abort()
+                break
+            try:
+                rec.stop()
+            except RecorderError as e:
+                print("录音失败:", e)
+                continue
+            try:
+                turn = process_utterance(wav, parental, provider, session, player)
+            except KeyboardInterrupt:
+                player.stop()
+                print("\n已停止。")
+                continue
+            except Exception as e:  # 异常不得静默；录音目录由 TemporaryDirectory 清理
+                print("这一轮处理失败:", e)
+                continue
             print("你说:", turn.transcript)
             print("精灵:", turn.reply,
-                  f"（动作={turn.action} 静音={turn.muted} 就寝限制={turn.bedtime_limited} "
-                  f"音量系数={turn.volume_factor}）")
-            return 0
-    except KeyboardInterrupt:
-        player.stop()
-        print("\n已停止（播放已终止）。")
-        return 130
+                  f"（动作={turn.action} 状态={session.state.value} "
+                  f"就寝限制={turn.bedtime_limited} 音量系数={turn.volume_factor}）")
+    return 0
+
 
 def main() -> int:
     ap = argparse.ArgumentParser()

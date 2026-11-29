@@ -1,0 +1,103 @@
+{
+  "schema": "eda-project-evidence/1.0",
+  "product": "christmas-buddy-v1",
+  "probed_at": "2026-11-29T02:56:03+00:00",
+  "tool": "lceda-pro",
+  "project": {
+    "path": "/Users/yanfenma/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3",
+    "format": "eprj3",
+    "files": [
+      {
+        "path": "ChristmasBuddy-V1.eprj3",
+        "bytes": 2152,
+        "sha256": "88bce7d509e0ad944926d073c159592e70c3660ad330699d35f20a449d401b59"
+      },
+      {
+        "path": "pcb/PCB1.epcb2",
+        "bytes": 331,
+        "sha256": "8176b47db171ea9ec2f5d3f72f2c9b7322eef59b204b904dac5cdde846368d20"
+      },
+      {
+        "path": "sch/Schematic1/P1.esch2",
+        "bytes": 530248,
+        "sha256": "fe89fd2e4770f7a95de6c899ba7d6acdaed7c1f4d526269c0fe0bcfa9e1b7e52"
+      },
+      {
+        "path": "sch/Schematic1/Schematic1.ecfg",
+        "bytes": 323,
+        "sha256": "4d66058076c8798e291745457dd69fd5f49afb51fd27f06f421f23886caeda74"
+      }
+    ]
+  },
+  "schematic": {
+    "pages": [
+      {
+        "uuid": "c138ddee69522e8b",
+        "name": "P1"
+      }
+    ],
+    "components": 40,
+    "wires": 150,
+    "nets": 0,
+    "net_names": [],
+    "netlist_sha256": "8f5eb2ed49152c3926232ad99a1592a1b98f429c6222ffa5ddfb0699b20d2b83",
+    "designators": [
+      "C_EN",
+      "D1",
+      "F1",
+      "F2",
+      "F3",
+      "J1",
+      "J10",
+      "J4",
+      "J5",
+      "J6",
+      "J7",
+      "J8",
+      "J9",
+      "L1",
+      "Q1",
+      "R_CC1",
+      "R_CC2",
+      "R_EN",
+      "R_EN2",
+      "R_FBH",
+      "R_FBL",
+      "R_G",
+      "R_MODE",
+      "S1",
+      "S2",
+      "SW1",
+      "SW2",
+      "SW3",
+      "SW4",
+      "SW5",
+      "SW6",
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "U6",
+      "U7"
+    ],
+    "components_without_footprint": 40
+  },
+  "drc": {
+    "sch_return": false,
+    "drc_clean": null,
+    "interpretation": "DRC 返回值为 false；未据此宣称通过，需在客户端人工确认错误面板"
+  },
+  "pcb": {
+    "documents": [
+      {
+        "uuid": "61acb9d6510a243c",
+        "name": "PCB1"
+      }
+    ],
+    "primitives": null
+  },
+  "status": "partial",
+  "summary": "仅放置器件、未连接（导出网表 net=0）",
+  "boundary": "本探针只读；不放置器件、不连线、不导出制造文件、不改板框。"
+}

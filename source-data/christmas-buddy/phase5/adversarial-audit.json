@@ -1,0 +1,13 @@
+{
+  "schema": "cbu-adversarial-audit/1.0",
+  "date": "2026-11-29",
+  "counts": {
+    "bd2ff1f (Batch4.3.4.1 基线)": 64,
+    "phase5-b2 (#46 HEAD)": 64,
+    "pr-45-v2 (PR #45 HEAD)": 64
+  },
+  "merged_run": 61,
+  "base_subset_of_46": true,
+  "losses": [],
+  "note": "53/59/61 为不同分支的累计数（53=4.3.4 前，59=+6 Gerber 身份案，#45 再+2）；并集 61 全部通过，无历史回归丢失。"
+}

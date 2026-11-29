@@ -9,15 +9,15 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T01:23:47+00:00",
-  "duration_s": 77.77,
+  "started_at": "2026-11-29T03:31:24+00:00",
+  "duration_s": 83.47,
   "counts": null,
-  "tree_digest": "617a02a9972049c6ca9a7d4fb296f1c03c18b00983e855453ed0b5cfbde8407c",
-  "tree_files": 90,
+  "tree_digest": "39f2aae4a9e14c227c4410e5355b35510d70a853687bed9823968d518203d9f6",
+  "tree_files": 98,
   "scope": [
     "mech/"
   ],
   "python": "/opt/homebrew/bin/python3.14",
-  "output_sha256": "ee8a17cf1e58658f45081d2f36841923176d3d5c14a9e92b7275c2587aef6534",
+  "output_sha256": "70a58f3a938b294a3b02ee99bbde224ccd47352adf442d40d0ad5cee8b1f47a2",
   "output_tail": "assembly_check: 26/26 PASS; outputs -> <repo>/source-data/christmas-buddy/mech/outputs"
 }

@@ -264,11 +264,32 @@ def component_records(ref: str, dev_uuid: str, geom: dict, x: float, y: float,
                        dict(inst, key=key, value=val, zIndex=z)))
     return out
 
-def wire_record(points: list[tuple[float, float]], net: str, ticket: int) -> str:
-    """导线记录（点序列 + 网络名）。注意：官方 Source API 亦可在线写入（见 session 部分）。"""
-    return rec({"type": "WIRE", "ticket": ticket, "id": u16()},
-               {"line": [[float(x), float(y)] for x, y in points], "net": net,
-                "zIndex": 2, "groupId": "", "locked": False, "yAxisDirection": "up"})
+def wire_records(points: list[tuple[float, float]], net: str,
+                 ticket_start: int, z_index: int = 2) -> list[str]:
+    """连通导线 = 三条记录（schema 学自编辑器自存文件，实测有效）：
+    WIRE（头，承载 wireId）→ LINE（lineGroup=wireId 的几何）→ ATTR(key=NET,
+    parentId=wireId) 网络名。旧版单条 {"line":..,"net":..} 记录不产生连通性
+    ——直接结果：导出网表 net=0（历史 0 网回执保留于 eda/history/）。"""
+    wid = u16()
+    x1, y1 = points[0]
+    x2, y2 = points[-1]
+    return [
+        rec({"type": "WIRE", "ticket": ticket_start, "id": wid},
+            {"groupId": "", "locked": False, "zIndex": z_index}),
+        rec({"type": "LINE", "ticket": ticket_start + 1, "id": u16()},
+            {"lineGroup": wid, "startX": float(x1), "startY": float(y1),
+             "endX": float(x2), "endY": float(y2),
+             "strokeColor": None, "strokeStyle": None, "fillColor": None,
+             "strokeWidth": None, "fillStyle": None, "yAxisDirection": "up"}),
+        rec({"type": "ATTR", "ticket": ticket_start + 2, "id": u16()},
+            {"groupId": "", "locked": False, "zIndex": z_index + 1,
+             "parentId": wid, "key": "NET", "value": net,
+             "keyVisible": False, "valueVisible": True,
+             "x": float(x1), "y": float(y1), "rotation": None, "color": None,
+             "fillColor": None, "fontFamily": None, "fontSize": None,
+             "strikeout": None, "underline": None, "italic": None,
+             "fontWeight": None, "align": None, "yAxisDirection": "up"}),
+    ]
 
 def build_schematic_file(project_dir: str | Path, uuids: ProjectUuids,
                          specs: list[SymbolSpec], cols: int = 5,
@@ -300,8 +321,8 @@ def build_schematic_file(project_dir: str | Path, uuids: ProjectUuids,
                 continue
             ax, ay = x + g["x"], y + g["y"]
             ex = ax - 30 if g["rot"] == 0 else ax + 30
-            ticket += 1
-            page.append(wire_record([(ax, ay), (ex, ay)], g["net"], ticket))
+            ticket += 3
+            page.extend(wire_records([(ax, ay), (ex, ay)], g["net"], ticket))
         instances.append({"ref": spec.ref, "x": x, "y": y, "pins": geom["pins"]})
     content = "\n".join(sym_dev + page) + "\n"
     p = root / "sch" / "Schematic1" / "P1.esch2"
@@ -403,9 +424,21 @@ def count_components(session_id: str, sheet_uuid: str, attempts: int = 5) -> int
 # ---------------- 真实网表导出与比较 ----------------
 
 def export_netlist(session_id: str, out_path: str | Path,
-                   proc_timeout: int = 120) -> dict:
+                   proc_timeout: int = 120, attempts: int = 5) -> dict:
     """从编辑器导出**完整真实网表**（sch_ManufactureData.getNetlistFile，beta）。
-    实测：netlist 的 File 是可读的（与 getPngFile 的死壳不同）。"""
+    实测：netlist 的 File 是可读的（与 getPngFile 的死壳不同），但 beta API 有
+    时序抖动（偶发 undefined）——带就绪重试。"""
+    last = None
+    for i in range(attempts):
+        last = _export_netlist_once(session_id, out_path, proc_timeout)
+        if last.get("ok"):
+            return last
+        time.sleep(4 + i * 2)
+    return last
+
+
+def _export_netlist_once(session_id: str, out_path: str | Path,
+                         proc_timeout: int = 120) -> dict:
     code = r'''
 try {
   const f = await eda.sch_ManufactureData.getNetlistFile();

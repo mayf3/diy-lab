@@ -16,6 +16,26 @@ from pathlib import Path
 
 WHITELIST = {"propext", "Classical.choice", "Quot.sound"}
 
+
+def inputs_digest(base: Path) -> str:
+    """证明输入的内容身份（相对路径, sha256 规范序哈希）。
+    与 workbench/kernel/derive.py::_lean_inputs_digest 同一算法——
+    新鲜度按内容判断，不依赖时间戳（Review #4729587875）。"""
+    import hashlib
+    entries = []
+    for f in sorted((base / "src").rglob("*.lean")):
+        entries.append((f.relative_to(base).as_posix(),
+                        hashlib.sha256(f.read_bytes()).hexdigest()))
+    for extra in ("Axioms.lean", "lean-toolchain", "lakefile.lean"):
+        f = base / extra
+        if f.is_file():
+            entries.append((extra, hashlib.sha256(f.read_bytes()).hexdigest()))
+    entries.sort(key=lambda x: x[0])
+    h = hashlib.sha256()
+    for rel, sha in entries:
+        h.update(rel.encode()); h.update(sha.encode())
+    return h.hexdigest()
+
 def main() -> None:
     base = Path(__file__).parent
     receipt: dict = {"schema": "lean-verification/1.0", "product": "christmas-buddy-v1",
@@ -23,6 +43,7 @@ def main() -> None:
 
     toolchain = (base / "lean-toolchain").read_text().strip()
     receipt["toolchain"] = toolchain
+    receipt["inputs_sha256"] = inputs_digest(base)
 
     def run(cmd: list[str], label: str) -> tuple[int, str]:
         p = subprocess.run(cmd, cwd=base, capture_output=True, text=True, timeout=600)
