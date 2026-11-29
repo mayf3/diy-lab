@@ -13,6 +13,12 @@ Batch4.3.2 增补（清单一致性）：
   A26 改顶层 product（专用规则）；A27 篡改 schema（专用规则）；
   A26-FI 故障注入：禁用 artifact_inventory_diffs 后清单诊断必须消失。
   生成时间（generated_at）为非权威字段：不入哈希、不参与检查——正向案证明。
+Batch4.3.3 增补：A28-P CAD 目录 BOUND + 重复 build/check；A29–A34 CAD 文件变更/删除/
+  新增、表登记删除、A34-FI。
+Batch4.3.4 增补：A36–A41 待办双向闭合六案 + A41-FI；A42–A49 Gerber 包八案 + A49-FI。
+Batch4.3.4.1 增补（Review #4729238041）：A50 Codex 反例纯函数（前缀 Top 不补足 TOP 层）；
+  A51 反例 build 拒绝；A52 正向前缀 e2e；A53 五词前缀污染对抗；A54 反例 check 端拒绝；
+  A55-FI 旧 token parser 下 bug 重现 vs 新 parser 精确两缺失。
 
 运行：python3 source-data/christmas-buddy/manifest_adversarial_tests.py
 """
@@ -764,6 +770,138 @@ def main() -> int:
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     a49fi()
+
+    # ---- Batch4.3.4.1 层身份识别（Review #4729238041）----
+
+    CEX_NAMES = ("Top-Copper_Bottom.gbr", "Top-SolderMask_Bottom.gbr",
+                 "Top-Outline.gbr", "Top-Drill_PTH_Through.drl")
+    POS_PREFIX_NAMES = ("ChristmasBuddy-Copper_Top.gbr", "ChristmasBuddy-Copper_Bottom.gbr",
+                        "ChristmasBuddy-SolderMask_Top.gbr", "ChristmasBuddy-SolderMask_Bottom.gbr",
+                        "ChristmasBuddy-Outline.gbr", "ChristmasBuddy-Drill_PTH_Through.drl")
+
+    def tree_with_gerber_files(names: tuple[str, ...]) -> Path:
+        tmp = fresh_tree()
+        g = tmp / "manufacturing/gerber"
+        for f in list(g.iterdir()):
+            f.unlink()
+        for name in names:
+            (g / name).write_bytes(f"G04 {name}\n".encode())
+        return tmp
+
+    # A50（Codex 原始反例·纯函数）：前缀 Top 不得补足 TOP 层——精确缺 TOP_COPPER + TOP_SOLDERMASK
+    def a50():
+        issues = M5.gerber_package_issues([f"manufacturing/gerber/{n}" for n in CEX_NAMES])
+        miss = [i for i in issues if i.startswith("缺少 ")]
+        ok = set(miss) == {"缺少 TOP_COPPER", "缺少 TOP_SOLDERMASK"}
+        role_ok = (M5.parse_layer_identity("Top-Copper_Bottom.gbr") == ["BOTTOM_COPPER"]
+                   and M5.parse_layer_identity("Top-SolderMask_Bottom.gbr") == ["BOTTOM_SOLDERMASK"]
+                   and M5.parse_layer_identity("Top-Outline.gbr") == ["BOARD_OUTLINE"]
+                   and M5.parse_layer_identity("Top-Drill_PTH_Through.drl") == ["DRILL"])
+        results.append(("A50 Codex 反例（纯函数）：Top 前缀不补足 TOP 层——精确缺 "
+                        "TOP_COPPER+TOP_SOLDERMASK，其余四层正确", ok and role_ok))
+    a50()
+
+    # A51（反例·build 端）：反例包 → build 拒绝 GERBER_PACKAGE_INCOMPLETE（两种缺失都在）
+    def a51():
+        tmp = tree_with_gerber_files(CEX_NAMES)
+        try:
+            try:
+                M5.build(tmp)
+                results.append(("A51 反例包 → build 拒绝", False))
+            except ValueError as e:
+                results.append(("A51 反例包 → build 拒绝（缺 TOP_COPPER+TOP_SOLDERMASK）",
+                                "GERBER_PACKAGE_INCOMPLETE" in str(e)
+                                and "缺少 TOP_COPPER" in str(e)
+                                and "缺少 TOP_SOLDERMASK" in str(e)))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a51()
+
+    # A52（正向前缀·e2e）：ChristmasBuddy-* 六文件 → build BOUND + check PASS
+    def a52():
+        tmp = tree_with_gerber_files(POS_PREFIX_NAMES)
+        try:
+            m = M5.build(tmp)
+            ger = next(a for a in m["artifacts"] if a["path"] == "manufacturing/gerber/")
+            out = run_check(tmp)
+            results.append(("A52 正向前缀包（ChristmasBuddy-*）→ 六角色全识别、BOUND、check PASS",
+                            ger["status"] == "BOUND" and "m5_manifest check: PASS" in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a52()
+
+    # A53（前缀污染对抗·五词）：缺目标层时，前缀含该角色词的文件不得补足
+    # （每个污染文件尾部提供**另一个**合法角色——只有末尾层标识有效）
+    def a53():
+        base_names = list(POS_PREFIX_NAMES)
+        ok = True
+        details = []
+        for prefix_word, missing_role, drop, pollution_file in (
+                ("Top", "TOP_COPPER", "ChristmasBuddy-Copper_Top.gbr",
+                 "Top-Copper_Bottom.gbr"),
+                ("Bottom", "BOTTOM_COPPER", "ChristmasBuddy-Copper_Bottom.gbr",
+                 "Bottom-Copper_Top.gbr"),
+                ("Copper", "TOP_COPPER", "ChristmasBuddy-Copper_Top.gbr",
+                 "Copper-SolderMask_Top.gbr"),
+                ("SolderMask", "TOP_SOLDERMASK", "ChristmasBuddy-SolderMask_Top.gbr",
+                 "SolderMask-Copper_Top.gbr"),
+                ("Drill", "DRILL", "ChristmasBuddy-Drill_PTH_Through.drl",
+                 "Drill-Copper_Top.gbr")):
+            names = [n for n in base_names if n != drop]
+            names.append(pollution_file)  # 污染词在前缀、尾为其他合法层标识
+            iss = M5.gerber_package_issues([f"manufacturing/gerber/{n}" for n in names])
+            passed = f"缺少 {missing_role}" in iss
+            ok = ok and passed
+            details.append(f"{prefix_word}→{'✓' if passed else '✗'}")
+        results.append((f"A53 前缀污染对抗五词（{'/'.join(details)}）——仅末尾层标识有效", ok))
+    a53()
+
+    # A54（反例·check 端）：完整包 build 后替换为反例包（不重建）→ check FAIL 缺 TOP_COPPER
+    def a54():
+        tmp = tree_with_gerber_files(POS_PREFIX_NAMES)
+        try:
+            M5.build(tmp)
+            g = tmp / "manufacturing/gerber"
+            (g / "ChristmasBuddy-Copper_Top.gbr").unlink()
+            (g / "ChristmasBuddy-SolderMask_Top.gbr").unlink()
+            (g / "Top-Copper_Bottom.gbr").write_bytes(b"G04 cex\n")
+            (g / "Top-SolderMask_Bottom.gbr").write_bytes(b"G04 cex\n")
+            out = run_check(tmp)
+            results.append(("A54 反例包（不重建）→ check FAIL（GERBER 缺 TOP_COPPER+TOP_SOLDERMASK）",
+                            "FAIL" in out and "GERBER_PACKAGE_INCOMPLETE" in out
+                            and "缺少 TOP_COPPER" in out and "缺少 TOP_SOLDERMASK" in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a54()
+
+    # A55（故障注入）：把 LayerIdentity Parser 换回旧的整名 token 集合实现 → 反例不再报缺
+    def a55():
+        cex = [f"manufacturing/gerber/{n}" for n in CEX_NAMES]
+        normal_miss = set(i for i in M5.gerber_package_issues(cex) if i.startswith("缺少 "))
+
+        def old_buggy_parser(name: str) -> list[str]:
+            n = M5._normalize_layer_name(name)
+            words = {w for w in n.split("_") if w}
+            out = []
+            for role, idents in M5.LAYER_IDENTIFIERS.items():
+                for ident in idents:
+                    if all(w in words for w in ident.split("_")):
+                        out.append(role)
+                        break
+            return out
+
+        orig = M5.parse_layer_identity
+        M5.parse_layer_identity = old_buggy_parser
+        try:
+            buggy_miss = set(i for i in M5.gerber_package_issues(cex) if i.startswith("缺少 "))
+        finally:
+            M5.parse_layer_identity = orig
+        results.append(("A55-FI 故障注入（旧 token 集合 parser 下反例零缺失=bug 重现；新 parser 下精确两缺失）",
+                        normal_miss == {"缺少 TOP_COPPER", "缺少 TOP_SOLDERMASK"}
+                        and buggy_miss == set()))
+        if normal_miss != {"缺少 TOP_COPPER", "缺少 TOP_SOLDERMASK"} or buggy_miss != set():
+            results.append(("A55-META 套件完整性（断言未依赖新 parser = 套件 FAIL）", False))
+    a55()
 
     for name, r in results:
         print(f"  [{'PASS' if r else 'FAIL'}] {name}")

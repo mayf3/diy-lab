@@ -48,10 +48,13 @@ v6.3 变更（Batch4.3.4：待办双向闭合 + Gerber 包完整性）：
     ARTIFACT_TABLE 有登记（禁止重复登记）；check 端实际文件状态与 Manifest 分类严格一致——
     文件不存在 → 必须 NOT_YET；存在 → 必须 BOUND（目录类须 kind=directory）；
     缺失登记 / 错误分类 / 重复登记 → FAIL（旧实现「两处同时消失仍 PASS」缺口已闭合）。
-  - P0-2 GERBER_PACKAGE_INCOMPLETE：Gerber 制造包验证器（角色按嘉立创 EDA 层标识词
-    判定，不假设固定文件名）：Top/Bottom Copper、Top/Bottom Solder Mask、Board Outline、
-    Drill 六必需角色；空目录不得 BOUND；包不完整 → build 拒绝候选 / check FAIL。
-    真实仓无 Gerber → NOT_YET（不伪造制造包、不以夹具冒充生产文件）。
+  - P0-2 GERBER_PACKAGE_INCOMPLETE：Gerber 制造包验证器（LayerIdentity Parser 锚定
+    文件名**末尾完整层标识**判定角色；项目前缀不参与——前缀含 Top 不补足顶层铜，
+    Review #4729238041）：Top/Bottom Copper、Top/Bottom Solder Mask、Board Outline、
+    Drill（PTH/NPTH/Via 三种标识）六必需角色；空目录不得 BOUND；
+    包不完整 → build 拒绝候选 / check FAIL。
+    真实仓无 Gerber → NOT_YET（不伪造制造包、不以夹具冒充生产文件；OB-1 保留——
+    首次真实导出后复核本语法并核对 PTH/NPTH/Via 钻孔覆盖）。
 
 v3-v5 既有的（保留）：
   - bom.csv 纳入 BOUND；BOM↔网表一致性；目录确定性哈希 directory_manifest()
@@ -272,45 +275,68 @@ def required_artifact_coverage(artifacts: list, not_yet: list, base: Path,
             # 存在 + BOUND = 正确分类（内容一致性由逐工件/目录哈希与清单比较承担）
     return errs
 
-# Gerber 制造包角色映射（Batch4.3.4 P0-2）。
-# 命名依据（不假设固定文件名——项目名前缀可变，角色由文件名中的**层标识词**判定，
-# 大小写不敏感、连字符/下划线/空格等价）：
+# Gerber 层身份语法（Batch4.3.4 P0-2 + P0-2.1 Review #4729238041 修复）。
+# **项目前缀与层标识分离**：角色必须由文件名**末尾的完整层标识**匹配（锚定后缀），
+# 禁止对整段 basename 做无序 token 集合包含判断（前缀里的 Top/Bottom/Copper/
+# SolderMask/Outline/Drill 等词不得补足层身份）。
+# 命名依据（三分法）：
 #   实测观察：本地官方客户端资源含 Drill_PTH_Through.DRL / Drill_NPTH_Through.DRL /
-#     Drill_PTH_Through_Via.DRL（钻孔为 .DRL，角色词 Drill/PTH/NPTH/Through）。
-#   官方资料：docs.lceda.cn / prodocs.lceda.cn「制造输出 → Gerber」导出层命名
+#     Drill_PTH_Through_Via.DRL（钻孔为 .DRL；PTH/NPTH/Via 三类在真实导出时须核对覆盖）。
+#   官方资料：docs.lceda.cn / prodocs.lceda.cn「制造输出 → Gerber」层命名
 #     Copper_Top/Bottom、SolderMask_Top/Bottom、SilkScreen_Top/Bottom、Outline
-#     （2026-11-29 检索；真实导出后按 OB-1 义务以实际文件复核）。
-# V1 为双层板——内层铜（Copper_Inner*）不在必需角色内，出现时作为附加文件放行。
-GERBER_PACKAGE_ROLES = (
-    ("TOP_COPPER", ("copper", "top")),
-    ("BOTTOM_COPPER", ("copper", "bottom")),
-    ("TOP_SOLDERMASK", ("soldermask", "top")),
-    ("BOTTOM_SOLDERMASK", ("soldermask", "bottom")),
-    ("BOARD_OUTLINE", ("outline",)),
-    ("DRILL", ("drill",)),
-)
+#     （2026-11-29 检索；OB-1 义务：首次真实导出后以实际文件复核本语法，
+#     如命名不同则建立有官方依据的兼容映射）。
+# 规范化：大小写不敏感；连字符/空格/下划线等价；SolderMask 与 Solder_Mask 统一；
+# 扩展名不参与；项目前缀不参与。V1 为双层板——内层铜（Copper_Inner*）不在必需角色内。
+LAYER_IDENTIFIERS = {
+    "TOP_COPPER": ("copper_top",),
+    "BOTTOM_COPPER": ("copper_bottom",),
+    "TOP_SOLDERMASK": ("soldermask_top",),
+    "BOTTOM_SOLDERMASK": ("soldermask_bottom",),
+    "BOARD_OUTLINE": ("outline",),
+    "DRILL": ("drill_pth_through", "drill_npth_through", "drill_pth_through_via"),
+}
 
-def _gerber_role_words(name: str) -> set:
+def _normalize_layer_name(name: str) -> str:
+    """规范化文件名 → 小写 + 统一分隔符 + SolderMask 合并 + 剥离扩展名。"""
     stem = name.rsplit("/", 1)[-1]
     if "." in stem:
-        stem = stem.rsplit(".", 1)[0]  # 剥离扩展名（.gbr/.drl 等不参与角色词匹配）
-    n = stem.lower().replace("-", "_").replace(" ", "_").replace("solder_mask", "soldermask")
-    return {w for w in n.split("_") if w}
+        stem = stem.rsplit(".", 1)[0]  # 扩展名不参与角色判断
+    n = stem.lower().replace("-", "_").replace(" ", "_")
+    n = re.sub(r"_+", "_", n).strip("_")
+    return n.replace("solder_mask", "soldermask")
+
+def parse_layer_identity(name: str) -> list[str]:
+    """LayerIdentity Parser：从规范化文件名的**末尾**识别层角色（锚定后缀；
+    项目前缀不参与判定——前缀含 Top 不会被识别为顶层铜）。
+    返回该文件命中的角色列表（通常 0 或 1 个）。"""
+    n = _normalize_layer_name(name)
+    roles = []
+    for role, idents in LAYER_IDENTIFIERS.items():
+        for ident in idents:
+            # 锚定末尾：整名即层标识，或 "<任意项目前缀>_<层标识>"（分隔符边界）
+            if n == ident or n.endswith("_" + ident):
+                roles.append(role)
+                break
+    return roles
 
 def gerber_package_issues(gerber_files: list | None) -> list[str]:
     """Gerber 制造包完整性验证器（Batch4.3.4 P0-2；独立函数便于故障注入）。
     参数为目录内文件相对路径列表（directory_manifest 的 files）。目录不存在时
     不调用（NOT_YET 由 REQUIRED_MANUFACTURING_PENDING 分类规则承担）。
-    六个必需角色：Top/Bottom Copper、Top/Bottom Solder Mask、Board Outline、Drill；
+    六个必需角色：Top/Bottom Copper、Top/Bottom Solder Mask、Board Outline、Drill
+    （层身份由 parse_layer_identity 锚定末尾判定，前缀词不得补足缺失层）；
     丝印/助焊等附加文件放行；空目录明确 FAIL（不得 BOUND）。"""
     names = [f.rsplit("/", 1)[-1] for f in (gerber_files or [])]
     errs: list[str] = []
     if not names:
         errs.append("空目录不得 BOUND（未包含任何 Gerber/钻孔文件）")
         return errs
-    word_sets = [(n, _gerber_role_words(n)) for n in names]
-    for role, words in GERBER_PACKAGE_ROLES:
-        if not any(w.issuperset(words) for _, w in word_sets):
+    present: set = set()
+    for n in names:
+        present.update(parse_layer_identity(n))
+    for role in LAYER_IDENTIFIERS:
+        if role not in present:
             errs.append(f"缺少 {role}")
     return errs
 
