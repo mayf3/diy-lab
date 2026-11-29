@@ -593,7 +593,7 @@
       "pcb_object_verified": true,
       "pcb_layout_started": false,
       "pcb_design_verified": false,
-      "joint_status": "草案冲突已量化：K3/K4 键区×插座区重叠（见 domains.pcb.joint_conflict_exposed）；等：实物测量 → G4 联合检查三选一 → 板框冻结",
+      "joint_status": "PCB 原生 J1/J3 焊盘已导入（112KB epcb2）；待定位/板框/布线 → STEP 导出 → FreeCAD 联合验证",
       "package_complete": false,
       "package_missing": [
         "EDA 原生工程",
@@ -783,10 +783,9 @@
     "cad_done": "G4-0 装配检查 checks.json 全绿（14 零件、105 对、STEP 实算）；壳体外观沿用 G2-3 冻结版",
     "factory_can": "待厂家书面答复（询问单 10 条已备：底面插件焊/镶件 M3/热插拔座/试装测试/报价）",
     "blockers": [
-      "样轴与 DevKitC 未到货（实测回填）",
-      "PCB EDA 原生布局受阻（importChanges 确认对话框）→ Gerber/CPL/DFM 缺件",
-      "USB 对中公差最坏为负 → 开孔待实物定案",
-      "负责人授权前不下单/不付款/不冻结"
+      "PCB Layout 草案进行中（EDA 原生画布已解锁；2 母排焊盘已导入）",
+      "样轴/DevKitC 到货实测回填",
+      "USB 对中公差待实测；键帽孔公差待小样校准"
     ],
     "next_owner": [
       {
