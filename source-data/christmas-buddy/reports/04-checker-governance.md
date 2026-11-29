@@ -111,3 +111,14 @@ Gerber 角色映射依据（三分法，不假设固定文件名——角色由�
 - 六必需角色：TOP_COPPER / BOTTOM_COPPER / TOP_SOLDERMASK / BOTTOM_SOLDERMASK / BOARD_OUTLINE / DRILL；丝印/助焊/内层铜等附加文件放行；空目录不得 BOUND；真实仓无 Gerber → NOT_YET（测试夹具仅在临时仓，不冒充生产文件）。
 
 环境事实：本机制造链依赖 Python 3.14 site-packages（cadquery 2.8 / mistune）——`/opt/homebrew/bin/python3.14`；2026-11-29 起默认 `python3` 变为 Homebrew 3.15（无这些依赖），跑全链需用 3.14 解释器或恢复 PATH。
+
+## Batch4.3.4.1 Gerber 层身份识别修复（Review #4729238041）
+
+| 检查器 | 正向 | 负向 | 故障注入 | 证据 |
+|---|---|---|---|---|
+| LayerIdentity Parser（锚定末尾层标识） | A52 正向前缀包 ChristmasBuddy-* → 六角色全识别、BOUND、check PASS | A50 Codex 反例（Top-Copper_Bottom / Top-SolderMask_Bottom / Top-Outline / Top-Drill_PTH_Through）→ 精确缺 TOP_COPPER + TOP_SOLDERMASK，其余四层正确；A51 反例 build 拒绝；A54 反例 check 端拒绝（不重建） | **A55-FI 换回旧整名 token 集合 parser → 反例零缺失（bug 重现），新 parser 下精确两缺失** | 对抗矩阵（59 案） |
+| 前缀污染对抗 | A53 五词（Top/Bottom/Copper/SolderMask/Drill）：缺失层不得被前缀词补足——每个污染文件尾部提供**另一个**合法角色，仅末尾层标识有效 | — | — | 同上 |
+
+规范化规则：大小写不敏感；连字符/空格/下划线等价；SolderMask 与 Solder_Mask 统一；扩展名不参与；项目前缀不参与；角色必须由**末尾完整层标识**匹配（`<prefix>_copper_top` 等，分隔符边界），禁止整段 basename 无序 token 包含判断。
+
+真实制造文件边界：真实仓无 Gerber → 继续 NOT_YET；测试夹具仅临时仓，不冒充生产包；**OB-1 保留**——首次真实嘉立创 EDA 导出后复核本语法，如命名不同建立有官方依据的兼容映射，并核对 PTH/NPTH/Via 钻孔文件对实际钻孔需求的覆盖。
