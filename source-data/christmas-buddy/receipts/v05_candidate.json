@@ -1,0 +1,25 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "v05_candidate",
+  "description": "v0.5 候选网表 ERC（默认静音 R_G 上拉；不触 v0.4 基线）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "source-data/christmas-buddy/eda/v05/netlist_v05.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-11-30T14:50:20+00:00",
+  "duration_s": 0.04,
+  "counts": null,
+  "tree_digest": "38813e06e779d88ce812fc1991351f21d28dafad0e7ec348d555f5ee69f3bc0c",
+  "tree_files": 3,
+  "scope": [
+    "eda/v05/netlist_v05.py",
+    "eda/v05/netlist.json",
+    "eda/fault-matrix.json"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "c8b24d9204e2c11d2f3cf77fc086642d88fdb24c1a3a3cefffc4c4c91765679e",
+  "output_tail": "netlist v0.5-candidate: 61 devices, 54 nets; ERC errors=0 warns=0"
+}

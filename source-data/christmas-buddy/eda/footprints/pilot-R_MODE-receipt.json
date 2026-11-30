@@ -124,7 +124,23 @@
       },
       "nets_bound": false,
       "note": "网络绑定走官方 pcb_Net.setNetlist；比较逐引脚 net 全等。"
+    },
+    "net_binding_experiments": {
+      "summary": "10 组实验均无法在 headless 下给器件焊盘绑定网络；详见 eda/footprints/NET-BINDING-BLOCKER.md",
+      "tried": [
+        "file netName",
+        "file netName + NET records",
+        "footprintPrimitives=false",
+        "setNetlist(JLCEDA JSON)",
+        "setNetlist(EASYEDA legacy)",
+        "setNetlist(PADS ASCII)",
+        "importChanges() no board",
+        "createBoard+footprint attrs+importChanges (false)",
+        "createPcb(object) undefined",
+        "createPcb() ok"
+      ],
+      "conclusion": "组件焊盘网络必须来自原理图导入链路或 GUI 一次成型；自定义 symbol/device 不被工程库解析，importChanges 返回 false。"
     }
   },
-  "result": "PASS"
+  "result": "PARTIAL"
 }

@@ -245,21 +245,40 @@ def symbol_device_records(spec: SymbolSpec, sym_uuid: str, dev_uuid: str,
     return out, geom
 
 def component_records(ref: str, dev_uuid: str, geom: dict, x: float, y: float,
-                      part: str = "", z_index: int = 100) -> list[str]:
-    """页内组件实例 + parentId 绑定属性（Designator/Device/Name）。"""
+                      part: str = "", z_index: int = 100,
+                      bind: dict | None = None) -> list[str]:
+    """页内组件实例 + parentId 绑定属性（Designator/Device/Name）。
+
+    bind（可选，官方库关联，格式学自 pro-sch 源码与真实导出）：
+      {"device": {name,uuid,source}, "footprint": {name,uuid,source}}
+    写入 attrs.Devices / attrs.Footprints / attrs.DeviceName / attrs.FootprintName，
+    并追加 ATTR(key=Footprint) 供“原理图导入变更”解析封装。
+    """
     cid = u16()
+    attrs = {"Footprints": "[]", "Devices": "[]",
+             "DeviceName": json.dumps({"name": ref, "uuid": dev_uuid, "source": ""}),
+             "FootprintName": None}
+    if bind:
+        dev = bind.get("device") or {}
+        fp = bind.get("footprint") or {}
+        if dev:
+            attrs["Devices"] = json.dumps([dev])
+            attrs["DeviceName"] = json.dumps(dev)
+        if fp:
+            attrs["Footprints"] = json.dumps([fp])
+            attrs["FootprintName"] = json.dumps(fp)
     out = [rec({"type": "COMPONENT", "ticket": 5000 + int(abs(x)) % 100000, "id": cid},
         {"partId": f"{ref}.1", "x": x, "y": y, "rotation": 0, "isMirror": False,
-         "attrs": {"Footprints": "[]", "Devices": "[]",
-                    "DeviceName": json.dumps({"name": ref, "uuid": dev_uuid, "source": ""}),
-                    "FootprintName": None},
-         "zIndex": z_index, "yAxisDirection": "up"})]
+         "attrs": attrs, "zIndex": z_index, "yAxisDirection": "up"})]
     inst = {"x": None, "y": None, "rotation": 0, "color": None, "fontFamily": None,
             "fontSize": None, "fontWeight": None, "italic": None, "underline": None,
             "align": "LEFT_BOTTOM", "keyVisible": None, "valueVisible": None,
             "fillColor": None, "parentId": cid, "locked": False, "yAxisDirection": "up"}
-    for z, (key, val) in enumerate((("Designator", ref), ("Device", dev_uuid),
-                                    ("Name", (part or ref)[:40])), start=1):
+    pairs = [("Designator", ref), ("Device", (bind or {}).get("device", {}).get("uuid")
+                                    or dev_uuid), ("Name", (part or ref)[:40])]
+    if bind and (bind.get("footprint") or {}).get("uuid"):
+        pairs.append(("Footprint", bind["footprint"]["uuid"]))
+    for z, (key, val) in enumerate(pairs, start=1):
         out.append(rec({"type": "ATTR", "ticket": 6000 + int(abs(x)) % 100000 + z, "id": u16()},
                        dict(inst, key=key, value=val, zIndex=z)))
     return out
@@ -293,7 +312,8 @@ def wire_records(points: list[tuple[float, float]], net: str,
 
 def build_schematic_file(project_dir: str | Path, uuids: ProjectUuids,
                          specs: list[SymbolSpec], cols: int = 5,
-                         col_w: float = 620, row_h: float = 420) -> dict:
+                         col_w: float = 620, row_h: float = 420,
+                         binds: dict[str, dict] | None = None) -> dict:
     """整页重建：[每器件 SYMBOL+DEVICE 文档]… + [图页 DOCHEAD+META + COMPONENT+ATTR + WIRE]。
     顺序硬约束：SYMBOL/DEVICE 必须在图页 DOCHEAD 之前（实测事实 3）。"""
     root = Path(project_dir)
@@ -314,7 +334,8 @@ def build_schematic_file(project_dir: str | Path, uuids: ProjectUuids,
         col, row = i % cols, i // cols
         x, y = col * col_w + 100, -row * row_h
         comp = component_records(spec.ref, dev_uuid, geom, x, y, spec.part,
-                                 z_index=100 + i)
+                                 z_index=100 + i,
+                                 bind=(binds or {}).get(spec.ref))
         page.extend(comp)
         for g in geom["pins"]:
             if not g["net"]:
