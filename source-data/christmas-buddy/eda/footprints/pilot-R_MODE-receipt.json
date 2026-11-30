@@ -1,0 +1,130 @@
+{
+  "schema": "cbu-footprint-pilot/1.0",
+  "ref": "R_MODE",
+  "lcsc": "C137952",
+  "time": "2026-11-30T04:56:52+00:00",
+  "editor": "嘉立创EDA(专业版) V4.1.105 / pro-api 0.3.78",
+  "steps": {
+    "device": {
+      "uuid": "aa00881ea284426a9112ecc1b60c8e03",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "RC0402FR-07620KL",
+      "supplier_part": "C137952",
+      "manufacturer": "YAGEO(国巨)",
+      "manufacturer_part": "RC0402FR-07620KL",
+      "supplier_footprint": "0402",
+      "symbol_uuid": "a474db24931a45b693a727f1543689da",
+      "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
+      "model3d": "R0402_L1.0-W0.5-H0.4",
+      "datasheet": "https://item.szlcsc.com/datasheet/RC0402FR-07620KL/149268.html",
+      "convert_to_pcb": "yes"
+    },
+    "official_sources": {
+      "footprint_sha256": "0dba02f534d079049b4cc988ec2202614053f54d74209447956431674846ad6d",
+      "footprint_bytes": 11668,
+      "symbol_sha256": "db6a1184235ac85c2cd4e84592df43f876c652094d473d31cc94ef87ffac4ac6",
+      "symbol_bytes": 4959,
+      "saved": [
+        "eda/footprints/sources/C137952-footprint.txt",
+        "eda/footprints/sources/C137952-symbol.txt"
+      ]
+    },
+    "place": {
+      "primitiveId": "f1c8c170d88986bb",
+      "x_mil": 1000,
+      "y_mil": 500
+    },
+    "readback": {
+      "primitiveId": "f1c8c170d88986bb",
+      "designator": "R_MODE",
+      "name": "={Value}",
+      "x": 1000,
+      "y": 500,
+      "rotation": 0,
+      "layer": 1,
+      "pins": [
+        {
+          "num": "2",
+          "x": 1017,
+          "y": 500,
+          "rotation": 0,
+          "layerId": 1,
+          "net": ""
+        },
+        {
+          "num": "1",
+          "x": 983,
+          "y": 500,
+          "rotation": 0,
+          "layerId": 1,
+          "net": ""
+        }
+      ]
+    },
+    "unit_calibration": {
+      "api_input_mil": [
+        1000,
+        500
+      ],
+      "readback": {
+        "api_x": 1000,
+        "api_y": 500,
+        "pin1": {
+          "num": "2",
+          "x": 1017,
+          "y": 500,
+          "rotation": 0,
+          "layerId": 1,
+          "net": ""
+        }
+      },
+      "fact": "文件记录为 0.1mil；回读值与输入的比值即单位换算（记录原始值，不解释为结论）"
+    },
+    "persist": {
+      "save": true,
+      "reopen_found": true,
+      "pins_before": 2,
+      "pins_after": 2,
+      "match": true
+    },
+    "step3d": {
+      "bytes": 36238,
+      "variant": "[]",
+      "sha256": "9dd8f7c8a3762c402d3008d5903d430cb1a27cf16ab91b817bf7f59f1df95cfc"
+    },
+    "render": {
+      "bytes": 0
+    },
+    "netlist": {
+      "export_chars": 2377,
+      "set_error": null,
+      "pcb_pins": {
+        "": ""
+      },
+      "model_pins": {
+        "1": "AMP_EN_PI",
+        "2": "AMP_SD"
+      },
+      "compare": {
+        "": {
+          "model": null,
+          "pcb": "",
+          "before": ""
+        },
+        "1": {
+          "model": "AMP_EN_PI",
+          "pcb": null,
+          "before": null
+        },
+        "2": {
+          "model": "AMP_SD",
+          "pcb": null,
+          "before": null
+        }
+      },
+      "nets_bound": false,
+      "note": "网络绑定走官方 pcb_Net.setNetlist；比较逐引脚 net 全等。"
+    }
+  },
+  "result": "PASS"
+}

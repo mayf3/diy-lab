@@ -109,9 +109,20 @@ def collect_errors(root: Path) -> list[str]:
             if t.get(field) != expected:
                 errors.append(f"{ref} table.{field}={t.get(field)!r} != 矩阵 {expected!r}")
     nd_ids = {n.get("bom_id") for n in matrix.get("non_devices", [])}
-    t_nd = {t["ref"] for t in table["rows"] if t.get("ref") in nd_ids}
-    if t_nd != nd_ids:
-        errors.append(f"table non_devices 行不一致: {sorted(nd_ids ^ t_nd)}")
+    # 非网表 BOM 项逐项比较采购身份（Review #4730386570：不得只比较 ID 集合）
+    trows_nd = {t["ref"]: t for t in table["rows"] if t.get("ref") in nd_ids}
+    for n in matrix.get("non_devices", []):
+        t = trows_nd.get(n.get("bom_id"))
+        if t is None:
+            errors.append(f"selection-table 缺非网表项 {n.get('bom_id')}")
+            continue
+        for field, expected in (("c_number", n.get("c_number")),
+                                 ("mpn", n.get("item")), ("c_status", n.get("status"))):
+            if t.get(field) != expected:
+                errors.append(f"{n.get('bom_id')} table.{field}={t.get(field)!r}"
+                              f" != 矩阵 {expected!r}（非网表项身份漂移）")
+        if (t.get("note") or "") != (n.get("note") or ""):
+            errors.append(f"{n.get('bom_id')} table.note 与矩阵不一致（非网表项）")
 
     # sourcing：C 号 → ref 关联集逐项相等
     expected: dict[str, set] = {}

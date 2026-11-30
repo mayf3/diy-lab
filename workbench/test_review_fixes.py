@@ -247,5 +247,46 @@ class DecisionBindingTests(unittest.TestCase):
         self.assertTrue(ev2["eda_route"]["stale"])
         self.assertIn("STALE", ev2["eda_route"]["reason"])
 
+class IsolationScopeAnchoredTests(unittest.TestCase):
+    """#4730386572：decisions_isolation 的 scope 必须按仓库根解析出真实文件哈希，
+    检查器文件变化时回执必须失效（此前解析为 MISSING，永不失效）。"""
+
+    def test_scope_resolves_to_real_files(self):
+        import hashlib
+        from workbench.kernel import checks as checks_mod
+        from workbench.kernel import receipts as receipts_mod
+        scope = checks_mod.CHECKS["christmas-buddy"]["decisions_isolation"]["scope"]
+        self.assertTrue(all(x.startswith("../workbench/") for x in scope),
+                        f"scope 未锚定仓库根: {scope}")
+        hashes = receipts_mod._scope_hashes(ROOT, "christmas-buddy", scope)
+        self.assertEqual(len(hashes), len(scope), f"scope 哈希缺失: {hashes}")
+        for prefix, value in zip(scope, hashes.values()):
+            target = ROOT / prefix[3:]
+            self.assertNotEqual(value, "MISSING", f"{prefix} 解析为 MISSING")
+            self.assertEqual(value, hashlib.sha256(target.read_bytes()).hexdigest())
+
+    def test_receipt_invalidates_when_checker_changes(self):
+        import shutil
+        import tempfile
+        tmp = Path(tempfile.mkdtemp(prefix="wb_scope_iso_"))
+        try:
+            from workbench.kernel import checks as checks_mod
+            from workbench.kernel import receipts as receipts_mod
+            scope = checks_mod.CHECKS["christmas-buddy"]["decisions_isolation"]["scope"]
+            wb = tmp / "workbench"
+            wb.mkdir(parents=True)
+            for prefix in scope:
+                src = ROOT / prefix[3:]
+                dst = tmp / prefix[3:]
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+            d1, _ = receipts_mod.project_tree_digest(tmp, "christmas-buddy", scope)
+            (wb / "test_decisions_isolation.py").write_text("# changed\n")
+            d2, _ = receipts_mod.project_tree_digest(tmp, "christmas-buddy", scope)
+            self.assertNotEqual(d1, d2, "检查器变化未使回执失效")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
