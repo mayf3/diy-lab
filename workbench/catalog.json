@@ -340,6 +340,26 @@
       "id": "cb-pcb-r0-preview",
       "path": "source-data/christmas-buddy/eda/pcb-r0/preview-meta.json",
       "name": "PCB R0 正反面预览（真实记录派生）"
+    },
+    {
+      "id": "cb-power-authority",
+      "path": "source-data/christmas-buddy/eda/power-authority.json",
+      "name": "功率权威参数（LED/功放/轨/降额）"
+    },
+    {
+      "id": "cb-v05-netlist",
+      "path": "source-data/christmas-buddy/eda/v05/netlist.json",
+      "name": "v0.5 候选网表（默认静音）"
+    },
+    {
+      "id": "cb-footprint-pilot",
+      "path": "source-data/christmas-buddy/eda/footprints/pilot-R_MODE-receipt.json",
+      "name": "官方封装试点回执"
+    },
+    {
+      "id": "cb-netbinding-blocker",
+      "path": "source-data/christmas-buddy/eda/footprints/NET-BINDING-BLOCKER.md",
+      "name": "网表绑定阻塞与替代方案"
     }
   ],
   "resources": [

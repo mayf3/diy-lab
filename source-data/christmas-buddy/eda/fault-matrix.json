@@ -1,76 +1,193 @@
 {
-  "schema": "cbu-fault-matrix/1.0",
-  "date": "2026-11-29",
-  "system": "Pi(音频源/云) + MAX98357A(SD 阻值编码) + Q1(ESP32 强制静音) + R_MODE 620k + 内部 RPD 92–108kΩ",
-  "voltage_model": {
-    "v_sd_high_z": "3.3×100k/(620k+100k)=0.458V ∈ (0.16,0.77) → (L+R)/2 模式使能",
-    "v_sd_pulled": "Q1 导通 → ≈0V < 0.16V → shutdown",
-    "v_sd_pi_low": "Pi 低电平直接灌 0V → shutdown"
+  "schema": "cbu-fault-matrix/1.1",
+  "date": "2026-11-30",
+  "supersedes": "1.0（2026-11-29）：v1.0 在“Pi GPIO 高阻”行错误地用 3.3V 驱动源算分压；高阻时并不存在 3.3V 源",
+  "system": "Pi(BCM25 音频源) → R_MODE 620k → MAX98357A SD_MODE（内部 RPD 92–108k）；ESP32 IO17 → R_G → Q1 栅极；Q1 漏极 = SD 节点",
+  "voltage_model_v11": {
+    "assumptions": [
+      "SD_MODE 内部下拉 RPD 取 100k（datasheet 92–108k 的中值）",
+      "SD 使能阈值为 datasheet 阻值编码：<0.16V=shutdown，0.16–0.77V=(L+R)/2，>0.77V=…",
+      "只考虑单故障；不叠加多个失效"
+    ],
+    "cases": {
+      "pi_drive_high": "BCM25 推挽 3.3V：V_SD=3.3×100k/(620k+100k)=0.458V → (L+R)/2 使能（正常发声；若 Pi 无时钟则无输出）",
+      "pi_drive_low": "BCM25 推挽 0V：V_SD=0V → shutdown",
+      "pi_high_z": "BCM25 高阻：**无 3.3V 驱动源**，SD 仅由内部 RPD 拉地 → V_SD≈0V（µA 级漏电在 100k 上 <0.01V）→ shutdown（静音）。v1.0 的 0.458V 结论作废",
+      "pi_internal_pullup": "若 BCM25 使能内部 ~50k 上拉（固件可配，默认状态需实测）：V_SD=3.3×100k/(620k+50k+100k)≈0.428V → 使能；Pi 为声源，无时钟时无输出（需实物验证）",
+      "q1_on": "IO17=3.3V → Vgs=3.3V > 2N7002 Vth(max)=2.5V → Q1 导通，SD≈0V → shutdown（与 Pi 高电平争用 3.3/620k≈5.3µA）",
+      "q1_off": "IO17=0V 或高阻 → R_G 100k 下拉 → Vgs=0 → Q1 截止，SD 由 Pi 侧决定"
+    }
+  },
+  "single_fault_contract": {
+    "scope": "一次只发生一个故障；以下判定不叠加",
+    "guarantees": {
+      "pi_dead_low_or_high_z": "静音（0V；HIGH 置信）",
+      "pi_dead_pin_high_without_clocks": "无输出（依赖 MAX98357A 无 BCLK/LRCK 时不出声；MEDIUM，需实物）",
+      "pi_hung_with_i2s_toggling": "**不保证静音**（数据仍有效）——超出本电路单故障范围，需软件/电源域兜底",
+      "esp32_active_mute": "静音（Q1 强制 0V；HIGH）",
+      "esp32_reboot_or_high_z": "Q1 截止，控制权回到 Pi：若 Pi 正常则继续发声（设计语义，非静音）",
+      "5v_rail_loss": "整机无输出（HIGH）",
+      "power_up": "v0.4：Pi/ESP32 未就绪前 Q1 截止，SD 由 RPD 拉地 → 默认静音；上电爆音风险 MEDIUM（需实测）",
+      "power_down": "掉电过程中 SD 随 RPD 归零；功放失电，爆音风险 MEDIUM（需实测）"
+    },
+    "not_covered": [
+      "Pi 挂死但 I2S 仍有时钟/数据（需要独立看门狗切断 5V_AMP 或 SD 硬件锁存）",
+      "Q1 短路失效（DS 短路 → 永久静音，安全侧；GS 短路 → 失去强制静音）"
+    ]
   },
   "cases": [
     {
-      "case": "Pi 死机（BCM25 输出保持低）",
-      "amp": "shutdown（0V）",
+      "case": "Pi 死机（BCM25 保持低）",
+      "amp": "shutdown 0V",
       "audible": "无",
-      "verdict": "静音 ✓",
-      "basis": "直接电平",
-      "confidence": "HIGH"
+      "verdict": "静音",
+      "confidence": "HIGH",
+      "basis": "直接电平"
     },
     {
-      "case": "Pi 死机（BCM25 高阻/未初始化）",
-      "amp": "(L+R)/2 使能（0.458V）",
-      "audible": "无：无 BCLK/LRCK 且无 DIN 数据 → Class-D 无开关",
-      "verdict": "静音（依赖无时钟无输出）",
-      "basis": "MAX98357A datasheet 功能（数据/时钟缺失时无输出）",
-      "confidence": "MEDIUM（需实物验证）"
-    },
-    {
-      "case": "Pi GPIO 卡高电平",
-      "amp": "使能（0.458V）",
-      "audible": "无数据时无；若 Pi 仍在放音则正常放音",
-      "verdict": "非静音失效：卡高不禁音（设计语义）",
-      "basis": "阻值编码",
-      "confidence": "HIGH"
-    },
-    {
-      "case": "ESP32 重启（IO17 高阻）",
-      "amp": "维持 (L+R)/2 使能（Q1 关断）",
-      "audible": "音频随 Pi 继续",
-      "verdict": "非静音：短暂失去 K4 强制静音能力——如实记录，不推广为'总是安全静音'",
-      "basis": "Q1 栅极需 ESP32 驱动",
-      "confidence": "HIGH"
-    },
-    {
-      "case": "ESP32 IO17=HIGH（K4 断言）",
-      "amp": "Q1 导通 → shutdown",
+      "case": "Pi 死机（BCM25 高阻）",
+      "amp": "shutdown 0V（修正）",
       "audible": "无",
-      "verdict": "静音 ✓（与 Pi 高电平仅争用 3.3/620k≈5.3µA）",
-      "basis": "kVL 分压+Q1 Vgs>Vth",
-      "confidence": "HIGH"
+      "verdict": "静音",
+      "confidence": "HIGH",
+      "basis": "内部 RPD 拉地，无 3.3V 源"
+    },
+    {
+      "case": "Pi 死机（BCM25 卡高）",
+      "amp": "使能 0.458V",
+      "audible": "无时钟/数据时无输出；若 I2S 仍在跑则发声",
+      "verdict": "不保证静音（超出单故障合同）",
+      "confidence": "MEDIUM",
+      "basis": "MAX98357A 无时钟静音特性 + 实物验证"
+    },
+    {
+      "case": "Pi GPIO 内部上拉使能（非故障）",
+      "amp": "使能 ≈0.428V",
+      "audible": "Pi 正常时正常发声",
+      "verdict": "正常工作态",
+      "confidence": "MEDIUM",
+      "basis": "固件上拉配置需实测确认"
+    },
+    {
+      "case": "ESP32 主动静音（IO17=HIGH）",
+      "amp": "Q1 导通 → 0V",
+      "audible": "无",
+      "verdict": "静音",
+      "confidence": "HIGH",
+      "basis": "Vgs>Vth(max)，争用 5.3µA"
+    },
+    {
+      "case": "ESP32 重启/IO17 高阻",
+      "amp": "Q1 截止，SD 随 Pi",
+      "audible": "Pi 正常则继续",
+      "verdict": "非静音（设计语义）",
+      "confidence": "HIGH",
+      "basis": "R_G 下拉"
+    },
+    {
+      "case": "ESP32 固件挂死但 IO17 保持 HIGH",
+      "amp": "保持静音",
+      "audible": "无",
+      "verdict": "静音（失效安全侧）",
+      "confidence": "MEDIUM",
+      "basis": "引脚状态保持"
+    },
+    {
+      "case": "ESP32 固件挂死但 IO17 保持 LOW",
+      "amp": "Q1 截止",
+      "audible": "Pi 正常则继续",
+      "verdict": "非静音（需心跳/锁存才能覆盖）",
+      "confidence": "MEDIUM",
+      "basis": "无硬件心跳"
     },
     {
       "case": "5V 主轨跌落/断电",
-      "amp": "VDD 失电 → 无输出；SD 内部下拉",
+      "amp": "无供电",
       "audible": "无",
-      "verdict": "静音 ✓",
-      "basis": "供电缺失",
-      "confidence": "HIGH"
+      "verdict": "静音",
+      "confidence": "HIGH",
+      "basis": "供电缺失"
     },
     {
-      "case": "USB-C 拔出（电池无，纯适配器）",
+      "case": "USB-C 拔出（纯适配器）",
       "amp": "整机断电",
       "audible": "无",
-      "verdict": "静音 ✓",
-      "confidence": "HIGH"
+      "verdict": "静音",
+      "confidence": "HIGH",
+      "basis": "供电缺失"
     },
     {
-      "case": "I2S 数据线短路到 GND",
+      "case": "上电（Pi/ESP32 未就绪）",
+      "amp": "RPD 拉地 → shutdown",
+      "audible": "预期无；爆音需实测",
+      "verdict": "默认静音（待实测）",
+      "confidence": "MEDIUM",
+      "basis": "SD 内部下拉 + Q1 截止"
+    },
+    {
+      "case": "掉电",
+      "amp": "随轨塌陷关断",
+      "audible": "爆音风险需实测",
+      "verdict": "待实测",
+      "confidence": "MEDIUM",
+      "basis": "无软关机时序"
+    },
+    {
+      "case": "I2S 数据短路到 GND",
       "amp": "使能但数据恒 0",
-      "audible": "无（0 值样本=静音）",
-      "verdict": "静音 ✓（数据域）",
-      "basis": "PCM 0 码",
-      "confidence": "MEDIUM"
+      "audible": "无（0 码）",
+      "verdict": "静音",
+      "confidence": "MEDIUM",
+      "basis": "PCM 0 值"
     }
   ],
-  "conclusion": "默认静音覆盖 Pi 死机与 ESP32 主动静音；'Pi GPIO 卡高'与'ESP32 重启'不保证静音（设计语义如此）——不得把任一失效假设推广为全部故障；实物阶段须逐项验证（尤其 MEDIUM 项）。"
+  "options_study": {
+    "question": "是否把 Q1 栅极默认态改为“静音”，以覆盖 ESP32 复位/挂死时失去强制静音的问题",
+    "A_current_v04": {
+      "circuit": "R_G 100k 下拉：ESP32 缺席 → Q1 截止 → Pi 控制",
+      "pros": [
+        "Pi 独立可用；ESP32 故障不夺走音频",
+        "改动为零"
+      ],
+      "cons": [
+        "ESP32 复位窗口内失去强制静音能力",
+        "儿童安全依赖 Pi 自身失效模式"
+      ],
+      "complexity": "低",
+      "reliability": "中",
+      "child_safety": "中"
+    },
+    "B_default_mute_v05": {
+      "circuit": "R_G 100k 上拉到 3V3_MCU：ESP32 缺席/复位 → 栅极高 → Q1 导通 → SD=0 → 默认静音；ESP32 必须持续驱动 IO17=LOW 才允许发声",
+      "pros": [
+        "任何 ESP32 复位/高阻/掉电 → 静音（失效安全）",
+        "上电期间默认静音",
+        "改动仅 1 个电阻网络（R_G 接 3V3 而非 GND）"
+      ],
+      "cons": [
+        "音频可用性依赖 ESP32 正常运行",
+        "固件挂死且引脚保持低时仍不静音（需心跳才彻底）"
+      ],
+      "complexity": "低",
+      "reliability": "高",
+      "child_safety": "高"
+    },
+    "C_latch_watchdog": {
+      "circuit": "SR 锁存/看门狗定时器独立切断 SD 或 5V_AMP",
+      "pros": [
+        "可覆盖固件挂死",
+        "真正的独立安全层"
+      ],
+      "cons": [
+        "新增 3–6 个器件与失效面",
+        "本轮无实物验证预算",
+        "复杂度/成本明显上升"
+      ],
+      "complexity": "高",
+      "reliability": "高",
+      "child_safety": "高"
+    },
+    "recommendation": "v0.5 采用 B（默认静音）；C 作为 V2 若实测发现固件挂死风险不可接受再评估。B 的剩余缺口（固件挂死保持低）在安全合同中如实列出，不用软件/云端静音冒充硬件保证。"
+  },
+  "conclusion": "修正后：Pi 低/高阻、ESP32 主动静音、掉电均为静音；Pi 卡高且 I2S 仍活动、ESP32 复位窗口、固件挂死保持低 不保证静音——按单故障合同逐项实测，不得推广单一失效假设。"
 }

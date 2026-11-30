@@ -1,0 +1,72 @@
+# Phase 5 Batch 6 报告（第一段）：三条 Review 修复 + 官方封装试点 + 静音/功率收敛（2026-11-30）
+
+基线：PR #49 / HEAD `3c7e6e5`；本段提交在 `feat/phase5-b6`。
+真实候选保持 **UNAPPROVED**；未采购、未下单、未通电、未合并。
+
+## A. 三条 Review 修复
+
+- **#4730386569（P1，DRC 宽松判定）**：`pcb_drc_r0.py` 改为解析官方返回结构：
+  `state=='passed'`、`failedItems==0`、`violations==[]`、字段齐全、`totalCount==len(violations)`；
+  任一不满足/异常/超时均 FAIL。`--selftest` 8/8（含违规、未完成、缺字段、None）。
+  R0 用新口径重跑仍 PASS（0 违例）；旧宽松回执保留于
+  `eda/history/drc-report-r0-lenient-20261129.json`；回执写明“裸板 ≠ 完整布局布线”范围。
+- **#4730386570（P2，非网表项）**：门禁对 B22–B28 逐字段比较 `c_number/mpn/c_status/note`；
+  新增 3 项负向测试（表内换 C、矩阵换 C、删行）全部被拒；选型门禁 11/11。
+- **#4730386572（P2，scope 根相对）**：`decisions_isolation` scope 改为 `../workbench/...`；
+  新增 2 项回归：scope 必须解析出真实文件哈希、检查器变化必须使回执摘要失效；
+  `test_review_fixes` 16/16。
+
+## B. 官方封装试点（5/6 步打通，网表绑定阻塞）
+
+发现并验证官方扩展 API：`lib_Device.getByLcscIds`、`lib_Footprint/Symbol.getDocumentSource`、
+`pcb_PrimitiveComponent.create`、`pcb_Document.save`、`get3DFile`（STEP）。R_MODE/C137952：
+
+| 步骤 | 结果 |
+|---|---|
+| 官方 Device/Symbol/Footprint/3D/数据手册 | 取到并存档（sha256） |
+| 隔离工程放置真实器件 + Designator | 成功（单位=mil，pin1@983/pin2@1017） |
+| 保存→重开→逐字段比对 | 一致 |
+| 官方 STEP（含 3D 器件） | 36238 bytes |
+| 导出 PCB 网表与模型比较 | **阻塞**（pinInfoMap net 全空） |
+
+**网表绑定 10 组实验全部失败**（文件 netName、NET 记录、footprintPrimitives、三种
+setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因是组件焊盘网络必须来自
+原理图导入链路，自定义 symbol/device 不被工程库解析。证据与替代方案见
+`eda/footprints/NET-BINDING-BLOCKER.md`。回执 `pilot-R_MODE-receipt.json` 标记 **PARTIAL**，不冒充 PASS。
+
+## C/D1. 硬件静音收敛（fault-matrix v1.1）
+
+- **修正高阻计算**：v1.0 用 3.3V 驱动源算 Pi 高阻 → 0.458V；v1.1 明确高阻时无 3.3V 源，
+  SD 仅由内部 RPD（92–108k）拉地 → **≈0V → shutdown（静音）**。
+- 单故障合同：Pi 低/高阻、ESP32 主动静音、掉电=静音；Pi 卡高且 I2S 仍活动、ESP32 复位窗口、
+  固件挂死保持低=不保证静音（逐项标注置信度，MEDIUM 项待实测）。
+- 方案比较 A（现状下拉）/B（默认静音上拉）/C（锁存/看门狗）→ 推荐 **B**：
+  R_G 100k 上拉到 3V3_MCU，ESP32 必须驱动 IO17=LOW 才允许发声；剩余缺口（固件挂死保持低）如实保留。
+- **v0.5 候选**：`eda/v05/netlist_v05.py` → 61 器件/54 网络/ERC 0-0，仅 R_G 连接变化；
+  v0.4 基线归档 `eda/history/netlist_v04.py|netlist-v04-baseline.json`。
+  原理图/PCB 的 v0.5 重生成留待评审后下一轮（不覆写当前 v0.4 工程）。
+
+## D2. 功率模型统一
+
+- 新增唯一权威 `eda/power-authority.json`；budget/design-calcs/netlist 由
+  `scripts/check_power_authority.py` 机检（7 类交叉比较）。
+- 修正：LED 板载 **22**（9+9+4）、预留树灯 10、最多 32；单颗全白 **60mA**；软帽 0.6；
+  板载全白 1320mA、软帽 792mA；树灯全白 1920mA > PTC 1.5A → 接树灯必须降帽 ≤0.5。
+- Bulk 覆盖：792mA 时 **118.7µs**（>80µs 复位窗口）；全白 1320mA 时 71µs <80µs →
+  **软件亮度限制是强制项**，不是省电偏好。
+- 输出纹波修正：v1.0 用 44µF 算得 2.0mV；实际 2×22µF@3.3V 降额 50% → 22µF → **4.0mV**；
+  buck 实际峰值 0.558A（设计包线 1.71A，Isat 2.5A 分别 4.5×/1.46×）。
+- USB：常规最坏 ≈1126mA ≤2.5A 目标；硬件最坏（Pi 520+功放 800+LED 1320）≈2.64A <3A 但超目标，
+  固件禁止该组合；CC Rd 仅 sink，不假设任意充电器 3A。
+
+## E/F. 状态
+
+- PCB R1（真实元件+网络布局）**未开始**：依赖网表绑定结论；板框/安装孔/封装/3D 已就绪。
+- 工作台新增 4 条文档（power-authority / v05 / pilot 回执 / 绑定阻塞）；未新建平台模块。
+- `eda_footprint_adapter.py` 为产品无关领域适配器，可供 Space Buddy R1 复用。
+
+## 验收（本段）
+
+- `run_check christmas-buddy all`：**17/17 PASS**（含新增 power_authority、v05_candidate）；
+- 选型门禁 11/11、review 回归 16/16、功率门禁 PASS；
+- 站点 build/check PASS；真实决策库 0 条；未采购/下单/通电/合并。

@@ -9,14 +9,14 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T06:45:31+00:00",
-  "duration_s": 0.2,
+  "started_at": "2026-11-30T14:49:02+00:00",
+  "duration_s": 0.18,
   "counts": {
     "passed": 4,
     "failed": 0,
     "total": 4
   },
-  "tree_digest": "4abeaa6446b19f8ffdb7e176a8a487f87b464b945164fbfc6c1691c3f87b5bd0",
+  "tree_digest": "5395f082fc571a8c58172b3edd04b79d9bfa66124deb6aa49859b906fa54e514",
   "tree_files": 10,
   "scope": [
     "power/",
