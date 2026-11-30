@@ -121,8 +121,8 @@ CHECKS: dict[str, dict[str, dict]] = {
             "cmd": ["{py}", "workbench/test_decisions_isolation.py"],
             "timeout": 90,
             "description": "HTTP 决策库隔离（真实库字节/条数不得变化）",
-            "scope": ["workbench/serve.py", "workbench/kernel/gates.py",
-                      "workbench/test_decisions_isolation.py"],
+            "scope": ["../workbench/serve.py", "../workbench/kernel/gates.py",
+                      "../workbench/test_decisions_isolation.py"],
         },
         "netlist_erc": {
             "cmd": ["{py}", "source-data/christmas-buddy/eda/netlist.py"],
