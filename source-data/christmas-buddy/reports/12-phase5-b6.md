@@ -77,6 +77,17 @@ setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因
   （依据官方符号 C910544/C165948，2026-12-01 拉取，矩阵 pad_map 已补）。
 - 未完成：布线、完整 DRC/制造包、v0.5 原理图/PCB 重生成；Pi 模块/麦克风等 13 个 HOLD 件仍未放置。
 
+## E2. 布线尝试（官方 autoRouting，阻塞留档）
+
+- 对 R1（46 器件/188 焊盘/47 网络）调用官方 `pcb_Document.autoRouting({layers:[1,2]})` 与无参变体：
+  返回 `success=false, totalNetsCount=46, successNetsCount=0, duration=0`。
+- 诊断：`activateDocument(tabId)=true`、`getCurrentPcbInfo` 为 PCB2，但
+  `getDocumentReadyState="notLoaded"`（轮询 24 次不变）；路由器在 CLI headless 恢复会话中拒绝执行。
+- 结论：**布线未开始**（0 条走线/0 过孔）；R1 交付保持“未布线局部布局”，不伪造走线。
+- 回执：`eda/pcb-r1/routing-receipt.json`（原始返回 + 失败诊断）；布线后 DRC 不存在，不宣称。
+- 下一步可选路径：GUI/交互会话跑一次官方布线（保存后回到 API）；或按网络手工布线
+  （`pcb_PrimitiveLine.create`，先电源/USB/I2S）；或修复 headless 文档加载（待查 CLI 渲染状态）。
+
 ## F. 状态
 
 - 工作台新增 4 条文档（power-authority / v05 / pilot 回执 / 绑定配方）；未新建平台模块。
