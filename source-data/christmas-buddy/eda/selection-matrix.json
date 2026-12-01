@@ -4,10 +4,10 @@
   "principle": "唯一权威：所有派生视图（BOM/selection-table/sourcing-verified/pad-map）由本文件生成，禁止多套事实。",
   "counts": {
     "total": 61,
-    "verified": 46,
-    "hold": 13,
+    "verified": 52,
+    "hold": 7,
     "na": 2,
-    "footprint_geom_verified": 0
+    "footprint_geom_verified": 6
   },
   "rows": [
     {
@@ -138,12 +138,12 @@
     {
       "ref": "U5",
       "logical_model": "INMP441",
-      "final_mpn": "INMP441（HOLD；替代候选 ICS-43434 C5656610 库存 9734）",
+      "final_mpn": "ICS-43434",
       "identity": "ic:alternate-candidate",
-      "c_number": null,
-      "package": "LGA-9（底端口）",
+      "c_number": "C5656610",
+      "package": "LGA-6 3.5×2.7",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "VDD",
@@ -153,15 +153,22 @@
         "SD",
         "LRSL"
       ],
-      "pad_map": {},
-      "datasheet": "TDK InvenSense INMP441 datasheet；ICS-43434 替代需先核 L/R 与焊盘",
+      "pad_map": {
+        "WS": "1",
+        "LRSL": "2",
+        "GND": "3",
+        "SCK": "4",
+        "VDD": "5",
+        "SD": "6"
+      },
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312010321_TDK-InvenSense-ICS-43434_C5656610.pdf",
       "model_3d": "",
-      "note": "INMP441 SMT 库存 0；ICS-43434 为 datasheet 级替代候选（引脚功能对应 WS/SCK/SD/VDD/GND/LR，落图前须以替代手册复核焊盘与方向）；声孔朝外壳 Ø2.2 孔",
+      "note": "2026-12-01 候选转正：JLC API 库存+官方库封装/3D 覆盖（C5656610 ICS-43434）；官方封装/3D 已导入回读（2026-12-01）",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },
@@ -285,52 +292,58 @@
     {
       "ref": "L1",
       "logical_model": "功率电感 4.7µH/2A",
-      "final_mpn": "4.7µH/2A 一体成型（候选 C17460656 库存 15，值待核）",
+      "final_mpn": "SLO0630H4R7MTT",
       "identity": "inductor:hold",
-      "c_number": null,
-      "package": "0630",
+      "c_number": "C207840",
+      "package": "0630 7.1×6.6",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "TPS563201 datasheet 推荐电感范围",
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Sunltech-Tech-SLO0630H4R7MTT_C207840.pdf",
       "model_3d": "",
-      "note": "候选库存过低且电感值待核；需重新检索 4.7µH/≥2A/0630",
+      "note": "2026-12-01 候选转正：JLC API 库存+官方库封装/3D 覆盖（C207840 SLO0630H4R7MTT）；官方封装/3D 已导入回读（2026-12-01）",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },
     {
       "ref": "F1",
       "logical_model": "PTC 3A hold",
-      "final_mpn": "PTC 3A hold",
+      "final_mpn": "SL1206300",
       "identity": "fuse:hold",
-      "c_number": null,
-      "package": "1206/1812",
+      "c_number": "C70170",
+      "package": "1206",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "",
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_TECHFUSE-SL1206300_C70170.pdf",
       "model_3d": "",
-      "note": "PTC 选型未核（B12）",
+      "note": "2026-12-01 候选转正：JLC API 库存+官方库封装/3D 覆盖（C70170 SL1206300）；官方封装/3D 已导入回读（2026-12-01）",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },
@@ -363,26 +376,29 @@
     {
       "ref": "F3",
       "logical_model": "PTC 0.75A hold",
-      "final_mpn": "PTC 0.75A hold",
+      "final_mpn": "nSMD075",
       "identity": "fuse:hold",
-      "c_number": null,
-      "package": "1206/1812",
+      "c_number": "C70078",
+      "package": "1206",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "",
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_TECHFUSE-nSMD075_C70078.pdf",
       "model_3d": "",
-      "note": "PTC 选型未核（B12）",
+      "note": "2026-12-01 候选转正：JLC API 库存+官方库封装/3D 覆盖（C70078 nSMD075）；官方封装/3D 已导入回读（2026-12-01）",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },
@@ -1132,12 +1148,12 @@
     {
       "ref": "J9",
       "logical_model": "SH1.0-4P 调试座",
-      "final_mpn": "SH1.0-4P（SMT 库存 0 → HOLD）",
+      "final_mpn": "SH1.0mm-4P-WT",
       "identity": "connector:hold",
-      "c_number": null,
-      "package": "SH1.0-4P",
+      "c_number": "C53055320",
+      "package": "SH1.0-4P SMD",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
@@ -1145,27 +1161,32 @@
         "3",
         "4"
       ],
-      "pad_map": {},
-      "datasheet": "SH1.0 座",
+      "pad_map": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      },
+      "datasheet": null,
       "model_3d": "",
-      "note": "调试 UART 座；需重新检索有 C 号供货",
+      "note": "2026-12-01 候选转正：JLC API 库存+官方库封装/3D 覆盖（C53055320 SH1.0mm-4P-WT）；官方封装/3D 已导入回读（2026-12-01）",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },
     {
       "ref": "J10",
       "logical_model": "PH2.0-6P 按键卫星板座",
-      "final_mpn": "PH2.0-6P（未核）",
+      "final_mpn": "PH2.0-6P-LT",
       "identity": "connector:hold",
-      "c_number": null,
-      "package": "PH2.0-6P",
+      "c_number": "C722765",
+      "package": "PH2.0-6P SMD",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
@@ -1175,15 +1196,22 @@
         "5",
         "6"
       ],
-      "pad_map": {},
-      "datasheet": "PH2.0 座",
+      "pad_map": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6"
+      },
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_CAX-PH2-0-6P-LT_C722765.pdf",
       "model_3d": "",
-      "note": "按键卫星板座；B17 仅覆盖 4P，6P 需单独核",
+      "note": "2026-12-01 候选转正：JLC API 库存+官方库封装/3D 覆盖（C722765 PH2.0-6P-LT）；官方封装/3D 已导入回读（2026-12-01）",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },

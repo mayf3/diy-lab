@@ -1,4 +1,4 @@
-# Phase 5 Batch 6 报告（第一段）：三条 Review 修复 + 官方封装试点 + 静音/功率收敛（2026-11-30）
+# Phase 5 Batch 6 报告：三条 Review + 封装流水线 + 静音/功率 + PCB R1（2026-12-01）
 
 基线：PR #49 / HEAD `3c7e6e5`；本段提交在 `feat/phase5-b6`。
 真实候选保持 **UNAPPROVED**；未采购、未下单、未通电、未合并。
@@ -75,7 +75,14 @@ setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因
   数据手册链接、API 回读焊盘（编号/坐标/网络）。
 - 多焊盘映射：U2 GND=3/11/15/EP17、VDD=7/8；J1 DP1/DP2、DN1/DN2 并接、EH 壳脚接 GND
   （依据官方符号 C910544/C165948，2026-12-01 拉取，矩阵 pad_map 已补）。
-- 未完成：布线、完整 DRC/制造包、v0.5 原理图/PCB 重生成；Pi 模块/麦克风等 13 个 HOLD 件仍未放置。
+- **HOLD 转正（6 件）**：L1 C207840、F1 C70170、F3 C70078、J9 C53055320、J10 C722765、
+  U5→ICS-43434 C5656610；均经 JLC API 库存/数据手册 + 官方库封装/3D 核验并导入回读，
+  footprint_geom/model_3d 升 VERIFIED（verified 52 / hold 7 / footprint_geom 6）；
+  B12 因 F1/F3 转正、F2 仍 HOLD 自动拆出 **B12H**（混组拆分规则实战生效）。
+- R1 更新：**52 器件 / 217 焊盘 / 48 网络**、0 错配；布线 **11 网络 / 29 段**（含 BUCK_FB/BUCK_SW/
+  UART 对），DRC 间距 0，no-connection 169→157；**顶层 GND 铺铜重建成功并保留**（底层失败，
+  如实记录；不再宣称铺铜完全不可用）。
+- 未完成：底层铺铜、剩余网络、完整 DRC/制造包；F2（PTC 1.6A）、SW1-4/6、U1 仍 HOLD。
 
 ## E3. v0.5 候选 PCB（默认静音）已生成
 

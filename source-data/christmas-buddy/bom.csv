@@ -6,18 +6,18 @@ B04,音频,功放,含 U2（(C910544)）,1,CHECK,https://www.lcsc.com/product-det
 B05,协处理器,WiFi/BLE 模块,含 U3（(C2913204)）,1,CHECK,https://www.lcsc.com/product-detail/_C2913204.html；(C2913204)
 B06,电源,buck 转换器,含 U4（(C116592)）,1,CHECK,https://www.lcsc.com/product-detail/_C116592.html；(C116592)
 B07,电源,LDO 备选,AMS1117-3.3（方案 B 低负载路径备选 DNP）,1,HOLD,立创商城搜索 AMS1117-3.3（C 编号待核）
-B08,传感,MEMS 麦克风,未核验组： U5:INMP441 SMT 库存 0；ICS-43434 为 d,1,HOLD,https://invensense.tdk.com/wp-content/uploads/2015/02/INMP441.pdf（待核验可达性）
+B08,传感,MEMS 麦克风,含 U5（(C5656610)）,1,CHECK,https://www.lcsc.com/product-detail/_C5656610.html；(C5656610)
 B09,逻辑,电平转换,含 U6（(C7843)）,1,CHECK,https://www.lcsc.com/product-detail/_C7843.html；(C7843)
 B10,逻辑,N-MOSFET,含 Q1（(C8545)）,1,CHECK,https://www.lcsc.com/product-detail/_C8545.html；(C8545)
 B11,保护,TVS,含 D1（(C10758)）,1,CHECK,https://www.lcsc.com/product-detail/_C10758.html；(C10758)
-B12,保护,PTC 自恢复保险,未核验组： F1:PTC 选型未核（B12）；F2:PTC 选型未核（B12）；F3:PTC 选型未核（B12）,3,HOLD,https://www.lcsc.com/ （未核项见 selection-matrix HOLD）
+B12,保护,PTC 自恢复保险,含 F1、F3（(C70078) (C70170)）,3,CHECK,https://www.lcsc.com/product-detail/_C70078.html；(C70078) (C70170)
 B13,机电,电源拨动开关,含 SW5（(C22355741)）,1,CHECK,https://www.lcsc.com/product-detail/_C22355741.html；(C22355741)
 B14,机电,轻触按键,未核验组： SW1:K1 说话；JLC 内部件无 C 号身份 → HOLD（需替；SW2:K2 重复；JLC 内部件无 C 号身份 → HOLD（需替；SW3:K3 魔法；JLC 内部件无 C 号身份 → HOLD（需替；SW4:K4 晚安；JLC 内部件无 C 号身份 → HOLD（需替；SW6:BOOT；JLC 内部件无 C 号身份 → HOLD（需替换,5,HOLD,https://www.lcsc.com/ （未核项见 selection-matrix HOLD）
 B15,连接,USB-C 母座,含 J1（(C165948)）,1,CHECK,https://www.lcsc.com/product-detail/_C165948.html；(C165948)
 B16,连接,排母,2×20P 2.54mm（Pi 载板接口）,1,HOLD,立创商城搜索 2x20 排母 2.54（C 编号待核）
 B17,连接,PH2.0 卧贴座,含 J4、J5、J6、J7、J8（(C3029431) (C722763)）,5,CHECK,https://www.lcsc.com/product-detail/_C3029431.html；(C3029431) (C722763)
-B18,连接,SH1.0 卧贴座,未核验组： J9:调试 UART 座；需重新检索有 C 号供货,1,HOLD,https://www.lcsc.com/ （未核项见 selection-matrix HOLD）
-B19,电源,功率电感,未核验组： L1:候选库存过低且电感值待核；需重新检索 4.7µH/≥2A/0,1,HOLD,https://www.lcsc.com/ （未核项见 selection-matrix HOLD）
+B18,连接,SH1.0 卧贴座,含 J9（(C53055320)）,1,CHECK,https://www.lcsc.com/product-detail/_C53055320.html；(C53055320)
+B19,电源,功率电感,含 L1（(C207840)）,1,CHECK,https://www.lcsc.com/product-detail/_C207840.html；(C207840)
 B20,被动,阻容组,含 R_MODE、R_G、R_EN、R_EN2、R_CC1、R_CC2、C_EN、R_FBH、R_FBL、U7（(C137952) (C14445) (C17168) (C25741) (C25744) (C25779) (C25905)）,1,CHECK,https://www.lcsc.com/product-detail/_C137952.html；(C137952) (C14445) (C17168) (C25741) (C25744) (C25779) (C25905)
 B21,被动,储能电容,含 C_LBULK（(C970704)）,1,CHECK,https://www.lcsc.com/product-detail/_C970704.html；(C970704)
 B22,执行器,喇叭,28mm 4Ω 3W 内腔喇叭（声学轮定腔体）,1,HOLD,立创商城/淘宝 28mm 4Ω 喇叭（接口按 4Ω 设计）
@@ -32,3 +32,4 @@ B30,被动,新增加工件,含 C_IN1、C_A1、C_M2、C_U1、C_VBUS1、C_P1（(C6
 B31,被动,新增加工件,含 C_OUT1、C_OUT2（(C109314)）,1,CHECK,https://www.lcsc.com/product-detail/_C109314.html；(C109314)
 B32,被动,新增加工件,含 R_FBH（(C25779)）,1,CHECK,https://www.lcsc.com/product-detail/_C25779.html；(C25779)
 B33,被动,新增加工件,含 R_FBL（(C25744)）,1,CHECK,https://www.lcsc.com/product-detail/_C25744.html；(C25744)
+B12H,保护,PTC 自恢复保险,未核验成员： F2:PTC 选型未核（B12）,1,HOLD,https://www.lcsc.com/ （未核验项见 selection-matrix HOLD）
