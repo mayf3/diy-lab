@@ -74,16 +74,26 @@ setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因
 - 官方 STEP 20582 bytes（板+器件）；正/反面预览由 API 回读的 66 焊盘坐标绘制；
 - `footprints/registry.json`：33 个 ref 的器件/符号/封装/3D UUID、封装原文 sha256、
   数据手册链接、API 回读焊盘（编号/坐标/网络）。
-- 未完成：IC/模块族（SOT-23-6/TQFN/USB-C/ESP32-S3/Pi 排母）、布线、完整 DRC/制造包。
+- **回执口径**：`result=PLACEMENT_PASS`、`manufacturable=false`、`drc_board_pass=false`；
+  56 条 `No Connection` 是未布线预期，任何 `Spacing` 违例即 FAIL；空板 DRC 即使返回 passed
+  也不得算板级通过。新增 `pcb_r1` 机检（模型哈希/器件焊盘数/0 错配/布局/间距/预览/封装 sha）。
+- **封装哈希可复核**：同一 C 号只归档一次原文并优先复用（原文含易变 `client/ticket` 字段，
+  每次重抓 sha 会变）；33 个 ref 共用 12 份原文，登记表 sha256 与存档逐条一致；
+  checker 同时校验原文 DOCHEAD uuid 与当前 `footprint_uuid`，库更新时删除
+  `sources/<C>-footprint.txt` 刷新即可，不会被旧封装静默蒙混。
+- **模型边界**：本回执基于 **v0.4 网表**（R_G 下拉）；v0.5 候选（R_G 上拉默认静音）
+  尚未重生成 R1 工程，下一轮再做，避免把“已导入 v0.4”说成“v0.5 已验证”。
+- 未完成：IC/模块族（SOT-23-6/TQFN/USB-C/ESP32-S3/Pi 排母）、布线、完整 DRC/制造包、
+  v0.5 重生成。
 
 ## F. 状态
 
-- 工作台新增 4 条文档（power-authority / v05 / pilot 回执 / 绑定配方）；未新建平台模块。
-- 工作台新增 4 条文档（power-authority / v05 / pilot 回执 / 绑定阻塞）；未新建平台模块。
+- 工作台新增 5 条文档（power-authority / v05 / pilot 回执 / 绑定配方 / R1 回执+封装登记）；
+  未新建平台模块。
 - `eda_footprint_adapter.py` 为产品无关领域适配器，可供 Space Buddy R1 复用。
 
 ## 验收（本段）
 
-- `run_check christmas-buddy all`：**17/17 PASS**（含新增 power_authority、v05_candidate）；
+- `run_check christmas-buddy all`：**18/18 PASS**（含新增 power_authority、v05_candidate、pcb_r1）；
 - 选型门禁 11/11、review 回归 16/16、功率门禁 PASS；
 - 站点 build/check PASS；真实决策库 0 条；未采购/下单/通电/合并。

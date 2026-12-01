@@ -1,0 +1,32 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "pcb_r1",
+  "description": "PCB R1 回执/封装登记一致性（33 器件/66 焊盘/0 错配/间距 0）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/check_pcb_r1.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-01T03:21:19+00:00",
+  "duration_s": 0.04,
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "total": 1
+  },
+  "tree_digest": "31b8c51e3f9b0a65f6244145aef2a5f9f1eb61a1d7f01eafb1ba7af2e36c7045",
+  "tree_files": 17,
+  "scope": [
+    "eda/pcb-r1/receipt.json",
+    "eda/footprints/registry.json",
+    "eda/footprints/sources/",
+    "eda/netlist.json",
+    "eda/selection-matrix.json",
+    "../scripts/check_pcb_r1.py"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "388433fdfb44bc6d6f3d3859da568d55195c30f8eb66d380971178f30289d094",
+  "output_tail": "[PASS] PCB R1：33 器件 / 66 焊盘 / 56 条 No Connection（未布线，manufacturable=false）；封装登记 33 ref 哈希一致"
+}

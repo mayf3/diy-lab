@@ -359,7 +359,7 @@
     {
       "id": "cb-netbinding-blocker",
       "path": "source-data/christmas-buddy/eda/footprints/NET-BINDING-BLOCKER.md",
-      "name": "网表绑定阻塞与替代方案"
+      "name": "网表绑定配方（已解决，含失败实验留档）"
     },
     {
       "id": "cb-pcb-r1",
