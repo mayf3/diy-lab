@@ -1,16 +1,16 @@
 {
   "schema": "cbu-dual-path/1.0",
-  "time": "2026-11-29T08:28:22+00:00",
+  "time": "2026-12-01T23:46:30+00:00",
   "editor": "嘉立创EDA(专业版) V4.1.105（DOCHEAD editVersion 4.1.105）",
   "adapter": "dual_path_verify.py",
   "inputs": {
-    "model_sha256": "22e810bdb3c067c6940bd6bf1a47439293e41c13d13739a653e30fac62d2d6e9",
+    "model_sha256": "ebacbc720772b9be944c4d08d25fd97a02d613f471f3769cc2a03b23aa0477a7",
     "snapshot_sha256": "748bf62677c0f3a48b9f0db27d8932d5898f6d9207ad59278c6f5e90096c5898"
   },
   "paths": {
     "snapshot_restore": {
       "ok": true,
-      "export_sha256": "2e0e249627988ed0355598be67f2ff639ebbeefabee66f684121f06fbb4aeffc",
+      "export_sha256": "4ed0ca34dd56faad703bda36ab0d30e476390f6f1c17affd3f219b3088f84aa4",
       "export_chars": 91328,
       "compare": {
         "model_pins": 202,
@@ -299,7 +299,7 @@
     },
     "regenerated": {
       "ok": true,
-      "export_sha256": "b20dd8beb3e0224aa8a95834713c9d0d5fa68bf5eaf419e76277f32aeb1e6bde",
+      "export_sha256": "0886cc9015348515cf7b718a571eba753ba81bac1d03e4a02c6076cd7ecba527",
       "export_chars": 128113,
       "compare": {
         "model_pins": 202,
