@@ -90,9 +90,10 @@ MANUAL = {
     "C_AMP2": (40.0, 25.0, 0, "top"),
     "R_MODE": (49.0, 32.0, 0, "top"),
     "U7": (49.0, 30.0, 0, "top"),
-    "U5": (53.0, 60.0, 0, "top"),
-    "C_MIC": (50.8, 57.4, 0, "top"),
-    "R_MIC_SD": (55.5, 58.0, 0, "top"),
+    # 底端口麦：U5/C_MIC/R_MIC_SD 全部背面，正面留给声管法兰；端口在封装 +X 侧 0.781mm
+    "U5": (53.0, 60.0, 0, "bottom"),
+    "C_MIC": (50.8, 57.4, 0, "bottom"),
+    "R_MIC_SD": (55.5, 58.0, 0, "bottom"),
     "Q1": (33.0, 40.0, 0, "top"),
     "R_G": (31.0, 38.0, 0, "top"),
     "S3": (35.0, 38.0, 0, "top"),
@@ -264,12 +265,15 @@ def main() -> int:
 
     ok = coverage_ok and not overflows and not collisions and not keepout
     out = {
-        "schema": "cbu-pcb-placement/1.0",
-        "date": "2026-11-30",
+        "schema": "cbu-pcb-placement/1.1",
+        "date": "2026-12-02",
         "board": {"w_mm": BOARD_W, "h_mm": BOARD_H, "origin": "left-bottom", "units": "mm"},
         "coverage": {"netlist": len(refs), "zone_refs": len(zone_refs), "placed": len(placements),
                      "missing": missing, "extra": extra, "duplicates": dup, "ok": coverage_ok},
         "placements": [dict(p, x_mil=round(p["x"] / 0.0254, 2), z_mil=round(p["z"] / 0.0254, 2)) for p in placements],
+        "mic_port": {"x_mm": 53.781, "z_mm": 60.0, "u5_origin_mm": [53.0, 60.0],
+                     "port_offset_mm": 0.781, "pcb_hole_d_mm": 0.5,
+                     "note": "端口中心 = U5 原点 + 0.781mm（真实封装 GND 环读回）；U5 翻面后需按 EDA 镜像方向复核"},
         "overflows": overflows,
         "collisions": collisions,
         "keepout_violations": keepout,

@@ -1,7 +1,7 @@
 {
-  "schema": "cbu-pcb-layout-prep/3.0",
-  "date": "2026-11-30",
-  "supersedes": "2.0（B7 版：C_VBUS 已不存在、15 个位号无分区、ESP32/排母区重叠、Pi 65/30 方向与排母矛盾）",
+  "schema": "cbu-pcb-layout-prep/3.1",
+  "date": "2026-12-02",
+  "supersedes": "3.0（B7 版：C_VBUS 已不存在、15 个位号无分区、ESP32/排母区重叠、Pi 65/30 方向与排母矛盾）；3.1 为 B7-D4 麦克风背面安装修订",
   "coordinate_contract": {
     "pcb_local": "origin=板左下角；x 0→58 向右，z 0→66 向上；front=+Y（器件面），back=−Y",
     "global_mech": "x_g = x_local − 29；z_g = z_local + 10（PCB z0=10 站立在体内）；front=+Y",
@@ -9,6 +9,15 @@
     "pi_orientation": "Pi Zero 2 W 为 30(X)×65(Z)×4.2(Y)，长边沿 Z 与 2×20 排母一致；B7 的 pi.w=65/d=30 为方向错误，本版更正"
   },
   "coverage_rule": "每个 netlist 位号必须在且只在一个 zone 出现；zone 不得引用网表不存在的位号。由 scripts/pcb_layout_plan.py 强制校验。",
+  "mic_port": {
+    "u5_origin_local_mm": [53.0, 60.0],
+    "port_local_mm": [53.781, 60.0],
+    "port_offset_mm": 0.781,
+    "pcb_hole_d_mm": 0.5,
+    "pcb_hole_pad_mm": 0.8,
+    "mount": "U5/C_MIC/R_MIC_SD 背面；端口朝板下声孔；正面仅声管法兰",
+    "source": "DS-000069 Rev1.2 Figure 15 + 嘉立创封装 GND 环读回（2026-12-02）"
+  },
   "mounting": {
     "bottom": "底边插入底座槽：槽宽 2.0mm vs 板厚 1.6+2×0.2 公差（临界项，打印轮实测后冻结）；z_local 0–2 禁器件",
     "top": "2×M2.5 沉头螺钉柱：PCB 孔 Ø2.2 + 沉头 Ø4.5×90°（正面进）；局部 (23,63) 与 (48,63)；背面塑料柱 Ø5×6（壳体 CAD 下轮建模——assembly_check 仍标 UNKNOWN 的『螺丝柱』项由此解）",
@@ -39,7 +48,7 @@
           58.6,
           61.4
         ],
-        "note": "Ø2.2 声孔下方禁铜；密封圈压缩区"
+        "note": "前壳 Ø2.2 声孔 + 板下 Ø0.5 NPTH 声孔 + 正面 Ø2.0 声管法兰；法兰投影区禁前侧器件/走线，板下声孔周围禁铜"
       }
     ],
     "bom_link": "B25：M2.5 自攻 ×4（合壳）+ M2.5 沉头 ×2（PCB 顶边柱）——BOM 早已一致，作废的只是 B6 布局假设"
@@ -156,8 +165,8 @@
         57.0,
         63.0
       ],
-      "side": "front",
-      "note": "HOLD（B7-D3）：TDK 产品页确认 ICS-43434 为底部拾音孔（Bottom）；当前 side=front + 声孔在前壳，底部端口被 PCB 挡住，正确安装应 U5 移背面 + 板下 NPTH 声孔 + 前壳到板面声管/密封（约 33mm）。机械真实 CAD 已量到 pcb×mic 10.88mm³；未改 PCB 布局，待声学轮定。声孔 x_g=24,z_g=70 → 局部 53,60"
+      "side": "back",
+      "note": "B7-D4 已改：ICS-43434 底端口，U5/C_MIC/R_MIC_SD 全部贴 PCB 背面；端口经板下 Ø0.5 NPTH 声孔（局部 53.781,60）到正面 Ø2.0 声管，再到前壳 Ø2.2 声孔（x_g=24.781,z_g=70）。U5 原点局部 53,60；端口在封装 +X 侧 0.781mm。正面只留声管法兰（Ø6），mic 区前侧不得放器件"
     },
     {
       "name": "led_chain",
@@ -289,13 +298,15 @@
     "USB-C 插头包络已由 mech assembly_check PASS（recess≤15mm）；B7 只锁定 PCB 位置，插头再入深度在壳体冻结轮复核",
     "按键卫星板/星灯/喇叭都在前壳（不在 PCB）——由 J10/J7/J4 出线；线长在装配轮核对",
     "Pi 反扣背面：x_local 10–40、z_local 4–69、y<0；PCB 背面 z_local 4–34 内禁高件（>3mm）",
-    "Pi 65mm 长边沿 Z；B7 装配脚本的 65(X)×30(Z) 包络作废，本版按 30(X)×65(Z) 复核"
+    "Pi 65mm 长边沿 Z；B7 装配脚本的 65(X)×30(Z) 包络作废，本版按 30(X)×65(Z) 复核",
+    "麦克风 B7-D4：U5/C_MIC/R_MIC_SD 背面；U5 端口经板下 Ø0.5 声孔到正面 Ø2.0 声管法兰（Ø6）；正面 mic 区禁器件"
   ],
   "gaps": [
     "EDA 内实际摆放：B7 已用官方 importChanges(force=true) 生成 61 器件 PCB；本版布局由 scripts/pcb_layout_plan.py 参数化生成并写回",
     "壳体螺丝柱/加强筋未建模（T-MEC UNKNOWN）——孔位契约已给，壳体下轮建模",
     "后壳 SW5 拨杆开口与 USB-C 开口的同壳开孔未核对（壳体冻结轮）",
-    "Pi 安装孔与 PCB 顶边 M2.5 柱的相对位置需按 Pi 官方机械图核对（本轮按排母中心对齐，未取得 Pi 孔位坐标）"
+    "Pi 安装孔与 PCB 顶边 M2.5 柱的相对位置需按 Pi 官方机械图核对（本轮按排母中心对齐，未取得 Pi 孔位坐标）",
+    "声学：声管按 scheme_a 内壁裁切；scheme_b 短约 1.3mm 由软垫圈补偿；漏气率/频响未实测"
   ],
   "layout_image": "mech/outputs/pcb-floorplan.svg（参数化规划图，由 scripts/pcb_floorplan.py 生成）",
   "placement_plan": "mech/outputs/pcb-placement.json（由 scripts/pcb_layout_plan.py 生成并写回 EDA）",

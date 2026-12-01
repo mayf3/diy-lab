@@ -49,6 +49,11 @@ def main() -> int:
     core_order = ("pcb", "pi", "esp32", "speaker", "button_board",
                   "btn_00", "btn_01", "btn_10", "btn_11", "star_module", "mic")
     parts = [(name, core[name]) for name in core_order]
+    # 声管按 scheme_a 内壁裁切后导出；直接读回最终 STEP，避免检查脚本再复制一份长度
+    tube_step = STEP / "mic_tube.step"
+    if not tube_step.exists():
+        raise SystemExit(f"缺少 {tube_step}；先运行 build_mech.py 生成裁切后的声管")
+    parts.append(("mic_tube", cq.importers.importStep(str(tube_step))))
     # --- 电气侧大件包络（来自 PCB 布局，不在机械 CAD 内）---
     # Pi 2×20 排母 8.5mm（背面），Pi PCB 底面贴排母顶
     parts.append(("pi_header", box(-9, 1, 16, 67, -9.3, -0.8, "2×20 排母 8.5mm（背面）")[0]))
@@ -100,24 +105,22 @@ def main() -> int:
     report["part_to_part"] = pair_fail
     report["part_to_part_hits"] = pair_hits
     report["pairs_checked"] = len(parts) * (len(parts) - 1) // 2
-    # B7-D3：真实 CAD 暴露的麦克风/PCB 冲突不是公差问题，登记为设计阻塞
-    blockers = []
-    if any(h["a"] == "pcb" and h["b"] == "mic" for h in pair_fail):
-        blockers.append({
-            "id": "mic_bottom_port_side",
-            "result": "FAIL",
-            "detail": ("ICS-43434 是底部拾音孔（TDK 产品页 Port Location=Bottom；DS-000069）；"
-                       "当前 mech 模型把 U5 放在 PCB 正面 y=0–1.8，PCB 实体 y=±0.8，"
-                       "相交 10.88mm³。底部端口麦在正面无法朝向前壳声孔，必须改到 PCB 背面 + "
-                       "板下声孔 + 约 33mm 声学通道/密封；PCB 布局 mic 区当前仍写 side=front，"
-                       "两侧未同步。"),
-            "source": "https://invensense.tdk.com/products/digital/ics-43434/（2026-12-02 查看）",
-            "next": "B8 声学/PCB 轮：U5 移背面 + NPTH 声孔 + 前壳到板面的声管；或改 top-port 器件"
-        })
-    if blockers:
-        report["blockers"] = blockers
+    # 麦克风背面安装：B7-D3 的 pcb×mic 阻塞已由 U5 翻面 + 板下声孔 + 声管消除；
+    # 这里只登记仍未证的声学/采购义务，不再把它写成几何 FAIL。
+    m = bm.PARAMS["mic"]
+    report["mic"] = {
+        "part": "ICS-43434",
+        "mount": "PCB 背面（U5 翻面；端口朝板下声孔）",
+        "port_local_mm": [round(m["x"] + 29.0, 3), round(m["z"] - 10.0, 3)],
+        "pcb_hole_d_mm": m["pcb_hole_d"],
+        "tube_id_mm": m["tube_id"],
+        "tube_od_mm": m["tube_od"],
+        "note": ("端口中心由真实封装 GND 环读回 +0.781mm；声管按 scheme_a 内壁裁切并导出，"
+                 "scheme_b 内壁更远，需加长 1.3mm 或由软垫圈补偿"),
+    }
     report["unknowns"] = [
-        "麦克风从前壳 Ø2.2 声孔到 PCB 板面（y≈0.8）的声学通道/密封未建模；当前约 33mm，不能据此判定声学性能",
+        "声学密封/漏气率未实测：声管前端按 scheme_a 内壁裁切，scheme_b 约短 1.3mm，靠软垫圈压缩补偿；不能据此判定声学性能",
+        "端口在封装长轴方向的实际偏置按真实封装 GND 环读回 0.781mm 使用（数据手册图 15 为 0.710mm，差 0.071mm）",
         "ICS-43434 在 TDK 产品页标记 EOL；LCSC 现货只够原型，长期采购需替代料/最后订购",
     ]
     # PCB 安装孔位置在壳弦内（z=73 处内半径）
@@ -147,7 +150,8 @@ def main() -> int:
         ok = False
     (OUT / "assembly.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"ok": ok, "items": report["items"], "part_to_part": report["part_to_part"],
-                      "blockers": report.get("blockers", []), "views": report.get("views")},
+                      "mic": report.get("mic"), "unknowns": report.get("unknowns", []),
+                      "views": report.get("views")},
                      ensure_ascii=False))
     return 0 if ok else 1
 

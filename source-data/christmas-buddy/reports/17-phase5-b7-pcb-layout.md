@@ -45,9 +45,9 @@ const imported = await eda.pcb_Document.importChanges(undefined, true); // force
 | 安装孔 | **2× NPTH 孔径 2.2mm（86.614mil）/ pad 4.5mm**，局部 (23,63)、(48,63)；B7-D2 修正后文件级读回 2.2mm | `pcb-applied.json`、`pcb-readback.json` |
 | 布局 | 61/61 写回，逐器件坐标偏差 **0.0 mil**；B7-D2 `--holes --place` 重放仍 0.0 mil | `pcb-applied.json` |
 | 碰撞 | 同面 AABB **0 碰撞**；硬 keepout **0**；软警告 2（U3/U5 与 M2.5 柱 3mm 偏好间距） | `mech/outputs/pcb-placement.json` |
-| DRC | **间距 0**；**234 No Connection（未布线：SMD 203 + TH 31）** | `pcb-drc.json` |
+| DRC | **234 No Connection（未布线：SMD 199 + TH 35）**；B7-D4 另有 **2 条 U5 封装 slot-region 伪冲突**（见 §5 注） | `pcb-drc.json` |
 
-DRC 的 `state=failed` 只表示 234 个焊盘尚未走线，不是布局间距失败。**没有宣称 DRC PASS**；出制造回执前必须完成布线并把 No Connection 清零。`pcb_Drc.check(true,false,true)` 返回的是“Connection Error → 网络 → 焊盘”分组树，B7-D2 在 `scripts/pcb_layout_apply.py` 中递归展平后计数；不要把顶层数组长度 1 当成 1 个错误。
+DRC 的 `state=failed` 主要表示 234 个焊盘尚未走线，不是布局间距失败。B7-D4 的 2 条 `copperThickness1oz` 是 U5 封装 package-port slot region 与 0.5mm 板孔的有意重叠（DS-000069 要求板孔大于端口），已登记 `known_false_positives`，制造前需封装库/GUI 例外。**没有宣称 DRC PASS**；出制造回执前必须完成布线并把 No Connection 清零。`pcb_Drc.check(true,false,true)` 返回的是“Connection Error → 网络 → 焊盘”分组树，B7-D2 在 `scripts/pcb_layout_apply.py` 中递归展平后计数；不要把顶层数组长度 1 当成 1 个错误。
 
 ---
 
@@ -86,6 +86,11 @@ B7 的 `assembly_check` 只做“每个包络 vs 壳体”，没有做件-件碰
 > **B7-D3 已定（2026-12-02）**：喇叭 z=39、按键卫星板 26×14 @ z=17.5、星星灯 16×16 @ z=61.5；
 > 真实 CAD 三处干涉归零，`mech/assembly_check` 26/26 PASS。新暴露 `pcb×mic 10.88mm³`，
 > 见 `reports/19-phase5-b7d3-mech.md` §3；未改 PCB 布局。
+>
+> **B7-D4 已修（2026-12-02）**：U5/C_MIC/R_MIC_SD 翻背面，板下 Ø0.5mm NPTH 声孔 +
+> 正面 Ø2.0mm 声管；`pcb×mic` 与 `mic_tube×壳` 均 0mm³。PCB 读回 61/61、0 偏差，
+> 声孔 0.5mm 通过；DRC 234 NC + 2 条 U5 封装 slot-region 伪冲突（制造前库/GUI 例外）。
+> 详见 `reports/20-phase5-b7d4-mic.md`。
 
 ---
 

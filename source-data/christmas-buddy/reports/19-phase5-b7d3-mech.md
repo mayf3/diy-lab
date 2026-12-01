@@ -74,6 +74,11 @@
 
 ## 3. 新暴露的阻塞：ICS-43434 底部拾音孔与 PCB 正面放置矛盾
 
+> **B7-D4 已修（2026-12-02，`reports/20-phase5-b7d4-mic.md`）**：U5 已翻到 PCB 背面，
+> 板下 Ø0.5mm NPTH 声孔在 `(53.781,60.0)`，正面 Ø2.0mm 声管按壳内壁裁切；
+> `pcb×mic` 与 `mic_tube×壳` 均 **0mm³**。声学密封/漏气率仍未实测；DRC 的 2 条
+> U5 封装 slot-region 伪冲突已登记，制造前需库/GUI 例外。以下为当时的阻塞记录，保留不改写。
+
 真实 CAD 量到 `pcb × mic = 10.88mm³`。这不是公差，是麦克风安装方向错误：
 
 - TDK 产品页（2026-12-02 查看）明确：**ICS-43434 是 bottom port microphone，Port Location=Bottom**；

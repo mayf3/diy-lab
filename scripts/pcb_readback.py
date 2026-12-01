@@ -31,6 +31,9 @@ MM_PER_MIL = 0.0254
 HOLE_MIL = round(2.2 / MM_PER_MIL, 3)
 PAD_MIL = round(4.5 / MM_PER_MIL, 1)
 BOARD_MM = (58.0, 66.0)
+ACOUSTIC_MM = (53.781, 60.0)          # 端口中心；U5 背面，板下声孔
+ACOUSTIC_HOLE_MM = 0.5                 # DS-000069 最小 0.5mm
+ACOUSTIC_HOLE_MIL = round(ACOUSTIC_HOLE_MM / MM_PER_MIL, 3)
 
 
 def parse_records(path: Path):
@@ -198,9 +201,19 @@ def main() -> int:
                                        "actual": {"x": c["x"], "y": c["y"],
                                                   "angle": c["angle"], "layer": c["layer"]}})
 
-    holes_ok = (len(holes) == 2 and all(
+    def near(h, mx, mz, tol_mil=2.0):
+        return (abs((h["x_mil"] or 0) - mx / MM_PER_MIL) <= tol_mil
+                and abs((h["y_mil"] or 0) - mz / MM_PER_MIL) <= tol_mil)
+
+    mount_holes = [h for h in holes
+                   if near(h, 23.0, 63.0) or near(h, 48.0, 63.0)]
+    acoustic = next((h for h in holes if near(h, *ACOUSTIC_MM)), None)
+    mount_ok = (len(mount_holes) == 2 and all(
         abs((h["hole_mil"] or 0) - HOLE_MIL) <= 0.01 and abs(h["hole_mm"] - 2.2) <= 0.001
-        for h in holes))
+        for h in mount_holes))
+    acoustic_ok = bool(acoustic and abs((acoustic["hole_mil"] or 0) - ACOUSTIC_HOLE_MIL) <= 0.01
+                       and abs(acoustic["hole_mm"] - ACOUSTIC_HOLE_MM) <= 0.001)
+    holes_ok = mount_ok and acoustic_ok and len(holes) == 3
     outline_ok = bool(outline and abs(outline["size_mm"][0] - BOARD_MM[0]) <= 0.02
                       and abs(outline["size_mm"][1] - BOARD_MM[1]) <= 0.02)
     pad_ok = not missing and not extra and not mismatch
@@ -227,8 +240,10 @@ def main() -> int:
                  "multi_primitive_extra": sum(m["count"] - 1 for m in multi),
                  "missing": missing, "extra": extra, "mismatch": mismatch},
         "board_outline": {**outline, "ok": outline_ok} if outline else {"ok": False},
-        "mount_holes": {"holes": holes, "expected_hole_mil": HOLE_MIL,
-                        "expected_pad_mil": PAD_MIL, "ok": holes_ok},
+        "mount_holes": {"holes": mount_holes, "expected_hole_mil": HOLE_MIL,
+                        "expected_pad_mil": PAD_MIL, "ok": mount_ok},
+        "acoustic_hole": {"hole": acoustic, "expected_hole_mil": ACOUSTIC_HOLE_MIL,
+                          "expected_hole_mm": ACOUSTIC_HOLE_MM, "ok": acoustic_ok},
         "placement": {"planned": len(plan_by_ref), "missing": placement_missing,
                       "max_deviation_mil": round(max(deviations), 3) if deviations else None,
                       "mismatches": placement_mismatch, "ok": placement_ok},
@@ -245,6 +260,7 @@ def main() -> int:
                                                 "nc_records", "multi_primitive_extra")},
         "board_outline": result["board_outline"],
         "mount_holes": result["mount_holes"],
+        "acoustic_hole": result["acoustic_hole"],
         "placement": {k: result["placement"][k] for k in ("planned", "max_deviation_mil", "ok")},
     }, ensure_ascii=False, indent=1))
     return 0 if result["ok"] else 2
