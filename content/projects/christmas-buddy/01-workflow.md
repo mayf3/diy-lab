@@ -155,6 +155,7 @@ Review Findings/三项设计决策（待你签字）。只绑定 127.0.0.1，动
 - **PCB R1 打通**：官方库器件直接进原理图（网络旗标）→ 关闭图页 + `importChanges(schUuid,true)` → 46 器件/188 焊盘/47 网络导入真实 PCB（含 IC/模块/连接器），逐引脚 0 错配；58×66 板框+4×NPTH 持久化；间距 DRC 0 违例（137 条 no-connection 属部分装配）；STEP 135647B + 回读预览 + 46 条 footprint registry（U2/J1 多焊盘映射按官方符号补齐）。
 - **布线尝试**：官方 `autoRouting` 在 CLI headless 返回 0/46（`notLoaded`）已留档；改用手工布线试点——120mil 间距 + 网络感知聚类布局后，按 MST 边 + L/Z 路径 + 逐焊盘避让布通 **6 网络/21 段**（5V_MAIN/5V_LED/5V_LED_EXT/AMP_FORCE_GATE/MCU_EN/LED_DIN），DRC 间距 0，no-connection 137→128；2 段边界违例已选择性删除，其余逐条记录跳过原因，不宣称完整布线。GND 铺铜边框可建但 API 填充重建返回空，已回滚留档。
 - **v0.5 候选 PCB**：同一官方导入链路用 v0.5 网表重生成——46 器件/188 焊盘/47 网络、0 错配，R_G pad2=3V3_MCU（默认静音落地）；v0.4 工程保留。
+- **HOLD 候选**：JLC API 检索留档 `eda/hold-parts-candidates.json/.md`——L1/F1/F3/J9/J10/U5 替代有可核验候选；6×6 SMD 轻触无库存 C 号（阻塞）；全部仍 HOLD，不采购。
 - 真实候选保持 UNAPPROVED；未采购、未下单、未通电、未合并。
 
 ## Phase 5 B6（第一段）：Review 修复 + 官方封装试点 + 静音/功率收敛（2026-11-30）
@@ -166,4 +167,5 @@ Review Findings/三项设计决策（待你签字）。只绑定 127.0.0.1，动
 - **PCB R1 打通**：官方库器件直接进原理图（网络旗标）→ 关闭图页 + `importChanges(schUuid,true)` → 46 器件/188 焊盘/47 网络导入真实 PCB（含 IC/模块/连接器），逐引脚 0 错配；58×66 板框+4×NPTH 持久化；间距 DRC 0 违例（137 条 no-connection 属部分装配）；STEP 135647B + 回读预览 + 46 条 footprint registry（U2/J1 多焊盘映射按官方符号补齐）。
 - **布线尝试**：官方 `autoRouting` 在 CLI headless 返回 0/46（`notLoaded`）已留档；改用手工布线试点——120mil 间距 + 网络感知聚类布局后，按 MST 边 + L/Z 路径 + 逐焊盘避让布通 **6 网络/21 段**（5V_MAIN/5V_LED/5V_LED_EXT/AMP_FORCE_GATE/MCU_EN/LED_DIN），DRC 间距 0，no-connection 137→128；2 段边界违例已选择性删除，其余逐条记录跳过原因，不宣称完整布线。GND 铺铜边框可建但 API 填充重建返回空，已回滚留档。
 - **v0.5 候选 PCB**：同一官方导入链路用 v0.5 网表重生成——46 器件/188 焊盘/47 网络、0 错配，R_G pad2=3V3_MCU（默认静音落地）；v0.4 工程保留。
+- **HOLD 候选**：JLC API 检索留档 `eda/hold-parts-candidates.json/.md`——L1/F1/F3/J9/J10/U5 替代有可核验候选；6×6 SMD 轻触无库存 C 号（阻塞）；全部仍 HOLD，不采购。
 - 真实候选保持 UNAPPROVED；未采购、未下单、未通电、未合并。
