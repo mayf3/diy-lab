@@ -1,0 +1,1261 @@
+{
+  "schema": "cbu-footprint-registry/1.0",
+  "date": "2026-12-01",
+  "library": "嘉立创 EDA 系统库（pro-api 0.3.78）",
+  "entries": {
+    "U7": {
+      "ref": "U7",
+      "c_number": "C17168",
+      "mpn": "0402WGF0000TCE",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "package": "0402",
+      "device_uuid": "b4609725881a44fab1d65d4001f053a7",
+      "symbol_uuid": "13048fe3791f4b6ea5c5c81b44a8b641",
+      "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
+      "model3d": "R0402_L1.0-W0.5-H0.4",
+      "datasheet": "https://item.szlcsc.com/datasheet/0402WGF0000TCE/17853.html",
+      "footprint_source_sha256": "0b19252237f866177061d4ac5f1524b1bb043470148490dd88576f1971ac00bc",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "74da3690218b3ff0",
+        "pads": [
+          {
+            "pid": "74da3690218b3ff0e12",
+            "num": "2",
+            "x": 97.3,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "74da3690218b3ff0e13",
+            "num": "1",
+            "x": 63.3,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GAIN_STRAP"
+          }
+        ]
+      }
+    },
+    "R_MODE": {
+      "ref": "R_MODE",
+      "c_number": "C137952",
+      "mpn": "RC0402FR-07620KL",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "aa00881ea284426a9112ecc1b60c8e03",
+      "symbol_uuid": "a474db24931a45b693a727f1543689da",
+      "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
+      "model3d": "R0402_L1.0-W0.5-H0.4",
+      "datasheet": "https://item.szlcsc.com/datasheet/RC0402FR-07620KL/149268.html",
+      "footprint_source_sha256": "1d85b3c3a5d67a4273450661dd9c250d31713190b8a7e2fccd64c7cd5489d006",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "6a7a5a161780837a",
+        "pads": [
+          {
+            "pid": "6a7a5a161780837ae12",
+            "num": "2",
+            "x": 194.6,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "AMP_SD"
+          },
+          {
+            "pid": "6a7a5a161780837ae13",
+            "num": "1",
+            "x": 160.5,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "AMP_EN_PI"
+          }
+        ]
+      }
+    },
+    "R_G": {
+      "ref": "R_G",
+      "c_number": "C25741",
+      "mpn": "0402WGF1003TCE",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "package": "0402",
+      "device_uuid": "acc294b6661948399f609b41c77ed19f",
+      "symbol_uuid": "5b6d839cb6dd45f8bc4194b8b542e63d",
+      "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
+      "model3d": "R0402_L1.0-W0.5-H0.4",
+      "datasheet": "https://item.szlcsc.com/datasheet/0402WGF1003TCE/26484.html",
+      "footprint_source_sha256": "f84ace0886f56dda4a4ed91161a0ea694255d61875b09097a68bdbdff5d098d6",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "4b9286405cf14fa5",
+        "pads": [
+          {
+            "pid": "4b9286405cf14fa5e12",
+            "num": "2",
+            "x": 372.1,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "4b9286405cf14fa5e13",
+            "num": "1",
+            "x": 338.1,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "AMP_FORCE_GATE"
+          }
+        ]
+      }
+    },
+    "R_EN": {
+      "ref": "R_EN",
+      "c_number": "C25744",
+      "mpn": "0402WGF1002TCE",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "package": "0402",
+      "device_uuid": "c3b9baa5ef2e4070a4c0f9e9cd04fe6e",
+      "symbol_uuid": "b4bb0b94f5d04a92a4e5542845335d53",
+      "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
+      "model3d": "R0402_L1.0-W0.5-H0.4",
+      "datasheet": "https://item.szlcsc.com/datasheet/0402WGF1002TCE/26487.html",
+      "footprint_source_sha256": "78326b61aeead3e10979a6c3a8ecdbad38f6001ac9d077524406cb73e6c85489",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "de12dd24e9a9c27e",
+        "pads": [
+          {
+            "pid": "de12dd24e9a9c27ee12",
+            "num": "2",
+            "x": 509.5,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "MCU_EN"
+          },
+          {
+            "pid": "de12dd24e9a9c27ee13",
+            "num": "1",
+            "x": 475.4,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "3V3_MCU"
+          }
+        ]
+      }
+    },
+    "C_EN": {
+      "ref": "C_EN",
+      "c_number": "C14445",
+      "mpn": "CL05A105KP5NNNC",
+      "manufacturer": "SAMSUNG(三星)",
+      "package": "0402",
+      "device_uuid": "6c5c16d8a39f4eba8c2fb5b6a22aafaa",
+      "symbol_uuid": "05656240d8c046c1bdbbc9fa0a233a31",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CL05A105KP5NNNC/15107.html",
+      "footprint_source_sha256": "e09aa9d7e941ba497a347416cf447b7f3e4fea55f499ec8fbc2ff83622cbeafb",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "8b7f852dcb9eb07b",
+        "pads": [
+          {
+            "pid": "8b7f852dcb9eb07be7",
+            "num": "2",
+            "x": 646.4,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "8b7f852dcb9eb07be8",
+            "num": "1",
+            "x": 613.3,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "MCU_EN"
+          }
+        ]
+      }
+    },
+    "R_EN2": {
+      "ref": "R_EN2",
+      "c_number": "C25741",
+      "mpn": "0402WGF1003TCE",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "package": "0402",
+      "device_uuid": "acc294b6661948399f609b41c77ed19f",
+      "symbol_uuid": "5b6d839cb6dd45f8bc4194b8b542e63d",
+      "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
+      "model3d": "R0402_L1.0-W0.5-H0.4",
+      "datasheet": "https://item.szlcsc.com/datasheet/0402WGF1003TCE/26484.html",
+      "footprint_source_sha256": "e17461254b09f51afbcd5f83515b452b924f04862859a199a72b4dd9517b2682",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "b90f04a30a2c4b63",
+        "pads": [
+          {
+            "pid": "b90f04a30a2c4b63e12",
+            "num": "2",
+            "x": 784.3,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BUCK_EN"
+          },
+          {
+            "pid": "b90f04a30a2c4b63e13",
+            "num": "1",
+            "x": 750.2,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_MAIN"
+          }
+        ]
+      }
+    },
+    "R_CC1": {
+      "ref": "R_CC1",
+      "c_number": "C25905",
+      "mpn": "0402WGF5101TCE",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "package": "0402",
+      "device_uuid": "ef1f93374e0c4079b48a2d1a3cec8f6b",
+      "symbol_uuid": "9807320b9dfe4ddb9f43a24d13de0ff6",
+      "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
+      "model3d": "R0402_L1.0-W0.5-H0.4",
+      "datasheet": "https://item.szlcsc.com/datasheet/0402WGF5101TCE/26648.html",
+      "footprint_source_sha256": "0cf16e42165f0f18a5090f31ca19e7730d12247eeed361d38e8592225ebd79c9",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "c979e60b295c1a9e",
+        "pads": [
+          {
+            "pid": "c979e60b295c1a9ee12",
+            "num": "2",
+            "x": 1015.4,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "c979e60b295c1a9ee13",
+            "num": "1",
+            "x": 981.3,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "CC1_RD"
+          }
+        ]
+      }
+    },
+    "R_CC2": {
+      "ref": "R_CC2",
+      "c_number": "C25905",
+      "mpn": "0402WGF5101TCE",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "package": "0402",
+      "device_uuid": "ef1f93374e0c4079b48a2d1a3cec8f6b",
+      "symbol_uuid": "9807320b9dfe4ddb9f43a24d13de0ff6",
+      "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
+      "model3d": "R0402_L1.0-W0.5-H0.4",
+      "datasheet": "https://item.szlcsc.com/datasheet/0402WGF5101TCE/26648.html",
+      "footprint_source_sha256": "06f6de09818b85b1fe965428e714fa52be07ddd744b522e7b5b236e52203a730",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "c484619fa35576e9",
+        "pads": [
+          {
+            "pid": "c484619fa35576e9e12",
+            "num": "2",
+            "x": 1289.4,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "c484619fa35576e9e13",
+            "num": "1",
+            "x": 1255.3,
+            "y": -737.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "CC2_RD"
+          }
+        ]
+      }
+    },
+    "R_FBH": {
+      "ref": "R_FBH",
+      "c_number": "C25779",
+      "mpn": "0402WGF3302TCE",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "package": "0402",
+      "device_uuid": "08b197522781475f849d9fa87638d7b9",
+      "symbol_uuid": "ce7c71bd01f24d80bbdeaf83605efb76",
+      "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
+      "model3d": "R0402_L1.0-W0.5-H0.4",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
+      "footprint_source_sha256": "44eb6f68cfc6a1e276b8c7dfafaa150a87e789877e1b102a15370efe41ad117c",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "08f8c4c26eeaf8c0",
+        "pads": [
+          {
+            "pid": "08f8c4c26eeaf8c0e12",
+            "num": "2",
+            "x": 97.3,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BUCK_FB"
+          },
+          {
+            "pid": "08f8c4c26eeaf8c0e13",
+            "num": "1",
+            "x": 63.3,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "3V3_MCU"
+          }
+        ]
+      }
+    },
+    "R_FBL": {
+      "ref": "R_FBL",
+      "c_number": "C25744",
+      "mpn": "0402WGF1002TCE",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "package": "0402",
+      "device_uuid": "c3b9baa5ef2e4070a4c0f9e9cd04fe6e",
+      "symbol_uuid": "b4bb0b94f5d04a92a4e5542845335d53",
+      "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
+      "model3d": "R0402_L1.0-W0.5-H0.4",
+      "datasheet": "https://item.szlcsc.com/datasheet/0402WGF1002TCE/26487.html",
+      "footprint_source_sha256": "cf36b9c042a2e993948deb494eb497451c2263faa4724af8d2151c9576a4ce35",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "d008594fbf2789e6",
+        "pads": [
+          {
+            "pid": "d008594fbf2789e6e12",
+            "num": "2",
+            "x": 194.6,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "d008594fbf2789e6e13",
+            "num": "1",
+            "x": 160.5,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BUCK_FB"
+          }
+        ]
+      }
+    },
+    "C_BOOT": {
+      "ref": "C_BOOT",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "a57b256992a7cf86a6d05d81ba4f48b534f93041381c30f1f76f63fa41d213a2",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "c2d7fadb75027d6c",
+        "pads": [
+          {
+            "pid": "c2d7fadb75027d6ce7",
+            "num": "2",
+            "x": 371.6,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BUCK_SW"
+          },
+          {
+            "pid": "c2d7fadb75027d6ce8",
+            "num": "1",
+            "x": 338.6,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BUCK_BOOT"
+          }
+        ]
+      }
+    },
+    "C_IN1": {
+      "ref": "C_IN1",
+      "c_number": "C6119932",
+      "mpn": "CGA0805X7R106K250MT",
+      "manufacturer": "HRE(芯声)",
+      "package": "0805",
+      "device_uuid": "5b16446fcd3f46659cfb14eaa8225c1b",
+      "symbol_uuid": "89a2ba74f67848dbb3085fdf29430f5c",
+      "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
+      "model3d": "C0805_L2.0-W1.3-H1.3",
+      "datasheet": "https://item.szlcsc.com/datasheet/CGA0805X7R106K250MT/7062638.html",
+      "footprint_source_sha256": "2ace95eee12b552d3c3fb421d0bc2e5dabb0715e3c6c7cdd2dc59da735826ce4",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "c663ddf1e3c18612",
+        "pads": [
+          {
+            "pid": "c663ddf1e3c18612e15",
+            "num": "2",
+            "x": 531.9,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "c663ddf1e3c18612e16",
+            "num": "1",
+            "x": 453.1,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_MAIN"
+          }
+        ]
+      }
+    },
+    "C_IN2": {
+      "ref": "C_IN2",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "c24f7e9961c9ca79616191ec109f18b20096d260053dfbaf75d1010a0c57f6b1",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "d17ca79c135ea4c2",
+        "pads": [
+          {
+            "pid": "d17ca79c135ea4c2e7",
+            "num": "2",
+            "x": 646.4,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "d17ca79c135ea4c2e8",
+            "num": "1",
+            "x": 613.3,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_MAIN"
+          }
+        ]
+      }
+    },
+    "C_OUT1": {
+      "ref": "C_OUT1",
+      "c_number": "C109314",
+      "mpn": "CC0805MKX5R6BB226",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0805",
+      "device_uuid": "5090c7389f50408493547f9ab50adb12",
+      "symbol_uuid": "3435938b52cd4866ae1ea611db630784",
+      "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
+      "model3d": "C0805_L2.0-W1.3-H1.3",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20181008/C309506_01C87B2C86DBD1236B532041A9B60642.pdf",
+      "footprint_source_sha256": "7491ff38ac2a2d680d671385bb5e5ced6a6349e9925a6f6c5bc5414dda2c0f08",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "93f9a25e867f963b",
+        "pads": [
+          {
+            "pid": "93f9a25e867f963be15",
+            "num": "2",
+            "x": 806.6,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "93f9a25e867f963be16",
+            "num": "1",
+            "x": 727.9,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "3V3_MCU"
+          }
+        ]
+      }
+    },
+    "C_OUT2": {
+      "ref": "C_OUT2",
+      "c_number": "C109314",
+      "mpn": "CC0805MKX5R6BB226",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0805",
+      "device_uuid": "5090c7389f50408493547f9ab50adb12",
+      "symbol_uuid": "3435938b52cd4866ae1ea611db630784",
+      "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
+      "model3d": "C0805_L2.0-W1.3-H1.3",
+      "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20181008/C309506_01C87B2C86DBD1236B532041A9B60642.pdf",
+      "footprint_source_sha256": "307e8cff8b4ef01aacadeea0eefb1920cfd67caf2bd20ce51237eddb01ae7cd9",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "5f28726bd7cef389",
+        "pads": [
+          {
+            "pid": "5f28726bd7cef389e15",
+            "num": "2",
+            "x": 1037.7,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "5f28726bd7cef389e16",
+            "num": "1",
+            "x": 959,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "3V3_MCU"
+          }
+        ]
+      }
+    },
+    "C_A1": {
+      "ref": "C_A1",
+      "c_number": "C6119932",
+      "mpn": "CGA0805X7R106K250MT",
+      "manufacturer": "HRE(芯声)",
+      "package": "0805",
+      "device_uuid": "5b16446fcd3f46659cfb14eaa8225c1b",
+      "symbol_uuid": "89a2ba74f67848dbb3085fdf29430f5c",
+      "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
+      "model3d": "C0805_L2.0-W1.3-H1.3",
+      "datasheet": "https://item.szlcsc.com/datasheet/CGA0805X7R106K250MT/7062638.html",
+      "footprint_source_sha256": "f1bb3fb14cfc4cb234a8997d4f703597f316ceeb9dcb42ee7215ff2092e37ff5",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "3c06935ba6621023",
+        "pads": [
+          {
+            "pid": "3c06935ba6621023e15",
+            "num": "2",
+            "x": 1311.8,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "3c06935ba6621023e16",
+            "num": "1",
+            "x": 1233,
+            "y": -672.9,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_MAIN"
+          }
+        ]
+      }
+    },
+    "C_A2": {
+      "ref": "C_A2",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "4c48129d6473e36d327badcc01b8a52b08886bb20eed1c2b1c054a17a4d6acfb",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "a644640a41637830",
+        "pads": [
+          {
+            "pid": "a644640a41637830e7",
+            "num": "2",
+            "x": 96.8,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "a644640a41637830e8",
+            "num": "1",
+            "x": 63.8,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_MAIN"
+          }
+        ]
+      }
+    },
+    "C_M1": {
+      "ref": "C_M1",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "bc71122c257878bf16d27aa3ebf9e50a7fb04f8c73c4f448e5630f4dded962c4",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "5895dbffc0e415e2",
+        "pads": [
+          {
+            "pid": "5895dbffc0e415e2e7",
+            "num": "2",
+            "x": 234.2,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "5895dbffc0e415e2e8",
+            "num": "1",
+            "x": 201.2,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "3V3_MCU"
+          }
+        ]
+      }
+    },
+    "C_M2": {
+      "ref": "C_M2",
+      "c_number": "C6119932",
+      "mpn": "CGA0805X7R106K250MT",
+      "manufacturer": "HRE(芯声)",
+      "package": "0805",
+      "device_uuid": "5b16446fcd3f46659cfb14eaa8225c1b",
+      "symbol_uuid": "89a2ba74f67848dbb3085fdf29430f5c",
+      "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
+      "model3d": "C0805_L2.0-W1.3-H1.3",
+      "datasheet": "https://item.szlcsc.com/datasheet/CGA0805X7R106K250MT/7062638.html",
+      "footprint_source_sha256": "16f9e9241025869d80a680f8edd91da1038391d75c5a39139b5664aa67088c0b",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "516092710db41697",
+        "pads": [
+          {
+            "pid": "516092710db41697e15",
+            "num": "2",
+            "x": 394.5,
+            "y": -478.7,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "516092710db41697e16",
+            "num": "1",
+            "x": 315.7,
+            "y": -478.7,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "3V3_MCU"
+          }
+        ]
+      }
+    },
+    "C_B1": {
+      "ref": "C_B1",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "b8af698be0b08b7376992a8a57ddf0c70a0a48889d4df11c776fef07259be4cf",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "d414e6cc900110d9",
+        "pads": [
+          {
+            "pid": "d414e6cc900110d9e7",
+            "num": "2",
+            "x": 509,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "d414e6cc900110d9e8",
+            "num": "1",
+            "x": 475.9,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "3V3_MCU"
+          }
+        ]
+      }
+    },
+    "C_B2": {
+      "ref": "C_B2",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "aa4cfe43ed8344c7a99b9803b0c1b2186cf3d5512aed5dc27cd62d947eb776c1",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "bd41cd4c2dc8ea3e",
+        "pads": [
+          {
+            "pid": "bd41cd4c2dc8ea3ee7",
+            "num": "2",
+            "x": 603.5,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "bd41cd4c2dc8ea3ee8",
+            "num": "1",
+            "x": 570.4,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_LED"
+          }
+        ]
+      }
+    },
+    "C_U1": {
+      "ref": "C_U1",
+      "c_number": "C6119932",
+      "mpn": "CGA0805X7R106K250MT",
+      "manufacturer": "HRE(芯声)",
+      "package": "0805",
+      "device_uuid": "5b16446fcd3f46659cfb14eaa8225c1b",
+      "symbol_uuid": "89a2ba74f67848dbb3085fdf29430f5c",
+      "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
+      "model3d": "C0805_L2.0-W1.3-H1.3",
+      "datasheet": "https://item.szlcsc.com/datasheet/CGA0805X7R106K250MT/7062638.html",
+      "footprint_source_sha256": "05e9b519856b656797168a11164b9aa43d66719253c9a933d54fc87e21b5daaf",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "5c08d3ee9c41965a",
+        "pads": [
+          {
+            "pid": "5c08d3ee9c41965ae15",
+            "num": "2",
+            "x": 806.6,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "5c08d3ee9c41965ae16",
+            "num": "1",
+            "x": 727.9,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "3V3_MCU"
+          }
+        ]
+      }
+    },
+    "C_U2": {
+      "ref": "C_U2",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "7ec24c14b25432e6e8de6a76ed01afb50502f1689e928d915118e73cae660866",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "077dd18357c23d7d",
+        "pads": [
+          {
+            "pid": "077dd18357c23d7de7",
+            "num": "2",
+            "x": 1014.9,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "077dd18357c23d7de8",
+            "num": "1",
+            "x": 981.8,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "3V3_MCU"
+          }
+        ]
+      }
+    },
+    "C_U3": {
+      "ref": "C_U3",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "8711052afd80091a201c3efd1dbe868f1dac8f1b5370e59e391517a6be90f995",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "88356d4a826f1a9d",
+        "pads": [
+          {
+            "pid": "88356d4a826f1a9de7",
+            "num": "2",
+            "x": 1288.9,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "88356d4a826f1a9de8",
+            "num": "1",
+            "x": 1255.8,
+            "y": -592,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "3V3_MCU"
+          }
+        ]
+      }
+    },
+    "C_VBUS1": {
+      "ref": "C_VBUS1",
+      "c_number": "C6119932",
+      "mpn": "CGA0805X7R106K250MT",
+      "manufacturer": "HRE(芯声)",
+      "package": "0805",
+      "device_uuid": "5b16446fcd3f46659cfb14eaa8225c1b",
+      "symbol_uuid": "89a2ba74f67848dbb3085fdf29430f5c",
+      "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
+      "model3d": "C0805_L2.0-W1.3-H1.3",
+      "datasheet": "https://item.szlcsc.com/datasheet/CGA0805X7R106K250MT/7062638.html",
+      "footprint_source_sha256": "44bb5254f9dee1703e9cea4c14b676de1560d24eea5c4318922a6675bb0301b9",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "5eeb290131633a05",
+        "pads": [
+          {
+            "pid": "5eeb290131633a05e15",
+            "num": "2",
+            "x": 119.7,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "5eeb290131633a05e16",
+            "num": "1",
+            "x": 40.9,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_IN"
+          }
+        ]
+      }
+    },
+    "C_VBUS2": {
+      "ref": "C_VBUS2",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "dbd1951de278691b9fa98f5427aa9b4650c011cf3f90eed5083c0db1c94cfde9",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "f80c77f53ed1ed30",
+        "pads": [
+          {
+            "pid": "f80c77f53ed1ed30e7",
+            "num": "2",
+            "x": 234.2,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "f80c77f53ed1ed30e8",
+            "num": "1",
+            "x": 201.2,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_IN"
+          }
+        ]
+      }
+    },
+    "C_L1": {
+      "ref": "C_L1",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "e8545dda91dfa93f4428b5aaebb39902aff890f7c7d3e708c7f4998c72d350de",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "df34fd5d8e3fa76d",
+        "pads": [
+          {
+            "pid": "df34fd5d8e3fa76de7",
+            "num": "2",
+            "x": 371.6,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "df34fd5d8e3fa76de8",
+            "num": "1",
+            "x": 338.6,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_LED"
+          }
+        ]
+      }
+    },
+    "C_L2": {
+      "ref": "C_L2",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "fae5a5cdb38fddc9b37e7cbdffc41da8945e872aa2d78e804ca27300857fe5db",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "0da3d1e18b19802a",
+        "pads": [
+          {
+            "pid": "0da3d1e18b19802ae7",
+            "num": "2",
+            "x": 509,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "0da3d1e18b19802ae8",
+            "num": "1",
+            "x": 475.9,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_LED"
+          }
+        ]
+      }
+    },
+    "C_L3": {
+      "ref": "C_L3",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "2d15b47f788a976627b90ef0b1c25d5f1a716828b62c53e8dafba0283f867666",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "9d3038c48141f759",
+        "pads": [
+          {
+            "pid": "9d3038c48141f759e7",
+            "num": "2",
+            "x": 603.5,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "9d3038c48141f759e8",
+            "num": "1",
+            "x": 570.4,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_LED"
+          }
+        ]
+      }
+    },
+    "C_L4": {
+      "ref": "C_L4",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "8a3cf37caac2d50ab3f16b3d9c403b78abbf427d9d7d67d2b0b6bc344283a35e",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "65d3b20d3169fcd4",
+        "pads": [
+          {
+            "pid": "65d3b20d3169fcd4e7",
+            "num": "2",
+            "x": 783.8,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "65d3b20d3169fcd4e8",
+            "num": "1",
+            "x": 750.7,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_LED_EXT"
+          }
+        ]
+      }
+    },
+    "C_LBULK": {
+      "ref": "C_LBULK",
+      "c_number": "C970704",
+      "mpn": "RVT0J471M0607 470UF 6.3V",
+      "manufacturer": "DMBJ(振宝佳)",
+      "package": "6.3×7.7 圆柱",
+      "device_uuid": "4d471151f75647599a60a86e16461a21",
+      "symbol_uuid": "9b363278c91e4ddea9d6d1744d70c7e8",
+      "footprint_uuid": "a8d660646e954707960dfbc6710bd327",
+      "model3d": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD",
+      "datasheet": "https://item.szlcsc.com/datasheet/RVT0J471M0607%2520470UF%25206.3V/1060432.html",
+      "footprint_source_sha256": "042ac9fb5d4d2e31a665c53d0d65f93de380ad80693343828aecff1514042f7d",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "1e69f96534c9151e",
+        "pads": [
+          {
+            "pid": "1e69f96534c9151ee6",
+            "num": "2",
+            "x": 1103.5,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "1e69f96534c9151ee7",
+            "num": "1",
+            "x": 893.3,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_LED"
+          }
+        ]
+      }
+    },
+    "C_P1": {
+      "ref": "C_P1",
+      "c_number": "C6119932",
+      "mpn": "CGA0805X7R106K250MT",
+      "manufacturer": "HRE(芯声)",
+      "package": "0805",
+      "device_uuid": "5b16446fcd3f46659cfb14eaa8225c1b",
+      "symbol_uuid": "89a2ba74f67848dbb3085fdf29430f5c",
+      "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
+      "model3d": "C0805_L2.0-W1.3-H1.3",
+      "datasheet": "https://item.szlcsc.com/datasheet/CGA0805X7R106K250MT/7062638.html",
+      "footprint_source_sha256": "2be02a157ef1360651807dd4f70fca74ac7e8c4e1987a193dfbd899013202c13",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "46831ecd025f07bf",
+        "pads": [
+          {
+            "pid": "46831ecd025f07bfe15",
+            "num": "2",
+            "x": 1311.8,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "46831ecd025f07bfe16",
+            "num": "1",
+            "x": 1233,
+            "y": -397.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_MAIN"
+          }
+        ]
+      }
+    },
+    "C_P2": {
+      "ref": "C_P2",
+      "c_number": "C131394",
+      "mpn": "CC0402KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "package": "0402",
+      "device_uuid": "29b08f4e87334549aa78eee714309aa8",
+      "symbol_uuid": "1b96fec8825947ca84fe702e10dd9788",
+      "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
+      "model3d": "C0402_L1.0-W0.5-H0.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "7964b1d5e291baf0",
+        "pads": [
+          {
+            "pid": "7964b1d5e291baf0e7",
+            "num": "2",
+            "x": 96.8,
+            "y": -219.5,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "7964b1d5e291baf0e8",
+            "num": "1",
+            "x": 63.8,
+            "y": -219.5,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "5V_MAIN"
+          }
+        ]
+      }
+    }
+  }
+}

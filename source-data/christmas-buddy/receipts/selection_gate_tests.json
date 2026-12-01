@@ -9,10 +9,10 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-30T14:50:19+00:00",
-  "duration_s": 0.14,
+  "started_at": "2026-12-01T02:56:38+00:00",
+  "duration_s": 0.12,
   "counts": null,
-  "tree_digest": "ed8a0aeff3632b96937fcb7e39f23d144ad5188dc819f5b3d711b87983f6f2b7",
+  "tree_digest": "8b7179471e19190253474b2285e910479f6c2f4eb117551e40e171d0471396b6",
   "tree_files": 9,
   "scope": [
     "eda/selection-matrix.json",
@@ -26,6 +26,6 @@
     "../scripts/test_selection_gate.py"
   ],
   "python": "/opt/homebrew/bin/python3.14",
-  "output_sha256": "dd674c0fa8901197b2263fde974b97b740866bb496a8f089f72f2e82165906c2",
-  "output_tail": "test_baseline_passes (__main__.GateNegativeTests.test_baseline_passes) ... ok\ntest_delete_hold_record (__main__.GateNegativeTests.test_delete_hold_record) ... ok\ntest_delete_nondevice_row (__main__.GateNegativeTests.test_delete_nondevice_row) ... ok\ntest_generator_splits_mixed_group (__main__.GateNegativeTests.test_generator_splits_mixed_group)\n生成器必须拆分混组，不隐藏 HOLD 成员（修复后的正向行为）。 ... ok\ntest_mixed_group_hiding_hold_member (__main__.GateNegativeTests.test_mixed_group_hiding_hold_member)\n#4730129450：R_MODE 改 HOLD 但仍留在 CHECK 主行 → 必须拒绝。 ... ok\ntest_modify_bom_group_membership (__main__.GateNegativeTests.test_modify_bom_group_membership) ... ok\ntest_modify_device_package (__main__.GateNegativeTests.test_modify_device_package) ... ok\ntest_modify_nondevice_c_number_in_matrix (__main__.GateNegativeTests.test_modify_nondevice_c_number_in_matrix) ... ok\ntest_modify_nondevice_c_number_in_table (__main__.GateNegativeTests.test_modify_nondevice_c_number_in_table)\n#4730386570：改非网表项（B23）的 C 号必须被拒绝。 ... ok\ntest_swap_c_numbers_between_refs (__main__.GateNegativeTests.test_swap_c_numbers_between_refs)\n#4730129455：仅交换两个 ref 的 C 编号（集合不变）必须被拒绝。 ... ok\ntest_swap_sourcing_refs (__main__.GateNegativeTests.test_swap_sourcing_refs) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.082s\n\nOK"
+  "output_sha256": "7062795de148958e479b133ed8796b3ac3e2fcfe3e9dc0ce3a55387d133258a1",
+  "output_tail": "test_baseline_passes (__main__.GateNegativeTests.test_baseline_passes) ... ok\ntest_delete_hold_record (__main__.GateNegativeTests.test_delete_hold_record) ... ok\ntest_delete_nondevice_row (__main__.GateNegativeTests.test_delete_nondevice_row) ... ok\ntest_generator_splits_mixed_group (__main__.GateNegativeTests.test_generator_splits_mixed_group)\n生成器必须拆分混组，不隐藏 HOLD 成员（修复后的正向行为）。 ... ok\ntest_mixed_group_hiding_hold_member (__main__.GateNegativeTests.test_mixed_group_hiding_hold_member)\n#4730129450：R_MODE 改 HOLD 但仍留在 CHECK 主行 → 必须拒绝。 ... ok\ntest_modify_bom_group_membership (__main__.GateNegativeTests.test_modify_bom_group_membership) ... ok\ntest_modify_device_package (__main__.GateNegativeTests.test_modify_device_package) ... ok\ntest_modify_nondevice_c_number_in_matrix (__main__.GateNegativeTests.test_modify_nondevice_c_number_in_matrix) ... ok\ntest_modify_nondevice_c_number_in_table (__main__.GateNegativeTests.test_modify_nondevice_c_number_in_table)\n#4730386570：改非网表项（B23）的 C 号必须被拒绝。 ... ok\ntest_swap_c_numbers_between_refs (__main__.GateNegativeTests.test_swap_c_numbers_between_refs)\n#4730129455：仅交换两个 ref 的 C 编号（集合不变）必须被拒绝。 ... ok\ntest_swap_sourcing_refs (__main__.GateNegativeTests.test_swap_sourcing_refs) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.073s\n\nOK"
 }

@@ -106,7 +106,7 @@ def read_components(session_id: str) -> list[dict]:
                    'out.push({primitiveId: pid, designator: c.getState_Designator(), '
                    'name: c.getState_Name(), x: c.getState_X(), y: c.getState_Y(), '
                    'rotation: c.getState_Rotation(), layer: c.getState_Layer(), '
-                   'pins: (pins || []).map(p => ({num: p.getState_PadNumber?.() ?? p.num, '
+                   'pins: (pins || []).map(p => ({pid: p.getState_PrimitiveId?.() ?? p.primitiveId, num: p.getState_PadNumber?.() ?? p.num, '
                    'x: p.getState_X?.() ?? p.center?.x, y: p.getState_Y?.() ?? p.center?.y, '
                    'rotation: p.getState_Rotation?.() ?? p.rotation, '
                    'layerId: p.getState_Layer?.() ?? p.layerId, '
