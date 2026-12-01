@@ -76,10 +76,28 @@
         "OUTP",
         "OUTN"
       ],
-      "pad_map": {},
+      "pad_map": {
+        "DIN": "1",
+        "GAIN": "2",
+        "GND": [
+          "3",
+          "11",
+          "15",
+          "17"
+        ],
+        "SD_MODE": "4",
+        "VDD": [
+          "7",
+          "8"
+        ],
+        "OUTP": "9",
+        "OUTN": "10",
+        "LRC": "14",
+        "BCLK": "16"
+      },
       "datasheet": "Analog Devices MAX98357A datasheet",
       "model_3d": "3×3×0.75",
-      "note": "库存 19761（SMT 检索 2026-11-29）；焊盘 1..16 映射待 datasheet 封装表落图",
+      "note": "pad_map 依据 JLCEDA 官方符号 C910544（2026-12-01 拉取）：GND=3/11/15/EP17，VDD=7/8；5/6/12/13 为 N.C. 不接。",
       "statuses": {
         "procurement": "VERIFIED",
         "pinmap": "HOLD",
@@ -675,10 +693,33 @@
         "DP",
         "DN"
       ],
-      "pad_map": {},
+      "pad_map": {
+        "VBUS": [
+          "A4B9",
+          "B4A9"
+        ],
+        "GND": [
+          "A1B12",
+          "B1A12",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "CC1": "A5",
+        "CC2": "B5",
+        "DP": [
+          "A6",
+          "B6"
+        ],
+        "DN": [
+          "A7",
+          "B7"
+        ]
+      },
       "datasheet": "16P USB-C 座（A1..B12 焊盘；按座 datasheet 与极性核对）",
       "model_3d": "",
-      "note": "库存 389447；16P 焊盘-网络映射落图前核对",
+      "note": "pad_map 依据 JLCEDA 官方符号 C165948（2026-12-01）：DP1/DP2 与 DN1/DN2 分别并接；EH 1-4 为壳脚接 GND；SBU 未用。",
       "statuses": {
         "procurement": "VERIFIED",
         "pinmap": "HOLD",
