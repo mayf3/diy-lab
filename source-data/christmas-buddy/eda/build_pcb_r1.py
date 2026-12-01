@@ -33,7 +33,8 @@ import eda_adapter as EDA  # noqa: E402
 import eda_footprint_adapter as FP  # noqa: E402
 from pcb_drc_r0 import evaluate_drc  # noqa: E402
 
-OUT = HERE / "pcb-r1"
+V05 = "--v05" in sys.argv
+OUT = HERE / ("pcb-r1-v05" if V05 else "pcb-r1")
 BASE = HERE.parent
 R0_BOARD_LINE = ('{"type": "BOARD", "ticket": 990001, "id": "BOARD"}||'
                   '{"path": [["R", 0, 0, 22834.6, 25984.3, 0, 0]]}|')
@@ -66,14 +67,16 @@ def pick_family():
 def main() -> int:
     OUT.mkdir(exist_ok=True)
     (HERE / "footprints/sources").mkdir(parents=True, exist_ok=True)
-    model = json.loads((HERE / "netlist.json").read_text(encoding="utf-8"))
+    model_path = HERE / ("v05/netlist.json" if V05 else "netlist.json")
+    model = json.loads(model_path.read_text(encoding="utf-8"))
     devs = {d["ref"]: d for d in model["devices"]}
     fam = pick_family()
     _m = json.loads((HERE / "selection-matrix.json").read_text(encoding="utf-8"))
     pad_maps = {r["ref"]: (r.get("pad_map") or {}) for r in _m["rows"]}
-    receipt: dict = {"schema": "cbu-pcb-r1/1.0",
+    receipt: dict = {"schema": "cbu-pcb-r1/1.1" if V05 else "cbu-pcb-r1/1.0",
                       "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                      "inputs": {"model_sha256": sha_file(HERE / "netlist.json"),
+                      "inputs": {"model_sha256": sha_file(model_path),
+                                  "model": str(model_path.relative_to(HERE)),
                                   "selection_matrix_sha256": sha_file(HERE / "selection-matrix.json")},
                       "family": {"count": len(fam), "refs": [r["ref"] for r in fam]},
                       "steps": {}, "result": "FAIL"}
@@ -82,8 +85,10 @@ def main() -> int:
     tmp = Path(tempfile.mkdtemp(prefix="cbu_r1_"))
     session = None
     try:
-        proj, uuids = EDA.create_project(tmp / "CB-R1", "ChristmasBuddy-R1",
-                                          "PCB R1 官方库器件+网络")
+        proj, uuids = EDA.create_project(tmp / "CB-R1",
+                                          "ChristmasBuddy-R1-v05" if V05 else "ChristmasBuddy-R1",
+                                          "PCB R1 v0.5 候选（默认静音 R_G 上拉）" if V05
+                                          else "PCB R1 官方库器件+网络")
         EDA.ensure_skeleton(tmp / "CB-R1", uuids)
         session = EDA.open_session(proj, headless=True, wait=60)
         FP.wait_ready(session)
@@ -522,7 +527,7 @@ return plan.length;''', timeout_ms=120000, proc_timeout=180)
             (OUT / "PCB-r1.epcb2").write_bytes(final_file.read_bytes())
             try:
                 snap = EDA.snapshot(tmp / "CB-R1", OUT / "project-snapshot-r1.zip")
-                receipt["snapshot"] = {"path": "eda/pcb-r1/project-snapshot-r1.zip",
+                receipt["snapshot"] = {"path": f"eda/{OUT.name}/project-snapshot-r1.zip",
                                         "entries": len(snap["entries"]),
                                         "bytes": snap["total_bytes"]}
             except Exception as e:
@@ -630,7 +635,7 @@ return plan.length;''', timeout_ms=120000, proc_timeout=180)
         receipt["registry"] = "eda/footprints/registry.json"
         (OUT / "receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n",
                                           encoding="utf-8")
-        (HERE / "footprints/registry.json").write_text(
+        (HERE / ("footprints/registry-v05.json" if V05 else "footprints/registry.json")).write_text(
             json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"result": receipt["result"],
                            "family": receipt["family"]["count"],

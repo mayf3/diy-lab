@@ -77,6 +77,15 @@ setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因
   （依据官方符号 C910544/C165948，2026-12-01 拉取，矩阵 pad_map 已补）。
 - 未完成：布线、完整 DRC/制造包、v0.5 原理图/PCB 重生成；Pi 模块/麦克风等 13 个 HOLD 件仍未放置。
 
+## E3. v0.5 候选 PCB（默认静音）已生成
+
+- `build_pcb_r1.py --v05` 用 v0.5 候选网表重跑官方导入链路：
+  **46 器件 / 188 焊盘 / 47 网络**，逐引脚与 v0.5 模型 **0 错配**；R_G pad2 = **3V3_MCU**（v0.4 为 GND），
+  默认静音改动已真实落到 PCB 网络。
+- DRC 原始：间距 0；137 条 no-connection（13 个 HOLD 件未放置）；STEP 135647 bytes；快照
+  `eda/pcb-r1-v05/project-snapshot-r1.zip`；registry-v05 46 条。
+- 未布线；v0.4 工程与回执保留不动。
+
 ## E2. 布线尝试（官方 autoRouting，阻塞留档）
 
 - 对 R1（46 器件/188 焊盘/47 网络）调用官方 `pcb_Document.autoRouting({layers:[1,2]})` 与无参变体：
