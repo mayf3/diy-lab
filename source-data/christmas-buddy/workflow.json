@@ -168,10 +168,10 @@
         "evidence_ref": "architecture/architecture.json",
         "observed_on": "2026-11-28"
       },
-      "block": "不预设 ESP32 必须存在——B 案得分输在失效安全，不是成本",
+      "block": "不预设 ESP32 必须存在——B 案得分输在固件级静音/心跳看护与时序隔离，不是成本",
       "deep": "/projects/christmas-buddy/01-workflow/",
       "status": "observed",
-      "human_summary": "结论：推荐 A（多约 ¥25、+0.2W，换来 Pi 死机时眼睛受控、晚安强制静音的硬件安全路径）。"
+      "human_summary": "结论：推荐 A（多约 ¥25、+0.2W，换来 ESP32 固件可强制静音、看护 Pi 心跳与 RMT 时序隔离；K4 不是硬连线安全路径，3V3 掉电也不保证静音）。"
     },
     {
       "id": "A05",
@@ -221,7 +221,7 @@
       ],
       "verify": {
         "type": "simulation",
-        "criteria": "ERC 0 error 0 warning；UART 单驱动；AMP_SD 下拉默认静音",
+        "criteria": "ERC 0 error 0 warning；UART 单驱动；AMP_SD 内部下拉默认 shutdown（K4/3V3 边界见 reports/15、21）",
         "status": "observed",
         "evidence_ref": "eda/erc_report.md",
         "observed_on": "2026-11-28"

@@ -67,6 +67,11 @@ B6 的处理：
 
 失效安全说明（官方资料 + 设计计算，不是实测）：
 
+> **B7/B7-E 更正**：以下第 1、3 条是 B6 旧结论，已被 B7 推翻或改写。Pi 悬空/死机时
+> V_SD≈0.458V 仍是使能态（不是 shutdown）；停钟才保证 standby。`R_G` 已改为 3V3_MCU 上拉
+> （默认静音），但只在 3V3_MCU 正常时成立；3V3 整轨掉电时 Q1 截止，SD 回到 Pi。
+> 现行合同见 `reports/15-phase5-b7-power-failsafe.md` 与 `reports/21-phase5-b7e-independent-review.md`。
+
 - 上电、MCU 复位、Pi 死机：SD_MODE 内部 92–108kΩ 下拉 → 0V → shutdown，默认静音。
 - Pi 高电平经 620kΩ 只灌 5.3µA 到 Q1 漏极；无电气应力。
 - ESP32 死机：`R_G` 100k 下拉 → Q1 截止 → 回到 Pi 控制。

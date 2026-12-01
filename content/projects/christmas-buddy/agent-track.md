@@ -105,7 +105,7 @@
 
 - **应交付**：architecture/architecture.json；architecture/architecture.md
 - **V 证据**：simulation，8 准则加权；推荐 A=4.15 vs B=3.43；降级触发条件明确，当前 observed
-- **R 遇阻条件**：不预设 ESP32 必须存在——B 案得分输在失效安全，不是成本
+- **R 遇阻条件**：不预设 ESP32 必须存在——B 案得分输在固件级静音/心跳看护与时序隔离，不是成本
 - **深入说明**：[详细教程](/projects/christmas-buddy/01-workflow/)
 
 ### A05 · 架构决策（用户签字）
@@ -138,7 +138,7 @@
 - 无需操作
 
 - **应交付**：eda/netlist.json；eda/erc_report.md；eda/environment-status.json
-- **V 证据**：simulation，ERC 0 error 0 warning；UART 单驱动；AMP_SD 下拉默认静音，当前 observed
+- **V 证据**：simulation，ERC 0 error 0 warning；UART 单驱动；AMP_SD 内部下拉默认 shutdown（K4/3V3 边界见 reports/15、21），当前 observed
 - **R 遇阻条件**：网表不是 EDA 工程——EDA 客户端内工程在 A11 完成
 - **深入说明**：[详细教程](/projects/christmas-buddy/01-workflow/)
 
