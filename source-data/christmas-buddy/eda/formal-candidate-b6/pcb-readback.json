@@ -1,6 +1,6 @@
 {
   "schema": "cbu-pcb-readback/2.0",
-  "generated_at": "2026-12-02T02:45:43+08:00",
+  "generated_at": "2026-12-02T05:29:45+08:00",
   "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
   "files": [
     "PCB1.epcb2"
@@ -22,7 +22,7 @@
     "LAYER": 694,
     "ACTIVE_LAYER": 23,
     "FILL": 296,
-    "PAD": 198,
+    "PAD": 199,
     "PREFERENCE": 4,
     "LAYER_PHYS": 33,
     "PRIMITIVE": 53,
@@ -125,6 +125,24 @@
     ],
     "expected_hole_mil": 86.614,
     "expected_pad_mil": 177.2,
+    "ok": true
+  },
+  "acoustic_hole": {
+    "hole": {
+      "id": "70fcba224023375c",
+      "x_mil": 2117.4,
+      "y_mil": 2362.2,
+      "hole_mil": 19.685,
+      "hole_mm": 0.5,
+      "pad": {
+        "padType": "ELLIPSE",
+        "width": 31.496,
+        "height": 31.496
+      },
+      "metallization": false
+    },
+    "expected_hole_mil": 19.685,
+    "expected_hole_mm": 0.5,
     "ok": true
   },
   "placement": {

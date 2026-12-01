@@ -1,6 +1,6 @@
 {
-  "schema": "cbu-pcb-placement/1.0",
-  "date": "2026-11-30",
+  "schema": "cbu-pcb-placement/1.1",
+  "date": "2026-12-02",
   "board": {
     "w_mm": 58.0,
     "h_mm": 66.0,
@@ -218,7 +218,7 @@
       "x": 50.8,
       "z": 57.4,
       "rot": 0,
-      "side": "top",
+      "side": "bottom",
       "courtyard": [
         1.94,
         1.14
@@ -596,7 +596,7 @@
       "x": 55.5,
       "z": 58.0,
       "rot": 0,
-      "side": "top",
+      "side": "bottom",
       "courtyard": [
         2.03,
         1.14
@@ -820,7 +820,7 @@
       "x": 53.0,
       "z": 60.0,
       "rot": 0,
-      "side": "top",
+      "side": "bottom",
       "courtyard": [
         3.5,
         2.7
@@ -872,6 +872,17 @@
       "z_mil": 275.59
     }
   ],
+  "mic_port": {
+    "x_mm": 53.781,
+    "z_mm": 60.0,
+    "u5_origin_mm": [
+      53.0,
+      60.0
+    ],
+    "port_offset_mm": 0.781,
+    "pcb_hole_d_mm": 0.5,
+    "note": "端口中心 = U5 原点 + 0.781mm（真实封装 GND 环读回）；U5 翻面后需按 EDA 镜像方向复核"
+  },
   "overflows": {},
   "collisions": [],
   "keepout_violations": [],

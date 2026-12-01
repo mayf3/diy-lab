@@ -44,6 +44,12 @@ PAD_MM = 4.5
 HOLE_MIL = round(HOLE_MM / MM_PER_MIL, 3)
 PAD_MIL = round(PAD_MM / MM_PER_MIL, 1)
 MOUNT_MM = [(23.0, 63.0), (48.0, 63.0)]
+# 麦克风板下声孔：端口中心由真实封装 GND 环读回；孔径按 DS-000069 最小 0.5mm
+ACOUSTIC_MM = (53.781, 60.0)
+ACOUSTIC_HOLE_MM = 0.5
+ACOUSTIC_PAD_MM = 0.8
+ACOUSTIC_HOLE_MIL = round(ACOUSTIC_HOLE_MM / MM_PER_MIL, 3)
+ACOUSTIC_PAD_MIL = round(ACOUSTIC_PAD_MM / MM_PER_MIL, 3)
 
 
 def mm_to_mil(v: float) -> float:
@@ -192,6 +198,36 @@ for (const plan of args.holes_plan) {
   }
 }
 
+// 板下声孔：复用层 12 NPTH；单独记 kind=acoustic，避免和 M2.5 安装孔混算
+for (const plan of (args.acoustic_plan || [])) {
+  let hit = null;
+  for (const {id, p} of pads) {
+    if (p.getState_Layer() === 12 && p.getState_Metallization() === false) {
+      if (Math.abs(p.getState_X() - plan.x) <= 2 && Math.abs(p.getState_Y() - plan.y) <= 2) {
+        hit = {id, p};
+        break;
+      }
+    }
+  }
+  if (hit) {
+    const h = hit.p.getState_Hole();
+    const before = Array.isArray(h) ? h[1] : null;
+    if (args.holes_apply && (before === null || Math.abs(before - plan.hole) > 0.01)) {
+      await eda.pcb_PrimitivePad.modify(hit.id, {hole: ['ROUND', plan.hole]});
+      out.holes.push({kind: 'acoustic', action: 'modified', id: hit.id, before, after: plan.hole});
+    } else {
+      out.holes.push({kind: 'acoustic', action: 'existing', id: hit.id, hole: before});
+    }
+  } else if (args.holes_apply) {
+    const p = await eda.pcb_PrimitivePad.create(
+      12, '', plan.x, plan.y, 0, ['ELLIPSE', plan.pad, plan.pad], '',
+      ['ROUND', plan.hole], 0, 0, 0, false, 0);
+    out.holes.push({kind: 'acoustic', action: 'created', id: p.getState_PrimitiveId(), hole: plan.hole});
+  } else {
+    out.holes.push({kind: 'acoustic', action: 'missing', plan});
+  }
+}
+
 // 布局：按位号 modify；写回前记录 before，写回后统一从画布读回
 const comps = [];
 for (const id of await eda.pcb_PrimitiveComponent.getAllPrimitiveId()) {
@@ -290,6 +326,8 @@ def apply(candidate: Path, *, do_import: bool, outline: bool, holes: bool,
             "holes_apply": holes,
             "holes_plan": [{"x": mm_to_mil(x), "y": mm_to_mil(z),
                             "hole": HOLE_MIL, "pad": PAD_MIL} for x, z in MOUNT_MM],
+            "acoustic_plan": [{"x": mm_to_mil(ACOUSTIC_MM[0]), "y": mm_to_mil(ACOUSTIC_MM[1]),
+                               "hole": ACOUSTIC_HOLE_MIL, "pad": ACOUSTIC_PAD_MIL}],
             "place": place,
             "placements": load_placements(),
         }
@@ -341,22 +379,44 @@ def summarize(result: dict) -> tuple[dict, bool]:
     else:
         size_mil = size_mm = None
 
+    read_holes = result["readback"].get("holes", [])
+
+    def nearest_hole(ex: float, ey: float):
+        if not read_holes:
+            return None
+        return min(read_holes, key=lambda h: abs((h.get("x") or 0) - ex) + abs((h.get("y") or 0) - ey))
+
     holes = []
-    for expect, got in zip([{"x": mm_to_mil(x), "y": mm_to_mil(z)} for x, z in MOUNT_MM],
-                           result["readback"].get("holes", [])):
+    for mx, mz in MOUNT_MM:
+        ex, ey = mm_to_mil(mx), mm_to_mil(mz)
+        got = nearest_hole(ex, ey) or {}
         h = got.get("hole") or []
-        holes.append({"expected_xy_mil": [expect["x"], expect["y"]],
+        holes.append({"expected_xy_mil": [ex, ey],
                       "actual_xy_mil": [got.get("x"), got.get("y")],
                       "hole_mil": h[1] if len(h) > 1 else None,
                       "hole_mm": round(h[1] * MM_PER_MIL, 3) if len(h) > 1 else None,
                       "pad": got.get("pad"), "metallization": got.get("metal")})
+    aex, aey = mm_to_mil(ACOUSTIC_MM[0]), mm_to_mil(ACOUSTIC_MM[1])
+    agot = nearest_hole(aex, aey) or {}
+    ah = agot.get("hole") or []
+    acoustic = {"expected_xy_mil": [aex, aey],
+                "actual_xy_mil": [agot.get("x"), agot.get("y")],
+                "hole_mil": ah[1] if len(ah) > 1 else None,
+                "hole_mm": round(ah[1] * MM_PER_MIL, 3) if len(ah) > 1 else None,
+                "pad": agot.get("pad"), "metallization": agot.get("metal"),
+                "expected_hole_mm": ACOUSTIC_HOLE_MM}
 
     outline_ok = bool(size_mm and abs(size_mm[0] - BOARD_MM[0]) <= 0.02
                       and abs(size_mm[1] - BOARD_MM[1]) <= 0.02)
-    holes_ok = (len(holes) == 2 and all(
+    mount_ok = (len(holes) == 2 and all(
         h["hole_mil"] is not None and abs(h["hole_mil"] - HOLE_MIL) <= 0.01
         and all(abs(a - b) <= 2 for a, b in zip(h["actual_xy_mil"], h["expected_xy_mil"]))
         for h in holes))
+    acoustic_ok = (acoustic["hole_mil"] is not None
+                   and abs(acoustic["hole_mil"] - ACOUSTIC_HOLE_MIL) <= 0.01
+                   and all(abs(a - b) <= 2 for a, b in zip(acoustic["actual_xy_mil"],
+                                                           acoustic["expected_xy_mil"])))
+    holes_ok = mount_ok and acoustic_ok and len(read_holes) == 3
     placement_ok = not missing and not mismatches and bool(deviations) and max(deviations) <= 0.01
     summary = {
         "schema": "cbu-pcb-applied/2.0",
@@ -366,13 +426,14 @@ def summarize(result: dict) -> tuple[dict, bool]:
             "import": "pcb_Document.importChanges(undefined, true) — 官方 force=true 全量导入" if result.get("import") is not None else "not run in this replay",
             "place": "pcb_PrimitiveComponent.modify per designator (x/y/rotation/layer)",
             "outline": "pcb_PrimitivePolyline.create on layer 11 (BOARD_OUTLINE)",
-            "holes": "pcb_PrimitivePad.modify/create layer 12 NPTH; units=mil (2.2mm=86.614mil)",
+            "holes": "pcb_PrimitivePad.modify/create layer 12 NPTH; units=mil (2.2mm=86.614mil; 声孔 0.5mm=19.685mil)",
         },
         "session": result.get("session"),
         "pcb": result.get("pcb"),
         "import": result.get("import"),
         "outline": {**outline, "size_mil": size_mil, "size_mm": size_mm, "ok": outline_ok},
         "mount_holes": holes,
+        "acoustic_hole": acoustic,
         "placement_check": {"planned": len(plan), "found": len(plan) - len(missing),
                             "missing": missing, "max_deviation_mil": round(max(deviations), 3) if deviations else None,
                             "mismatches": mismatches, "ok": placement_ok},
@@ -384,12 +445,31 @@ def summarize(result: dict) -> tuple[dict, bool]:
     }
     if result.get("drc"):
         d = result["drc"]
+        nc = [v for v in d["violations"]
+              if v.get("ruleName") == "Common" and v.get("errorType") == "No Connection"]
+        spacing = [v for v in d["violations"] if v not in nc]
+        known_fp = []
+        if spacing and all("Slot Region" in (v.get("objType") or "") for v in spacing):
+            known_fp.append({
+                "rule": "copperThickness1oz / Safe Spacing",
+                "count": len(spacing),
+                "objects": sorted({v.get("obj1") for v in spacing if v.get("obj1")}),
+                "reason": ("U5 封装自带 package port slot region 与板下 Ø0.5 NPTH 声孔重叠。"
+                           "DS-000069 要求 PCB 声孔大于封装端口（0.375mm），重叠是设计意图；"
+                           "slot region 是封装端口表示，不是板铜。DRC 将其按铜特征查 6mil。"),
+                "action": ("制造前在封装库删除/放大该 slot region，或在 GUI DRC 中对该对象加例外；"
+                           "板孔与端口同心已由 53.781,60 几何读回确认。不把此条当作 DRC PASS。"),
+            })
         summary["drc"] = {"state": "failed" if d["total"] else "pass",
                           "totalCount": d["total"], "byRule": d["byRule"],
                           "byType": d["byType"],
-                          "interpretation": "No Connection 为未布线；出制造回执前必须清零。"}
+                          "no_connection": len(nc), "spacing_errors": len(spacing),
+                          "known_false_positives": known_fp,
+                          "interpretation": ("No Connection 为未布线；出制造回执前必须清零。"
+                                             "2 条 slot-region spacing 是 U5 封装端口与板孔的已知伪冲突，"
+                                             "不改变 0.5mm 板孔；制造前需库/GUI 例外。")}
         (OUT / "pcb-drc.json").write_text(json.dumps({
-            "schema": "cbu-pcb-drc/1.0",
+            "schema": "cbu-pcb-drc/1.1",
             "generated_at": summary["generated_at"],
             "candidate": summary["candidate"],
             "method": "pcb_Drc.check(true,false,true) via LCEDA-Pro CLI session",
@@ -397,6 +477,9 @@ def summarize(result: dict) -> tuple[dict, bool]:
             "totalCount": d["total"],
             "byRule": d["byRule"],
             "byType": d["byType"],
+            "no_connection": len(nc),
+            "spacing_errors": len(spacing),
+            "known_false_positives": known_fp,
             "violations": d["violations"],
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return summary, summary["ok"]
@@ -436,7 +519,7 @@ def main() -> int:
     (OUT / "pcb-applied.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: summary[k] for k in
-                      ("outline", "mount_holes", "placement_check", "counts", "holes_ok", "ok")},
+                      ("outline", "mount_holes", "acoustic_hole", "placement_check", "counts", "holes_ok", "ok")},
                      ensure_ascii=False, indent=1)[:4000])
     return 0 if ok else 1
 

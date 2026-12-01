@@ -1,5 +1,18 @@
 # 版本记录
 
+## Christmas Buddy Phase 5 B7-D4：ICS-43434 背面安装 + 板下声孔/声管（2026-12-02）
+
+B7-D3 的 `pcb×mic 10.88mm³` 是真实的安装方向错误，不是公差：ICS-43434 是底部拾音孔，U5 却在 PCB 正面。本轮按 DS-000069 与真实封装读回把它改到背面，并补齐板下声孔与声管。
+
+- **数据手册硬事实**：DS-000069 Rev 1.2：3.50×2.65×0.98mm、Bottom port Ø0.375mm、密封环 Ø1.025/Ø1.625、PCB 声孔**最小 Ø0.5mm**；端口在长轴距底边 1.040mm，偏离封装中心 0.710mm（Figure 15）。
+- **真实封装读回**：U5 GND 环心 `(2117.365,2362.2)mil`，相对 U5 原点 **+0.781mm（+X）**；翻到 `layer=2` 时 EDA 镜像 **Y 轴**，X 偏置与端口绝对坐标 `(53.781,60.0)` 不变。
+- **PCB 修正**：U5/C_MIC/R_MIC_SD 全部背面；新增板下 **Ø0.5mm NPTH**（pad 0.8mm，非金属化）在 `(53.781,60.0)`；61 件布局重放 **0.0mil** 偏差；文件级读回 **PASS**（287 逻辑焊盘/298 PAD_NET/0 差异；3 孔 = 2×Ø2.2 + 1×Ø0.5）。
+- **DRC**：**234 No Connection**（未布线）；新增 **2 条 U5 封装 package-port slot-region 伪冲突**（`5d84feeb889a6b2ae27` vs 0.5mm 板孔）。数据手册要求板孔大于端口，重叠是设计意图；slot region 不是板铜。已写入 `pcb-drc.json.known_false_positives`，制造前需封装库/GUI 例外；**不宣称 DRC PASS**。
+- **机械**：U5 背面包络 y=−1.78…−0.8；声管 ID2.0/OD3.0/法兰 Ø6×1，与各方案 `cavity` 求交裁切；`build_mech` **26/26 PASS**，`pcb×mic` 与 `mic_tube×壳` 均 **0mm³**，件-件 120 对全部 <0.01mm³。声管包络 24.77mm（A）/25.96mm（B，含法兰），声学中心线约 23.28/24.55mm。
+- **未证**：声学密封/漏气率、scheme_b +1.3mm 软垫圈补偿、端口偏置 0.781 vs 0.710 的 0.071mm 差、ICS-43434 EOL、234 NC、C_EN GUI、首板实测。
+- **证据**：`mech/pcb-layout-prep.json`（3.1）、`mech/outputs/pcb-placement.json`、`pcb-applied.json`、`pcb-readback.json`、`pcb-drc.json`、`mech/outputs/pcb-assembly/assembly.json`、`reports/20-phase5-b7d4-mic.md`。
+- 仍 HOLD：不采购/下单/通电/代签/合并 main。
+
 ## Christmas Buddy Phase 5 B7-D3：真实 CAD 干涉复核 + 前端布局修正（2026-12-02）
 
 B7-D 的机械件-件检查脚本复制了一套与真实 CAD 不同的坐标，把 462mm³ 少报成 232mm³；本轮先修证据再修布局。

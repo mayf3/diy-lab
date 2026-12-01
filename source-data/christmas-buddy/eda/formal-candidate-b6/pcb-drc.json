@@ -1,24 +1,71 @@
 {
-  "schema": "cbu-pcb-drc/1.0",
-  "generated_at": "2026-12-02T02:45:52+08:00",
+  "schema": "cbu-pcb-drc/1.1",
+  "generated_at": "2026-12-02T05:29:45+08:00",
   "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
   "method": "pcb_Drc.check(true,false,true) via LCEDA-Pro CLI session",
   "state": "failed",
-  "totalCount": 234,
+  "totalCount": 236,
   "byRule": {
+    "copperThickness1oz": 2,
     "Common": 234
   },
   "byType": {
-    "SMD Pad": 203,
-    "TH Pad": 31
+    "Slot Region to TH Pad": 1,
+    "Hole to Slot Region": 1,
+    "SMD Pad": 199,
+    "TH Pad": 35
   },
+  "no_connection": 234,
+  "spacing_errors": 2,
+  "known_false_positives": [
+    {
+      "rule": "copperThickness1oz / Safe Spacing",
+      "count": 2,
+      "objects": [
+        ": e3"
+      ],
+      "reason": "U5 封装自带 package port slot region 与板下 Ø0.5 NPTH 声孔重叠。DS-000069 要求 PCB 声孔大于封装端口（0.375mm），重叠是设计意图；slot region 是封装端口表示，不是板铜。DRC 将其按铜特征查 6mil。",
+      "action": "制造前在封装库删除/放大该 slot region，或在 GUI DRC 中对该对象加例外；板孔与端口同心已由 53.781,60 几何读回确认。不把此条当作 DRC PASS。"
+    }
+  ],
   "violations": [
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "objType": "Slot Region to TH Pad",
+      "obj1": ": e3",
+      "globalIndex": "err5225",
+      "position": {
+        "x": 212.5429,
+        "y": 236.21999999999997
+      },
+      "net": null,
+      "layerIds": [
+        1,
+        12
+      ]
+    },
+    {
+      "ruleName": "copperThickness1oz",
+      "errorType": "Safe Spacing",
+      "objType": "Hole to Slot Region",
+      "obj1": ": e3",
+      "globalIndex": "err5226",
+      "position": {
+        "x": 212.5429,
+        "y": 236.21999999999997
+      },
+      "net": null,
+      "layerIds": [
+        12
+      ]
+    },
     {
       "ruleName": "Common",
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): J8_2",
-      "globalIndex": "err3571",
+      "globalIndex": "err5227",
       "position": {
         "x": 216.535,
         "y": 119.04529999999997
@@ -33,7 +80,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): J7_2",
-      "globalIndex": "err3572",
+      "globalIndex": "err5228",
       "position": {
         "x": 216.53499999999997,
         "y": 119.14369999999997
@@ -48,74 +95,74 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U5_2",
-      "globalIndex": "err3573",
+      "globalIndex": "err5229",
       "position": {
         "x": 206.83300000000006,
-        "y": 232.67649999999992
+        "y": 239.76349999999996
       },
       "net": "GND",
       "layerIds": [
-        1
+        2
       ]
     },
     {
       "ruleName": "Common",
       "errorType": "No Connection",
-      "objType": "SMD Pad",
+      "objType": "TH Pad",
       "obj1": "(GND): e57e19",
-      "globalIndex": "err3574",
+      "globalIndex": "err5230",
       "position": {
-        "x": 209.95615000000004,
-        "y": 234.43934999999996
+        "x": 209.95815000000005,
+        "y": 238.00015
       },
       "net": "GND",
       "layerIds": [
-        1
+        12
       ]
     },
     {
       "ruleName": "Common",
       "errorType": "No Connection",
-      "objType": "SMD Pad",
-      "obj1": "(GND): e57e18",
-      "globalIndex": "err3575",
-      "position": {
-        "x": 209.95585,
-        "y": 238.00054999999995
-      },
-      "net": "GND",
-      "layerIds": [
-        1
-      ]
-    },
-    {
-      "ruleName": "Common",
-      "errorType": "No Connection",
-      "objType": "SMD Pad",
+      "objType": "TH Pad",
       "obj1": "(GND): e57e20",
-      "globalIndex": "err3576",
+      "globalIndex": "err5231",
       "position": {
-        "x": 213.51725000000005,
-        "y": 234.43929999999995
+        "x": 213.52025000000003,
+        "y": 238.00219999999996
       },
       "net": "GND",
       "layerIds": [
-        1
+        12
       ]
     },
     {
       "ruleName": "Common",
       "errorType": "No Connection",
-      "objType": "SMD Pad",
+      "objType": "TH Pad",
       "obj1": "(GND): e57e21",
-      "globalIndex": "err3577",
+      "globalIndex": "err5232",
       "position": {
-        "x": 213.5172,
-        "y": 238.00049999999993
+        "x": 213.52220000000005,
+        "y": 234.44
       },
       "net": "GND",
       "layerIds": [
-        1
+        12
+      ]
+    },
+    {
+      "ruleName": "Common",
+      "errorType": "No Connection",
+      "objType": "TH Pad",
+      "obj1": "(GND): e57e18",
+      "globalIndex": "err5233",
+      "position": {
+        "x": 209.95985000000002,
+        "y": 234.43795000000003
+      },
+      "net": "GND",
+      "layerIds": [
+        12
       ]
     },
     {
@@ -123,7 +170,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U8_5",
-      "globalIndex": "err3578",
+      "globalIndex": "err5234",
       "position": {
         "x": 48.92800000000004,
         "y": 24.605999999999995
@@ -138,7 +185,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U8_9",
-      "globalIndex": "err3579",
+      "globalIndex": "err5235",
       "position": {
         "x": 45.275999999999996,
         "y": 27.558999999999997
@@ -153,7 +200,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): e23e36",
-      "globalIndex": "err3580",
+      "globalIndex": "err5236",
       "position": {
         "x": 59.842450000000014,
         "y": 5.023100000000003
@@ -168,7 +215,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(GND): J1_1",
-      "globalIndex": "err3581",
+      "globalIndex": "err5237",
       "position": {
         "x": 64.27200000000005,
         "y": 8.048499999999994
@@ -183,7 +230,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): e23e35",
-      "globalIndex": "err3582",
+      "globalIndex": "err5238",
       "position": {
         "x": 34.64575000000002,
         "y": 5.0234999999999985
@@ -198,7 +245,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(GND): J1_4",
-      "globalIndex": "err3583",
+      "globalIndex": "err5239",
       "position": {
         "x": 30.216000000000008,
         "y": 8.04849999999999
@@ -213,7 +260,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U3_41",
-      "globalIndex": "err3584",
+      "globalIndex": "err5240",
       "position": {
         "x": 41.043500000000016,
         "y": 190.945
@@ -228,7 +275,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U3_41",
-      "globalIndex": "err3585",
+      "globalIndex": "err5241",
       "position": {
         "x": 41.043500000000016,
         "y": 185.43300000000005
@@ -243,7 +290,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U3_41",
-      "globalIndex": "err3586",
+      "globalIndex": "err5242",
       "position": {
         "x": 30.019500000000008,
         "y": 185.43300000000005
@@ -258,7 +305,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U3_41",
-      "globalIndex": "err3587",
+      "globalIndex": "err5243",
       "position": {
         "x": 30.01950000000001,
         "y": 190.945
@@ -273,7 +320,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U3_41",
-      "globalIndex": "err3588",
+      "globalIndex": "err5244",
       "position": {
         "x": 35.531500000000015,
         "y": 190.945
@@ -288,7 +335,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U3_41",
-      "globalIndex": "err3589",
+      "globalIndex": "err5245",
       "position": {
         "x": 35.531500000000015,
         "y": 185.43300000000005
@@ -303,7 +350,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U3_41",
-      "globalIndex": "err3590",
+      "globalIndex": "err5246",
       "position": {
         "x": 30.019500000000008,
         "y": 179.921
@@ -318,7 +365,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U3_41",
-      "globalIndex": "err3591",
+      "globalIndex": "err5247",
       "position": {
         "x": 35.531500000000015,
         "y": 179.921
@@ -333,7 +380,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U3_41",
-      "globalIndex": "err3592",
+      "globalIndex": "err5248",
       "position": {
         "x": 41.043500000000016,
         "y": 179.921
@@ -348,7 +395,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_LED1_2",
-      "globalIndex": "err3593",
+      "globalIndex": "err5249",
       "position": {
         "x": 178.03199999999998,
         "y": 80.709
@@ -363,7 +410,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_LED3_2",
-      "globalIndex": "err3594",
+      "globalIndex": "err5250",
       "position": {
         "x": 178.03199999999998,
         "y": 86.614
@@ -378,7 +425,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_LED2_2",
-      "globalIndex": "err3595",
+      "globalIndex": "err5251",
       "position": {
         "x": 187.481,
         "y": 80.709
@@ -393,7 +440,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_LED4_2",
-      "globalIndex": "err3596",
+      "globalIndex": "err5252",
       "position": {
         "x": 187.481,
         "y": 86.614
@@ -408,7 +455,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_U6A_2",
-      "globalIndex": "err3597",
+      "globalIndex": "err5253",
       "position": {
         "x": 178.03199999999998,
         "y": 74.803
@@ -423,7 +470,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_U6B_2",
-      "globalIndex": "err3598",
+      "globalIndex": "err5254",
       "position": {
         "x": 187.481,
         "y": 74.803
@@ -438,7 +485,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U2_15",
-      "globalIndex": "err3599",
+      "globalIndex": "err5255",
       "position": {
         "x": 175.98450000000008,
         "y": 99.8105
@@ -453,7 +500,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U2_17",
-      "globalIndex": "err3600",
+      "globalIndex": "err5256",
       "position": {
         "x": 181.89050000000003,
         "y": 100.7865
@@ -468,7 +515,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U2_3",
-      "globalIndex": "err3601",
+      "globalIndex": "err5257",
       "position": {
         "x": 182.8805,
         "y": 94.8815
@@ -483,7 +530,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U2_11",
-      "globalIndex": "err3602",
+      "globalIndex": "err5258",
       "position": {
         "x": 180.9055,
         "y": 106.69250000000001
@@ -498,7 +545,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): SW1_4",
-      "globalIndex": "err3603",
+      "globalIndex": "err5259",
       "position": {
         "x": 137.79500000000002,
         "y": 43.897999999999996
@@ -513,7 +560,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): SW2_3",
-      "globalIndex": "err3604",
+      "globalIndex": "err5260",
       "position": {
         "x": 144.09499999999997,
         "y": 43.89799999999997
@@ -528,7 +575,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): SW3_4",
-      "globalIndex": "err3605",
+      "globalIndex": "err5261",
       "position": {
         "x": 137.79500000000002,
         "y": 65.55200000000002
@@ -543,7 +590,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): SW4_3",
-      "globalIndex": "err3606",
+      "globalIndex": "err5262",
       "position": {
         "x": 144.09499999999997,
         "y": 65.55200000000002
@@ -558,7 +605,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_BULK_2",
-      "globalIndex": "err3607",
+      "globalIndex": "err5263",
       "position": {
         "x": 63.662,
         "y": 65.354
@@ -573,7 +620,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_INHF_2",
-      "globalIndex": "err3608",
+      "globalIndex": "err5264",
       "position": {
         "x": 64.64599999999999,
         "y": 59.054999999999986
@@ -588,7 +635,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_CT_2",
-      "globalIndex": "err3609",
+      "globalIndex": "err5265",
       "position": {
         "x": 57.952999999999996,
         "y": 27.558999999999997
@@ -603,7 +650,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(GND): J1_2",
-      "globalIndex": "err3610",
+      "globalIndex": "err5266",
       "position": {
         "x": 64.27200000000005,
         "y": 24.50450000000001
@@ -617,30 +664,15 @@
       "ruleName": "Common",
       "errorType": "No Connection",
       "objType": "SMD Pad",
-      "obj1": "(GND): C_MIC_2",
-      "globalIndex": "err3611",
-      "position": {
-        "x": 201.654,
-        "y": 225.984
-      },
-      "net": "GND",
-      "layerIds": [
-        1
-      ]
-    },
-    {
-      "ruleName": "Common",
-      "errorType": "No Connection",
-      "objType": "SMD Pad",
       "obj1": "(GND): R_MIC_SD_2",
-      "globalIndex": "err3612",
+      "globalIndex": "err5267",
       "position": {
-        "x": 220.208,
-        "y": 228.346
+        "x": 220.20799999999997,
+        "y": 228.34599999999998
       },
       "net": "GND",
       "layerIds": [
-        1
+        2
       ]
     },
     {
@@ -648,7 +680,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_IN_2",
-      "globalIndex": "err3613",
+      "globalIndex": "err5268",
       "position": {
         "x": 48.03099999999995,
         "y": 117.32300000000001
@@ -663,7 +695,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_OUT1_2",
-      "globalIndex": "err3614",
+      "globalIndex": "err5269",
       "position": {
         "x": 52.92399999999998,
         "y": 108.66099999999999
@@ -678,7 +710,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_ESP2_2",
-      "globalIndex": "err3615",
+      "globalIndex": "err5270",
       "position": {
         "x": 45.07899999999999,
         "y": 128.22800000000004
@@ -693,7 +725,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_EN_2",
-      "globalIndex": "err3616",
+      "globalIndex": "err5271",
       "position": {
         "x": 55.473,
         "y": 128.22799999999998
@@ -708,7 +740,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): R_FBL_2",
-      "globalIndex": "err3617",
+      "globalIndex": "err5272",
       "position": {
         "x": 59.26300000000001,
         "y": 116.929
@@ -723,7 +755,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(GND): U1_9",
-      "globalIndex": "err3618",
+      "globalIndex": "err5273",
       "position": {
         "x": 103.42499999999998,
         "y": 69.01599999999999
@@ -738,7 +770,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): SW3_3",
-      "globalIndex": "err3619",
+      "globalIndex": "err5274",
       "position": {
         "x": 114.17299999999996,
         "y": 65.55200000000002
@@ -753,7 +785,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): R_CC2_2",
-      "globalIndex": "err3620",
+      "globalIndex": "err5275",
       "position": {
         "x": 39.10600000000001,
         "y": 37.402
@@ -767,8 +799,23 @@
       "ruleName": "Common",
       "errorType": "No Connection",
       "objType": "SMD Pad",
+      "obj1": "(GND): C_MIC_2",
+      "globalIndex": "err5276",
+      "position": {
+        "x": 201.65400000000002,
+        "y": 225.98400000000004
+      },
+      "net": "GND",
+      "layerIds": [
+        2
+      ]
+    },
+    {
+      "ruleName": "Common",
+      "errorType": "No Connection",
+      "objType": "SMD Pad",
       "obj1": "(GND): R_CC1_2",
-      "globalIndex": "err3621",
+      "globalIndex": "err5277",
       "position": {
         "x": 27.29500000000001,
         "y": 37.402
@@ -783,7 +830,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(GND): U1_14",
-      "globalIndex": "err3622",
+      "globalIndex": "err5278",
       "position": {
         "x": 93.42499999999998,
         "y": 89.01599999999999
@@ -798,7 +845,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U4_1",
-      "globalIndex": "err3623",
+      "globalIndex": "err5279",
       "position": {
         "x": 86.02400000000006,
         "y": 78.93699999999998
@@ -813,7 +860,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): Q1_2",
-      "globalIndex": "err3624",
+      "globalIndex": "err5280",
       "position": {
         "x": 133.858,
         "y": 161.22000000000003
@@ -828,7 +875,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): S3_2",
-      "globalIndex": "err3625",
+      "globalIndex": "err5281",
       "position": {
         "x": 139.49900000000002,
         "y": 149.606
@@ -843,7 +890,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(GND): J1_3",
-      "globalIndex": "err3626",
+      "globalIndex": "err5282",
       "position": {
         "x": 30.216000000000008,
         "y": 24.504500000000007
@@ -858,7 +905,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): D1_2",
-      "globalIndex": "err3627",
+      "globalIndex": "err5283",
       "position": {
         "x": 65.748,
         "y": 45.276
@@ -873,7 +920,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): SW4_4",
-      "globalIndex": "err3628",
+      "globalIndex": "err5284",
       "position": {
         "x": 167.71700000000004,
         "y": 65.55200000000002
@@ -888,7 +935,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_AMP2_2",
-      "globalIndex": "err3629",
+      "globalIndex": "err5285",
       "position": {
         "x": 159.134,
         "y": 98.42499999999998
@@ -903,7 +950,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_OUT2_2",
-      "globalIndex": "err3630",
+      "globalIndex": "err5286",
       "position": {
         "x": 74.18299999999998,
         "y": 108.66099999999999
@@ -918,7 +965,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): R_ON_PD_1",
-      "globalIndex": "err3631",
+      "globalIndex": "err5287",
       "position": {
         "x": 65.225,
         "y": 27.558999999999997
@@ -933,7 +980,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U7_2",
-      "globalIndex": "err3632",
+      "globalIndex": "err5288",
       "position": {
         "x": 194.61700000000002,
         "y": 118.10999999999999
@@ -948,7 +995,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_AMP1_2",
-      "globalIndex": "err3633",
+      "globalIndex": "err5289",
       "position": {
         "x": 192.913,
         "y": 135.827
@@ -963,7 +1010,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(GND): U1_30",
-      "globalIndex": "err3634",
+      "globalIndex": "err5290",
       "position": {
         "x": 93.42499999999998,
         "y": 169.016
@@ -978,7 +1025,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(GND): U1_34",
-      "globalIndex": "err3635",
+      "globalIndex": "err5291",
       "position": {
         "x": 93.42499999999998,
         "y": 189.016
@@ -993,7 +1040,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): SW2_4",
-      "globalIndex": "err3636",
+      "globalIndex": "err5292",
       "position": {
         "x": 167.71700000000004,
         "y": 43.89799999999997
@@ -1008,7 +1055,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U6_2",
-      "globalIndex": "err3637",
+      "globalIndex": "err5293",
       "position": {
         "x": 188.38600000000005,
         "y": 39.37
@@ -1023,7 +1070,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): SW1_3",
-      "globalIndex": "err3638",
+      "globalIndex": "err5294",
       "position": {
         "x": 114.17299999999996,
         "y": 43.897999999999996
@@ -1038,7 +1085,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(GND): U1_6",
-      "globalIndex": "err3639",
+      "globalIndex": "err5295",
       "position": {
         "x": 93.42499999999998,
         "y": 49.015999999999984
@@ -1053,7 +1100,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(GND): U1_20",
-      "globalIndex": "err3640",
+      "globalIndex": "err5296",
       "position": {
         "x": 93.42499999999998,
         "y": 119.01599999999999
@@ -1068,7 +1115,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(GND): U1_25",
-      "globalIndex": "err3641",
+      "globalIndex": "err5297",
       "position": {
         "x": 103.425,
         "y": 149.016
@@ -1083,7 +1130,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): SW6_3",
-      "globalIndex": "err3642",
+      "globalIndex": "err5298",
       "position": {
         "x": 125.98399999999998,
         "y": 236.811
@@ -1098,7 +1145,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): SW6_4",
-      "globalIndex": "err3643",
+      "globalIndex": "err5299",
       "position": {
         "x": 149.60600000000005,
         "y": 236.811
@@ -1113,7 +1160,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): J9_4",
-      "globalIndex": "err3644",
+      "globalIndex": "err5300",
       "position": {
         "x": 20.47300000000001,
         "y": 64.961
@@ -1128,7 +1175,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(GND): U1_39",
-      "globalIndex": "err3645",
+      "globalIndex": "err5301",
       "position": {
         "x": 103.425,
         "y": 219.016
@@ -1143,7 +1190,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): J6_2",
-      "globalIndex": "err3646",
+      "globalIndex": "err5302",
       "position": {
         "x": 216.53499999999997,
         "y": 85.67869999999999
@@ -1158,7 +1205,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): C_ESP1_2",
-      "globalIndex": "err3647",
+      "globalIndex": "err5303",
       "position": {
         "x": 12.597999999999956,
         "y": 128.62199999999999
@@ -1173,7 +1220,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U3_1",
-      "globalIndex": "err3648",
+      "globalIndex": "err5304",
       "position": {
         "x": 5.137499999999989,
         "y": 156.89000000000004
@@ -1188,7 +1235,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): J5_2",
-      "globalIndex": "err3649",
+      "globalIndex": "err5305",
       "position": {
         "x": 216.53499999999997,
         "y": 52.21469999999999
@@ -1203,7 +1250,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): J10_5",
-      "globalIndex": "err3650",
+      "globalIndex": "err5306",
       "position": {
         "x": 232.28299999999996,
         "y": 189.4685
@@ -1218,7 +1265,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GND): U3_40",
-      "globalIndex": "err3651",
+      "globalIndex": "err5307",
       "position": {
         "x": 5.137499999999989,
         "y": 225.78799999999995
@@ -1233,7 +1280,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_MAIN): U2_7",
-      "globalIndex": "err3652",
+      "globalIndex": "err5308",
       "position": {
         "x": 187.79549999999998,
         "y": 101.77950000000004
@@ -1248,7 +1295,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_MAIN): U2_8",
-      "globalIndex": "err3653",
+      "globalIndex": "err5309",
       "position": {
         "x": 187.79549999999998,
         "y": 103.7475
@@ -1263,7 +1310,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_MAIN): U8_7",
-      "globalIndex": "err3654",
+      "globalIndex": "err5310",
       "position": {
         "x": 48.92800000000004,
         "y": 28.542999999999978
@@ -1278,7 +1325,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_MAIN): U8_8",
-      "globalIndex": "err3655",
+      "globalIndex": "err5311",
       "position": {
         "x": 48.92800000000004,
         "y": 30.512
@@ -1293,7 +1340,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(5V_MAIN): U1_4",
-      "globalIndex": "err3656",
+      "globalIndex": "err5312",
       "position": {
         "x": 93.42499999999998,
         "y": 39.015999999999984
@@ -1308,7 +1355,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(5V_MAIN): U1_2",
-      "globalIndex": "err3657",
+      "globalIndex": "err5313",
       "position": {
         "x": 93.42499999999998,
         "y": 29.015999999999984
@@ -1323,7 +1370,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_MAIN): C_BULK_1",
-      "globalIndex": "err3658",
+      "globalIndex": "err5314",
       "position": {
         "x": 42.638,
         "y": 65.354
@@ -1338,7 +1385,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_MAIN): C_INHF_1",
-      "globalIndex": "err3659",
+      "globalIndex": "err5315",
       "position": {
         "x": 61.33800000000001,
         "y": 59.054999999999986
@@ -1353,7 +1400,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_MAIN): R_EN2_1",
-      "globalIndex": "err3660",
+      "globalIndex": "err5316",
       "position": {
         "x": 66.603,
         "y": 116.929
@@ -1368,7 +1415,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_MAIN): C_IN_1",
-      "globalIndex": "err3661",
+      "globalIndex": "err5317",
       "position": {
         "x": 40.15699999999998,
         "y": 117.32300000000001
@@ -1383,7 +1430,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_MAIN): C_AMP2_1",
-      "globalIndex": "err3662",
+      "globalIndex": "err5318",
       "position": {
         "x": 155.826,
         "y": 98.42499999999998
@@ -1398,7 +1445,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_MAIN): C_AMP1_1",
-      "globalIndex": "err3663",
+      "globalIndex": "err5319",
       "position": {
         "x": 185.03900000000002,
         "y": 135.827
@@ -1413,7 +1460,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_MAIN): U4_3",
-      "globalIndex": "err3664",
+      "globalIndex": "err5320",
       "position": {
         "x": 86.02400000000006,
         "y": 86.417
@@ -1428,7 +1475,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_MAIN): F2_1",
-      "globalIndex": "err3665",
+      "globalIndex": "err5321",
       "position": {
         "x": 177.16500000000002,
         "y": 49.429
@@ -1443,7 +1490,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUCK_SW): C_BST_2",
-      "globalIndex": "err3666",
+      "globalIndex": "err5322",
       "position": {
         "x": 56.772,
         "y": 59.054999999999986
@@ -1458,7 +1505,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUCK_SW): L1_1",
-      "globalIndex": "err3667",
+      "globalIndex": "err5323",
       "position": {
         "x": 41.732500000000016,
         "y": 91.339
@@ -1473,7 +1520,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUCK_SW): U4_2",
-      "globalIndex": "err3668",
+      "globalIndex": "err5324",
       "position": {
         "x": 86.02400000000006,
         "y": 82.67699999999999
@@ -1488,7 +1535,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUCK_BOOT): U4_6",
-      "globalIndex": "err3669",
+      "globalIndex": "err5325",
       "position": {
         "x": 75.39399999999995,
         "y": 78.93699999999998
@@ -1503,7 +1550,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUCK_BOOT): C_BST_1",
-      "globalIndex": "err3670",
+      "globalIndex": "err5326",
       "position": {
         "x": 53.464000000000006,
         "y": 59.054999999999986
@@ -1518,7 +1565,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(CT_TP): U8_6",
-      "globalIndex": "err3671",
+      "globalIndex": "err5327",
       "position": {
         "x": 48.92800000000004,
         "y": 26.57499999999999
@@ -1533,7 +1580,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(CT_TP): C_CT_1",
-      "globalIndex": "err3672",
+      "globalIndex": "err5328",
       "position": {
         "x": 54.64499999999999,
         "y": 27.558999999999997
@@ -1548,7 +1595,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(MCU_EN): R_EN_2",
-      "globalIndex": "err3673",
+      "globalIndex": "err5329",
       "position": {
         "x": 23.830000000000005,
         "y": 128.22800000000004
@@ -1563,7 +1610,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(MCU_EN): C_EN_1",
-      "globalIndex": "err3674",
+      "globalIndex": "err5330",
       "position": {
         "x": 52.165000000000006,
         "y": 128.22799999999998
@@ -1578,7 +1625,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(MCU_EN): U3_3",
-      "globalIndex": "err3675",
+      "globalIndex": "err5331",
       "position": {
         "x": 15.137499999999989,
         "y": 156.89000000000004
@@ -1592,8 +1639,38 @@
       "ruleName": "Common",
       "errorType": "No Connection",
       "objType": "SMD Pad",
+      "obj1": "(3V3_MCU): U5_5",
+      "globalIndex": "err5332",
+      "position": {
+        "x": 203.59700000000007,
+        "y": 232.67649999999998
+      },
+      "net": "3V3_MCU",
+      "layerIds": [
+        2
+      ]
+    },
+    {
+      "ruleName": "Common",
+      "errorType": "No Connection",
+      "objType": "SMD Pad",
+      "obj1": "(3V3_MCU): C_MIC_1",
+      "globalIndex": "err5333",
+      "position": {
+        "x": 198.34600000000003,
+        "y": 225.98400000000004
+      },
+      "net": "3V3_MCU",
+      "layerIds": [
+        2
+      ]
+    },
+    {
+      "ruleName": "Common",
+      "errorType": "No Connection",
+      "objType": "SMD Pad",
       "obj1": "(3V3_MCU): R_BOOT_1",
-      "globalIndex": "err3676",
+      "globalIndex": "err5334",
       "position": {
         "x": 31.169999999999995,
         "y": 128.228
@@ -1608,7 +1685,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(3V3_MCU): C_ESP2_1",
-      "globalIndex": "err3677",
+      "globalIndex": "err5335",
       "position": {
         "x": 41.771,
         "y": 128.22800000000004
@@ -1623,7 +1700,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(3V3_MCU): R_EN_1",
-      "globalIndex": "err3678",
+      "globalIndex": "err5336",
       "position": {
         "x": 20.42199999999999,
         "y": 128.22800000000004
@@ -1638,7 +1715,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(3V3_MCU): U6_1",
-      "globalIndex": "err3679",
+      "globalIndex": "err5337",
       "position": {
         "x": 188.38600000000005,
         "y": 35.63
@@ -1653,7 +1730,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(3V3_MCU): U6_5",
-      "globalIndex": "err3680",
+      "globalIndex": "err5338",
       "position": {
         "x": 177.75599999999994,
         "y": 39.37
@@ -1667,38 +1744,8 @@
       "ruleName": "Common",
       "errorType": "No Connection",
       "objType": "SMD Pad",
-      "obj1": "(3V3_MCU): C_MIC_1",
-      "globalIndex": "err3681",
-      "position": {
-        "x": 198.346,
-        "y": 225.984
-      },
-      "net": "3V3_MCU",
-      "layerIds": [
-        1
-      ]
-    },
-    {
-      "ruleName": "Common",
-      "errorType": "No Connection",
-      "objType": "SMD Pad",
-      "obj1": "(3V3_MCU): U5_5",
-      "globalIndex": "err3682",
-      "position": {
-        "x": 203.59700000000004,
-        "y": 239.76349999999996
-      },
-      "net": "3V3_MCU",
-      "layerIds": [
-        1
-      ]
-    },
-    {
-      "ruleName": "Common",
-      "errorType": "No Connection",
-      "objType": "SMD Pad",
       "obj1": "(3V3_MCU): C_ESP1_1",
-      "globalIndex": "err3683",
+      "globalIndex": "err5339",
       "position": {
         "x": 4.7239999999999895,
         "y": 128.62199999999999
@@ -1713,7 +1760,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(3V3_MCU): L1_2",
-      "globalIndex": "err3684",
+      "globalIndex": "err5340",
       "position": {
         "x": 61.41749999999996,
         "y": 91.339
@@ -1728,7 +1775,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(3V3_MCU): C_OUT2_1",
-      "globalIndex": "err3685",
+      "globalIndex": "err5341",
       "position": {
         "x": 61.643000000000015,
         "y": 108.66099999999999
@@ -1743,7 +1790,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(3V3_MCU): R_FBH_1",
-      "globalIndex": "err3686",
+      "globalIndex": "err5342",
       "position": {
         "x": 77.35099999999998,
         "y": 116.929
@@ -1758,7 +1805,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(3V3_MCU): C_OUT1_1",
-      "globalIndex": "err3687",
+      "globalIndex": "err5343",
       "position": {
         "x": 40.384000000000015,
         "y": 108.66099999999999
@@ -1773,7 +1820,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(3V3_MCU): U3_2",
-      "globalIndex": "err3688",
+      "globalIndex": "err5344",
       "position": {
         "x": 10.137499999999989,
         "y": 156.89000000000004
@@ -1788,7 +1835,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(3V3_MCU): C_U6A_1",
-      "globalIndex": "err3689",
+      "globalIndex": "err5345",
       "position": {
         "x": 174.724,
         "y": 74.803
@@ -1803,7 +1850,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(3V3_MCU): J9_1",
-      "globalIndex": "err3690",
+      "globalIndex": "err5346",
       "position": {
         "x": 20.473000000000013,
         "y": 53.15000000000002
@@ -1818,7 +1865,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(3V3_MCU): R_G_2",
-      "globalIndex": "err3691",
+      "globalIndex": "err5347",
       "position": {
         "x": 123.75099999999998,
         "y": 149.606
@@ -1833,7 +1880,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED): C_LED1_1",
-      "globalIndex": "err3692",
+      "globalIndex": "err5348",
       "position": {
         "x": 174.724,
         "y": 80.709
@@ -1848,7 +1895,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED): C_LED3_1",
-      "globalIndex": "err3693",
+      "globalIndex": "err5349",
       "position": {
         "x": 174.724,
         "y": 86.614
@@ -1863,7 +1910,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED): C_U6B_1",
-      "globalIndex": "err3694",
+      "globalIndex": "err5350",
       "position": {
         "x": 184.17299999999997,
         "y": 74.803
@@ -1878,7 +1925,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED): C_LED2_1",
-      "globalIndex": "err3695",
+      "globalIndex": "err5351",
       "position": {
         "x": 184.173,
         "y": 80.709
@@ -1893,7 +1940,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED): F2_2",
-      "globalIndex": "err3696",
+      "globalIndex": "err5352",
       "position": {
         "x": 177.16500000000002,
         "y": 60.80699999999999
@@ -1908,7 +1955,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED): F3_1",
-      "globalIndex": "err3697",
+      "globalIndex": "err5353",
       "position": {
         "x": 187.00799999999998,
         "y": 49.429
@@ -1923,7 +1970,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED): U6_6",
-      "globalIndex": "err3698",
+      "globalIndex": "err5354",
       "position": {
         "x": 177.75599999999994,
         "y": 35.63
@@ -1938,7 +1985,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED): J5_1",
-      "globalIndex": "err3699",
+      "globalIndex": "err5355",
       "position": {
         "x": 208.661,
         "y": 52.21469999999999
@@ -1953,7 +2000,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED): J6_1",
-      "globalIndex": "err3700",
+      "globalIndex": "err5356",
       "position": {
         "x": 208.661,
         "y": 85.67869999999999
@@ -1968,7 +2015,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED): J7_1",
-      "globalIndex": "err3701",
+      "globalIndex": "err5357",
       "position": {
         "x": 208.661,
         "y": 119.14369999999997
@@ -1983,7 +2030,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED_EXT): C_LED4_1",
-      "globalIndex": "err3702",
+      "globalIndex": "err5358",
       "position": {
         "x": 184.173,
         "y": 86.614
@@ -1998,7 +2045,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED_EXT): F3_2",
-      "globalIndex": "err3703",
+      "globalIndex": "err5359",
       "position": {
         "x": 187.00799999999998,
         "y": 60.80699999999999
@@ -2013,7 +2060,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_LED_EXT): J8_1",
-      "globalIndex": "err3704",
+      "globalIndex": "err5360",
       "position": {
         "x": 208.66100000000003,
         "y": 119.04529999999997
@@ -2028,7 +2075,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_IN): e23e37",
-      "globalIndex": "err3705",
+      "globalIndex": "err5361",
       "position": {
         "x": 56.69345000000001,
         "y": 5.023100000000003
@@ -2043,7 +2090,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_IN): e23e38",
-      "globalIndex": "err3706",
+      "globalIndex": "err5362",
       "position": {
         "x": 37.79535000000001,
         "y": 5.023749999999993
@@ -2058,7 +2105,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_IN): F1_1",
-      "globalIndex": "err3707",
+      "globalIndex": "err5363",
       "position": {
         "x": 24.232000000000006,
         "y": 27.558999999999997
@@ -2073,7 +2120,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_IN): D1_1",
-      "globalIndex": "err3708",
+      "globalIndex": "err5364",
       "position": {
         "x": 48.425999999999995,
         "y": 45.276
@@ -2088,7 +2135,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_F): U8_1",
-      "globalIndex": "err3709",
+      "globalIndex": "err5365",
       "position": {
         "x": 41.62399999999995,
         "y": 30.512
@@ -2103,7 +2150,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_F): U8_2",
-      "globalIndex": "err3710",
+      "globalIndex": "err5366",
       "position": {
         "x": 41.62399999999995,
         "y": 28.542999999999978
@@ -2118,7 +2165,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_F): U8_4",
-      "globalIndex": "err3711",
+      "globalIndex": "err5367",
       "position": {
         "x": 41.62399999999995,
         "y": 24.605999999999995
@@ -2133,7 +2180,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(5V_F): F1_2",
-      "globalIndex": "err3712",
+      "globalIndex": "err5368",
       "position": {
         "x": 35.60999999999999,
         "y": 27.558999999999997
@@ -2148,7 +2195,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(5V_F): SW5_1",
-      "globalIndex": "err3713",
+      "globalIndex": "err5369",
       "position": {
         "x": 11.810999999999979,
         "y": 17.716500000000025
@@ -2163,7 +2210,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(CC1_RD): R_CC1_1",
-      "globalIndex": "err3714",
+      "globalIndex": "err5370",
       "position": {
         "x": 23.886999999999993,
         "y": 37.402
@@ -2178,7 +2225,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(CC1_RD): J1_A5",
-      "globalIndex": "err3715",
+      "globalIndex": "err5371",
       "position": {
         "x": 42.323000000000036,
         "y": 5.023500000000013
@@ -2193,7 +2240,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(USB_DN_NC): J1_B7",
-      "globalIndex": "err3716",
+      "globalIndex": "err5372",
       "position": {
         "x": 44.291000000000054,
         "y": 5.023500000000013
@@ -2208,7 +2255,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(USB_DN_NC): J1_A7",
-      "globalIndex": "err3717",
+      "globalIndex": "err5373",
       "position": {
         "x": 48.228000000000065,
         "y": 5.023500000000013
@@ -2223,7 +2270,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(USB_DP_NC): J1_A6",
-      "globalIndex": "err3718",
+      "globalIndex": "err5374",
       "position": {
         "x": 46.25999999999999,
         "y": 5.023500000000013
@@ -2238,7 +2285,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(USB_DP_NC): J1_B6",
-      "globalIndex": "err3719",
+      "globalIndex": "err5375",
       "position": {
         "x": 50.197,
         "y": 5.023500000000013
@@ -2253,7 +2300,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(CC2_RD): R_CC2_1",
-      "globalIndex": "err3720",
+      "globalIndex": "err5376",
       "position": {
         "x": 35.69799999999999,
         "y": 37.402
@@ -2268,7 +2315,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(CC2_RD): J1_B5",
-      "globalIndex": "err3721",
+      "globalIndex": "err5377",
       "position": {
         "x": 54.134000000000015,
         "y": 5.023500000000016
@@ -2283,7 +2330,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(SPK_P): U2_9",
-      "globalIndex": "err3722",
+      "globalIndex": "err5378",
       "position": {
         "x": 184.8425,
         "y": 106.69250000000001
@@ -2298,7 +2345,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(SPK_P): J4_1",
-      "globalIndex": "err3723",
+      "globalIndex": "err5379",
       "position": {
         "x": 151.575,
         "y": 127.363
@@ -2313,7 +2360,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(SPK_N): U2_10",
-      "globalIndex": "err3724",
+      "globalIndex": "err5380",
       "position": {
         "x": 182.87450000000004,
         "y": 106.69250000000001
@@ -2328,7 +2375,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(SPK_N): J4_2",
-      "globalIndex": "err3725",
+      "globalIndex": "err5381",
       "position": {
         "x": 159.449,
         "y": 127.363
@@ -2343,7 +2390,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(LED_CHAIN1): J6_3",
-      "globalIndex": "err3726",
+      "globalIndex": "err5382",
       "position": {
         "x": 224.409,
         "y": 85.67869999999999
@@ -2358,7 +2405,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(LED_CHAIN1): J5_4",
-      "globalIndex": "err3727",
+      "globalIndex": "err5383",
       "position": {
         "x": 232.28299999999996,
         "y": 52.21469999999999
@@ -2373,7 +2420,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(LED_DIN): U6_4",
-      "globalIndex": "err3728",
+      "globalIndex": "err5384",
       "position": {
         "x": 177.75599999999994,
         "y": 43.10999999999999
@@ -2388,7 +2435,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(LED_DIN): J5_3",
-      "globalIndex": "err3729",
+      "globalIndex": "err5385",
       "position": {
         "x": 224.409,
         "y": 52.21469999999999
@@ -2403,7 +2450,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(LED_CHAIN2): J7_3",
-      "globalIndex": "err3730",
+      "globalIndex": "err5386",
       "position": {
         "x": 224.409,
         "y": 119.14369999999997
@@ -2418,7 +2465,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(LED_CHAIN2): J6_4",
-      "globalIndex": "err3731",
+      "globalIndex": "err5387",
       "position": {
         "x": 232.28299999999996,
         "y": 85.67869999999999
@@ -2433,7 +2480,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(LED_CHAIN3): J8_3",
-      "globalIndex": "err3732",
+      "globalIndex": "err5388",
       "position": {
         "x": 224.40900000000002,
         "y": 119.04529999999997
@@ -2448,7 +2495,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(LED_CHAIN3): J7_4",
-      "globalIndex": "err3733",
+      "globalIndex": "err5389",
       "position": {
         "x": 232.28299999999996,
         "y": 119.14369999999997
@@ -2463,7 +2510,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(UART_PI_TX): J9_2",
-      "globalIndex": "err3734",
+      "globalIndex": "err5390",
       "position": {
         "x": 20.473000000000013,
         "y": 57.086999999999975
@@ -2478,7 +2525,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(UART_PI_TX): U1_8",
-      "globalIndex": "err3735",
+      "globalIndex": "err5391",
       "position": {
         "x": 93.42499999999998,
         "y": 59.015999999999984
@@ -2493,7 +2540,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(UART_PI_TX): U3_36",
-      "globalIndex": "err3736",
+      "globalIndex": "err5392",
       "position": {
         "x": 25.13749999999999,
         "y": 225.78799999999995
@@ -2508,7 +2555,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(UART_ESP_TX): J9_3",
-      "globalIndex": "err3737",
+      "globalIndex": "err5393",
       "position": {
         "x": 20.47300000000001,
         "y": 61.02399999999999
@@ -2523,7 +2570,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(UART_ESP_TX): U1_10",
-      "globalIndex": "err3738",
+      "globalIndex": "err5394",
       "position": {
         "x": 93.42499999999998,
         "y": 69.01599999999999
@@ -2538,7 +2585,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(UART_ESP_TX): U3_37",
-      "globalIndex": "err3739",
+      "globalIndex": "err5395",
       "position": {
         "x": 20.13749999999999,
         "y": 225.78799999999995
@@ -2553,7 +2600,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K4): SW4_1",
-      "globalIndex": "err3740",
+      "globalIndex": "err5396",
       "position": {
         "x": 144.09499999999997,
         "y": 80.118
@@ -2568,7 +2615,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K4): SW4_2",
-      "globalIndex": "err3741",
+      "globalIndex": "err5397",
       "position": {
         "x": 167.71700000000004,
         "y": 80.118
@@ -2583,7 +2630,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K4): U3_9",
-      "globalIndex": "err3742",
+      "globalIndex": "err5398",
       "position": {
         "x": 45.13749999999999,
         "y": 156.89000000000004
@@ -2598,7 +2645,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(BTN_K4): U1_26",
-      "globalIndex": "err3743",
+      "globalIndex": "err5399",
       "position": {
         "x": 93.42499999999998,
         "y": 149.016
@@ -2613,7 +2660,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K4): J10_4",
-      "globalIndex": "err3744",
+      "globalIndex": "err5400",
       "position": {
         "x": 224.409,
         "y": 189.4685
@@ -2628,7 +2675,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K3): SW3_1",
-      "globalIndex": "err3745",
+      "globalIndex": "err5401",
       "position": {
         "x": 114.17299999999996,
         "y": 80.11800000000002
@@ -2643,7 +2690,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K3): SW3_2",
-      "globalIndex": "err3746",
+      "globalIndex": "err5402",
       "position": {
         "x": 137.79500000000002,
         "y": 80.11800000000002
@@ -2658,7 +2705,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K3): U3_8",
-      "globalIndex": "err3747",
+      "globalIndex": "err5403",
       "position": {
         "x": 40.13749999999999,
         "y": 156.89000000000004
@@ -2673,7 +2720,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(BTN_K3): U1_24",
-      "globalIndex": "err3748",
+      "globalIndex": "err5404",
       "position": {
         "x": 93.42499999999998,
         "y": 139.016
@@ -2688,7 +2735,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K3): J10_3",
-      "globalIndex": "err3749",
+      "globalIndex": "err5405",
       "position": {
         "x": 216.53499999999997,
         "y": 189.4685
@@ -2703,7 +2750,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K2): SW2_1",
-      "globalIndex": "err3750",
+      "globalIndex": "err5406",
       "position": {
         "x": 144.09499999999997,
         "y": 58.464
@@ -2718,7 +2765,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K2): SW2_2",
-      "globalIndex": "err3751",
+      "globalIndex": "err5407",
       "position": {
         "x": 167.71700000000004,
         "y": 58.464
@@ -2733,7 +2780,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(BTN_K2): U1_18",
-      "globalIndex": "err3752",
+      "globalIndex": "err5408",
       "position": {
         "x": 93.42499999999998,
         "y": 109.01599999999999
@@ -2748,7 +2795,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K2): U3_7",
-      "globalIndex": "err3753",
+      "globalIndex": "err5409",
       "position": {
         "x": 35.13749999999999,
         "y": 156.89000000000004
@@ -2763,7 +2810,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K2): J10_2",
-      "globalIndex": "err3754",
+      "globalIndex": "err5410",
       "position": {
         "x": 208.661,
         "y": 189.4685
@@ -2778,7 +2825,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K1): SW1_1",
-      "globalIndex": "err3755",
+      "globalIndex": "err5411",
       "position": {
         "x": 114.17299999999996,
         "y": 58.464
@@ -2793,7 +2840,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K1): SW1_2",
-      "globalIndex": "err3756",
+      "globalIndex": "err5412",
       "position": {
         "x": 137.79500000000002,
         "y": 58.464
@@ -2808,7 +2855,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(BTN_K1): U1_16",
-      "globalIndex": "err3757",
+      "globalIndex": "err5413",
       "position": {
         "x": 93.42499999999998,
         "y": 99.01599999999999
@@ -2823,7 +2870,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K1): U3_6",
-      "globalIndex": "err3758",
+      "globalIndex": "err5414",
       "position": {
         "x": 30.13749999999999,
         "y": 156.89000000000004
@@ -2838,7 +2885,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BTN_K1): J10_1",
-      "globalIndex": "err3759",
+      "globalIndex": "err5415",
       "position": {
         "x": 200.78699999999998,
         "y": 189.4685
@@ -2853,7 +2900,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(AMP_FORCE_GATE): Q1_1",
-      "globalIndex": "err3760",
+      "globalIndex": "err5416",
       "position": {
         "x": 133.858,
         "y": 153.74000000000004
@@ -2868,7 +2915,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(AMP_FORCE_GATE): S3_1",
-      "globalIndex": "err3761",
+      "globalIndex": "err5417",
       "position": {
         "x": 136.091,
         "y": 149.606
@@ -2883,7 +2930,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(AMP_FORCE_GATE): R_G_1",
-      "globalIndex": "err3762",
+      "globalIndex": "err5418",
       "position": {
         "x": 120.34299999999996,
         "y": 149.606
@@ -2898,7 +2945,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(AMP_FORCE_GATE): U3_10",
-      "globalIndex": "err3763",
+      "globalIndex": "err5419",
       "position": {
         "x": 50.13749999999999,
         "y": 156.89000000000004
@@ -2913,7 +2960,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(AMP_SD): R_MODE_2",
-      "globalIndex": "err3764",
+      "globalIndex": "err5420",
       "position": {
         "x": 194.61700000000002,
         "y": 125.98399999999998
@@ -2928,7 +2975,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(AMP_SD): U2_4",
-      "globalIndex": "err3765",
+      "globalIndex": "err5421",
       "position": {
         "x": 184.84849999999997,
         "y": 94.8815
@@ -2943,7 +2990,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(AMP_SD): Q1_3",
-      "globalIndex": "err3766",
+      "globalIndex": "err5422",
       "position": {
         "x": 125.98399999999998,
         "y": 157.48000000000002
@@ -2958,7 +3005,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BOOT_BTN): SW6_1",
-      "globalIndex": "err3767",
+      "globalIndex": "err5423",
       "position": {
         "x": 125.98399999999998,
         "y": 251.37699999999998
@@ -2973,7 +3020,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BOOT_BTN): SW6_2",
-      "globalIndex": "err3768",
+      "globalIndex": "err5424",
       "position": {
         "x": 149.60600000000005,
         "y": 251.37699999999998
@@ -2988,7 +3035,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BOOT_BTN): U3_27",
-      "globalIndex": "err3769",
+      "globalIndex": "err5425",
       "position": {
         "x": 70.13750000000002,
         "y": 225.78799999999995
@@ -3003,7 +3050,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BOOT_BTN): R_BOOT_2",
-      "globalIndex": "err3770",
+      "globalIndex": "err5426",
       "position": {
         "x": 34.57800000000001,
         "y": 128.228
@@ -3018,7 +3065,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUCK_EN): U4_5",
-      "globalIndex": "err3771",
+      "globalIndex": "err5427",
       "position": {
         "x": 75.39399999999995,
         "y": 82.67699999999999
@@ -3033,7 +3080,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUCK_EN): R_EN2_2",
-      "globalIndex": "err3772",
+      "globalIndex": "err5428",
       "position": {
         "x": 70.01100000000001,
         "y": 116.929
@@ -3048,7 +3095,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUCK_FB): R_FBL_1",
-      "globalIndex": "err3773",
+      "globalIndex": "err5429",
       "position": {
         "x": 55.855,
         "y": 116.929
@@ -3063,7 +3110,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUCK_FB): R_FBH_2",
-      "globalIndex": "err3774",
+      "globalIndex": "err5430",
       "position": {
         "x": 80.759,
         "y": 116.929
@@ -3078,7 +3125,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUCK_FB): U4_4",
-      "globalIndex": "err3775",
+      "globalIndex": "err5431",
       "position": {
         "x": 75.39399999999995,
         "y": 86.417
@@ -3092,30 +3139,30 @@
       "ruleName": "Common",
       "errorType": "No Connection",
       "objType": "SMD Pad",
-      "obj1": "(I2S_PCM_DIN): R_MIC_SD_1",
-      "globalIndex": "err3776",
+      "obj1": "(I2S_PCM_DIN): U5_6",
+      "globalIndex": "err5432",
       "position": {
-        "x": 216.79999999999998,
-        "y": 228.346
+        "x": 203.59700000000007,
+        "y": 236.22049999999996
       },
       "net": "I2S_PCM_DIN",
       "layerIds": [
-        1
+        2
       ]
     },
     {
       "ruleName": "Common",
       "errorType": "No Connection",
       "objType": "SMD Pad",
-      "obj1": "(I2S_PCM_DIN): U5_6",
-      "globalIndex": "err3777",
+      "obj1": "(I2S_PCM_DIN): R_MIC_SD_1",
+      "globalIndex": "err5433",
       "position": {
-        "x": 203.59700000000007,
-        "y": 236.21949999999995
+        "x": 216.79999999999995,
+        "y": 228.34599999999998
       },
       "net": "I2S_PCM_DIN",
       "layerIds": [
-        1
+        2
       ]
     },
     {
@@ -3123,7 +3170,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(I2S_PCM_DIN): U1_38",
-      "globalIndex": "err3778",
+      "globalIndex": "err5434",
       "position": {
         "x": 93.42499999999998,
         "y": 209.016
@@ -3138,7 +3185,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(AMP_EN_PI): U1_22",
-      "globalIndex": "err3779",
+      "globalIndex": "err5435",
       "position": {
         "x": 93.42499999999998,
         "y": 129.016
@@ -3153,7 +3200,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(AMP_EN_PI): R_MODE_1",
-      "globalIndex": "err3780",
+      "globalIndex": "err5436",
       "position": {
         "x": 191.209,
         "y": 125.98399999999998
@@ -3168,7 +3215,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(MAIN_ON): U8_3",
-      "globalIndex": "err3781",
+      "globalIndex": "err5437",
       "position": {
         "x": 41.62399999999995,
         "y": 26.57499999999999
@@ -3183,7 +3230,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(MAIN_ON): R_ON_PD_2",
-      "globalIndex": "err3782",
+      "globalIndex": "err5438",
       "position": {
         "x": 68.63300000000001,
         "y": 27.558999999999997
@@ -3198,7 +3245,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(MAIN_ON): SW5_2",
-      "globalIndex": "err3783",
+      "globalIndex": "err5439",
       "position": {
         "x": 11.810999999999979,
         "y": 27.559499999999986
@@ -3213,7 +3260,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUF_A): S2_2",
-      "globalIndex": "err3784",
+      "globalIndex": "err5440",
       "position": {
         "x": 187.531,
         "y": 68.11
@@ -3228,7 +3275,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUF_A): S1_2",
-      "globalIndex": "err3785",
+      "globalIndex": "err5441",
       "position": {
         "x": 178.082,
         "y": 68.11
@@ -3243,7 +3290,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(BUF_A): U6_3",
-      "globalIndex": "err3786",
+      "globalIndex": "err5442",
       "position": {
         "x": 188.38600000000005,
         "y": 43.10999999999999
@@ -3258,7 +3305,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(LED_DIN_RAW): S1_1",
-      "globalIndex": "err3787",
+      "globalIndex": "err5443",
       "position": {
         "x": 174.67399999999998,
         "y": 68.11
@@ -3273,7 +3320,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(LED_DIN_RAW): U3_4",
-      "globalIndex": "err3788",
+      "globalIndex": "err5444",
       "position": {
         "x": 20.13749999999999,
         "y": 156.89000000000004
@@ -3288,7 +3335,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(LED_PI): S2_1",
-      "globalIndex": "err3789",
+      "globalIndex": "err5445",
       "position": {
         "x": 184.123,
         "y": 68.11
@@ -3303,7 +3350,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(LED_PI): U1_19",
-      "globalIndex": "err3790",
+      "globalIndex": "err5446",
       "position": {
         "x": 103.42499999999998,
         "y": 119.01599999999999
@@ -3318,7 +3365,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(3V3_PI): U1_1",
-      "globalIndex": "err3791",
+      "globalIndex": "err5447",
       "position": {
         "x": 103.42500000000001,
         "y": 29.01599999999999
@@ -3333,7 +3380,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(3V3_PI): U1_17",
-      "globalIndex": "err3792",
+      "globalIndex": "err5448",
       "position": {
         "x": 103.42499999999998,
         "y": 109.01599999999999
@@ -3348,7 +3395,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(I2S_PCM_CLK): U2_16",
-      "globalIndex": "err3793",
+      "globalIndex": "err5449",
       "position": {
         "x": 175.98450000000008,
         "y": 97.8425
@@ -3363,7 +3410,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(I2S_PCM_CLK): U1_12",
-      "globalIndex": "err3794",
+      "globalIndex": "err5450",
       "position": {
         "x": 93.42499999999998,
         "y": 79.01599999999999
@@ -3378,14 +3425,14 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(I2S_PCM_CLK): U5_4",
-      "globalIndex": "err3795",
+      "globalIndex": "err5451",
       "position": {
-        "x": 206.83300000000003,
-        "y": 239.76349999999996
+        "x": 206.83300000000006,
+        "y": 232.67649999999998
       },
       "net": "I2S_PCM_CLK",
       "layerIds": [
-        1
+        2
       ]
     },
     {
@@ -3393,7 +3440,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(PI_RUNNING_N): U3_11",
-      "globalIndex": "err3796",
+      "globalIndex": "err5452",
       "position": {
         "x": 55.13749999999999,
         "y": 156.89000000000004
@@ -3408,7 +3455,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(PI_RUNNING_N): U1_31",
-      "globalIndex": "err3797",
+      "globalIndex": "err5453",
       "position": {
         "x": 103.425,
         "y": 179.016
@@ -3423,7 +3470,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(I2S_PCM_FS): U1_35",
-      "globalIndex": "err3798",
+      "globalIndex": "err5454",
       "position": {
         "x": 103.425,
         "y": 199.016
@@ -3438,14 +3485,14 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(I2S_PCM_FS): U5_1",
-      "globalIndex": "err3799",
+      "globalIndex": "err5455",
       "position": {
         "x": 203.59700000000007,
-        "y": 232.67649999999992
+        "y": 239.76349999999996
       },
       "net": "I2S_PCM_FS",
       "layerIds": [
-        1
+        2
       ]
     },
     {
@@ -3453,7 +3500,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(I2S_PCM_FS): U2_14",
-      "globalIndex": "err3800",
+      "globalIndex": "err5456",
       "position": {
         "x": 175.98450000000008,
         "y": 101.77950000000001
@@ -3468,7 +3515,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(I2S_PCM_DOUT): U2_1",
-      "globalIndex": "err3801",
+      "globalIndex": "err5457",
       "position": {
         "x": 178.9435,
         "y": 94.8815
@@ -3483,7 +3530,7 @@
       "errorType": "No Connection",
       "objType": "TH Pad",
       "obj1": "(I2S_PCM_DOUT): U1_40",
-      "globalIndex": "err3802",
+      "globalIndex": "err5458",
       "position": {
         "x": 93.42499999999998,
         "y": 219.016
@@ -3498,7 +3545,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GAIN_STRAP): U2_2",
-      "globalIndex": "err3803",
+      "globalIndex": "err5459",
       "position": {
         "x": 180.91149999999996,
         "y": 94.8815
@@ -3513,7 +3560,7 @@
       "errorType": "No Connection",
       "objType": "SMD Pad",
       "obj1": "(GAIN_STRAP): U7_1",
-      "globalIndex": "err3804",
+      "globalIndex": "err5460",
       "position": {
         "x": 191.209,
         "y": 118.10999999999999

@@ -18,8 +18,8 @@
     "source-data/christmas-buddy/mech/params.py"
   ],
   "input_files": 5,
-  "input_digest": "c94e0aae8e7e164c6f2481fdfb71e583a2ceaabf8ddd7b3ac3d461e56b1d257d",
-  "post_input_digest": "c94e0aae8e7e164c6f2481fdfb71e583a2ceaabf8ddd7b3ac3d461e56b1d257d",
+  "input_digest": "0b1c41bd9db70d7622501380daf03999478f2ede227a2488cc6f9d2250eab2ce",
+  "post_input_digest": "0b1c41bd9db70d7622501380daf03999478f2ede227a2488cc6f9d2250eab2ce",
   "outputs_declared": [
     "source-data/christmas-buddy/power/budget.json",
     "source-data/christmas-buddy/interfaces/interfaces.json",
@@ -34,7 +34,7 @@
     "python": "/opt/homebrew/bin/python3.14@3.14.7",
     "cadquery": "2.8.0"
   },
-  "started_at": "2026-12-01T20:13:10+00:00",
+  "started_at": "2026-12-01T21:35:50+00:00",
   "duration_s": 0.16,
   "counts": {
     "passed": 4,

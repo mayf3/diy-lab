@@ -1,6 +1,6 @@
 {
   "schema": "assembly-check/1.0",
-  "view_date": "2026-11-28",
+  "view_date": "2026-12-02",
   "tool": "CadQuery 2.8 / OCCT 布尔求交",
   "schemes": {
     "a": {

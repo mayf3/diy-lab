@@ -1,12 +1,12 @@
 {
   "schema": "cbu-pcb-applied/2.0",
-  "generated_at": "2026-12-02T02:45:52+08:00",
+  "generated_at": "2026-12-02T05:29:45+08:00",
   "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
   "method": {
     "import": "not run in this replay",
     "place": "pcb_PrimitiveComponent.modify per designator (x/y/rotation/layer)",
     "outline": "pcb_PrimitivePolyline.create on layer 11 (BOARD_OUTLINE)",
-    "holes": "pcb_PrimitivePad.modify/create layer 12 NPTH; units=mil (2.2mm=86.614mil)"
+    "holes": "pcb_PrimitivePad.modify/create layer 12 NPTH; units=mil (2.2mm=86.614mil; 声孔 0.5mm=19.685mil)"
   },
   "session": {
     "id": "3e995b90-463f-4f40-a5c9-f4dad9952f93",
@@ -81,6 +81,25 @@
       "metallization": false
     }
   ],
+  "acoustic_hole": {
+    "expected_xy_mil": [
+      2117.362,
+      2362.205
+    ],
+    "actual_xy_mil": [
+      2117.4,
+      2362.2
+    ],
+    "hole_mil": 19.685,
+    "hole_mm": 0.5,
+    "pad": [
+      "ELLIPSE",
+      31.5,
+      31.5
+    ],
+    "metallization": false,
+    "expected_hole_mm": 0.5
+  },
   "placement_check": {
     "planned": 61,
     "found": 61,
@@ -97,15 +116,31 @@
   "holes_ok": true,
   "drc": {
     "state": "failed",
-    "totalCount": 234,
+    "totalCount": 236,
     "byRule": {
+      "copperThickness1oz": 2,
       "Common": 234
     },
     "byType": {
-      "SMD Pad": 203,
-      "TH Pad": 31
+      "Slot Region to TH Pad": 1,
+      "Hole to Slot Region": 1,
+      "SMD Pad": 199,
+      "TH Pad": 35
     },
-    "interpretation": "No Connection 为未布线；出制造回执前必须清零。"
+    "no_connection": 234,
+    "spacing_errors": 2,
+    "known_false_positives": [
+      {
+        "rule": "copperThickness1oz / Safe Spacing",
+        "count": 2,
+        "objects": [
+          ": e3"
+        ],
+        "reason": "U5 封装自带 package port slot region 与板下 Ø0.5 NPTH 声孔重叠。DS-000069 要求 PCB 声孔大于封装端口（0.375mm），重叠是设计意图；slot region 是封装端口表示，不是板铜。DRC 将其按铜特征查 6mil。",
+        "action": "制造前在封装库删除/放大该 slot region，或在 GUI DRC 中对该对象加例外；板孔与端口同心已由 53.781,60 几何读回确认。不把此条当作 DRC PASS。"
+      }
+    ],
+    "interpretation": "No Connection 为未布线；出制造回执前必须清零。2 条 slot-region spacing 是 U5 封装端口与板孔的已知伪冲突，不改变 0.5mm 板孔；制造前需库/GUI 例外。"
   },
   "ok": true,
   "readback": {
@@ -228,7 +263,7 @@
         "x": 2000,
         "y": 2259.84,
         "rot": 0,
-        "layer": 1
+        "layer": 2
       },
       {
         "id": "379274b444d0f88e",
@@ -444,7 +479,7 @@
         "x": 2185.04,
         "y": 2283.46,
         "rot": 0,
-        "layer": 1
+        "layer": 2
       },
       {
         "id": "08384c7547865898",
@@ -572,7 +607,7 @@
         "x": 2086.61,
         "y": 2362.2,
         "rot": 0,
-        "layer": 1
+        "layer": 2
       },
       {
         "id": "aeecdb224c377fb9",
@@ -627,6 +662,21 @@
           "ELLIPSE",
           177.2,
           177.2
+        ],
+        "metal": false
+      },
+      {
+        "id": "70fcba224023375c",
+        "x": 2117.4,
+        "y": 2362.2,
+        "hole": [
+          "ROUND",
+          19.685
+        ],
+        "pad": [
+          "ELLIPSE",
+          31.5,
+          31.5
         ],
         "metal": false
       }

@@ -26,7 +26,7 @@ from cadquery import Vector
 sys.path.insert(0, str(Path(__file__).parent))
 from params import PARAMS, inner_radius_at  # noqa: E402
 
-VIEW_DATE = "2026-11-28"
+VIEW_DATE = "2026-12-02"
 OUT = Path(__file__).parent / "outputs"
 
 # ---------------------------------------------------------------------------
@@ -88,7 +88,17 @@ def build_common_core() -> dict[str, cq.Workplane]:
     parts["star_module"] = box_(st["module_w"], 1.6, st["module_h"], st["x"], st["y"], st["z"])
 
     m = p["mic"]
-    parts["mic"] = box_(4.0, 1.8, 3.4, m["x"], 0.9, m["z"])
+    body_w, body_t, body_h = m["body"]
+    # 底端口麦贴背面：封装中心比端口左移 port_offset（端口在封装 +X 侧）
+    parts["mic"] = box_(body_w, body_t, body_h,
+                        m["x"] - m["port_offset_mm"], -(pcb["t"] / 2 + body_t / 2), m["z"])
+    # 声管：PCB 正面法兰 + 圆管，沿 +Y 延伸到壳内壁；前端由各方案 cavity 裁切
+    y0 = pcb["t"] / 2
+    tube_len = 30.0
+    outer = cylinder_y(m["tube_od"] / 2, y0, tube_len, m["x"], m["z"])
+    bore = cylinder_y(m["tube_id"] / 2, y0 - 0.1, tube_len + 0.2, m["x"], m["z"])
+    flange = cylinder_y(m["flange_od"] / 2, y0, m["flange_t"], m["x"], m["z"])
+    parts["mic_tube"] = outer.union(flange).cut(bore)
     return parts
 
 def build_scheme_a(mode: str = "full") -> dict[str, cq.Workplane]:
@@ -272,7 +282,15 @@ def main() -> None:
         builder = build_scheme_a if scheme == "a" else build_scheme_b
         solids = builder()
         core = build_common_core()
-        checks = run_checks(scheme, solids, core)
+        # 声管按本方案内壁裁切：与 cavity 求交只保留内腔内的部分，
+        # 端面随壳内壁曲面成形；不把未裁切的长管算进“功能内核在内腔”检查。
+        if "mic_tube" in core:
+            trimmed = core.pop("mic_tube").intersect(solids["cavity"])
+            solids["mic_tube"] = trimmed
+            check_core = dict(core, mic_tube=trimmed)
+        else:
+            check_core = core
+        checks = run_checks(scheme, solids, check_core)
         export(solids, OUT / f"scheme_{scheme}")
         from openings import geometry_checks
         geo, unknowns = geometry_checks(scheme, OUT / f"scheme_{scheme}")

@@ -23,14 +23,14 @@
     "source-data/christmas-buddy/ai/demo-output/"
   ],
   "input_files": 39,
-  "input_digest": "52aa5d44b0e910dd4844a8f40ad0ff53152c1455b3997bd846fa6617e6785151",
-  "post_input_digest": "52aa5d44b0e910dd4844a8f40ad0ff53152c1455b3997bd846fa6617e6785151",
+  "input_digest": "a6350166833c9aed8ba9e1c418c8bcb82e1c09afce4c0649d780a5b9cfc0a03d",
+  "post_input_digest": "a6350166833c9aed8ba9e1c418c8bcb82e1c09afce4c0649d780a5b9cfc0a03d",
   "outputs_declared": [],
   "external": [],
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-12-01T20:14:24+00:00",
+  "started_at": "2026-12-01T21:37:00+00:00",
   "duration_s": 0.04,
   "counts": null,
   "output_sha256": "17e869e4fee53b2cbcd359ca754c19ef8a91191d4bd48542a02f7f73f88d18fc",
