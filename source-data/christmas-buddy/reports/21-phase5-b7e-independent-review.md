@@ -174,7 +174,9 @@ SW5 写成“唯一硬安全断电”；若 B8 要求“无人值守也能被 K4
   （235 wired + 52 NC）、58×66mm 板框、2×NPTH Ø2.2mm、1×Ø0.5mm 声孔；
 - 61 件布局 API 读回逐件偏差 **0.0mil**；同面 AABB 0 碰撞；硬 keepout 0；
 - DRC：**234 No Connection**、间距 0；2 条 U5 封装 slot-region 伪冲突（已登记，不冒充 PASS）；
-- **仍缺**：布线、C_EN `ATTRMATCHCODE` 的 GUI『从库更新器件』、U5 slot region 的库/GUI 例外。
+- **ERC 属性项**：B6 点名的 `C_LOAD_SS` 已随 B7 换成 `C_CT`、`U8` 已换成 TPS22965，当前只剩
+  **C_EN** 的 `ATTRMATCHCODE`；它不是连通性问题，但制造前必须在 GUI『从库更新器件』清零。
+- **仍缺**：布线、C_EN `ATTRMATCHCODE` 的 GUI 清零、U5 slot region 的库/GUI 例外。
 
 > 仓库里的 `mech/outputs/pcb-floorplan.svg` 是**参数化布局规划图**（图内已注明“非 EDA 导出”），
 > 不是 EDA 截图；`mech/outputs/pcb-assembly/iso.svg` 与 `front-section.svg` 是 CadQuery 装配预览。
