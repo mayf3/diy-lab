@@ -370,6 +370,11 @@
       "id": "cb-footprint-registry",
       "path": "source-data/christmas-buddy/eda/footprints/registry.json",
       "name": "官方封装登记表（33 ref）"
+    },
+    {
+      "id": "cb-pcb-r1-v05",
+      "path": "source-data/christmas-buddy/eda/pcb-r1-v05/receipt.json",
+      "name": "PCB R1 v0.5 候选回执（默认静音）"
     }
   ],
   "resources": [
