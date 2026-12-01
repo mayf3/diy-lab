@@ -70,12 +70,16 @@ def main() -> int:
     model = json.loads((HERE / "netlist.json").read_text(encoding="utf-8"))
     devs = {d["ref"]: d for d in model["devices"]}
     fam = pick_family()
-    receipt: dict = {"schema": "cbu-pcb-r1/1.0",
+    receipt: dict = {"schema": "cbu-pcb-r1/1.1",
                       "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                       "inputs": {"model_sha256": sha_file(HERE / "netlist.json"),
                                   "selection_matrix_sha256": sha_file(HERE / "selection-matrix.json")},
                       "family": {"count": len(fam), "refs": [r["ref"] for r in fam]},
-                      "steps": {}, "result": "FAIL"}
+                      "steps": {}, "result": "FAIL",
+                      # 回执口径：R1 只证明“官方器件+网络导入/放置/板框”，不是可制造板。
+                      "result_scope": "placement+net-binding only; routing not done",
+                      "drc_scope": "partial assembly: No Connection expected; spacing must be 0",
+                      "manufacturable": False, "render_status": "not_attempted"}
     registry: dict = {"schema": "cbu-footprint-registry/1.0", "date": "2026-12-01",
                        "library": "嘉立创 EDA 系统库（pro-api 0.3.78）", "entries": {}}
     tmp = Path(tempfile.mkdtemp(prefix="cbu_r1_"))
@@ -100,18 +104,30 @@ def main() -> int:
         for e in entries:
             props = e.get("otherProperty") or {}
             by_c[props.get("Supplier Part")] = e
-        missing = [c for c in cids if c not in by_c]
+        missing = sorted({c for c in cids if c not in by_c})
         if missing:
             receipt["steps"]["missing_devices"] = missing
+            receipt["steps"]["resolved"] = 0
+            receipt["result"] = "BLOCKED"
+            receipt["blocked_reason"] = ("lib_Device.getByLcscIds 未返回全部器件；"
+                                         "不写板/封装登记，避免用空板覆盖上一份有效产物")
+            return 2
+        # 封装原文按 C 号归档一次，重跑优先复用：原文含易变 client/ticket 字段，
+        # 每次重抓会让同一封装的 sha256 变化，登记表无法稳定复核。
+        # 库更新时删除对应 sources/<C>-footprint.txt 即可刷新；checker 会校验
+        # 原文 DOCHEAD uuid 与当前 footprint_uuid 一致，防止静默用旧封装。
+        fp_cache: dict[str, str] = {}
         placed = []
-        for i, row in enumerate(fam):
+        for row in fam:
             ref, c = row["ref"], row["c_number"]
-            dev = by_c.get(c)
-            if not dev:
-                continue
-            fp_src = FP.fetch_footprint_source(session, dev["footprintUuid"], syslib)
-            fp_sha = hashlib.sha256(fp_src.encode("utf-8")).hexdigest()
-            (HERE / "footprints/sources" / f"{c}-footprint.txt").write_text(fp_src, encoding="utf-8")
+            dev = by_c[c]
+            if c not in fp_cache:
+                src_path = HERE / "footprints/sources" / f"{c}-footprint.txt"
+                if not src_path.exists():
+                    src_path.write_text(
+                        FP.fetch_footprint_source(session, dev["footprintUuid"], syslib),
+                        encoding="utf-8")
+                fp_cache[c] = sha_file(src_path)
             props = dev.get("otherProperty") or {}
             registry["entries"][ref] = {
                 "ref": ref, "c_number": c, "mpn": props.get("Manufacturer Part"),
@@ -120,12 +136,16 @@ def main() -> int:
                 "footprint_uuid": dev.get("footprintUuid"),
                 "model3d": (dev.get("model3D") or {}).get("name"),
                 "datasheet": props.get("Datasheet"),
-                "footprint_source_sha256": fp_sha,
+                "footprint_source_sha256": fp_cache[c],
+                "footprint_source_file": f"footprints/sources/{c}-footprint.txt",
+                "footprint_source_mode": "archived-preferred",
                 "source": "JLCEDA system library", "retrieved": "2026-12-01",
                 "readback": None,
             }
             placed.append((row, dev))
         receipt["steps"]["resolved"] = len(placed)
+        receipt["steps"]["footprint_sources"] = dict(sorted(fp_cache.items()))
+        receipt["steps"]["footprint_source_mode"] = "archived-preferred"
         # 3-4. 放置 + 网络旗标（一个 invoke 内批量执行）
         ops = []
         for i, (row, dev) in enumerate(placed):
@@ -351,11 +371,19 @@ return plan.length;''' % json.dumps(plan), timeout_ms=180000, proc_timeout=240)
         time.sleep(4)
         comps2 = FP.read_components(session)
         step_bytes, step_variant = FP.export_step(session, OUT / "PCB-r1.step")
+        render_path = OUT / "PCB-r1-render.png"
         try:
-            shot = FP.capture_png(session, OUT / "PCB-r1-render.png")
+            shot = FP.capture_png(session, render_path)
         except Exception as e:
             shot = 0
             receipt["steps"]["render_error"] = str(e)[:150]
+        if shot and render_path.exists() and render_path.stat().st_size > 0:
+            receipt["render_status"] = "captured"
+        else:
+            # 截图失败时不留 0 字节文件冒充“有渲染图”。
+            shot = 0
+            render_path.unlink(missing_ok=True)
+            receipt["render_status"] = "failed"
         def run_drc():
             rr = EDA.invoke(session, 'try { const r = await eda.pcb_Drc.checkDetailed({});'
                                       ' return JSON.stringify(r); } catch(e){ return "ERR:"+String(e); }',
@@ -406,6 +434,8 @@ return plan.length;''', timeout_ms=120000, proc_timeout=180)
             "components": len(comps2), "pads": sum(len(c.get("pins", [])) for c in comps2),
             "step_bytes": step_bytes, "step_variant": step_variant,
             "render_bytes": shot, "drc": verdict,
+            # 空板 DRC 也可能返回 passed；只有“有器件且 0 违例”才算板级 DRC 通过。
+            "drc_board_pass": bool(verdict.get("pass") and len(comps2) > 0),
         }
         FP.save(session)
         EDA.close_session(session); session = None
@@ -515,19 +545,40 @@ return plan.length;''', timeout_ms=120000, proc_timeout=180)
         noc = [v for v in viol if "Connection" in str(v.get("errorType"))]
         receipt["drc_breakdown"] = {"total": len(viol), "spacing": len(spacing),
                                       "no_connection": len(noc)}
-        ok = (c_json.get("comps", 0) == len(fam) and not mismatch
-              and step_bytes > 1000 and len(spacing) == 0)
-        receipt["result"] = "PASS" if ok else "FAIL"
+        expected_pads = sum(len(d["pins"]) for d in devs.values()
+                            if d["ref"] in {r["ref"] for r in fam})
+        ok = (
+            receipt["steps"].get("resolved") == len(fam)
+            and c_json.get("comps", 0) == len(fam)
+            and c_json.get("pads", 0) == expected_pads
+            and not mismatch
+            and receipt["steps"]["final"]["components"] == len(fam)
+            and receipt["steps"]["final"]["pads"] == expected_pads
+            and step_bytes > 1000
+            and not bad_pos and not oob
+            and (receipt.get("spacing") or {}).get("close_pairs") == 0
+            and (receipt.get("spacing") or {}).get("orphans") == 0
+            and receipt.get("preview_out_of_board") == 0
+            and len(spacing) == 0
+            and len(noc) == len(viol)  # 只允许“未布线”类违规，不得有其他规则违例
+        )
+        receipt["result"] = "PLACEMENT_PASS" if ok else "FAIL"
+        receipt["result_scope"] = (
+            "placement+net-binding only; unrouted; DRC No Connection expected"
+            if ok else "failed: see steps/final and drc_breakdown")
+        receipt["manufacturable"] = False
         return 0 if ok else 1
     finally:
         if session:
             EDA.close_session(session)
         shutil.rmtree(tmp, ignore_errors=True)
-        receipt["registry"] = "eda/footprints/registry.json"
         (OUT / "receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n",
                                           encoding="utf-8")
-        (HERE / "footprints/registry.json").write_text(
-            json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if receipt.get("result") != "BLOCKED":
+            # BLOCKED 时保留上一份有效登记表，绝不用空 entries 覆盖。
+            receipt["registry"] = "eda/footprints/registry.json"
+            (HERE / "footprints/registry.json").write_text(
+                json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"result": receipt["result"],
                            "family": receipt["family"]["count"],
                            "imported": receipt["steps"].get("imported", {}),

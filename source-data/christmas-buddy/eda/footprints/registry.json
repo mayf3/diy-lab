@@ -15,13 +15,15 @@
       "model3d": "R0402_L1.0-W0.5-H0.4",
       "datasheet": "https://item.szlcsc.com/datasheet/0402WGF0000TCE/17853.html",
       "footprint_source_sha256": "0b19252237f866177061d4ac5f1524b1bb043470148490dd88576f1971ac00bc",
+      "footprint_source_file": "footprints/sources/C17168-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "74da3690218b3ff0",
+        "primitive_id": "b08975ea2ba0b70d",
         "pads": [
           {
-            "pid": "74da3690218b3ff0e12",
+            "pid": "b08975ea2ba0b70de12",
             "num": "2",
             "x": 97.3,
             "y": -737.9,
@@ -30,7 +32,7 @@
             "net": "GND"
           },
           {
-            "pid": "74da3690218b3ff0e13",
+            "pid": "b08975ea2ba0b70de13",
             "num": "1",
             "x": 63.3,
             "y": -737.9,
@@ -53,13 +55,15 @@
       "model3d": "R0402_L1.0-W0.5-H0.4",
       "datasheet": "https://item.szlcsc.com/datasheet/RC0402FR-07620KL/149268.html",
       "footprint_source_sha256": "1d85b3c3a5d67a4273450661dd9c250d31713190b8a7e2fccd64c7cd5489d006",
+      "footprint_source_file": "footprints/sources/C137952-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "6a7a5a161780837a",
+        "primitive_id": "a1283c1f60d1098a",
         "pads": [
           {
-            "pid": "6a7a5a161780837ae12",
+            "pid": "a1283c1f60d1098ae12",
             "num": "2",
             "x": 194.6,
             "y": -737.9,
@@ -68,7 +72,7 @@
             "net": "AMP_SD"
           },
           {
-            "pid": "6a7a5a161780837ae13",
+            "pid": "a1283c1f60d1098ae13",
             "num": "1",
             "x": 160.5,
             "y": -737.9,
@@ -90,14 +94,16 @@
       "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
       "model3d": "R0402_L1.0-W0.5-H0.4",
       "datasheet": "https://item.szlcsc.com/datasheet/0402WGF1003TCE/26484.html",
-      "footprint_source_sha256": "f84ace0886f56dda4a4ed91161a0ea694255d61875b09097a68bdbdff5d098d6",
+      "footprint_source_sha256": "e17461254b09f51afbcd5f83515b452b924f04862859a199a72b4dd9517b2682",
+      "footprint_source_file": "footprints/sources/C25741-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "4b9286405cf14fa5",
+        "primitive_id": "8ca1e7c73e74feb0",
         "pads": [
           {
-            "pid": "4b9286405cf14fa5e12",
+            "pid": "8ca1e7c73e74feb0e12",
             "num": "2",
             "x": 372.1,
             "y": -737.9,
@@ -106,7 +112,7 @@
             "net": "GND"
           },
           {
-            "pid": "4b9286405cf14fa5e13",
+            "pid": "8ca1e7c73e74feb0e13",
             "num": "1",
             "x": 338.1,
             "y": -737.9,
@@ -128,14 +134,16 @@
       "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
       "model3d": "R0402_L1.0-W0.5-H0.4",
       "datasheet": "https://item.szlcsc.com/datasheet/0402WGF1002TCE/26487.html",
-      "footprint_source_sha256": "78326b61aeead3e10979a6c3a8ecdbad38f6001ac9d077524406cb73e6c85489",
+      "footprint_source_sha256": "cf36b9c042a2e993948deb494eb497451c2263faa4724af8d2151c9576a4ce35",
+      "footprint_source_file": "footprints/sources/C25744-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "de12dd24e9a9c27e",
+        "primitive_id": "5611f3bbbbe23d00",
         "pads": [
           {
-            "pid": "de12dd24e9a9c27ee12",
+            "pid": "5611f3bbbbe23d00e12",
             "num": "2",
             "x": 509.5,
             "y": -737.9,
@@ -144,7 +152,7 @@
             "net": "MCU_EN"
           },
           {
-            "pid": "de12dd24e9a9c27ee13",
+            "pid": "5611f3bbbbe23d00e13",
             "num": "1",
             "x": 475.4,
             "y": -737.9,
@@ -167,13 +175,15 @@
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CL05A105KP5NNNC/15107.html",
       "footprint_source_sha256": "e09aa9d7e941ba497a347416cf447b7f3e4fea55f499ec8fbc2ff83622cbeafb",
+      "footprint_source_file": "footprints/sources/C14445-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "8b7f852dcb9eb07b",
+        "primitive_id": "6e833a1bcf32f6fc",
         "pads": [
           {
-            "pid": "8b7f852dcb9eb07be7",
+            "pid": "6e833a1bcf32f6fce7",
             "num": "2",
             "x": 646.4,
             "y": -737.9,
@@ -182,7 +192,7 @@
             "net": "GND"
           },
           {
-            "pid": "8b7f852dcb9eb07be8",
+            "pid": "6e833a1bcf32f6fce8",
             "num": "1",
             "x": 613.3,
             "y": -737.9,
@@ -205,13 +215,15 @@
       "model3d": "R0402_L1.0-W0.5-H0.4",
       "datasheet": "https://item.szlcsc.com/datasheet/0402WGF1003TCE/26484.html",
       "footprint_source_sha256": "e17461254b09f51afbcd5f83515b452b924f04862859a199a72b4dd9517b2682",
+      "footprint_source_file": "footprints/sources/C25741-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "b90f04a30a2c4b63",
+        "primitive_id": "8f24f57136955603",
         "pads": [
           {
-            "pid": "b90f04a30a2c4b63e12",
+            "pid": "8f24f57136955603e12",
             "num": "2",
             "x": 784.3,
             "y": -737.9,
@@ -220,7 +232,7 @@
             "net": "BUCK_EN"
           },
           {
-            "pid": "b90f04a30a2c4b63e13",
+            "pid": "8f24f57136955603e13",
             "num": "1",
             "x": 750.2,
             "y": -737.9,
@@ -242,14 +254,16 @@
       "footprint_uuid": "df9dfd54cabd403f88cae9927dcd418d",
       "model3d": "R0402_L1.0-W0.5-H0.4",
       "datasheet": "https://item.szlcsc.com/datasheet/0402WGF5101TCE/26648.html",
-      "footprint_source_sha256": "0cf16e42165f0f18a5090f31ca19e7730d12247eeed361d38e8592225ebd79c9",
+      "footprint_source_sha256": "06f6de09818b85b1fe965428e714fa52be07ddd744b522e7b5b236e52203a730",
+      "footprint_source_file": "footprints/sources/C25905-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "c979e60b295c1a9e",
+        "primitive_id": "0625a6c0d4a59955",
         "pads": [
           {
-            "pid": "c979e60b295c1a9ee12",
+            "pid": "0625a6c0d4a59955e12",
             "num": "2",
             "x": 1015.4,
             "y": -737.9,
@@ -258,7 +272,7 @@
             "net": "GND"
           },
           {
-            "pid": "c979e60b295c1a9ee13",
+            "pid": "0625a6c0d4a59955e13",
             "num": "1",
             "x": 981.3,
             "y": -737.9,
@@ -281,13 +295,15 @@
       "model3d": "R0402_L1.0-W0.5-H0.4",
       "datasheet": "https://item.szlcsc.com/datasheet/0402WGF5101TCE/26648.html",
       "footprint_source_sha256": "06f6de09818b85b1fe965428e714fa52be07ddd744b522e7b5b236e52203a730",
+      "footprint_source_file": "footprints/sources/C25905-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "c484619fa35576e9",
+        "primitive_id": "3a8ab79245185c8c",
         "pads": [
           {
-            "pid": "c484619fa35576e9e12",
+            "pid": "3a8ab79245185c8ce12",
             "num": "2",
             "x": 1289.4,
             "y": -737.9,
@@ -296,7 +312,7 @@
             "net": "GND"
           },
           {
-            "pid": "c484619fa35576e9e13",
+            "pid": "3a8ab79245185c8ce13",
             "num": "1",
             "x": 1255.3,
             "y": -737.9,
@@ -319,13 +335,15 @@
       "model3d": "R0402_L1.0-W0.5-H0.4",
       "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf",
       "footprint_source_sha256": "44eb6f68cfc6a1e276b8c7dfafaa150a87e789877e1b102a15370efe41ad117c",
+      "footprint_source_file": "footprints/sources/C25779-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "08f8c4c26eeaf8c0",
+        "primitive_id": "8057602f2c0698f3",
         "pads": [
           {
-            "pid": "08f8c4c26eeaf8c0e12",
+            "pid": "8057602f2c0698f3e12",
             "num": "2",
             "x": 97.3,
             "y": -672.9,
@@ -334,7 +352,7 @@
             "net": "BUCK_FB"
           },
           {
-            "pid": "08f8c4c26eeaf8c0e13",
+            "pid": "8057602f2c0698f3e13",
             "num": "1",
             "x": 63.3,
             "y": -672.9,
@@ -357,13 +375,15 @@
       "model3d": "R0402_L1.0-W0.5-H0.4",
       "datasheet": "https://item.szlcsc.com/datasheet/0402WGF1002TCE/26487.html",
       "footprint_source_sha256": "cf36b9c042a2e993948deb494eb497451c2263faa4724af8d2151c9576a4ce35",
+      "footprint_source_file": "footprints/sources/C25744-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "d008594fbf2789e6",
+        "primitive_id": "adbe2d04e05c0109",
         "pads": [
           {
-            "pid": "d008594fbf2789e6e12",
+            "pid": "adbe2d04e05c0109e12",
             "num": "2",
             "x": 194.6,
             "y": -672.9,
@@ -372,7 +392,7 @@
             "net": "GND"
           },
           {
-            "pid": "d008594fbf2789e6e13",
+            "pid": "adbe2d04e05c0109e13",
             "num": "1",
             "x": 160.5,
             "y": -672.9,
@@ -394,14 +414,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "a57b256992a7cf86a6d05d81ba4f48b534f93041381c30f1f76f63fa41d213a2",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "c2d7fadb75027d6c",
+        "primitive_id": "de7d24e6fc94d845",
         "pads": [
           {
-            "pid": "c2d7fadb75027d6ce7",
+            "pid": "de7d24e6fc94d845e7",
             "num": "2",
             "x": 371.6,
             "y": -672.9,
@@ -410,7 +432,7 @@
             "net": "BUCK_SW"
           },
           {
-            "pid": "c2d7fadb75027d6ce8",
+            "pid": "de7d24e6fc94d845e8",
             "num": "1",
             "x": 338.6,
             "y": -672.9,
@@ -432,14 +454,16 @@
       "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
       "model3d": "C0805_L2.0-W1.3-H1.3",
       "datasheet": "https://item.szlcsc.com/datasheet/CGA0805X7R106K250MT/7062638.html",
-      "footprint_source_sha256": "2ace95eee12b552d3c3fb421d0bc2e5dabb0715e3c6c7cdd2dc59da735826ce4",
+      "footprint_source_sha256": "2be02a157ef1360651807dd4f70fca74ac7e8c4e1987a193dfbd899013202c13",
+      "footprint_source_file": "footprints/sources/C6119932-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "c663ddf1e3c18612",
+        "primitive_id": "36f619ff1b090050",
         "pads": [
           {
-            "pid": "c663ddf1e3c18612e15",
+            "pid": "36f619ff1b090050e15",
             "num": "2",
             "x": 531.9,
             "y": -672.9,
@@ -448,7 +472,7 @@
             "net": "GND"
           },
           {
-            "pid": "c663ddf1e3c18612e16",
+            "pid": "36f619ff1b090050e16",
             "num": "1",
             "x": 453.1,
             "y": -672.9,
@@ -470,14 +494,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "c24f7e9961c9ca79616191ec109f18b20096d260053dfbaf75d1010a0c57f6b1",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "d17ca79c135ea4c2",
+        "primitive_id": "9e12a2dd286b5e5c",
         "pads": [
           {
-            "pid": "d17ca79c135ea4c2e7",
+            "pid": "9e12a2dd286b5e5ce7",
             "num": "2",
             "x": 646.4,
             "y": -672.9,
@@ -486,7 +512,7 @@
             "net": "GND"
           },
           {
-            "pid": "d17ca79c135ea4c2e8",
+            "pid": "9e12a2dd286b5e5ce8",
             "num": "1",
             "x": 613.3,
             "y": -672.9,
@@ -508,14 +534,16 @@
       "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
       "model3d": "C0805_L2.0-W1.3-H1.3",
       "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20181008/C309506_01C87B2C86DBD1236B532041A9B60642.pdf",
-      "footprint_source_sha256": "7491ff38ac2a2d680d671385bb5e5ced6a6349e9925a6f6c5bc5414dda2c0f08",
+      "footprint_source_sha256": "307e8cff8b4ef01aacadeea0eefb1920cfd67caf2bd20ce51237eddb01ae7cd9",
+      "footprint_source_file": "footprints/sources/C109314-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "93f9a25e867f963b",
+        "primitive_id": "30b4aa6d5f18470a",
         "pads": [
           {
-            "pid": "93f9a25e867f963be15",
+            "pid": "30b4aa6d5f18470ae15",
             "num": "2",
             "x": 806.6,
             "y": -672.9,
@@ -524,7 +552,7 @@
             "net": "GND"
           },
           {
-            "pid": "93f9a25e867f963be16",
+            "pid": "30b4aa6d5f18470ae16",
             "num": "1",
             "x": 727.9,
             "y": -672.9,
@@ -547,13 +575,15 @@
       "model3d": "C0805_L2.0-W1.3-H1.3",
       "datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20181008/C309506_01C87B2C86DBD1236B532041A9B60642.pdf",
       "footprint_source_sha256": "307e8cff8b4ef01aacadeea0eefb1920cfd67caf2bd20ce51237eddb01ae7cd9",
+      "footprint_source_file": "footprints/sources/C109314-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "5f28726bd7cef389",
+        "primitive_id": "2fb88b91a3dc2897",
         "pads": [
           {
-            "pid": "5f28726bd7cef389e15",
+            "pid": "2fb88b91a3dc2897e15",
             "num": "2",
             "x": 1037.7,
             "y": -672.9,
@@ -562,7 +592,7 @@
             "net": "GND"
           },
           {
-            "pid": "5f28726bd7cef389e16",
+            "pid": "2fb88b91a3dc2897e16",
             "num": "1",
             "x": 959,
             "y": -672.9,
@@ -584,14 +614,16 @@
       "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
       "model3d": "C0805_L2.0-W1.3-H1.3",
       "datasheet": "https://item.szlcsc.com/datasheet/CGA0805X7R106K250MT/7062638.html",
-      "footprint_source_sha256": "f1bb3fb14cfc4cb234a8997d4f703597f316ceeb9dcb42ee7215ff2092e37ff5",
+      "footprint_source_sha256": "2be02a157ef1360651807dd4f70fca74ac7e8c4e1987a193dfbd899013202c13",
+      "footprint_source_file": "footprints/sources/C6119932-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "3c06935ba6621023",
+        "primitive_id": "31b20d350151896f",
         "pads": [
           {
-            "pid": "3c06935ba6621023e15",
+            "pid": "31b20d350151896fe15",
             "num": "2",
             "x": 1311.8,
             "y": -672.9,
@@ -600,7 +632,7 @@
             "net": "GND"
           },
           {
-            "pid": "3c06935ba6621023e16",
+            "pid": "31b20d350151896fe16",
             "num": "1",
             "x": 1233,
             "y": -672.9,
@@ -622,14 +654,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "4c48129d6473e36d327badcc01b8a52b08886bb20eed1c2b1c054a17a4d6acfb",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "a644640a41637830",
+        "primitive_id": "f125ba7509ba94fe",
         "pads": [
           {
-            "pid": "a644640a41637830e7",
+            "pid": "f125ba7509ba94fee7",
             "num": "2",
             "x": 96.8,
             "y": -592,
@@ -638,7 +672,7 @@
             "net": "GND"
           },
           {
-            "pid": "a644640a41637830e8",
+            "pid": "f125ba7509ba94fee8",
             "num": "1",
             "x": 63.8,
             "y": -592,
@@ -660,14 +694,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "bc71122c257878bf16d27aa3ebf9e50a7fb04f8c73c4f448e5630f4dded962c4",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "5895dbffc0e415e2",
+        "primitive_id": "dea6f275210d676b",
         "pads": [
           {
-            "pid": "5895dbffc0e415e2e7",
+            "pid": "dea6f275210d676be7",
             "num": "2",
             "x": 234.2,
             "y": -592,
@@ -676,7 +712,7 @@
             "net": "GND"
           },
           {
-            "pid": "5895dbffc0e415e2e8",
+            "pid": "dea6f275210d676be8",
             "num": "1",
             "x": 201.2,
             "y": -592,
@@ -698,14 +734,16 @@
       "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
       "model3d": "C0805_L2.0-W1.3-H1.3",
       "datasheet": "https://item.szlcsc.com/datasheet/CGA0805X7R106K250MT/7062638.html",
-      "footprint_source_sha256": "16f9e9241025869d80a680f8edd91da1038391d75c5a39139b5664aa67088c0b",
+      "footprint_source_sha256": "2be02a157ef1360651807dd4f70fca74ac7e8c4e1987a193dfbd899013202c13",
+      "footprint_source_file": "footprints/sources/C6119932-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "516092710db41697",
+        "primitive_id": "0d61bb2ddf847915",
         "pads": [
           {
-            "pid": "516092710db41697e15",
+            "pid": "0d61bb2ddf847915e15",
             "num": "2",
             "x": 394.5,
             "y": -478.7,
@@ -714,7 +752,7 @@
             "net": "GND"
           },
           {
-            "pid": "516092710db41697e16",
+            "pid": "0d61bb2ddf847915e16",
             "num": "1",
             "x": 315.7,
             "y": -478.7,
@@ -736,14 +774,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "b8af698be0b08b7376992a8a57ddf0c70a0a48889d4df11c776fef07259be4cf",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "d414e6cc900110d9",
+        "primitive_id": "95816ce38b64954a",
         "pads": [
           {
-            "pid": "d414e6cc900110d9e7",
+            "pid": "95816ce38b64954ae7",
             "num": "2",
             "x": 509,
             "y": -592,
@@ -752,7 +792,7 @@
             "net": "GND"
           },
           {
-            "pid": "d414e6cc900110d9e8",
+            "pid": "95816ce38b64954ae8",
             "num": "1",
             "x": 475.9,
             "y": -592,
@@ -774,14 +814,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "aa4cfe43ed8344c7a99b9803b0c1b2186cf3d5512aed5dc27cd62d947eb776c1",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "bd41cd4c2dc8ea3e",
+        "primitive_id": "d257af707fd23f81",
         "pads": [
           {
-            "pid": "bd41cd4c2dc8ea3ee7",
+            "pid": "d257af707fd23f81e7",
             "num": "2",
             "x": 603.5,
             "y": -592,
@@ -790,7 +832,7 @@
             "net": "GND"
           },
           {
-            "pid": "bd41cd4c2dc8ea3ee8",
+            "pid": "d257af707fd23f81e8",
             "num": "1",
             "x": 570.4,
             "y": -592,
@@ -812,14 +854,16 @@
       "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
       "model3d": "C0805_L2.0-W1.3-H1.3",
       "datasheet": "https://item.szlcsc.com/datasheet/CGA0805X7R106K250MT/7062638.html",
-      "footprint_source_sha256": "05e9b519856b656797168a11164b9aa43d66719253c9a933d54fc87e21b5daaf",
+      "footprint_source_sha256": "2be02a157ef1360651807dd4f70fca74ac7e8c4e1987a193dfbd899013202c13",
+      "footprint_source_file": "footprints/sources/C6119932-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "5c08d3ee9c41965a",
+        "primitive_id": "0ebca882a81e6529",
         "pads": [
           {
-            "pid": "5c08d3ee9c41965ae15",
+            "pid": "0ebca882a81e6529e15",
             "num": "2",
             "x": 806.6,
             "y": -592,
@@ -828,7 +872,7 @@
             "net": "GND"
           },
           {
-            "pid": "5c08d3ee9c41965ae16",
+            "pid": "0ebca882a81e6529e16",
             "num": "1",
             "x": 727.9,
             "y": -592,
@@ -850,14 +894,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "7ec24c14b25432e6e8de6a76ed01afb50502f1689e928d915118e73cae660866",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "077dd18357c23d7d",
+        "primitive_id": "952bcd3c600b2602",
         "pads": [
           {
-            "pid": "077dd18357c23d7de7",
+            "pid": "952bcd3c600b2602e7",
             "num": "2",
             "x": 1014.9,
             "y": -592,
@@ -866,7 +912,7 @@
             "net": "GND"
           },
           {
-            "pid": "077dd18357c23d7de8",
+            "pid": "952bcd3c600b2602e8",
             "num": "1",
             "x": 981.8,
             "y": -592,
@@ -888,14 +934,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "8711052afd80091a201c3efd1dbe868f1dac8f1b5370e59e391517a6be90f995",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "88356d4a826f1a9d",
+        "primitive_id": "c72639449ccce15f",
         "pads": [
           {
-            "pid": "88356d4a826f1a9de7",
+            "pid": "c72639449ccce15fe7",
             "num": "2",
             "x": 1288.9,
             "y": -592,
@@ -904,7 +952,7 @@
             "net": "GND"
           },
           {
-            "pid": "88356d4a826f1a9de8",
+            "pid": "c72639449ccce15fe8",
             "num": "1",
             "x": 1255.8,
             "y": -592,
@@ -926,14 +974,16 @@
       "footprint_uuid": "ccb32feceadc4298b406326a506ce8e7",
       "model3d": "C0805_L2.0-W1.3-H1.3",
       "datasheet": "https://item.szlcsc.com/datasheet/CGA0805X7R106K250MT/7062638.html",
-      "footprint_source_sha256": "44bb5254f9dee1703e9cea4c14b676de1560d24eea5c4318922a6675bb0301b9",
+      "footprint_source_sha256": "2be02a157ef1360651807dd4f70fca74ac7e8c4e1987a193dfbd899013202c13",
+      "footprint_source_file": "footprints/sources/C6119932-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "5eeb290131633a05",
+        "primitive_id": "2f0ece77e1045c95",
         "pads": [
           {
-            "pid": "5eeb290131633a05e15",
+            "pid": "2f0ece77e1045c95e15",
             "num": "2",
             "x": 119.7,
             "y": -397.8,
@@ -942,7 +992,7 @@
             "net": "GND"
           },
           {
-            "pid": "5eeb290131633a05e16",
+            "pid": "2f0ece77e1045c95e16",
             "num": "1",
             "x": 40.9,
             "y": -397.8,
@@ -964,14 +1014,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "dbd1951de278691b9fa98f5427aa9b4650c011cf3f90eed5083c0db1c94cfde9",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "f80c77f53ed1ed30",
+        "primitive_id": "ba5270575239d162",
         "pads": [
           {
-            "pid": "f80c77f53ed1ed30e7",
+            "pid": "ba5270575239d162e7",
             "num": "2",
             "x": 234.2,
             "y": -397.8,
@@ -980,7 +1032,7 @@
             "net": "GND"
           },
           {
-            "pid": "f80c77f53ed1ed30e8",
+            "pid": "ba5270575239d162e8",
             "num": "1",
             "x": 201.2,
             "y": -397.8,
@@ -1002,14 +1054,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "e8545dda91dfa93f4428b5aaebb39902aff890f7c7d3e708c7f4998c72d350de",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "df34fd5d8e3fa76d",
+        "primitive_id": "b9f136d76f561cb5",
         "pads": [
           {
-            "pid": "df34fd5d8e3fa76de7",
+            "pid": "b9f136d76f561cb5e7",
             "num": "2",
             "x": 371.6,
             "y": -397.8,
@@ -1018,7 +1072,7 @@
             "net": "GND"
           },
           {
-            "pid": "df34fd5d8e3fa76de8",
+            "pid": "b9f136d76f561cb5e8",
             "num": "1",
             "x": 338.6,
             "y": -397.8,
@@ -1040,14 +1094,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "fae5a5cdb38fddc9b37e7cbdffc41da8945e872aa2d78e804ca27300857fe5db",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "0da3d1e18b19802a",
+        "primitive_id": "861d73ba37da0872",
         "pads": [
           {
-            "pid": "0da3d1e18b19802ae7",
+            "pid": "861d73ba37da0872e7",
             "num": "2",
             "x": 509,
             "y": -397.8,
@@ -1056,7 +1112,7 @@
             "net": "GND"
           },
           {
-            "pid": "0da3d1e18b19802ae8",
+            "pid": "861d73ba37da0872e8",
             "num": "1",
             "x": 475.9,
             "y": -397.8,
@@ -1078,14 +1134,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "2d15b47f788a976627b90ef0b1c25d5f1a716828b62c53e8dafba0283f867666",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "9d3038c48141f759",
+        "primitive_id": "37814b3e115a8f6d",
         "pads": [
           {
-            "pid": "9d3038c48141f759e7",
+            "pid": "37814b3e115a8f6de7",
             "num": "2",
             "x": 603.5,
             "y": -397.8,
@@ -1094,7 +1152,7 @@
             "net": "GND"
           },
           {
-            "pid": "9d3038c48141f759e8",
+            "pid": "37814b3e115a8f6de8",
             "num": "1",
             "x": 570.4,
             "y": -397.8,
@@ -1116,14 +1174,16 @@
       "footprint_uuid": "14a08379d3874582bdd84020bde81eba",
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
-      "footprint_source_sha256": "8a3cf37caac2d50ab3f16b3d9c403b78abbf427d9d7d67d2b0b6bc344283a35e",
+      "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "65d3b20d3169fcd4",
+        "primitive_id": "916fffc2cd050d2b",
         "pads": [
           {
-            "pid": "65d3b20d3169fcd4e7",
+            "pid": "916fffc2cd050d2be7",
             "num": "2",
             "x": 783.8,
             "y": -397.8,
@@ -1132,7 +1192,7 @@
             "net": "GND"
           },
           {
-            "pid": "65d3b20d3169fcd4e8",
+            "pid": "916fffc2cd050d2be8",
             "num": "1",
             "x": 750.7,
             "y": -397.8,
@@ -1155,13 +1215,15 @@
       "model3d": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD",
       "datasheet": "https://item.szlcsc.com/datasheet/RVT0J471M0607%2520470UF%25206.3V/1060432.html",
       "footprint_source_sha256": "042ac9fb5d4d2e31a665c53d0d65f93de380ad80693343828aecff1514042f7d",
+      "footprint_source_file": "footprints/sources/C970704-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "1e69f96534c9151e",
+        "primitive_id": "9daab402a9583588",
         "pads": [
           {
-            "pid": "1e69f96534c9151ee6",
+            "pid": "9daab402a9583588e6",
             "num": "2",
             "x": 1103.5,
             "y": -397.8,
@@ -1170,7 +1232,7 @@
             "net": "GND"
           },
           {
-            "pid": "1e69f96534c9151ee7",
+            "pid": "9daab402a9583588e7",
             "num": "1",
             "x": 893.3,
             "y": -397.8,
@@ -1193,13 +1255,15 @@
       "model3d": "C0805_L2.0-W1.3-H1.3",
       "datasheet": "https://item.szlcsc.com/datasheet/CGA0805X7R106K250MT/7062638.html",
       "footprint_source_sha256": "2be02a157ef1360651807dd4f70fca74ac7e8c4e1987a193dfbd899013202c13",
+      "footprint_source_file": "footprints/sources/C6119932-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "46831ecd025f07bf",
+        "primitive_id": "6e0de4caf9be0977",
         "pads": [
           {
-            "pid": "46831ecd025f07bfe15",
+            "pid": "6e0de4caf9be0977e15",
             "num": "2",
             "x": 1311.8,
             "y": -397.8,
@@ -1208,7 +1272,7 @@
             "net": "GND"
           },
           {
-            "pid": "46831ecd025f07bfe16",
+            "pid": "6e0de4caf9be0977e16",
             "num": "1",
             "x": 1233,
             "y": -397.8,
@@ -1231,13 +1295,15 @@
       "model3d": "C0402_L1.0-W0.5-H0.5",
       "datasheet": "https://item.szlcsc.com/datasheet/CC0402KRX7R9BB104/142688.html",
       "footprint_source_sha256": "5f7d415483f018d12b834da8f3d452ab1721cd68dd4e60bc32ebb1ec6575580e",
+      "footprint_source_file": "footprints/sources/C131394-footprint.txt",
+      "footprint_source_mode": "archived-preferred",
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "7964b1d5e291baf0",
+        "primitive_id": "8248842fd6b95c53",
         "pads": [
           {
-            "pid": "7964b1d5e291baf0e7",
+            "pid": "8248842fd6b95c53e7",
             "num": "2",
             "x": 96.8,
             "y": -219.5,
@@ -1246,7 +1312,7 @@
             "net": "GND"
           },
           {
-            "pid": "7964b1d5e291baf0e8",
+            "pid": "8248842fd6b95c53e8",
             "num": "1",
             "x": 63.8,
             "y": -219.5,
