@@ -359,7 +359,39 @@ return JSON.stringify(out);''')
             items.append({"pid": c["primitiveId"], "ref": c["designator"],
                           "ox": c["x"] - min(xs), "oy": c["y"] - min(ys),
                           "w": w, "h": h})
-        items.sort(key=lambda it: (it["h"], it["w"]), reverse=True)
+        # 网络感知排序：按 2-4 脚网络做贪心聚类，同簇相邻，减少走线跨度
+        refs = [it["ref"] for it in items]
+        adj = {r: set() for r in refs}
+        for d in devs.values():
+            if d["ref"] not in adj:
+                continue
+            nets = {pd.get("net") for pd in d["pins"].values()}
+            for other in devs.values():
+                if other["ref"] == d["ref"] or other["ref"] not in adj:
+                    continue
+                onets = {pd.get("net") for pd in other["pins"].values()}
+                shared = {n for n in nets & onets if n and n not in ("GND", "3V3_MCU", "5V_MAIN", "5V_LED")}
+                if shared:
+                    adj[d["ref"]].add(other["ref"]); adj[other["ref"]].add(d["ref"])
+        by_ref = {it["ref"]: it for it in items}
+        seen, clusters = set(), []
+        for start in sorted(refs, key=lambda r: len(adj[r]), reverse=True):
+            if start in seen:
+                continue
+            stack, comp = [start], []
+            seen.add(start)
+            while stack and len(comp) < 10:
+                cur = stack.pop(0); comp.append(cur)
+                for nb in sorted(adj[cur], key=lambda r: len(adj[r]), reverse=True):
+                    if nb not in seen and len(comp) + len(stack) < 10:
+                        seen.add(nb); stack.append(nb)
+            clusters.append(comp)
+        clusters.sort(key=lambda c: max((by_ref[r]["w"] * by_ref[r]["h"] for r in c), default=0),
+                      reverse=True)
+        ordered = []
+        for c in clusters:
+            ordered.extend(sorted(c, key=lambda r: by_ref[r]["w"] * by_ref[r]["h"], reverse=True))
+        items = [by_ref[r] for r in ordered]
         plan = []
         x, y, row_h = 150.0, 150.0, 0.0
         for it in items:

@@ -82,8 +82,15 @@ def seg_seg_hit(a, b, gap) -> bool:
 def plan_path(p, q, obstacles, traces):
     """尝试两种 L 形路径，返回可行线段列表或 None。"""
     (x1, y1), (x2, y2) = p, q
-    for path in ([(x1, y1, x2, y1), (x2, y1, x2, y2)],
-                  [(x1, y1, x1, y2), (x1, y2, x2, y2)]):
+    candidates = [[(x1, y1, x2, y1), (x2, y1, x2, y2)],
+                  [(x1, y1, x1, y2), (x1, y2, x2, y2)]]
+    for frac in (0.25, 0.5, 0.75):
+        xm = x1 + (x2 - x1) * frac
+        candidates.append([(x1, y1, xm, y1), (xm, y1, xm, y2), (xm, y2, x2, y2)])
+    for frac in (0.25, 0.5, 0.75):
+        ym = y1 + (y2 - y1) * frac
+        candidates.append([(x1, y1, x1, ym), (x1, ym, x2, ym), (x2, ym, x2, y2)])
+    for path in candidates:
         ok = True
         for s in path:
             if s[0] == s[2] and s[1] == s[3]:
@@ -108,7 +115,7 @@ def main() -> int:
                 "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "input": "eda/pcb-r1/project-snapshot-r1.zip",
                 "rules": {"trace_width_mil": W, "clearance_mil": CLEAR,
-                           "obstacle_margin_mil": SAFE_MARGIN, "max_net_span_mil": 800},
+                           "obstacle_margin_mil": SAFE_MARGIN, "max_net_span_mil": 1200},
                 "result": "FAIL"}
     tmp = Path(tempfile.mkdtemp(prefix="cbu_mroute_"))
     session = None
@@ -166,7 +173,10 @@ def main() -> int:
             return None
         # 每网络：贪心 MST 边，边跨度 ≤ 800mil 且路径无碰撞
         for net, plist in sorted(nets.items()):
-            if len(plist) < 2 or len(plist) > 6:
+            if net == "GND":
+                skipped.append({"net": net, "reason": "ground_plane_deferred"})
+                continue
+            if len(plist) < 2 or len(plist) > 12:
                 skipped.append({"net": net, "reason": f"pads={len(plist)}"})
                 continue
             unvisited = plist[1:]
@@ -177,7 +187,7 @@ def main() -> int:
                 edges.append((cur, nxt)); unvisited.remove(nxt); cur = nxt
             for a, b in edges:
                 span = abs(a["x"] - b["x"]) + abs(a["y"] - b["y"])
-                if span > 800:
+                if span > 1200:
                     skipped.append({"net": net, "reason": f"span={span}"}); continue
                 # 障碍：所有焊盘矩形（排除两端端点焊盘本身）+ NPTH
                 obs = [r for r, ref, num in pad_rects
@@ -220,20 +230,44 @@ return JSON.stringify(ids);''', timeout_ms=180000, proc_timeout=240)
         verdict = evaluate_drc(drc.get("value"))
         viol = verdict.get("violations") or []
         spacing = [v for v in viol if "Spacing" in str(v.get("errorType"))]
+        live = [x for x in created if x]
+        deletions = []
+        # 只删除违例线段，保留其余：最多 3 轮
+        for _round in range(3):
+            if not spacing or not live:
+                break
+            bad = set()
+            for v in spacing:
+                for k in ("obj1", "obj2"):
+                    if v.get(k) in live:
+                        bad.add(v.get(k))
+            if not bad:
+                break
+            bad = list(bad)
+            EDA.invoke(session, f'return await eda.pcb_PrimitiveLine.delete({json.dumps(bad)});')
+            EDA.invoke(session, 'return await eda.pcb_Document.save();')
+            live = [x for x in live if x not in bad]
+            deletions.append(len(bad))
+            time.sleep(1)
+            drc = EDA.invoke(session,
+                'try { const r = await eda.pcb_Drc.checkDetailed({}); return JSON.stringify(r); }'
+                ' catch(e) { return "ERR:"+String(e); }', timeout_ms=240000, proc_timeout=300)
+            verdict = evaluate_drc(drc.get("value"))
+            viol = verdict.get("violations") or []
+            spacing = [v for v in viol if "Spacing" in str(v.get("errorType"))]
         receipt.update({"routed_edges": routed, "skipped": skipped[:40],
-                         "segments_created": len([x for x in created if x]),
+                         "segments_created": len(live),
+                         "segments_deleted": deletions,
                          "drc": verdict,
                          "drc_breakdown": {"total": len(viol), "spacing": len(spacing),
                                             "no_connection": len([v for v in viol
                                                     if "Connection" in str(v.get("errorType"))])}})
-        ok = bool(routed) and not spacing
-        if spacing:
-            # 回滚：删除本次创建的线段，保存干净板
-            ids = [x for x in created if x]
-            EDA.invoke(session, f'return await eda.pcb_PrimitiveLine.delete({json.dumps(ids)});')
+        ok = bool(routed) and bool(live) and not spacing
+        if not ok and live:
+            # 仍有无法收敛的违例：全部删除，保存干净板
+            EDA.invoke(session, f'return await eda.pcb_PrimitiveLine.delete({json.dumps(live)});')
             EDA.invoke(session, 'return await eda.pcb_Document.save();')
-            receipt["rollback"] = "spacing 违例，已删除本次线段并保存"
-            ok = False
+            receipt["rollback"] = "仍存在 spacing 违例，已删除本次全部线段"
         if ok:
             step_bytes, variant = FP.export_step(session, OUT / "PCB-r1-manual-routed.step")
             receipt["step"] = {"bytes": step_bytes, "variant": variant}
