@@ -138,11 +138,14 @@ SCENARIOS = {
     "magic":      dict(name="魔法灯效（软件 60% 帽 + 1W）", pi=320, amp=P["amp_avg_1w_ma"].value,
                        led=round(1320 * P["led_soft_cap"].value)),
     "full_white": dict(name="主灯组全白（22 颗，硬件允许的短时场景）",
-                       pi=P["pi_peak_ma"].value, amp=P["amp_peak_1w_ma"].value, led=1320),
-    "full_white_ext": dict(name="全白+扩展灯（10 颗，超出适配器/PTC——不支持）",
-                       pi=P["pi_peak_ma"].value, amp=P["amp_peak_1w_ma"].value, led=1920),
+                       pi=P["pi_peak_ma"].value, amp=P["amp_peak_1w_ma"].value, led=1320,
+                       support="supported_short_term"),
+    "full_white_ext": dict(name="全白+扩展+功放峰值（2876mA，17mV 裕量——条件支持）",
+                       pi=P["pi_peak_ma"].value, amp=P["amp_peak_1w_ma"].value, led=1920,
+                       support="conditional"),
     "amp_fault": dict(name="功放异常满功率 3W（软件必须禁止）",
-                       pi=P["pi_typ_ma"].value, amp=P["amp_full_3w_ma"].value, led=480),
+                       pi=P["pi_typ_ma"].value, amp=P["amp_full_3w_ma"].value, led=480,
+                       support="unsupported_software"),
 }
 
 rows = {}
@@ -150,7 +153,8 @@ for key, sc in SCENARIOS.items():
     esp3v3 = sc.get("esp3v3", P["esp_sleep_ma"].value if key == "idle" else 40)
     v3v3 = esp3v3 + P["mic_ma"].value + 5.0
     total5 = sc["pi"] + sc["amp"] + sc["led"] + v5_of_3v3(v3v3)
-    rows[key] = {**sc, "esp_3v3": esp3v3, "rail_3v3_ma": round(v3v3, 1),
+    rows[key] = {**sc, "support": sc.get("support", "supported"),
+                 "esp_3v3": esp3v3, "rail_3v3_ma": round(v3v3, 1),
                  "rail_5v_ma": round(total5, 1), "power_w": round(total5 / 1000 * 5, 2),
                  "vchain": v_chain(total5)}
 
@@ -168,9 +172,19 @@ UNSUPPORTED_COMBOS = [{
 # 浪涌（TPS22965 受控斜率）
 C_BULK_MIN = P["cbulk_uf"].value * 0.8        # −20% 容差
 inrush_a = C_BULK_MIN * 1e-6 * 5.0 / (P["sw_tr_us"].value * 1e-6)
-vin_dip_mv = inrush_a * (P["sw_tr_us"].value / 1000.0) / ((10.0 + 1.0) * 1e-6) * 1e-3 * 1000
-# 上式单位核对：ΔV=I·tR/C；用 C_VBUS+C_IN=11µF
-vin_dip_mv = round(inrush_a * P["sw_tr_us"].value * 1e-3 / 11e-6, 1)
+# 修正（B7-D2）：470µF 在开关输出侧，充电电流由适配器提供（3A > 1.049A）；
+# 不能用 11µF 输入电容单独承担——ΔV=I·t/C 会得到 178V，说明该假设不成立。
+# 板内压降只算 F1 + TPS22965 + 连接/走线；适配器瞬态响应未计，首板实测。
+R_BOARD_OHM = (P["f1_r_max_mohm"].value + P["sw_ron_max_mohm"].value
+               + P["conn_trace_mohm"].value) / 1000.0
+vin_dip_mv = round(inrush_a * R_BOARD_OHM * 1000, 1)
+BOOT_COMBINED_MA = round(rows["boot"]["rail_5v_ma"] + inrush_a * 1000, 1)
+BOOT_COMBINED_VIN = round(P["adapter_v_min"].value - BOOT_COMBINED_MA / 1000.0 * R_BOARD_OHM, 3)
+BOOT_COMBINED_MARGIN = round((BOOT_COMBINED_VIN - P["buck_v_min_rec"].value) * 1000)
+SW_LOSS_FULL_WHITE_MW = round((FULL_WHITE["rail_5v_ma"] / 1000.0) ** 2
+                              * P["sw_ron_max_mohm"].value / 1000.0 * 1000, 1)
+SW_LOSS_3A_MW = round(3.0 ** 2 * P["sw_ron_max_mohm"].value / 1000.0 * 1000, 1)
+ADAPTER_MAX_VCHAIN = v_chain(3000)
 
 checks = []
 
@@ -198,6 +212,26 @@ check("TPS22965 连续额定 ≥ 全白并发", P["sw_i_max_ma"].value >= FULL_W
       f"6000mA ≥ {FULL_WHITE['rail_5v_ma']:.0f}mA")
 check("受控斜率浪涌 ≤ TPS22965 连续额定", inrush_a * 1000 <= P["sw_i_max_ma"].value,
       f"C_bulk(min)={C_BULK_MIN:.0f}µF × 5V / tR={P['sw_tr_us'].value}µs → {inrush_a * 1000:.0f}mA")
+check("浪涌峰值 ≤ 适配器 3A", inrush_a * 1000 <= P["adapter_i_max"].value,
+      f"{inrush_a * 1000:.0f}mA ≤ 3000mA；浪涌由适配器提供，不由 11µF 输入电容单独承担")
+check("开机 + 470µF 浪涌 ≤ 适配器 3A", BOOT_COMBINED_MA <= P["adapter_i_max"].value,
+      f"Pi 启动 {rows['boot']['rail_5v_ma']:.0f}mA + 浪涌 {inrush_a * 1000:.0f}mA = "
+      f"{BOOT_COMBINED_MA:.0f}mA（保守叠加）")
+check("开机 + 浪涌最低线 ≥ TPS563201 4.5V", BOOT_COMBINED_VIN >= P["buck_v_min_rec"].value,
+      f"4.75V − {BOOT_COMBINED_MA:.0f}mA × {R_BOARD_OHM * 1000:.0f}mΩ = {BOOT_COMBINED_VIN}V"
+      f"（裕量 {BOOT_COMBINED_MARGIN}mV；适配器瞬态未计）")
+check("适配器 3A 满限输入 ≥ 4.5V（7mV，计算）", ADAPTER_MAX_VCHAIN["vin_min_v"] >= P["buck_v_min_rec"].value,
+      f"4.75V − {ADAPTER_MAX_VCHAIN['drop_total_mv']}mV = {ADAPTER_MAX_VCHAIN['vin_min_v']}V"
+      f"（裕量 {ADAPTER_MAX_VCHAIN['tpz_margin_mv']}mV——计算通过但必须首板实测；"
+      "不足则降设计最大电流/加第三枚 22µF/改更低 Vin buck）")
+check("TPS22965 全白功耗（计算）", SW_LOSS_FULL_WHITE_MW <= 250,
+      f"I²×RON(max) = {FULL_WHITE['rail_5v_ma'] / 1000:.3f}²×25mΩ = "
+      f"{SW_LOSS_FULL_WHITE_MW}mW（3A 满限 {SW_LOSS_3A_MW}mW；θJA/温升未实测）")
+check("C_OUT DC-bias 保守有效值 ≥20µF", 2 * 22 * 0.5 >= 20,
+      "2×22µF×50%（DC-bias 保守假设）=22µF ≥20µF；曲线未取得——首板/选型轮复核")
+check("USB-C 母座/线材 ≥ 适配器 3A", P["usbcc_i"].value >= 3000 and P["cable_3a"].value >= 3000,
+      f"母座 {P['usbcc_i'].value}mA、线材 {P['cable_3a'].value}mA ≥ 适配器 3000mA；"
+      "实际 CC Rp 广告与线材压降仍需透明头/毫欧实测")
 check("硬件极限组合已登记为不支持", ALL_MAX_MA > 3000,
       f"全白+扩展+功放满功率+Pi 峰值 = {ALL_MAX_MA}mA > 3000mA；"
       "单项（全白 2276mA、全白+扩展 2876mA、功放满功率 1922mA）都在适配器与 F1@50°C 之内——"
@@ -237,9 +271,23 @@ out = {
     "regular_worst_5v_ma": REGULAR_WORST,
     "inrush": {"cap_min_uf": round(C_BULK_MIN, 1), "tr_us": P["sw_tr_us"].value,
                "peak_ma": round(inrush_a * 1000), "vin_dip_mv": vin_dip_mv,
-               "method": "TPS22965 官方斜率（Table 1）× 负载电容；非实测——首板示波器义务",
+               "r_board_mohm": round(R_BOARD_OHM * 1000, 1),
+               "boot_combined_peak_ma": BOOT_COMBINED_MA,
+               "boot_combined_vin_min_v": BOOT_COMBINED_VIN,
+               "boot_combined_margin_mv": BOOT_COMBINED_MARGIN,
+               "method": "TPS22965 官方斜率（Table 1）× 负载电容；浪涌由适配器提供；"
+                         "板内压降 I×(F1+RON+连接/走线)，适配器瞬态未计——首板示波器义务",
+               "input_cap_note": "不能用 11µF 输入电容按 ΔV=I·t/C 单独承担（会得到 178V）；"
+                                 "470µF 在开关输出侧，充电电荷来自适配器 3A",
                "mos_gate_rc_note": "v1 曾隐含把栅极 RC≈10ms 当上升时间；B7 已废除：AO3401A 无受控斜率，"
                                    "该路径已由 TPS22965 替换，浪涌只认官方 tR"},
+    "adapter_max_vchain": ADAPTER_MAX_VCHAIN,
+    "switch_loss": {"full_white_mw": SW_LOSS_FULL_WHITE_MW, "at_3a_mw": SW_LOSS_3A_MW,
+                    "ron_max_mohm": P["sw_ron_max_mohm"].value,
+                    "note": "I²×RON(max) 计算；θJA/温升未实测，首板热像/热电偶义务"},
+    "capacitance": {"c_out_nominal_uf": 44.0, "dc_bias_assumption": 0.5,
+                    "c_out_effective_min_uf": 22.0, "required_uf": 20.0,
+                    "status": "plan（DC-bias 曲线未取得）"},
     "unsupported_points": UNSUPPORTED_COMBOS,
     "trace_widths": traces,
     "checks": checks,
@@ -247,7 +295,10 @@ out = {
         "适配器 Rp 广告 3A + 线材 3A：CC 透明头实测（采购/首板轮）",
         "F2/F3 50°C trip 电流 datasheet 未给曲线：保持电流按降额表，trip 按 25°C 值保守使用",
         "conn_trace 40mΩ 为估计：首板毫欧计实测",
-        "全白并发 vin_min 4.55V 为计算：首板实测满载压降",
+        "全白并发 vin_min 4.566V 为计算：首板实测满载压降",
+        "适配器 3A 满限 vin_min 4.507V，仅 7mV 裕量：首板实测；不足则降设计最大电流、加第三枚 22µF 或改更低 Vin buck",
+        "浪涌 1049mA 由适配器提供，板内压降 85mV 为计算；适配器瞬态响应未计——首板示波器实测",
+        "TPS22965 全白功耗 129.5mW 为 I²×RON 计算；θJA/温升未实测",
         "C_OUT 22µF DC-bias 降额曲线未取得：按 ≥50% 有效值保守通过（20µF 下限）",
         "功放 3W 满功率依赖固件音量帽：M2 状态机落实验收",
         "TPS563201 输出有效电容 ≥20µF 依赖 DC-bias；不足时加第三枚 22µF（布局预留位）",
@@ -259,13 +310,14 @@ base = Path(__file__).parent
 md = ["# Christmas Buddy V1 电源预算 v2（B7：与 B6/B7 电路一致）", "",
       f"查看日期 {VIEW_DATE}｜取代 v1（F2、主轨开关、浪涌模型不一致）", "",
       "## 场景与最低输入电压链（适配器 4.75V 下限）", "",
-      "| 场景 | Pi | 功放 | LED | 3V3轨 | 5V 合计 | F1压降 | 开关压降 | 连接/走线 | VIN(min) | TPS 裕量 |",
-      "|---|---|---|---|---|---|---|---|---|---|---|"]
+      "| 场景 | Pi | 功放 | LED | 3V3轨 | 5V 合计 | F1压降 | 开关压降 | 连接/走线 | VIN(min) | TPS 裕量 | 支持 |",
+      "|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for k, r in rows.items():
     vc = r["vchain"]
     md.append(f"| {r['name']} | {r['pi']} | {r['amp']} | {r['led']} | {r['rail_3v3_ma']} | "
               f"**{r['rail_5v_ma']}** | {vc['drop_f1_mv']}mV | {vc['drop_switch_mv']}mV | "
-              f"{vc['drop_conn_mv']}mV | **{vc['vin_min_v']}V** | {vc['tpz_margin_mv']}mV |")
+              f"{vc['drop_conn_mv']}mV | **{vc['vin_min_v']}V** | {vc['tpz_margin_mv']}mV | "
+              f"{r['support']} |")
 md += ["", "## 保护链", "",
        "- 一次侧：适配器限流（primary）→ F1 SL1206400（后备，50°C 3.0A）→ D1 TVS。",
        "- 分轨：F2 SL1206200（LED，50°C 1.5A ≥ 全白 1.32A）；F3 nSMD100（扩展，50°C 0.77A ≥ 0.6A）。",
@@ -273,7 +325,12 @@ md += ["", "## 保护链", "",
        "- 3V3：TPS563201，推荐输入 ≥4.5V；UVLO 3.4V 只是保护阈值不是工作保证。", "",
        "## 浪涌（受控斜率，非 RC 推断）", "",
        f"- C_bulk(min)={C_BULK_MIN:.0f}µF，tR={P['sw_tr_us'].value}µs → 峰值 {inrush_a * 1000:.0f}mA；"
-       f"VIN 跌落 ≈{vin_dip_mv}mV（11µF CIN）。**首板示波器实测义务。**", "",
+       f"浪涌由适配器 3A 提供，板内压降 ≈{vin_dip_mv}mV（F1+RON+连接/走线 "
+       f"{R_BOARD_OHM * 1000:.0f}mΩ）。**首板示波器实测义务。**",
+       f"- 开机+浪涌保守叠加 {BOOT_COMBINED_MA:.0f}mA → VIN(min) {BOOT_COMBINED_VIN}V"
+       f"（裕量 {BOOT_COMBINED_MARGIN}mV）；适配器瞬态响应未计。",
+       "- 不能用 11µF 输入电容按 ΔV=I·t/C 单独承担（会得到 178V）；470µF 在开关输出侧，"
+       "充电电荷来自适配器。", "",
        "## 明确不支持（固件禁止）", "",
        f"- **全白+扩展+功放满功率+Pi 峰值** = {ALL_MAX_MA}mA > 3A：唯一超限组合；固件帽必须落地。",
        "- 单项均在预算内：全白 2276mA、全白+扩展 2876mA、功放满功率 1922mA——但音量帽/亮度帽是产品承诺（1W/60%），"

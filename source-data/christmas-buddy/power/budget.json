@@ -274,6 +274,7 @@
       "amp": 0,
       "led": 100,
       "note": "Pi 浪涌由 C_BULK+PTC 热惯性承担；LED 初始化暗色",
+      "support": "supported",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 1135.6,
@@ -293,6 +294,7 @@
       "pi": 520,
       "amp": 0,
       "led": 100,
+      "support": "supported",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 655.6,
@@ -312,6 +314,7 @@
       "pi": 140,
       "amp": 0,
       "led": 40,
+      "support": "supported",
       "esp_3v3": 20,
       "rail_3v3_ma": 25.8,
       "rail_5v_ma": 200.0,
@@ -331,6 +334,7 @@
       "pi": 320,
       "amp": 0,
       "led": 200,
+      "support": "supported",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 555.6,
@@ -351,6 +355,7 @@
       "amp": 0,
       "led": 150,
       "esp3v3": 345,
+      "support": "supported",
       "esp_3v3": 345,
       "rail_3v3_ma": 350.8,
       "rail_5v_ma": 742.4,
@@ -370,6 +375,7 @@
       "pi": 320,
       "amp": 290,
       "led": 200,
+      "support": "supported",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 845.6,
@@ -389,6 +395,7 @@
       "pi": 320,
       "amp": 290,
       "led": 792,
+      "support": "supported",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 1437.6,
@@ -408,6 +415,7 @@
       "pi": 520,
       "amp": 400,
       "led": 1320,
+      "support": "supported_short_term",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 2275.6,
@@ -423,10 +431,11 @@
       }
     },
     "full_white_ext": {
-      "name": "全白+扩展灯（10 颗，超出适配器/PTC——不支持）",
+      "name": "全白+扩展+功放峰值（2876mA，17mV 裕量——条件支持）",
       "pi": 520,
       "amp": 400,
       "led": 1920,
+      "support": "conditional",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 2875.6,
@@ -446,6 +455,7 @@
       "pi": 320,
       "amp": 850,
       "led": 480,
+      "support": "unsupported_software",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 1685.6,
@@ -466,9 +476,36 @@
     "cap_min_uf": 392.1,
     "tr_us": 1869,
     "peak_ma": 1049,
-    "vin_dip_mv": 178218.2,
-    "method": "TPS22965 官方斜率（Table 1）× 负载电容；非实测——首板示波器义务",
+    "vin_dip_mv": 85.0,
+    "r_board_mohm": 81.0,
+    "boot_combined_peak_ma": 2184.5,
+    "boot_combined_vin_min_v": 4.573,
+    "boot_combined_margin_mv": 73,
+    "method": "TPS22965 官方斜率（Table 1）× 负载电容；浪涌由适配器提供；板内压降 I×(F1+RON+连接/走线)，适配器瞬态未计——首板示波器义务",
+    "input_cap_note": "不能用 11µF 输入电容按 ΔV=I·t/C 单独承担（会得到 178V）；470µF 在开关输出侧，充电电荷来自适配器 3A",
     "mos_gate_rc_note": "v1 曾隐含把栅极 RC≈10ms 当上升时间；B7 已废除：AO3401A 无受控斜率，该路径已由 TPS22965 替换，浪涌只认官方 tR"
+  },
+  "adapter_max_vchain": {
+    "load_ma": 3000,
+    "drop_f1_mv": 48.0,
+    "drop_switch_mv": 75.0,
+    "drop_conn_mv": 120.0,
+    "drop_total_mv": 243.0,
+    "vin_min_v": 4.507,
+    "tpz_margin_mv": 7
+  },
+  "switch_loss": {
+    "full_white_mw": 129.5,
+    "at_3a_mw": 225.0,
+    "ron_max_mohm": 25,
+    "note": "I²×RON(max) 计算；θJA/温升未实测，首板热像/热电偶义务"
+  },
+  "capacitance": {
+    "c_out_nominal_uf": 44.0,
+    "dc_bias_assumption": 0.5,
+    "c_out_effective_min_uf": 22.0,
+    "required_uf": 20.0,
+    "status": "plan（DC-bias 曲线未取得）"
   },
   "unsupported_points": [
     {
@@ -550,6 +587,41 @@
       "detail": "C_bulk(min)=392µF × 5V / tR=1869µs → 1049mA"
     },
     {
+      "check": "浪涌峰值 ≤ 适配器 3A",
+      "result": "PASS",
+      "detail": "1049mA ≤ 3000mA；浪涌由适配器提供，不由 11µF 输入电容单独承担"
+    },
+    {
+      "check": "开机 + 470µF 浪涌 ≤ 适配器 3A",
+      "result": "PASS",
+      "detail": "Pi 启动 1136mA + 浪涌 1049mA = 2184mA（保守叠加）"
+    },
+    {
+      "check": "开机 + 浪涌最低线 ≥ TPS563201 4.5V",
+      "result": "PASS",
+      "detail": "4.75V − 2184mA × 81mΩ = 4.573V（裕量 73mV；适配器瞬态未计）"
+    },
+    {
+      "check": "适配器 3A 满限输入 ≥ 4.5V（7mV，计算）",
+      "result": "PASS",
+      "detail": "4.75V − 243.0mV = 4.507V（裕量 7mV——计算通过但必须首板实测；不足则降设计最大电流/加第三枚 22µF/改更低 Vin buck）"
+    },
+    {
+      "check": "TPS22965 全白功耗（计算）",
+      "result": "PASS",
+      "detail": "I²×RON(max) = 2.276²×25mΩ = 129.5mW（3A 满限 225.0mW；θJA/温升未实测）"
+    },
+    {
+      "check": "C_OUT DC-bias 保守有效值 ≥20µF",
+      "result": "PASS",
+      "detail": "2×22µF×50%（DC-bias 保守假设）=22µF ≥20µF；曲线未取得——首板/选型轮复核"
+    },
+    {
+      "check": "USB-C 母座/线材 ≥ 适配器 3A",
+      "result": "PASS",
+      "detail": "母座 5000mA、线材 3000mA ≥ 适配器 3000mA；实际 CC Rp 广告与线材压降仍需透明头/毫欧实测"
+    },
+    {
       "check": "硬件极限组合已登记为不支持",
       "result": "PASS",
       "detail": "全白+扩展+功放满功率+Pi 峰值 = 3562mA > 3000mA；单项（全白 2276mA、全白+扩展 2876mA、功放满功率 1922mA）都在适配器与 F1@50°C 之内——真正的禁区只有『全部同时』；固件帽（亮度≤60%、音量≤1W、扩展口默认关）必须落地并在 M2 验收"
@@ -559,7 +631,10 @@
     "适配器 Rp 广告 3A + 线材 3A：CC 透明头实测（采购/首板轮）",
     "F2/F3 50°C trip 电流 datasheet 未给曲线：保持电流按降额表，trip 按 25°C 值保守使用",
     "conn_trace 40mΩ 为估计：首板毫欧计实测",
-    "全白并发 vin_min 4.55V 为计算：首板实测满载压降",
+    "全白并发 vin_min 4.566V 为计算：首板实测满载压降",
+    "适配器 3A 满限 vin_min 4.507V，仅 7mV 裕量：首板实测；不足则降设计最大电流、加第三枚 22µF 或改更低 Vin buck",
+    "浪涌 1049mA 由适配器提供，板内压降 85mV 为计算；适配器瞬态响应未计——首板示波器实测",
+    "TPS22965 全白功耗 129.5mW 为 I²×RON 计算；θJA/温升未实测",
     "C_OUT 22µF DC-bias 降额曲线未取得：按 ≥50% 有效值保守通过（20µF 下限）",
     "功放 3W 满功率依赖固件音量帽：M2 状态机落实验收",
     "TPS563201 输出有效电容 ≥20µF 依赖 DC-bias；不足时加第三枚 22µF（布局预留位）"

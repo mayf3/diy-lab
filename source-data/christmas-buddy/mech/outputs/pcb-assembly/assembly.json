@@ -60,6 +60,15 @@
       "result": "PASS"
     }
   ],
+  "part_to_part": [
+    {
+      "a": "speaker",
+      "b": "key_sat",
+      "interference_mm3": 232.27,
+      "result": "FAIL"
+    }
+  ],
+  "model_note": "盒体/圆柱包络模型（非 Pi/排母 STEP）；Pi 30×65 方向已按 B7 物理事实更正；件-件检查覆盖大件，小件由 scripts/pcb_layout_plan.py 的 61 件 AABB 检查覆盖",
   "views": [
     "iso.svg",
     "front-section.svg"

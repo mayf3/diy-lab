@@ -1,8 +1,8 @@
 {
   "schema": "m5-release-manifest/3.0",
   "product": "christmas-buddy-v1",
-  "date": "2026-11-29",
-  "generated_at": "2026-11-29T08:55:00Z",
+  "date": "2026-12-02",
+  "generated_at": "2026-12-01T19:02:26Z",
   "release_candidate": {
     "product": "christmas-buddy-v1",
     "tuple": {
@@ -13,8 +13,8 @@
     },
     "tuple_state": "preresearch（版本由 release-spec.json 控制；冻结须 GATE 门禁人工批准）",
     "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
-    "release_hash": "e188eae51980ba3df989067d7271a5ddc93175f95a64d44f9cd1977d95c313c4",
-    "manifest_hash": "d4b4f3aec7103526b605e3b6e76b550a7a4e03df4be0155db70181990d9d1580",
+    "release_hash": "458bf55e60fbfeeafabd355d3ac5a10d301f01c8957a48df59e45659c285cb39",
+    "manifest_hash": "b582fee1b550e008e158c7fd20c3968349da02ddf81a21d3b63996ea8c75e3fd",
     "approval_state": "UNAPPROVED",
     "approver": null,
     "approval_records": [],
@@ -26,8 +26,8 @@
     {
       "path": "architecture/architecture.json",
       "logical_name": "架构比较",
-      "sha256": "7cc836efc06bd5ee496f2be2115380c9c0bce9d93f7a7ff032131e7460502938",
-      "bytes": 5514,
+      "sha256": "6aa2c083acff570adabf903c60ebea4fc5c5a6a9efc49aeea6f7fabba7e5453b",
+      "bytes": 5516,
       "version_slot": "design",
       "tool": "architecture.py",
       "tool_version": "architecture.py",
@@ -76,8 +76,8 @@
     {
       "path": "eda/netlist.py",
       "logical_name": "网表检查器源码",
-      "sha256": "164c6184e8168f3115564254c10f3157fb9e9ba32fa720eeb453f227d4077471",
-      "bytes": 44717,
+      "sha256": "9c80ee1d52b836717d5be55e879f5b6aec11fc629bb4d60b6abd5b3224116169",
+      "bytes": 44856,
       "version_slot": "pcb",
       "tool": "python3",
       "tool_version": "python3",
@@ -116,8 +116,8 @@
     {
       "path": "mech/assembly_check.json",
       "logical_name": "装配检查",
-      "sha256": "0c59d34bd6ce477af61d7c0d2e704f43ef85206fe42f77827da684d46e4a5636",
-      "bytes": 6691,
+      "sha256": "126e61295a0f08f4aabc661016090ac4bcc21528cb76556daded809c8df252e1",
+      "bytes": 6693,
       "version_slot": "cad",
       "tool": "build_mech.py",
       "tool_version": "build_mech.py",
@@ -156,8 +156,8 @@
     {
       "path": "mech/mech_params.json",
       "logical_name": "机械参数",
-      "sha256": "49dad9a0e55bc0a8cf8d4376e95b72937c8837eb0b64b30eb47f6fa30fb83774",
-      "bytes": 4565,
+      "sha256": "40ec10e7c6245602af228af20a4adf04d36fa767e3d0303abcd521ce93b6395d",
+      "bytes": 4687,
       "version_slot": "cad",
       "tool": "params.py",
       "tool_version": "params.py",
@@ -281,8 +281,8 @@
       "path": "mech/outputs/scheme_a/",
       "logical_name": "A 方案 CAD 输出（STEP/STL）",
       "kind": "directory",
-      "sha256": "9d7d072e60b3947f28cd77ff0e6b16efcb62875936d6dfed7b762ab513397a72",
-      "bytes": 1036736,
+      "sha256": "8f700c01a182b53446d7c282f646a7573b241855da3ac1c21b2986f055bca803",
+      "bytes": 1036714,
       "files": [
         {
           "path": "mech/outputs/scheme_a/base.step",
@@ -406,13 +406,13 @@
         },
         {
           "path": "mech/outputs/scheme_a/core/pi.step",
-          "bytes": 15535,
-          "sha256": "064123a8eca2d42d9a4703d1ae9bcfffbc9783d8d6a2a4b3b8a48e225fa2a8e7"
+          "bytes": 15513,
+          "sha256": "65a570748aa76f625a1ec422dde630956179ccc91021a8d7dd5d9de62dbd642a"
         },
         {
           "path": "mech/outputs/scheme_a/core/pi.stl",
           "bytes": 684,
-          "sha256": "802fa4900287519d8a630ca55cbfa85a9bea47949661f4c535bb82646c877ffa"
+          "sha256": "9a28a132d992aa375a3594206bf31dfc899651990c55064301213050a5782954"
         },
         {
           "path": "mech/outputs/scheme_a/core/speaker.step",
@@ -475,8 +475,8 @@
       "path": "mech/outputs/scheme_b/",
       "logical_name": "B 方案 CAD 输出（STEP/STL）",
       "kind": "directory",
-      "sha256": "95415a7c150d82331bfd93d847227f16926c723dc439ec570a35d188243cff82",
-      "bytes": 817088,
+      "sha256": "417140bc1f8e427e2b199f029f33ceead694d75d7224012f9e62292347430969",
+      "bytes": 816907,
       "files": [
         {
           "path": "mech/outputs/scheme_b/base.step",
@@ -490,23 +490,23 @@
         },
         {
           "path": "mech/outputs/scheme_b/body_front.step",
-          "bytes": 349069,
-          "sha256": "63e3a7c032d07396390a5bd98b196a849be3072698cfb1a805af5aa0d7dbe102"
+          "bytes": 347896,
+          "sha256": "75620e2fb3fa0e953cb2b8ae8da1dd85be310b479dbb6d03b1b88110d8acca50"
         },
         {
           "path": "mech/outputs/scheme_b/body_front.stl",
-          "bytes": 61284,
-          "sha256": "57b5e144cdfc81a2b811054bbbcf37e16439c36684e4bb2786a2c95270e605ed"
+          "bytes": 62284,
+          "sha256": "cf12b4fdfaaeaf1c177089275635ec5fb9cf567fccd049173ef62a24b67f1d50"
         },
         {
           "path": "mech/outputs/scheme_b/body_rear.step",
-          "bytes": 39598,
-          "sha256": "b5cb19cc3e2739b7adc2a479e4a1790138dbf75d104b96dfe179cd64d8e4e542"
+          "bytes": 39612,
+          "sha256": "5bec446e740c9d12e22107605fb4d5588a66ec3802fb958872d63d540774ee58"
         },
         {
           "path": "mech/outputs/scheme_b/body_rear.stl",
           "bytes": 18984,
-          "sha256": "c0d9dc49b2393b8245b74ece42b8df1221fb85bcfe49f03094970d89fba25b06"
+          "sha256": "b36ea4eb607fff6aba4f53f5bd214e72e68393ec6e374352f6c98618d5f3ebb7"
         },
         {
           "path": "mech/outputs/scheme_b/core/btn_00.step",
@@ -590,13 +590,13 @@
         },
         {
           "path": "mech/outputs/scheme_b/core/pi.step",
-          "bytes": 15537,
-          "sha256": "0cb44339b5959308ee1f56ed5acc17a2cce16dd9940d1916d5f4aeb2363b8694"
+          "bytes": 15515,
+          "sha256": "dfaa0bd1c100aa01fc12f693c9579a8a99b5fe32b3cc730d82ab0ba9f0dce401"
         },
         {
           "path": "mech/outputs/scheme_b/core/pi.stl",
           "bytes": 684,
-          "sha256": "802fa4900287519d8a630ca55cbfa85a9bea47949661f4c535bb82646c877ffa"
+          "sha256": "9a28a132d992aa375a3594206bf31dfc899651990c55064301213050a5782954"
         },
         {
           "path": "mech/outputs/scheme_b/core/speaker.step",
@@ -651,12 +651,12 @@
         {
           "path": "mech/outputs/scheme_b/neck_ring.step",
           "bytes": 5670,
-          "sha256": "ce914296f4406b1e04f91fd1148f3a4d3a348b7878aefbb5048029384230d645"
+          "sha256": "0bb74075e7f96b996e532e0c22dc93e0b6257261ce908a85442a1d935b77e3f8"
         },
         {
           "path": "mech/outputs/scheme_b/neck_ring.stl",
           "bytes": 10084,
-          "sha256": "1198c99437f4f1eb7a0454ea2c6b0b0faceae950071da61f8a1caf91edc205ac"
+          "sha256": "086ebb20ec73ffb2211a8a812fa6b5d7f167421e11ff1cb41c0ee77735c4fd39"
         }
       ],
       "skipped_symlinks": [],
@@ -668,8 +668,8 @@
     {
       "path": "power/budget.json",
       "logical_name": "电源预算",
-      "sha256": "cb2ddedb5c8f6414efea848eee762ae157b885eaf7822f63aa195d83e92ad141",
-      "bytes": 16473,
+      "sha256": "7e2101bf42ec4bc49c1a71058db6eb3ea534967180ab31885c4912c229f537ec",
+      "bytes": 19590,
       "version_slot": "design",
       "tool": "power_budget.py",
       "tool_version": "power_budget.py",
@@ -708,7 +708,7 @@
     {
       "path": "proof/verification.json",
       "logical_name": "Lean 验证回执",
-      "sha256": "9a2ddf7b47350ab0ee3a175eefbe657400cb0351b76afb7414e07ff9c1429e25",
+      "sha256": "417476f58009afedfb06d7e628f514614321f292e88f7557f8d3b37a84c1ccb2",
       "bytes": 3920,
       "version_slot": "fw",
       "tool": "verify_proof.py",

@@ -65,9 +65,11 @@ from __future__ import annotations
 import json
 import sys
 from collections import defaultdict
-from datetime import date
 from pathlib import Path
 
+# 设计评审日期（不是运行日期）：保证跨天重复生成哈希一致，dual-path 回执的
+# model_sha256 不会因为“今天日期变了”而失效。
+VIEW_DATE = "2026-11-29"
 BASE = Path(__file__).parent
 
 def D(ref, part, mpn, pins, kind="ic", note="", attrs=None):
@@ -616,7 +618,7 @@ def main() -> None:
     nets, errors, warns = run_erc()
     netlist = {
         "schema": "cbu-netlist/0.5", "product": "christmas-buddy-v1",
-        "date": date.today().isoformat(),
+        "date": VIEW_DATE,
         "architecture": "A（Pi Zero 2 W + ESP32-S3 协处理器；方案 B 变化点以 flag 标注）",
         "datasheet_facts": FACTS,
         "led_chain": {"stages": [{"net": n, "module": m, "leds": list(r)} for n, m, r in LED_STAGES],
@@ -652,7 +654,7 @@ def main() -> None:
     (BASE / "netlist.json").write_text(json.dumps(netlist, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     md = ["# Christmas Buddy V1 · 网表级原理图 ERC v2 报告（v0.4）", "",
-          f"日期：{date.today().isoformat()}｜器件 {len(DEVICES)}，网络 {len(nets)}", "",
+          f"日期：{VIEW_DATE}｜器件 {len(DEVICES)}，网络 {len(nets)}", "",
           "## 数据手册事实（官方 PDF 本地提取，2026-11-28）", ""]
     for k, v in FACTS.items():
         md.append(f"- **{k}**：{v}")

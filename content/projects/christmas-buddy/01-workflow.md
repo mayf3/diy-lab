@@ -23,7 +23,7 @@
 
 |V1|V2|
 |---|---|
-| ![](../../media/christmas-buddy/blind-v1.png) | ![](../../media/christmas-buddy/blind-v2.png) |
+| ![](../../../media/christmas-buddy/blind-v1.png) | ![](../../../media/christmas-buddy/blind-v2.png) |
 
 按 5 个维度各打 1–5 分：可爱度 / 圣诞氛围 / 做工精致感 / 与 Apple·TE 参考的接近度 / 孩子第一眼吸引力。
 （对应关系在盲评完成前不公开；打分后写入下表即可。）
