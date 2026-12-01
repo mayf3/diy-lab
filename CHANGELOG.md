@@ -1,5 +1,33 @@
 # 版本记录
 
+## Christmas Buddy Phase 5 B7-D2：B7-D 采纳阻塞修复（2026-12-02）
+
+B7-D 方向正确，但 18 号交接报告指出的 3 个采纳阻塞必须先修；本轮逐项复算并修复后，B7-D 证据才可提交。
+
+- **安装孔孔径修正（真实工程）**：B7-D 写入的 NPTH 孔径实为 **8.661mil=0.22mm**（2.2mm 换算 ×0.1 十进制错误）；已用官方 `pcb_PrimitivePad.modify` 改为 **86.614mil=2.2mm**，焊盘 177.2mil=4.5mm、位置 (23,63)/(48,63) 不变，保存后文件级读回 2.2mm。
+- **补可重放写回脚本**：新增 `scripts/pcb_layout_apply.py`（import / outline / holes / place 分步 + 读回回执），实测 `--holes --place` 重放 61/61、坐标偏差 **0.0mil**；单位强制 mil，避免再次把 2.2mm 写成 0.22mm。
+- **焊盘计数对账**：物理网表 **287 逻辑焊盘**（235 有网+52 NC）vs PCB **298 条 PAD_NET**；多出 11 条全部是同一 (ref,pad) 的同网重复图元——U3 散热焊盘 41 的 9 个 GND 图元 + U5 焊盘 3 的 4 个 GND 图元；按位号/脚号对账 **0 缺失/0 多余/0 网络差异**。`scripts/pcb_readback.py` 已改为焊盘级对账并输出 `multi_primitive_pads`。
+- **DRC 重跑**：`pcb_Drc.check(true,false,true)` 返回的是分组树（1 个 Connection Error 组）；D2 递归展平后 **234 No Connection**（SMD 203 + TH 31）、间距 0。**不宣称 DRC PASS**。
+- **快照刷新**：`project-snapshot.zip` **250203 bytes**，sha256 `8132461b…`（取代 B7-D 的 `eb1f3a8e…`/241119）。
+- **ATTRMATCHCODE 明确为 1 项 GUI 门禁**：C_EN 的库 UUID 漂移（工程 Device/Symbol/Footprint vs 云库当前）；已实测 `update({properties:{Name}})` 不清警告、`update` 拒绝改 Device、`replace` 返回 INTERNAL_ERROR“数据未找到”。U8/C_LOAD_SS 已不存在（B7 换 TPS22965/CT），只剩 **C_EN**；制造前必须在 GUI『从库更新器件』清零。
+- **电源预算模型修正（17/17 PASS）**：浪涌压降原为 178218mV（错误地把 470µF 电荷全压到 11µF 输入电容），改为 **85mV 板内压降**并明确电荷由适配器 3A 提供；新增“开机+浪涌”保守叠加 **2185mA / 4.573V**、适配器 3A 满限 **4.507V（7mV）**、TPS22965 全白损耗 **129.5mW**、C_OUT DC-bias 保守 **22µF≥20µF**、USB-C 母座/线材 ≥3A 检查；`full_white_ext` 2876mA 标签从“不支持”改为“条件支持（17mV 裕量）”，真正禁区仍是 3562mA。
+- **机械联动**：Pi 30×65 方向使 scheme_b 体部顶 z=78 < Pi 顶 z=79，`build_mech` 抓到 **126mm³** 内腔外体积；scheme_b 体部/颈环顶 78→80，两方案均 0 FAIL，`mech_assembly` 回执重跑 **PASS**。`mech/params.py`、`mech_params.json`、`architecture/*` 的 INMP441 残留同步为 **ICS-43434**。
+- **可复现性修正**：`eda/netlist.py` 与 `visual/visual_specs.py` 改用固定 `VIEW_DATE=2026-11-29`（不是运行当天），跨天重生成 `netlist.json`/`visual-specs.json` 哈希保持稳定（`22e810bd…`/`80da51b5…`），dual-path 回执的 `model_sha256` 不再因日期变化误报失效；`check_product_evidence` 0 error。
+- **证据刷新**：`proof/verification.json` 重跑（52 theorems，0 violations）；`m5_manifest build/check` = **26 BOUND / 10 NOT_YET**，release_hash `458bf55e…`、UNAPPROVED；工作台 139 测试 OK；`verify_all.py`（Python 3.14）全链 PASS。站点侧顺手修正 christmas-buddy 工作流页两张盲评图的相对路径（`../../`→`../../../`），`verify_site.py` 2265 条本地引用全通过。
+- 仍 HOLD：不采购/下单/通电/代签/合并 main。
+
+## Christmas Buddy Phase 5 B7-D：真实 PCB 更新 + 板框/首板布局 + 契约 v3（2026-11-30 续轮）
+
+- **推翻 B7 的“importChanges 无 GUI 返回 false”**：官方 `pcb_Document.importChanges(undefined, true)`（force=true，要求同 Board 关联）返回 true；PCB 已导入 **61 器件/57 网络**，读回 61/61、关键网 8/8、0 缺失。
+- **真实板框与安装孔**：58.00×66.00mm（层 11 Board Outline，0.1mm），2×NPTH **目标** Ø2.2mm/pad Ø4.5mm（局部 23,63 / 48,63）。**注：写入孔径实为 8.661mil=0.22mm，已由 B7-D2 修正为 86.614mil=2.2mm。**
+- **61 件首板布局**：`scripts/pcb_layout_plan.py` 参数化装箱 + 手工边缘连接器；写回 `pcb_PrimitiveComponent.modify`；逐器件坐标偏差 **0.0 mil**；同面 AABB **0 碰撞**、硬 keepout **0**、软警告 2（U3/U5 与 M2.5 柱 3mm 偏好间距，实测 4.14/3.64mm）。
+- **真实 DRC**：间距 **0**；**234 No Connection（未布线）**。`state=failed` 仅表示未布线，不宣称 DRC PASS。
+- **布局契约 v3**（`mech/pcb-layout-prep.json`）：删除已不存在的 C_VBUS；补全 15 个未分区位号（F2/F3/J8/U6/Q1/S1–S3/R_G/R_MODE/R_CC1/R_CC2/C_U6A/C_U6B/C_LED4）；Pi 方向 65(X)×30(Z) → **30(X)×65(Z)**；ESP32 x0–18 与排母区 x15–25 重叠 → 排母移 x20–30（净空 4.45mm）；新增“61 位号全覆盖”强制校验。
+- **机械件-件碰撞补检**：B7 只做“包络 vs 壳体”；新增两两布尔求交，发现 **Ø28 喇叭 @ z_g=38 与按键卫星板 26×16 @ z_g=52 干涉 232.27 mm³**——列为机械轮阻塞项；Pi/排母、ESP32、C_BULK、L1、USB-C 均 0。
+- **证据**：`pcb-applied.json`、`pcb-readback.json`、`pcb-drc.json`、`mech/outputs/pcb-placement.json`、候选快照 sha256 `8132461b…`（250203 bytes，B7-D2 刷新）；报告 17。
+- **最小 GUI 单缩到 1 步**：只剩 C_EN『从库更新器件』清 ATTRMATCHCODE；更新 PCB 已由 Agent 完成。
+- 制造 HOLD 不变：不采购/下单/通电/代签/合并 main；布线、首板实测、固件义务、机械干涉仍未闭合。
+
 ## Christmas Buddy Phase 5 B7：电源收口 + 默认静音 + 机械协同（2026-11-29 第七轮）
 
 - **电路修订（61 器件/202 引脚，netlist.py v0.5，两次生成同哈希）**：

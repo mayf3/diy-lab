@@ -40,7 +40,7 @@
 
 - 规格：BCM2710A1 PCM 控制器支持 I2S 输入+输出同时（全双工）
 - 判定：**满足**
-- 16kHz 单声道采集（mic）与 44.1kHz 立体声回放（DAC）可同时运行于 ALSA；CPU 占用 <10%。麦克风 INMP441 时钟由 Pi 供（master 模式）。
+- 16kHz 单声道采集（mic）与 44.1kHz 立体声回放（DAC）可同时运行于 ALSA；CPU 占用 <10%。麦克风 ICS-43434 时钟由 Pi 供（master 模式）。
 - 兜底：—（按任务书验收项验证）
 
 ### response_latency

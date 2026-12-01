@@ -1,0 +1,140 @@
+{
+  "schema": "cbu-pcb-readback/2.0",
+  "generated_at": "2026-12-02T02:45:43+08:00",
+  "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "files": [
+    "PCB1.epcb2"
+  ],
+  "record_types": {
+    "DOCHEAD": 87,
+    "META": 87,
+    "CANVAS": 55,
+    "PART": 32,
+    "ATTR": 933,
+    "ELE_PLACEHOLDER": 398,
+    "RECT": 22,
+    "CIRCLE": 9,
+    "PIN": 209,
+    "POLY": 282,
+    "BEZIER": 2,
+    "ELLIPSE": 3,
+    "ARC": 1,
+    "LAYER": 694,
+    "ACTIVE_LAYER": 23,
+    "FILL": 296,
+    "PAD": 198,
+    "PREFERENCE": 4,
+    "LAYER_PHYS": 33,
+    "PRIMITIVE": 53,
+    "RULE_TEMPLATE": 1,
+    "RULE": 16,
+    "SILK_OPTS": 2,
+    "D3_ATTRIBUTE": 1,
+    "PANELIZE": 1,
+    "NET": 57,
+    "PAD_NET": 298,
+    "COMPONENT": 61
+  },
+  "unparseable_records": 1,
+  "components": {
+    "records": 61,
+    "refs_found": 61,
+    "refs_missing": [],
+    "refs_extra": []
+  },
+  "nets": {
+    "records": 57,
+    "key_nets": [
+      "GND",
+      "5V_MAIN",
+      "5V_F",
+      "5V_LED",
+      "3V3_MCU",
+      "MAIN_ON",
+      "CT_TP",
+      "AMP_SD"
+    ]
+  },
+  "pads": {
+    "logical": 287,
+    "pad_net_records": 298,
+    "wired_records": 235,
+    "nc_records": 52,
+    "multi_primitive_pads": [
+      {
+        "ref": "U5",
+        "pad": "3",
+        "count": 4,
+        "net": "GND"
+      },
+      {
+        "ref": "U3",
+        "pad": "41",
+        "count": 9,
+        "net": "GND"
+      }
+    ],
+    "multi_primitive_extra": 11,
+    "missing": [],
+    "extra": [],
+    "mismatch": []
+  },
+  "board_outline": {
+    "id": "9f9818ec81810800",
+    "width_mil": 3.94,
+    "bbox_mil": [
+      0,
+      0,
+      2283.46,
+      2598.43
+    ],
+    "size_mm": [
+      58.0,
+      66.0
+    ],
+    "ok": true
+  },
+  "mount_holes": {
+    "holes": [
+      {
+        "id": "4391e91d3cd21c0d",
+        "x_mil": 905.5,
+        "y_mil": 2480.3,
+        "hole_mil": 86.6142,
+        "hole_mm": 2.2,
+        "pad": {
+          "padType": "ELLIPSE",
+          "width": 177.2,
+          "height": 177.2
+        },
+        "metallization": false
+      },
+      {
+        "id": "3ec60d2679af9439",
+        "x_mil": 1889.8,
+        "y_mil": 2480.3,
+        "hole_mil": 86.6142,
+        "hole_mm": 2.2,
+        "pad": {
+          "padType": "ELLIPSE",
+          "width": 177.2,
+          "height": 177.2
+        },
+        "metallization": false
+      }
+    ],
+    "expected_hole_mil": 86.614,
+    "expected_pad_mil": 177.2,
+    "ok": true
+  },
+  "placement": {
+    "planned": 61,
+    "missing": [],
+    "max_deviation_mil": 0.0,
+    "mismatches": [],
+    "ok": true
+  },
+  "ok": true,
+  "state": "PASS",
+  "note": "文件级读回；最终仍以嘉立创 GUI 内网络/DRC 为准。未布线=234 No Connection 不是本脚本的失败项。"
+}

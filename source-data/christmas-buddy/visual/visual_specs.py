@@ -11,11 +11,13 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "mech"))
 from params import PARAMS  # noqa: E402
+
+# 设计评审日期（不是运行日期）：保证跨天重复生成哈希一致。
+VIEW_DATE = "2026-11-29"
 
 BASE = Path(__file__).parent
 
@@ -83,7 +85,7 @@ def checks() -> tuple[list, list]:
 def main() -> None:
     results, notes, blind = checks()
     out = {
-        "schema": "visual-specs/1.0", "product": "christmas-buddy-v1", "date": date.today().isoformat(),
+        "schema": "visual-specs/1.0", "product": "christmas-buddy-v1", "date": VIEW_DATE,
         "palette": PALETTE,
         "schemes": {
             "a_雪宝": {
@@ -105,7 +107,7 @@ def main() -> None:
     (BASE / "visual-specs.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     md = ["# Christmas Buddy V1 · M4 视觉约束（机器可检查部分）", "",
-          f"日期：{date.today().isoformat()}｜审美判断不在本模型范围内（交真实渲染 + 盲评）", "",
+          f"日期：{VIEW_DATE}｜审美判断不在本模型范围内（交真实渲染 + 盲评）", "",
           "## 色板（4 色锁定）", "",
           "| 名称 | HEX | 用途 | 材质 |", "|---|---|---|---|"]
     for k, v in PALETTE.items():

@@ -31,7 +31,7 @@
           "detail": "干涉体积 0.000mm³"
         },
         {
-          "check": "Pi 迭放弦长净空（Pi 65mm @偏距 8.6mm）",
+          "check": "Pi 迭放弦长净空（Pi 65mm @偏距 11.4mm）",
           "result": "PASS",
           "detail": "全程满足 + 2×1.0mm 间隙"
         },
@@ -132,7 +132,7 @@
           "detail": "干涉体积 0.000mm³"
         },
         {
-          "check": "Pi 迭放弦长净空（Pi 65mm @偏距 8.6mm）",
+          "check": "Pi 迭放弦长净空（Pi 65mm @偏距 11.4mm）",
           "result": "PASS",
           "detail": "全程满足 + 2×1.0mm 间隙"
         },

@@ -10,7 +10,7 @@
 - **PASS** — 功能内核 ∩ 前后壳 ≈ ∅：干涉体积 0.000mm³（阈值 5）〔parametric/boolean（建模实体）〕
 - **PASS** — 功能内核 ∩ 头部 ≈ ∅：干涉体积 0.000mm³〔parametric/boolean（建模实体）〕
 - **PASS** — 功能内核 ∩ 帽 ≈ ∅：干涉体积 0.000mm³〔parametric/boolean（建模实体）〕
-- **PASS** — Pi 迭放弦长净空（Pi 65mm @偏距 8.6mm）：全程满足 + 2×1.0mm 间隙〔parametric/boolean（建模实体）〕
+- **PASS** — Pi 迭放弦长净空（Pi 65mm @偏距 11.4mm）：全程满足 + 2×1.0mm 间隙〔parametric/boolean（建模实体）〕
 - **PASS** — PCB 站立弦长净空（58mm）：全程满足 + 2×1.0mm 间隙〔parametric/boolean（建模实体）〕
 - **PASS** — PCB 槽公差链（临界项）：槽宽 2.0mm vs PCB 1.6 + 2×0.2 打印公差 = 2.0mm——临界，打印轮实测后冻结〔parametric/boolean（建模实体）〕
 - **PASS** — 格栅 16 槽全部贯穿（重导入 STEP）：全部贯穿〔geometry(exported STEP)〕
@@ -30,7 +30,7 @@
 - **PASS** — 功能内核 ∩ 前后壳 ≈ ∅：干涉体积 0.000mm³（阈值 5）〔parametric/boolean（建模实体）〕
 - **PASS** — 功能内核 ∩ 头部 ≈ ∅：干涉体积 0.000mm³〔parametric/boolean（建模实体）〕
 - **PASS** — 功能内核 ∩ 帽 ≈ ∅：干涉体积 0.000mm³〔parametric/boolean（建模实体）〕
-- **PASS** — Pi 迭放弦长净空（Pi 65mm @偏距 8.6mm）：全程满足 + 2×1.0mm 间隙〔parametric/boolean（建模实体）〕
+- **PASS** — Pi 迭放弦长净空（Pi 65mm @偏距 11.4mm）：全程满足 + 2×1.0mm 间隙〔parametric/boolean（建模实体）〕
 - **PASS** — PCB 站立弦长净空（58mm）：全程满足 + 2×1.0mm 间隙〔parametric/boolean（建模实体）〕
 - **PASS** — PCB 槽公差链（临界项）：槽宽 2.0mm vs PCB 1.6 + 2×0.2 打印公差 = 2.0mm——临界，打印轮实测后冻结〔parametric/boolean（建模实体）〕
 - **PASS** — 格栅 16 槽全部贯穿（重导入 STEP）：全部贯穿〔geometry(exported STEP)〕

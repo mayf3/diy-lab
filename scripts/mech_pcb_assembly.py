@@ -40,19 +40,20 @@ def main() -> int:
     pcb, _ = box(-29, 29, 10, 76, -0.8, 0.8, "PCB 58×66×1.6")
     parts = [("pcb", pcb)]
     # --- 元件包络（真实外形尺寸；只建“大件”，小件不计入干涉）---
-    # Pi Zero 2 W：65×30×4.2 反扣背面，经 2×20 排母 stack_gap 5.8（mech_params.pi）
-    y0 = -(0.8 + 5.8)          # Pi 正面贴排母底
-    parts.append(("pi_module", box(-29 + 0.2, 29 + 6.2, 14, 44, y0 - 4.2, y0,
-                                   "Pi 65×30×4.2 反扣（x 偏 8.6 内缩弦长已由 mech 校）")[0]))
-    parts.append(("pi_header", box(15 - 29 + 29, 25 - 29 + 29, 16, 57, -0.8, 0.8 + 8.5, "2×20 排母 8.5mm")[0]))
-    # ESP32-S3 模组 25.5×18×2.4 正面，天线朝上
+    # Pi Zero 2 W：30(X)×65(Z)×4.2(Y) 反扣背面。长边沿 Z，与 2×20 排母一致。
+    # B7 的 65(X)×30(Z) 方向错误：Pi 的 40P 排母沿 65mm 长边，PCB 排母 51mm 沿 Z。
+    pi_bottom = -9.3           # 排母 8.5mm 顶面；Pi PCB 底面贴排母顶
+    parts.append(("pi_module", box(-19, 11, 14, 79, pi_bottom - 4.2, pi_bottom,
+                                   "Pi 30×65×4.2 反扣（x_local 10–40, z_local 4–69）")[0]))
+    parts.append(("pi_header", box(-9, 1, 16, 67, -9.3, -0.8, "2×20 排母 8.5mm（背面）")[0]))
+    # ESP32-S3 模组 18×25.5×2.4 正面，天线朝上
     parts.append(("esp32_module", box(-29, -11, 46, 71.5, 0.8, 0.8 + 2.4, "ESP32 18×25.5×2.4")[0]))
-    # 470µF Ø6.3×7.7（立式圆柱，front）
-    parts.append(("c_bulk", cyl_y(-20, 16, 3.15, 0.8, 0.8 + 7.7, "470µF Ø6.3×7.7")[0]))
-    # 功率电感 6×6×4.5
-    parts.append(("l1", box(-22, -16, 22, 28, 0.8, 0.8 + 4.5, "L1 6×6×4.5")[0]))
-    # USB-C（背面前伸 7.35，包络宽 8.94 高 3.26，z_g 13.5 中心）
-    parts.append(("usb_c", box(-17 - 4.5, -17 + 4.5, 13.5 - 1.8, 13.5 + 1.8, -0.8 - 7.35, -0.8, "USB-C 8.94×3.26×7.35")[0]))
+    # 470µF Ø6.3×7.7（立式圆柱，front；x_local 13.5,z_local 16.6）
+    parts.append(("c_bulk", cyl_y(-15.5, 26.6, 3.15, 0.8, 0.8 + 7.7, "470µF Ø6.3×7.7")[0]))
+    # 功率电感 6×6×4.5（x_local 13.1,z_local 23.2）
+    parts.append(("l1", box(-18.9, -12.9, 30.2, 36.2, 0.8, 0.8 + 4.5, "L1 6×6×4.5")[0]))
+    # USB-C（背面，x_local 12,z_local 3.75；宽 8.94 高 3.26 深 7.35）
+    parts.append(("usb_c", box(-21.47, -12.53, 12.12, 15.38, -8.15, -0.8, "USB-C 8.94×3.26×7.35")[0]))
     # 喇叭 Ø28×5.2（前壳内壁 z=38 朝前）
     parts.append(("speaker", cyl_y(0, 38, 14.0, 30.0, 35.2, "喇叭 Ø28×5.2")[0]))
     # 按键卫星板 26×16×1.6（前壳内壁 z=52）
@@ -76,6 +77,21 @@ def main() -> int:
         report["items"].append(item)
         if vol >= THRESH_MM3:
             ok = False
+    # 件-件碰撞（B7 只做“包络 vs 壳体”，本版补上两两布尔求交）
+    pair_fail = []
+    for i in range(len(parts)):
+        for j in range(i + 1, len(parts)):
+            a_name, a = parts[i]
+            b_name, b = parts[j]
+            inter = a.intersect(b)
+            vol = inter.val().Volume() if inter.val() else 0.0
+            if vol >= THRESH_MM3:
+                pair_fail.append({"a": a_name, "b": b_name,
+                                  "interference_mm3": round(vol, 2), "result": "FAIL"})
+                ok = False
+    report["part_to_part"] = pair_fail
+    report["model_note"] = ("盒体/圆柱包络模型（非 Pi/排母 STEP）；Pi 30×65 方向已按 B7 物理事实更正；"
+                            "件-件检查覆盖大件，小件由 scripts/pcb_layout_plan.py 的 61 件 AABB 检查覆盖")
     # PCB 安装孔位置在壳弦内（z=73 处内半径）
     r73 = 37.0 - 2.8  # profile 在 z=72 为 37
     for hx in (-6.0, 19.0):
