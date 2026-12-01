@@ -1,0 +1,77 @@
+# B7-D 未提交成果交接记录（共享工作区）
+
+日期：2026-12-01｜核验人：本会话（未参与 B7-D 产出）｜基线：B7 `235cf77`
+
+本文件只做**记录与核验**，不构成对 B7-D 成果的提交、验收或制造授权。
+制造授权 HOLD 不变：不采购、不下单、不通电、不代签、不合并 main。
+
+---
+
+## 1. 工作区事实
+
+- 分支：`feat/workbench-v2-integration`；HEAD：`235cf77`（B7，已推送）。
+- 工作树中存在**另一会话**的未提交改动（文件 mtime 2026-11-30 21:55–22:06），
+  自称 "Phase 5 B7-D：真实 PCB 更新 + 板框/首板布局 + 契约 v3"。
+- 本会话未修改、未回退、未提交这些文件；EDA 租约状态 `released`（无活跃写者）。
+
+未提交文件（`git status`）：
+
+```
+M  CHANGELOG.md
+M  scripts/mech_pcb_assembly.py
+M  formal-candidate-b6/{project-snapshot.zip,receipt.json,verify-state.json}
+M  mech/mech_params.json
+M  mech/outputs/pcb-assembly/{assembly.json,front-section.svg,iso.svg}
+M  mech/pcb-layout-prep.json
+M  reports/{15-phase5-b7-power-failsafe.md,16-phase5-b7-gui-min.md}
+M  workbench/web/workbench.json
+?? scripts/pcb_layout_plan.py
+?? formal-candidate-b6/{pcb-applied.json,pcb-drc.json,pcb-readback.json}
+?? eda/pcb-bbox.json
+?? mech/outputs/pcb-placement.json
+?? reports/17-phase5-b7-pcb-layout.md
+?? hardware/tmpchmj_8h7.json   ← 与本题无关：内容是 Space Buddy Deck R1 的临时 JSON
+```
+
+## 2. B7-D 声称的关键结果（本会话只读核对，未复跑）
+
+| 声称 | 只读证据 | 核对 |
+|---|---|---|
+| `pcb_Document.importChanges(undefined, true)` 可用，推翻 B7 "无 GUI 返回 false" | `pcb-applied.json` method 字段 | 记录在案；未独立复跑 |
+| PCB 61 器件 / 57 网络 | `pcb-readback.json`：COMPONENT 61、NET 57、refs_found 61、refs_missing []、nets_seen 8/8 | 与文件一致 |
+| 板框 58.00×66.00mm，层 11 | `pcb-applied.json`：size_mm [58.0,66.0] | 与文件一致 |
+| 2×NPTH Ø2.2 / pad Ø4.5，局部 (23,63)/(48,63) | `pcb-applied.json` holes | 与文件一致 |
+| 61/61 布局写回，坐标偏差 0.0 mil | `pcb-placement.json` coverage ok、placed 61 | 与文件一致 |
+| DRC 间距 0；234 No Connection（未布线） | `pcb-drc.json` totalCount 234、byRule Common 234、failedItems 0 | 与文件一致；**未布线≠PASS** |
+| 机械新发现：Ø28 喇叭 @z38 与按键板 26×16 @z52 干涉 232.27mm³ | CHANGELOG B7-D 段（未提交） | 记录在案；未独立复算 |
+
+## 3. 远程审查（B6 基线）三条 vs 当前
+
+1. **电源**：B7 已交付 budget v2（10/10 PASS；F2 SL1206200 50°C 1.5A；TPS22965 16mΩ；
+   3A 点 4.507V；浪涌 1049mA 计算；唯一超限组合 3562mA 登记不支持）。
+2. **失效安全**：B7 已改为硬件默认静音（R_G 上拉 + S3），并修正 B6 的
+   "Pi 死机→shutdown"错误结论（实际 0.458V 使能态；静音靠停钟 standby）。
+3. **机械/PCB**：B7 已统一安装契约（底槽 + 2 沉头柱）并做 3D 装配校验；
+   B7-D 未提交成果进一步完成真实 PCB 导入/板框/布局，但**尚未进入 git/PR**。
+
+## 4. 仍未闭合（审查点名项在列）
+
+- **INMP441 残留**：`mech/params.py`、`mech/mech_params.json`、
+  `architecture/architecture.py/.json/.md` 仍写 INMP441（应为 ICS-43434）。
+  因 `mech_params.json` 属他人未提交改动，本会话未动。
+- **报告 14 旧安装指令**：仍写"四角 M2.5 孔"；报告 16/17 已取代，但缺"已作废"横幅。
+- **ATTRMATCHCODE C_EN**：仍需 1 次 GUI"从库更新器件"（报告 16/17 唯一人工步）。
+- **PCB 未布线**：234 No Connection；未冻结、未出制造回执。
+- **机械干涉**：喇叭↔按键板 232.27mm³（B7-D 发现）。
+- **实物/AI**：C1–C3 未打印测量；首板实测全未执行；GPT 未接入；家长控制待确认。
+- **诚实 FAIL**：`eda_netlist_consistency` 旧注册工程 150 vs 模型 202。
+
+## 5. 待本人决定（三选一）
+
+- **A（推荐）**：授权本会话复核并提交 B7-D（逐项核对证据/隐私/无生产动作），
+  随后做 INMP441 + architecture + 报告 14 的文档同步，并刷新 m5/回执/测试。
+- **B**：由产出 B7-D 的会话自行提交；本会话只做文档同步。
+- **C**：只改干净文件（architecture、报告 14），mech 的 INMP441 留给原会话；
+  注意这会造成机械参数与架构文档暂时不一致。
+
+在决定前，本会话不写任何共享/生成文件。
