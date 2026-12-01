@@ -15,8 +15,8 @@
     "source-data/christmas-buddy/interfaces/interfaces.json"
   ],
   "input_files": 2,
-  "input_digest": "9752c07619e3d9b3ecdd33838e8812cb0ef52a4452f5d49945d281f5ad33648b",
-  "post_input_digest": "9752c07619e3d9b3ecdd33838e8812cb0ef52a4452f5d49945d281f5ad33648b",
+  "input_digest": "e79cda4cc37af756d1da406198004c856b7f632d661d21d63260cd1f0757df89",
+  "post_input_digest": "e79cda4cc37af756d1da406198004c856b7f632d661d21d63260cd1f0757df89",
   "outputs_declared": [
     "source-data/christmas-buddy/eda/netlist.json",
     "source-data/christmas-buddy/eda/erc_report.md"
@@ -25,8 +25,8 @@
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-11-29T08:56:45+00:00",
-  "duration_s": 0.04,
+  "started_at": "2026-12-01T20:14:24+00:00",
+  "duration_s": 0.05,
   "counts": null,
   "output_sha256": "4e2a775c49d2016aee80f2ae9c4eefc74cc7251ad97ef6dcc1a10eea321a37ab",
   "output_tail": "netlist v0.5: 61 devices, 56 nets; ERC errors=0 warns=0"

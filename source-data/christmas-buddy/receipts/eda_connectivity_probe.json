@@ -26,13 +26,13 @@
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-11-29T08:56:40+00:00",
-  "duration_s": 4.22,
+  "started_at": "2026-12-01T20:14:20+00:00",
+  "duration_s": 3.59,
   "counts": {
     "passed": 1,
     "failed": 0,
     "total": 1
   },
-  "output_sha256": "67b40054e0190eb7e31d954913128eb70d19f9b5c6d5d9ef63f70d48eb40e839",
-  "output_tail": "[PASS] 连接实验: 器件 ['R1', 'R2'] / 引脚 {'R1': {'1': 'GND', '2': '$1N1'}, 'R2': {'1': '$1N1', '2': '3V3_MCU'}} / 导出 Netlist_Schematic1_2026-11-29.enet (6500B)\n  页面结构: 文档 11，页面级导线 3，网络名 []"
+  "output_sha256": "ac085d3c0f86851916de2057c22a361055c3d1640e2daf179bf73881c7d5b910",
+  "output_tail": "[PASS] 连接实验: 器件 ['R1', 'R2'] / 引脚 {'R1': {'1': 'GND', '2': '$1N1'}, 'R2': {'1': '$1N1', '2': '3V3_MCU'}} / 导出 Netlist_Schematic1_2026-12-02.enet (6500B)\n  页面结构: 文档 11，页面级导线 3，网络名 []"
 }

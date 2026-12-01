@@ -81,11 +81,11 @@ def build_common_core() -> dict[str, cq.Workplane]:
     b = p["buttons"]
     for i, sx in enumerate((-b["pitch_x"] / 2, b["pitch_x"] / 2)):
         for j, sz in enumerate((-b["pitch_z"] / 2, b["pitch_z"] / 2)):
-            parts[f"btn_{i}{j}"] = box_(6.0, 4.3, 6.0, sx, 30.0 + 0.4 + 2.15, b["z"] + sz)
-    parts["button_board"] = box_(b["board_w"], 0.8, b["board_h"], b["x"], 30.0, b["z"])
+            parts[f"btn_{i}{j}"] = box_(6.0, 4.3, 6.0, sx, b["y"] + 0.4 + 2.15, b["z"] + sz)
+    parts["button_board"] = box_(b["board_w"], 0.8, b["board_h"], b["x"], b["y"], b["z"])
 
     st = p["star"]
-    parts["star_module"] = box_(st["module_w"], 1.6, st["module_h"], st["x"], 31.5, st["z"])
+    parts["star_module"] = box_(st["module_w"], 1.6, st["module_h"], st["x"], st["y"], st["z"])
 
     m = p["mic"]
     parts["mic"] = box_(4.0, 1.8, 3.4, m["x"], 0.9, m["z"])

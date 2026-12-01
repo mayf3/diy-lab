@@ -67,13 +67,13 @@
 | 61 件初始布局（0 碰撞/0 硬 keepout/0 偏差） | `mech/outputs/pcb-placement.json` |
 | 真实 DRC（0 间距 / 234 未布线） | `pcb-drc.json` |
 | 布局契约 v3（61 位号全覆盖、Pi 方向更正、ESP32/排母重叠消除） | `mech/pcb-layout-prep.json` |
-| 机械件-件碰撞补检（发现喇叭/卫星板 232mm³ 干涉） | `mech/outputs/pcb-assembly/assembly.json` |
+| 机械件-件碰撞补检（B7-D3 真实 CAD 复算 461.91mm³，已修正为 0；新暴露 pcb×mic 10.88mm³） | `mech/outputs/pcb-assembly/assembly.json`、`reports/19-phase5-b7d3-mech.md` |
 
 ## 仍 HOLD 的制造阻塞
 
 1. 布线未开始（234 No Connection）。
 2. ATTRMATCHCODE C_EN 归零（本单第 1 步）。
-3. 喇叭 Ø28 与按键卫星板 232mm³ 干涉——机械轮修正。
+3. 喇叭/按键/星星灯干涉——B7-D3 已用真实 CAD 归零；**新阻塞** `pcb×mic 10.88mm³`（ICS-43434 底部拾音孔 vs 正面放置），需 B8 声学/PCB 轮同步 U5 背面 + 板下声孔 + 声管。
 4. 首板实测：3A 最低线压降、浪涌/tR、QOD 放电、conn_trace 毫欧、C_OUT DC-bias。
 5. 固件：IO17 放行协议、Pi 心跳超时→静音、ESP32 任务看门狗、亮度/音量帽。
 6. USB-C 3A 适配器 + 3A 线材（CC 透明头实测）。

@@ -16,8 +16,8 @@
     "source-data/christmas-buddy/mech/mech_params.json"
   ],
   "input_files": 3,
-  "input_digest": "330325da2beac90ca9ad2d9f4f21fed9379853a977a8b0e44195e2b5ff89efd4",
-  "post_input_digest": "330325da2beac90ca9ad2d9f4f21fed9379853a977a8b0e44195e2b5ff89efd4",
+  "input_digest": "a37692ec5213b2d3f55f74348fd159556c5a2223fd8838e417011d2621c9e6bf",
+  "post_input_digest": "a37692ec5213b2d3f55f74348fd159556c5a2223fd8838e417011d2621c9e6bf",
   "outputs_declared": [
     "source-data/christmas-buddy/mech/outputs/",
     "source-data/christmas-buddy/mech/assembly_check.json",
@@ -28,8 +28,8 @@
     "python": "/opt/homebrew/bin/python3.14@3.14.7",
     "cadquery": "2.8.0"
   },
-  "started_at": "2026-12-01T18:41:01+00:00",
-  "duration_s": 65.85,
+  "started_at": "2026-12-01T20:13:10+00:00",
+  "duration_s": 66.38,
   "counts": null,
   "output_sha256": "ee8a17cf1e58658f45081d2f36841923176d3d5c14a9e92b7275c2587aef6534",
   "output_tail": "assembly_check: 26/26 PASS; outputs -> <repo>/source-data/christmas-buddy/mech/outputs"
