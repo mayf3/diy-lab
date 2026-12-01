@@ -1,5 +1,17 @@
 # 版本记录
 
+## Christmas Buddy Phase 5 B7-D3：真实 CAD 干涉复核 + 前端布局修正（2026-12-02）
+
+B7-D 的机械件-件检查脚本复制了一套与真实 CAD 不同的坐标，把 462mm³ 少报成 232mm³；本轮先修证据再修布局。
+
+- **证据修正**：`scripts/mech_pcb_assembly.py` 改为直接复用 `build_mech.build_common_core()`，不再维护第二份喇叭/按键/星星坐标。真实 CAD 复数：喇叭×按键板 **116.14mm³**、喇叭×星星灯 **220.69mm³**、喇叭×下排按键帽 **2×62.54mm³**，合计 **461.91mm³**（旧报告只报 232.27mm³）。
+- **前端布局修正**：喇叭 z 38→**39**；按键卫星板 16→**14mm 高**、z 52→**17.5**、y 参数化 29.5；星星灯 z 26→**61.5**、y 参数化 30.5；格栅行改由 `openings.py` 按喇叭 z±6 派生（33/45）。方案 A/B 真实实体 `mech/assembly_check` **26/26 PASS**，喇叭/按键/星星灯件-件干涉 **0**。
+- **新暴露阻塞（未修）**：真实 CAD `pcb×mic = 10.88mm³`。TDK 产品页 2026-12-02 确认 **ICS-43434 为底部拾音孔（Port Location=Bottom）**，当前机械模型与 PCB 布局都把 U5 放正面，底部端口无法朝向前壳声孔；正确方向需 U5 背面 + 板下 NPTH 声孔 + 约 33mm 声管/密封，或改 top-port/柔性板。本轮不改 PCB 布局，登记在 `assembly.json.blockers` 与 `unknowns`，留 B8 声学/PCB 轮。
+- **采购事实**：TDK 产品页把 ICS-43434 标为 **EOL**；LCSC 现货只够原型，长期复刻需替代料/最后订购。
+- **同步**：`mech/pcb-layout-prep.json` 的 J4/按键/mic 注记、`reports/15/16/17` 的旧 232mm³ 结论、`mech/outputs/pcb-floorplan.*` 已更新；新增 `reports/19-phase5-b7d3-mech.md`。
+- **验证**：`verify_all.py` 22 步 PASS；工作台 **139 测试 OK**；M5 `release_hash=41af5f41…`（26 BOUND / 10 NOT_YET，UNAPPROVED）；站点 62 页。`run_check all` 仍只有已知 `eda_netlist_consistency` FAIL（注册旧工程 150 引脚 vs 模型 202），本轮未改 EDA 工程，如实保留。
+- 仍 HOLD：不采购/下单/通电/代签/合并 main；布线 234 NC、C_EN ATTRMATCHCODE、首板实测、麦克风声学通道均未闭合。
+
 ## Christmas Buddy Phase 5 B7-D2：B7-D 采纳阻塞修复（2026-12-02）
 
 B7-D 方向正确，但 18 号交接报告指出的 3 个采纳阻塞必须先修；本轮逐项复算并修复后，B7-D 证据才可提交。

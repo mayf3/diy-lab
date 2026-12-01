@@ -27,7 +27,7 @@ SPEAKER = PARAMS["speaker"]
 # 径向格栅：槽沿柱面壳体**径向**贯穿（首轮直线网格一半切在体外、二轮旋转盒以 78° 掠射切墙，
 # 均被几何检查抓出后改为严格径向）
 GRILLE_ANGLES = (-32.5, -25.0, -17.5, -10.0, 10.0, 17.5, 25.0, 32.5)  # 度，绕 Z 轴
-GRILLE_ROWS = (32.0, 44.0)
+GRILLE_ROWS = (SPEAKER["z"] - 6.0, SPEAKER["z"] + 6.0)  # 随喇叭中心派生，避免与 params 漂移
 SLOT_R = 41.0                                              # 槽中心半径（墙外侧起）
 GRILLE_SLOTS = [(a, z) for a in GRILLE_ANGLES for z in GRILLE_ROWS]
 

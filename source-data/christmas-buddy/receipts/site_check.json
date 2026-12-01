@@ -19,15 +19,15 @@
     "scripts/video_from_storyboard.py"
   ],
   "input_files": 68,
-  "input_digest": "a7f910cd5446252f9d6138c14f88b753604f8dd32e9205cff9b501fc5e5965db",
-  "post_input_digest": "a7f910cd5446252f9d6138c14f88b753604f8dd32e9205cff9b501fc5e5965db",
+  "input_digest": "2b02ae07eb76bf84a9a327dc23d64558c87ed289cd646600d1a06ec786786079",
+  "post_input_digest": "2b02ae07eb76bf84a9a327dc23d64558c87ed289cd646600d1a06ec786786079",
   "outputs_declared": [],
   "external": [],
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-11-29T08:56:49+00:00",
-  "duration_s": 0.07,
+  "started_at": "2026-12-01T20:14:28+00:00",
+  "duration_s": 0.06,
   "counts": null,
   "output_sha256": "5cb0d0030778d6f76ce9525f4acda516278068ef990b91972ebaf76bab5b12ab",
   "output_tail": "DIY IR: 5 project(s) consistent; two views per project.\nRemotion provenance: ChristmasTentG0: 8 scenes (digital-simulation), HachimoPrepurchase: 8 scenes (technical-schematic)\nContent validation passed: 7 projects, 62 pages, BOM/blockers/sources CSV OK."

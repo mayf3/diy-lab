@@ -1,7 +1,7 @@
 {
   "schema": "eda-project-evidence/1.0",
   "product": "christmas-buddy-v1",
-  "probed_at": "2026-11-29T08:56:49+00:00",
+  "probed_at": "2026-12-01T20:14:28+00:00",
   "tool": "lceda-pro",
   "project": {
     "path": "/Users/yanfenma/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3",
@@ -98,7 +98,7 @@
       "USB_DP_NC"
     ],
     "netlist_sha256": "7bd9bdc5f70a4a68f7f3e475c8e976e4e366c5b35d14d8bc3a4215779416ecc6",
-    "export_file": "Netlist_Schematic1_2026-11-29.enet",
+    "export_file": "Netlist_Schematic1_2026-12-02.enet",
     "export_bytes": 91328,
     "designators": [
       "C_EN",

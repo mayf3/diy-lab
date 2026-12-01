@@ -1,11 +1,11 @@
 {
   "schema": "eda-connectivity-probe/1.0",
-  "checked_at": "2026-11-29T08:56:44+00:00",
+  "checked_at": "2026-12-01T20:14:24+00:00",
   "project": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Connectivity-Probe/CB-Connectivity-Probe.eprj3",
   "export": {
-    "file": "source-data/christmas-buddy/eda/probe/probe-Netlist_Schematic1_2026-11-29.enet",
+    "file": "source-data/christmas-buddy/eda/probe/probe-Netlist_Schematic1_2026-12-02.enet",
     "sha256": "4663e189f412651d057c22fd7c3ec475f139d506abacb5742f573837ffc393be",
-    "name": "Netlist_Schematic1_2026-11-29.enet",
+    "name": "Netlist_Schematic1_2026-12-02.enet",
     "bytes": 6500
   },
   "designators": [

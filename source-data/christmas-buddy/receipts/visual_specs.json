@@ -14,8 +14,8 @@
     "source-data/christmas-buddy/visual/visual_specs.py"
   ],
   "input_files": 1,
-  "input_digest": "146b2871d3fbe8c58ea985d230e9ee617b44a09aa441370c51f056ea125c1466",
-  "post_input_digest": "146b2871d3fbe8c58ea985d230e9ee617b44a09aa441370c51f056ea125c1466",
+  "input_digest": "fa1f35846b87a36c8fd29814e83cc9eda4ae4d8ad93af7967e5381a9dfe64736",
+  "post_input_digest": "fa1f35846b87a36c8fd29814e83cc9eda4ae4d8ad93af7967e5381a9dfe64736",
   "outputs_declared": [
     "source-data/christmas-buddy/visual/visual-specs.json",
     "source-data/christmas-buddy/visual/visual-specs.md"
@@ -24,7 +24,7 @@
   "toolchain": {
     "python": "/opt/homebrew/bin/python3.14@3.14.7"
   },
-  "started_at": "2026-11-29T08:55:23+00:00",
+  "started_at": "2026-12-01T20:13:10+00:00",
   "duration_s": 0.03,
   "counts": null,
   "output_sha256": "957287f4134decf0f81ac2c3a7f0b98355a7561db6b74a67a8834fc0024ec7aa",
