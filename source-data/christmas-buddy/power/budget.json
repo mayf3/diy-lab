@@ -1,13 +1,23 @@
 {
-  "schema": "power-budget/2.0",
+  "schema": "power-budget/2.1",
   "product": "christmas-buddy-v1",
-  "view_date": "2026-11-29",
-  "supersedes": "power-budget/1.0（v1 与 B6/B7 电路不一致：F2、主轨开关、浪涌来源）",
+  "view_date": "2026-12-02",
+  "supersedes": "power-budget/2.0（v2 缺线缆压降、全白+TX 并发、Pi 输入下限；本版修正）",
   "adapter": {
     "v_nom": 5.0,
     "v_min": 4.75,
     "i_max_ma": 3000,
     "note": "Type-C sink 5.1k Rd；3A 能力取决于适配器 Rp 广告与线材——CC 透明头实测义务"
+  },
+  "cable": {
+    "mohm": 45,
+    "spec": "0.5m 20AWG e-marked 3A/60W C-C",
+    "note": "0.5m 20AWG 往返 33.3mΩ + 两端连接器约 12mΩ；更长/更细的线（1m 22AWG≈106mΩ）会使全白/3A 全部越限"
+  },
+  "pi_input": {
+    "v_min_assumed": 4.75,
+    "status": "HOLD",
+    "note": "Pi 官方 product brief 只写 5V/2.5A，未给容差；4.75V 是 USB 5V−5% 保守假设。适配器最低线本身=4.75V，任何串联压降都不满足——需首板实测 Pi 欠压阈值或改 5.1V 适配器，不能写成已通过"
   },
   "params": {
     "adapter_v_min": {
@@ -39,15 +49,23 @@
       "value": 3000,
       "unit": "mA",
       "source_kind": "plan",
-      "source": "USB-C 标准线 60W(3A) 即可；非 e-marked 亦可承载 3A",
-      "note": "采购义务：不得用 0.5A 充电线"
+      "source": "采购只接受 e-marked 3A/60W C-C 线；B7 旧句“非 e-marked 亦可承载 3A”未找到规范依据，不得据此放行",
+      "note": "线材长度/线规/实测压降是硬约束（见 cable_mohm）"
+    },
+    "cable_mohm": {
+      "name": "C-C 线缆+两端连接器估阻（0.5m 20AWG）",
+      "value": 45,
+      "unit": "mΩ",
+      "source_kind": "plan",
+      "source": "20AWG 铜 33.3mΩ/m × 往返 1.0m = 33.3mΩ，加两端连接器约 12mΩ；0.5m 18AWG≈25mΩ、1m 22AWG≈106mΩ——用 sensitivity 表",
+      "note": "首板用毫欧计/四线法实测；线缆是 5V 压降最大单项"
     },
     "pi_idle_ma": {
       "name": "Pi 待机（无头 WiFi on）",
       "value": 140,
       "unit": "mA",
-      "source_kind": "measured",
-      "source": "官方 product brief 区间 + Jeff Geerling 实测 0.5–0.8W 取上限",
+      "source_kind": "plan",
+      "source": "官方 product brief 区间 + 第三方（Jeff Geerling）实测 0.5–0.8W 取上限；非本机实测",
       "note": "B7 实测轮复核"
     },
     "pi_typ_ma": {
@@ -55,15 +73,15 @@
       "value": 320,
       "unit": "mA",
       "source_kind": "plan",
-      "source": "idle 与 stress 实测区间内插",
+      "source": "idle 与 stress 第三方实测区间内插；非本机实测",
       "note": ""
     },
     "pi_peak_ma": {
       "name": "Pi 峰值（4 核+WiFi TX）",
       "value": 520,
       "unit": "mA",
-      "source_kind": "measured",
-      "source": "stress 四核 ≈2.3–2.6W → 460–520mA 取上限",
+      "source_kind": "plan",
+      "source": "第三方 stress 四核 ≈2.3–2.6W → 460–520mA 取上限；非本机实测",
       "note": ""
     },
     "pi_inrush_ma": {
@@ -73,6 +91,14 @@
       "source_kind": "plan",
       "source": "社区实测典型值；PTC 热惯性（秒级）不会因此误动作",
       "note": "首板实测义务"
+    },
+    "pi_v_min": {
+      "name": "Pi 5V 输入保守下限",
+      "value": 4.75,
+      "unit": "V",
+      "source_kind": "plan",
+      "source": "USB 5V−5%；Pi Zero 2 W product brief 只写“5V DC 2.5A”未给容差，故这是保守 HOLD 而非官方保证",
+      "note": "首板实测 Pi 欠压/降频阈值；不足则改 5.1V 适配器或更短线"
     },
     "esp_sleep_ma": {
       "name": "ESP32 modem-sleep",
@@ -179,20 +205,28 @@
       "note": ""
     },
     "f1_r_max_mohm": {
-      "name": "F1 R1max",
+      "name": "F1 R1max（25°C）",
       "value": 16,
       "unit": "mΩ",
       "source_kind": "official",
-      "source": "SL1206400 datasheet",
-      "note": ""
+      "source": "SL1206400 datasheet R1max；50°C 温度系数曲线未取得",
+      "note": "不把 25°C 值冒充 50°C"
     },
     "sw_ron_max_mohm": {
-      "name": "TPS22965 RON max",
+      "name": "TPS22965 RON max（25°C）",
       "value": 25,
       "unit": "mΩ",
       "source_kind": "official",
-      "source": "TI ZHCSA62B：16mΩ typ / 25mΩ max @VBIAS 5V",
-      "note": ""
+      "source": "TI ZHCSA62B：16mΩ typ / 25mΩ max @VBIAS 5V；温度曲线未取得",
+      "note": "不把 25°C 值冒充 50°C"
+    },
+    "series_temp_factor": {
+      "name": "F1+开关 R 的温度/老化放大系数",
+      "value": 1.0,
+      "unit": "ratio",
+      "source_kind": "plan",
+      "source": "基线 1.0 = datasheet Rmax@25°C；50°C 实际未知，sensitivity 给 1.0/1.5/2.0",
+      "note": "若实测/曲线显示 1.5×，正常最坏与全白裕量都会明显缩小"
     },
     "sw_tr_us": {
       "name": "TPS22965 tR（CT=1nF，VIN=5V）",
@@ -227,20 +261,20 @@
       "note": ""
     },
     "conn_trace_mohm": {
-      "name": "连接器+走线+焊点估阻",
+      "name": "板内连接器+走线+焊点估阻（不含线缆）",
       "value": 40,
       "unit": "mΩ",
       "source_kind": "plan",
-      "source": "USB-C 触点 ~20mΩ ×2 + 板内走线/过孔估 20mΩ；无实测——未证义务",
+      "source": "USB-C 母座触点 ~20mΩ + 板内走线/过孔估 20mΩ；不含线缆（见 cable_mohm）",
       "note": "首板毫欧计实测校核"
     },
     "cbulk_uf": {
       "name": "5V_MAIN 上电容合计（C_BULK+C_IN+C_INHF+C_AMP×2）",
       "value": 490.1,
       "unit": "uF",
-      "source_kind": "official",
-      "source": "470+10+0.1+10+0.1（标称）；470µF 铝电解 −20% 容差 → 388µF 最低",
-      "note": ""
+      "source_kind": "plan",
+      "source": "470+10+0.1+10+0.1（标称设计合计，非官方数值）；470µF 铝电解 −20% 容差",
+      "note": "MLCC DC-bias 另计；不是实测"
     }
   },
   "rails": {
@@ -274,19 +308,24 @@
       "amp": 0,
       "led": 100,
       "note": "Pi 浪涌由 C_BULK+PTC 热惯性承担；LED 初始化暗色",
-      "support": "supported",
+      "support": "computed",
+      "verdict": "conditional_pi_hold",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 1135.6,
       "power_w": 5.68,
       "vchain": {
         "load_ma": 1136,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
         "drop_f1_mv": 18.2,
         "drop_switch_mv": 28.4,
         "drop_conn_mv": 45.4,
-        "drop_total_mv": 92.0,
-        "vin_min_v": 4.658,
-        "tpz_margin_mv": 158
+        "drop_cable_mv": 51.1,
+        "drop_total_mv": 143.1,
+        "vin_min_v": 4.607,
+        "buck_margin_mv": 107,
+        "pi_margin_mv": -143
       }
     },
     "boot_steady": {
@@ -294,19 +333,24 @@
       "pi": 520,
       "amp": 0,
       "led": 100,
-      "support": "supported",
+      "support": "computed",
+      "verdict": "conditional_pi_hold",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 655.6,
       "power_w": 3.28,
       "vchain": {
         "load_ma": 656,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
         "drop_f1_mv": 10.5,
         "drop_switch_mv": 16.4,
         "drop_conn_mv": 26.2,
-        "drop_total_mv": 53.1,
-        "vin_min_v": 4.697,
-        "tpz_margin_mv": 197
+        "drop_cable_mv": 29.5,
+        "drop_total_mv": 82.6,
+        "vin_min_v": 4.667,
+        "buck_margin_mv": 167,
+        "pi_margin_mv": -83
       }
     },
     "idle": {
@@ -314,19 +358,24 @@
       "pi": 140,
       "amp": 0,
       "led": 40,
-      "support": "supported",
+      "support": "computed",
+      "verdict": "conditional_pi_hold",
       "esp_3v3": 20,
       "rail_3v3_ma": 25.8,
       "rail_5v_ma": 200.0,
       "power_w": 1.0,
       "vchain": {
         "load_ma": 200,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
         "drop_f1_mv": 3.2,
         "drop_switch_mv": 5.0,
         "drop_conn_mv": 8.0,
-        "drop_total_mv": 16.2,
-        "vin_min_v": 4.734,
-        "tpz_margin_mv": 234
+        "drop_cable_mv": 9.0,
+        "drop_total_mv": 25.2,
+        "vin_min_v": 4.725,
+        "buck_margin_mv": 225,
+        "pi_margin_mv": -25
       }
     },
     "listening": {
@@ -334,19 +383,24 @@
       "pi": 320,
       "amp": 0,
       "led": 200,
-      "support": "supported",
+      "support": "computed",
+      "verdict": "conditional_pi_hold",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 555.6,
       "power_w": 2.78,
       "vchain": {
         "load_ma": 556,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
         "drop_f1_mv": 8.9,
         "drop_switch_mv": 13.9,
         "drop_conn_mv": 22.2,
-        "drop_total_mv": 45.0,
-        "vin_min_v": 4.705,
-        "tpz_margin_mv": 205
+        "drop_cable_mv": 25.0,
+        "drop_total_mv": 70.0,
+        "vin_min_v": 4.68,
+        "buck_margin_mv": 180,
+        "pi_margin_mv": -70
       }
     },
     "thinking": {
@@ -355,19 +409,24 @@
       "amp": 0,
       "led": 150,
       "esp3v3": 345,
-      "support": "supported",
+      "support": "computed",
+      "verdict": "conditional_pi_hold",
       "esp_3v3": 345,
       "rail_3v3_ma": 350.8,
       "rail_5v_ma": 742.4,
       "power_w": 3.71,
       "vchain": {
         "load_ma": 742,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
         "drop_f1_mv": 11.9,
         "drop_switch_mv": 18.6,
         "drop_conn_mv": 29.7,
-        "drop_total_mv": 60.1,
-        "vin_min_v": 4.69,
-        "tpz_margin_mv": 190
+        "drop_cable_mv": 33.4,
+        "drop_total_mv": 93.5,
+        "vin_min_v": 4.656,
+        "buck_margin_mv": 156,
+        "pi_margin_mv": -94
       }
     },
     "speaking": {
@@ -375,19 +434,24 @@
       "pi": 320,
       "amp": 290,
       "led": 200,
-      "support": "supported",
+      "support": "computed",
+      "verdict": "conditional_pi_hold",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 845.6,
       "power_w": 4.23,
       "vchain": {
         "load_ma": 846,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
         "drop_f1_mv": 13.5,
         "drop_switch_mv": 21.1,
         "drop_conn_mv": 33.8,
-        "drop_total_mv": 68.5,
-        "vin_min_v": 4.682,
-        "tpz_margin_mv": 182
+        "drop_cable_mv": 38.1,
+        "drop_total_mv": 106.5,
+        "vin_min_v": 4.643,
+        "buck_margin_mv": 143,
+        "pi_margin_mv": -107
       }
     },
     "magic": {
@@ -395,59 +459,177 @@
       "pi": 320,
       "amp": 290,
       "led": 792,
-      "support": "supported",
+      "support": "computed",
+      "verdict": "conditional_pi_hold",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 1437.6,
       "power_w": 7.19,
       "vchain": {
         "load_ma": 1438,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
         "drop_f1_mv": 23.0,
         "drop_switch_mv": 35.9,
         "drop_conn_mv": 57.5,
-        "drop_total_mv": 116.4,
-        "vin_min_v": 4.634,
-        "tpz_margin_mv": 134
+        "drop_cable_mv": 64.7,
+        "drop_total_mv": 181.1,
+        "vin_min_v": 4.569,
+        "buck_margin_mv": 69,
+        "pi_margin_mv": -181
+      }
+    },
+    "magic_tx": {
+      "name": "魔法灯效 + 1W + WiFi TX 同时（固件应串行化）",
+      "pi": 320,
+      "amp": 290,
+      "led": 792,
+      "esp3v3": 345,
+      "support": "computed",
+      "verdict": "conditional_pi_hold",
+      "esp_3v3": 345,
+      "rail_3v3_ma": 350.8,
+      "rail_5v_ma": 1674.4,
+      "power_w": 8.37,
+      "vchain": {
+        "load_ma": 1674,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
+        "drop_f1_mv": 26.8,
+        "drop_switch_mv": 41.9,
+        "drop_conn_mv": 67.0,
+        "drop_cable_mv": 75.3,
+        "drop_total_mv": 211.0,
+        "vin_min_v": 4.539,
+        "buck_margin_mv": 39,
+        "pi_margin_mv": -211
+      }
+    },
+    "full_white_audio_off": {
+      "name": "主灯组全白 + 功放静音（扩展关）",
+      "pi": 520,
+      "amp": 0,
+      "led": 1320,
+      "support": "limit_check",
+      "verdict": "conditional_pi_hold",
+      "esp_3v3": 40,
+      "rail_3v3_ma": 45.8,
+      "rail_5v_ma": 1875.6,
+      "power_w": 9.38,
+      "vchain": {
+        "load_ma": 1876,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
+        "drop_f1_mv": 30.0,
+        "drop_switch_mv": 46.9,
+        "drop_conn_mv": 75.0,
+        "drop_cable_mv": 84.4,
+        "drop_total_mv": 236.3,
+        "vin_min_v": 4.514,
+        "buck_margin_mv": 14,
+        "pi_margin_mv": -236
       }
     },
     "full_white": {
-      "name": "主灯组全白（22 颗，硬件允许的短时场景）",
+      "name": "主灯组全白 + 1W 峰值（22 颗，扩展关）",
       "pi": 520,
       "amp": 400,
       "led": 1320,
-      "support": "supported_short_term",
+      "support": "limit_check",
+      "verdict": "unsupported_buck",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 2275.6,
       "power_w": 11.38,
       "vchain": {
         "load_ma": 2276,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
         "drop_f1_mv": 36.4,
         "drop_switch_mv": 56.9,
         "drop_conn_mv": 91.0,
-        "drop_total_mv": 184.3,
-        "vin_min_v": 4.566,
-        "tpz_margin_mv": 66
+        "drop_cable_mv": 102.4,
+        "drop_total_mv": 286.7,
+        "vin_min_v": 4.463,
+        "buck_margin_mv": -37,
+        "pi_margin_mv": -287
+      }
+    },
+    "full_white_tx": {
+      "name": "主灯组全白 + 1W 峰值 + WiFi TX",
+      "pi": 520,
+      "amp": 400,
+      "led": 1320,
+      "esp3v3": 345,
+      "support": "limit_check",
+      "verdict": "unsupported_buck",
+      "esp_3v3": 345,
+      "rail_3v3_ma": 350.8,
+      "rail_5v_ma": 2512.4,
+      "power_w": 12.56,
+      "vchain": {
+        "load_ma": 2512,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
+        "drop_f1_mv": 40.2,
+        "drop_switch_mv": 62.8,
+        "drop_conn_mv": 100.5,
+        "drop_cable_mv": 113.1,
+        "drop_total_mv": 316.6,
+        "vin_min_v": 4.433,
+        "buck_margin_mv": -67,
+        "pi_margin_mv": -317
       }
     },
     "full_white_ext": {
-      "name": "全白+扩展+功放峰值（2876mA，17mV 裕量——条件支持）",
+      "name": "全白+扩展+功放峰值（不含 WiFi TX）",
       "pi": 520,
       "amp": 400,
       "led": 1920,
-      "support": "conditional",
+      "support": "limit_check",
+      "verdict": "unsupported_buck",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 2875.6,
       "power_w": 14.38,
       "vchain": {
         "load_ma": 2876,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
         "drop_f1_mv": 46.0,
         "drop_switch_mv": 71.9,
         "drop_conn_mv": 115.0,
-        "drop_total_mv": 232.9,
-        "vin_min_v": 4.517,
-        "tpz_margin_mv": 17
+        "drop_cable_mv": 129.4,
+        "drop_total_mv": 362.3,
+        "vin_min_v": 4.388,
+        "buck_margin_mv": -112,
+        "pi_margin_mv": -362
+      }
+    },
+    "full_white_ext_tx": {
+      "name": "全白+扩展+功放峰值+WiFi TX（真实最坏并发）",
+      "pi": 520,
+      "amp": 400,
+      "led": 1920,
+      "esp3v3": 345,
+      "support": "limit_check",
+      "verdict": "unsupported_adapter",
+      "esp_3v3": 345,
+      "rail_3v3_ma": 350.8,
+      "rail_5v_ma": 3112.4,
+      "power_w": 15.56,
+      "vchain": {
+        "load_ma": 3112,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
+        "drop_f1_mv": 49.8,
+        "drop_switch_mv": 77.8,
+        "drop_conn_mv": 124.5,
+        "drop_cable_mv": 140.1,
+        "drop_total_mv": 392.2,
+        "vin_min_v": 4.358,
+        "buck_margin_mv": -142,
+        "pi_margin_mv": -392
       }
     },
     "amp_fault": {
@@ -456,43 +638,54 @@
       "amp": 850,
       "led": 480,
       "support": "unsupported_software",
+      "verdict": "unsupported_software",
       "esp_3v3": 40,
       "rail_3v3_ma": 45.8,
       "rail_5v_ma": 1685.6,
       "power_w": 8.43,
       "vchain": {
         "load_ma": 1686,
+        "cable_mohm": 45,
+        "temp_factor": 1.0,
         "drop_f1_mv": 27.0,
         "drop_switch_mv": 42.1,
         "drop_conn_mv": 67.4,
-        "drop_total_mv": 136.5,
-        "vin_min_v": 4.613,
-        "tpz_margin_mv": 113
+        "drop_cable_mv": 75.9,
+        "drop_total_mv": 212.4,
+        "vin_min_v": 4.538,
+        "buck_margin_mv": 38,
+        "pi_margin_mv": -212
       }
     }
   },
-  "regular_worst_5v_ma": 1437.6,
+  "regular_worst_5v_ma": 1674.4,
   "inrush": {
     "cap_min_uf": 392.1,
     "tr_us": 1869,
     "peak_ma": 1049,
-    "vin_dip_mv": 85.0,
+    "vin_dip_mv": 132.2,
     "r_board_mohm": 81.0,
+    "r_total_mohm": 126.0,
+    "cable_mohm": 45,
     "boot_combined_peak_ma": 2184.5,
-    "boot_combined_vin_min_v": 4.573,
-    "boot_combined_margin_mv": 73,
-    "method": "TPS22965 官方斜率（Table 1）× 负载电容；浪涌由适配器提供；板内压降 I×(F1+RON+连接/走线)，适配器瞬态未计——首板示波器义务",
+    "boot_combined_vin_min_v": 4.475,
+    "boot_combined_margin_mv": -25,
+    "method": "TPS22965 官方斜率（Table 1）× 负载电容；浪涌由适配器提供；压降 I×(F1+RON+板内连接/走线+线缆)，适配器瞬态未计——首板示波器义务",
     "input_cap_note": "不能用 11µF 输入电容按 ΔV=I·t/C 单独承担（会得到 178V）；470µF 在开关输出侧，充电电荷来自适配器 3A",
     "mos_gate_rc_note": "v1 曾隐含把栅极 RC≈10ms 当上升时间；B7 已废除：AO3401A 无受控斜率，该路径已由 TPS22965 替换，浪涌只认官方 tR"
   },
   "adapter_max_vchain": {
     "load_ma": 3000,
+    "cable_mohm": 45,
+    "temp_factor": 1.0,
     "drop_f1_mv": 48.0,
     "drop_switch_mv": 75.0,
     "drop_conn_mv": 120.0,
-    "drop_total_mv": 243.0,
-    "vin_min_v": 4.507,
-    "tpz_margin_mv": 7
+    "drop_cable_mv": 135.0,
+    "drop_total_mv": 378.0,
+    "vin_min_v": 4.372,
+    "buck_margin_mv": -128,
+    "pi_margin_mv": -378
   },
   "switch_loss": {
     "full_white_mw": 129.5,
@@ -512,6 +705,11 @@
       "name": "全白+扩展+功放满功率+Pi 峰值",
       "rail_5v_ma": 3562,
       "reason": "3562mA > 适配器 3000mA 且 > F1@50°C 3000mA——适配器限流会拉垮 5V 轨；亮度帽/音量帽/扩展口默认关（固件义务）"
+    },
+    {
+      "name": "全白+扩展+功放峰值+WiFi TX（无 3W 异常）",
+      "rail_5v_ma": 3112.4,
+      "reason": "3112mA > 适配器 3000mA；即使适配器不限流，按 45mΩ 线缆的压降也会把 TPS563201 输入拉到 4.358V，低于 4.5V——固件必须禁止"
     }
   ],
   "trace_widths": {
@@ -544,7 +742,7 @@
     {
       "check": "F2@50°C ≥ 主灯组全白（1.32A）",
       "result": "PASS",
-      "detail": "1500mA ≥ 1320mA（v1 的 nSMD150 1.17mA 不满足 → 已改 SL1206200）"
+      "detail": "1500mA ≥ 1320mA（v1 的 nSMD150 1.17A 不满足 → 已改 SL1206200）"
     },
     {
       "check": "F3@50°C ≥ 扩展灯（0.6A）",
@@ -559,7 +757,7 @@
     {
       "check": "常规最坏 ×1.5 ≤ 适配器 3A",
       "result": "PASS",
-      "detail": "1438mA ×1.5 = 2156mA"
+      "detail": "1674mA ×1.5 = 2512mA"
     },
     {
       "check": "全白并发 ≤ 适配器 3A",
@@ -567,9 +765,14 @@
       "detail": "2276mA ≤ 3000mA"
     },
     {
-      "check": "全白并发 最低线输入 ≥ TPS563201 推荐 4.5V",
+      "check": "全白+扩展（不含 TX）≤ 适配器 3A",
       "result": "PASS",
-      "detail": "4.75V − 184.3mV = 4.566V（裕量 66mV，计算值——首板实测义务）"
+      "detail": "2876mA ≤ 3000mA"
+    },
+    {
+      "check": "全白+扩展+TX 已登记为不支持",
+      "result": "PASS",
+      "detail": "3112mA > 3000mA；不是可工作点"
     },
     {
       "check": "3V3 轨 ≥ ESP32 TX + 麦 + 杂项",
@@ -597,16 +800,6 @@
       "detail": "Pi 启动 1136mA + 浪涌 1049mA = 2184mA（保守叠加）"
     },
     {
-      "check": "开机 + 浪涌最低线 ≥ TPS563201 4.5V",
-      "result": "PASS",
-      "detail": "4.75V − 2184mA × 81mΩ = 4.573V（裕量 73mV；适配器瞬态未计）"
-    },
-    {
-      "check": "适配器 3A 满限输入 ≥ 4.5V（7mV，计算）",
-      "result": "PASS",
-      "detail": "4.75V − 243.0mV = 4.507V（裕量 7mV——计算通过但必须首板实测；不足则降设计最大电流/加第三枚 22µF/改更低 Vin buck）"
-    },
-    {
       "check": "TPS22965 全白功耗（计算）",
       "result": "PASS",
       "detail": "I²×RON(max) = 2.276²×25mΩ = 129.5mW（3A 满限 225.0mW；θJA/温升未实测）"
@@ -619,21 +812,783 @@
     {
       "check": "USB-C 母座/线材 ≥ 适配器 3A",
       "result": "PASS",
-      "detail": "母座 5000mA、线材 3000mA ≥ 适配器 3000mA；实际 CC Rp 广告与线材压降仍需透明头/毫欧实测"
+      "detail": "母座 5000mA、线材 3000mA ≥ 适配器 3000mA；实际 CC Rp 广告、e-marker 与线材压降仍需透明头/毫欧实测"
     },
     {
       "check": "硬件极限组合已登记为不支持",
       "result": "PASS",
-      "detail": "全白+扩展+功放满功率+Pi 峰值 = 3562mA > 3000mA；单项（全白 2276mA、全白+扩展 2876mA、功放满功率 1922mA）都在适配器与 F1@50°C 之内——真正的禁区只有『全部同时』；固件帽（亮度≤60%、音量≤1W、扩展口默认关）必须落地并在 M2 验收"
+      "detail": "全白+扩展+功放满功率+Pi 峰值 = 3562mA > 3000mA；固件帽（亮度≤60%、音量≤1W、扩展口默认关）必须落地并在 M2 验收"
+    }
+  ],
+  "design_limits": [
+    {
+      "check": "正常最坏 magic_tx 最低线 ≥ TPS563201 4.5V",
+      "result": "PASS",
+      "detail": "4.75V − 211.0mV = 4.539V（裕量 39mV，含 45mΩ 线缆；首板实测义务）"
+    },
+    {
+      "check": "全白+功放 最低线 ≥ TPS563201 4.5V",
+      "result": "LIMIT",
+      "detail": "4.75V − 286.7mV = 4.463V；全白+1W 不是 4.75V 最低线下的可工作点"
+    },
+    {
+      "check": "全白+功放+TX 最低线 ≥ TPS563201 4.5V",
+      "result": "LIMIT",
+      "detail": "4.433V；WiFi TX 与全白/功放并发必须由固件串行化"
+    },
+    {
+      "check": "全白+扩展+功放+TX 最低线 ≥ TPS563201 4.5V",
+      "result": "LIMIT",
+      "detail": "4.358V；这是明确不支持组合"
+    },
+    {
+      "check": "开机+浪涌最低线 ≥ TPS563201 4.5V",
+      "result": "LIMIT",
+      "detail": "4.75V − 2184mA × 126mΩ = 4.475V（裕量 -25mV；适配器瞬态未计，首板示波器义务）"
+    },
+    {
+      "check": "适配器 3A 满限输入 ≥ TPS563201 4.5V",
+      "result": "LIMIT",
+      "detail": "4.75V − 378.0mV = 4.372V；3A 不是设计工作点，只是适配器限流点"
+    },
+    {
+      "check": "Pi 5V 输入 ≥ 4.75V（保守假设）",
+      "result": "HOLD",
+      "detail": "适配器最低线本身=4.75V，任何串联压降都会低于 4.75V；这不是可实现的保证。需首板实测 Pi 实际欠压阈值，或改用 5.1V 适配器；不能把 4.75V 当已通过"
+    }
+  ],
+  "sensitivity": [
+    {
+      "scenario": "magic",
+      "load_ma": 1438,
+      "cable_mohm": 25,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.598,
+      "buck_margin_mv": 98,
+      "pi_margin_mv": -152
+    },
+    {
+      "scenario": "magic",
+      "load_ma": 1438,
+      "cable_mohm": 25,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.568,
+      "buck_margin_mv": 68,
+      "pi_margin_mv": -182
+    },
+    {
+      "scenario": "magic",
+      "load_ma": 1438,
+      "cable_mohm": 25,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.539,
+      "buck_margin_mv": 39,
+      "pi_margin_mv": -211
+    },
+    {
+      "scenario": "magic",
+      "load_ma": 1438,
+      "cable_mohm": 45,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.569,
+      "buck_margin_mv": 69,
+      "pi_margin_mv": -181
+    },
+    {
+      "scenario": "magic",
+      "load_ma": 1438,
+      "cable_mohm": 45,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.539,
+      "buck_margin_mv": 39,
+      "pi_margin_mv": -211
+    },
+    {
+      "scenario": "magic",
+      "load_ma": 1438,
+      "cable_mohm": 45,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.51,
+      "buck_margin_mv": 10,
+      "pi_margin_mv": -240
+    },
+    {
+      "scenario": "magic",
+      "load_ma": 1438,
+      "cable_mohm": 70,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.533,
+      "buck_margin_mv": 33,
+      "pi_margin_mv": -217
+    },
+    {
+      "scenario": "magic",
+      "load_ma": 1438,
+      "cable_mohm": 70,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.503,
+      "buck_margin_mv": 3,
+      "pi_margin_mv": -247
+    },
+    {
+      "scenario": "magic",
+      "load_ma": 1438,
+      "cable_mohm": 70,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.474,
+      "buck_margin_mv": -26,
+      "pi_margin_mv": -276
+    },
+    {
+      "scenario": "magic",
+      "load_ma": 1438,
+      "cable_mohm": 106,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.481,
+      "buck_margin_mv": -19,
+      "pi_margin_mv": -269
+    },
+    {
+      "scenario": "magic",
+      "load_ma": 1438,
+      "cable_mohm": 106,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.452,
+      "buck_margin_mv": -48,
+      "pi_margin_mv": -298
+    },
+    {
+      "scenario": "magic",
+      "load_ma": 1438,
+      "cable_mohm": 106,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.422,
+      "buck_margin_mv": -78,
+      "pi_margin_mv": -328
+    },
+    {
+      "scenario": "magic_tx",
+      "load_ma": 1674,
+      "cable_mohm": 25,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.573,
+      "buck_margin_mv": 73,
+      "pi_margin_mv": -177
+    },
+    {
+      "scenario": "magic_tx",
+      "load_ma": 1674,
+      "cable_mohm": 25,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.538,
+      "buck_margin_mv": 38,
+      "pi_margin_mv": -212
+    },
+    {
+      "scenario": "magic_tx",
+      "load_ma": 1674,
+      "cable_mohm": 25,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.504,
+      "buck_margin_mv": 4,
+      "pi_margin_mv": -246
+    },
+    {
+      "scenario": "magic_tx",
+      "load_ma": 1674,
+      "cable_mohm": 45,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.539,
+      "buck_margin_mv": 39,
+      "pi_margin_mv": -211
+    },
+    {
+      "scenario": "magic_tx",
+      "load_ma": 1674,
+      "cable_mohm": 45,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.505,
+      "buck_margin_mv": 5,
+      "pi_margin_mv": -245
+    },
+    {
+      "scenario": "magic_tx",
+      "load_ma": 1674,
+      "cable_mohm": 45,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.47,
+      "buck_margin_mv": -30,
+      "pi_margin_mv": -280
+    },
+    {
+      "scenario": "magic_tx",
+      "load_ma": 1674,
+      "cable_mohm": 70,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.497,
+      "buck_margin_mv": -3,
+      "pi_margin_mv": -253
+    },
+    {
+      "scenario": "magic_tx",
+      "load_ma": 1674,
+      "cable_mohm": 70,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.463,
+      "buck_margin_mv": -37,
+      "pi_margin_mv": -287
+    },
+    {
+      "scenario": "magic_tx",
+      "load_ma": 1674,
+      "cable_mohm": 70,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.429,
+      "buck_margin_mv": -71,
+      "pi_margin_mv": -321
+    },
+    {
+      "scenario": "magic_tx",
+      "load_ma": 1674,
+      "cable_mohm": 106,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.437,
+      "buck_margin_mv": -63,
+      "pi_margin_mv": -313
+    },
+    {
+      "scenario": "magic_tx",
+      "load_ma": 1674,
+      "cable_mohm": 106,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.403,
+      "buck_margin_mv": -97,
+      "pi_margin_mv": -347
+    },
+    {
+      "scenario": "magic_tx",
+      "load_ma": 1674,
+      "cable_mohm": 106,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.368,
+      "buck_margin_mv": -132,
+      "pi_margin_mv": -382
+    },
+    {
+      "scenario": "full_white_audio_off",
+      "load_ma": 1876,
+      "cable_mohm": 25,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.551,
+      "buck_margin_mv": 51,
+      "pi_margin_mv": -199
+    },
+    {
+      "scenario": "full_white_audio_off",
+      "load_ma": 1876,
+      "cable_mohm": 25,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.513,
+      "buck_margin_mv": 13,
+      "pi_margin_mv": -237
+    },
+    {
+      "scenario": "full_white_audio_off",
+      "load_ma": 1876,
+      "cable_mohm": 25,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.474,
+      "buck_margin_mv": -26,
+      "pi_margin_mv": -276
+    },
+    {
+      "scenario": "full_white_audio_off",
+      "load_ma": 1876,
+      "cable_mohm": 45,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.514,
+      "buck_margin_mv": 14,
+      "pi_margin_mv": -236
+    },
+    {
+      "scenario": "full_white_audio_off",
+      "load_ma": 1876,
+      "cable_mohm": 45,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.475,
+      "buck_margin_mv": -25,
+      "pi_margin_mv": -275
+    },
+    {
+      "scenario": "full_white_audio_off",
+      "load_ma": 1876,
+      "cable_mohm": 45,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.437,
+      "buck_margin_mv": -63,
+      "pi_margin_mv": -313
+    },
+    {
+      "scenario": "full_white_audio_off",
+      "load_ma": 1876,
+      "cable_mohm": 70,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.467,
+      "buck_margin_mv": -33,
+      "pi_margin_mv": -283
+    },
+    {
+      "scenario": "full_white_audio_off",
+      "load_ma": 1876,
+      "cable_mohm": 70,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.428,
+      "buck_margin_mv": -72,
+      "pi_margin_mv": -322
+    },
+    {
+      "scenario": "full_white_audio_off",
+      "load_ma": 1876,
+      "cable_mohm": 70,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.39,
+      "buck_margin_mv": -110,
+      "pi_margin_mv": -360
+    },
+    {
+      "scenario": "full_white_audio_off",
+      "load_ma": 1876,
+      "cable_mohm": 106,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.399,
+      "buck_margin_mv": -101,
+      "pi_margin_mv": -351
+    },
+    {
+      "scenario": "full_white_audio_off",
+      "load_ma": 1876,
+      "cable_mohm": 106,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.361,
+      "buck_margin_mv": -139,
+      "pi_margin_mv": -389
+    },
+    {
+      "scenario": "full_white_audio_off",
+      "load_ma": 1876,
+      "cable_mohm": 106,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.322,
+      "buck_margin_mv": -178,
+      "pi_margin_mv": -428
+    },
+    {
+      "scenario": "full_white",
+      "load_ma": 2276,
+      "cable_mohm": 25,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.509,
+      "buck_margin_mv": 9,
+      "pi_margin_mv": -241
+    },
+    {
+      "scenario": "full_white",
+      "load_ma": 2276,
+      "cable_mohm": 25,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.462,
+      "buck_margin_mv": -38,
+      "pi_margin_mv": -288
+    },
+    {
+      "scenario": "full_white",
+      "load_ma": 2276,
+      "cable_mohm": 25,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.415,
+      "buck_margin_mv": -85,
+      "pi_margin_mv": -335
+    },
+    {
+      "scenario": "full_white",
+      "load_ma": 2276,
+      "cable_mohm": 45,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.463,
+      "buck_margin_mv": -37,
+      "pi_margin_mv": -287
+    },
+    {
+      "scenario": "full_white",
+      "load_ma": 2276,
+      "cable_mohm": 45,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.417,
+      "buck_margin_mv": -83,
+      "pi_margin_mv": -333
+    },
+    {
+      "scenario": "full_white",
+      "load_ma": 2276,
+      "cable_mohm": 45,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.37,
+      "buck_margin_mv": -130,
+      "pi_margin_mv": -380
+    },
+    {
+      "scenario": "full_white",
+      "load_ma": 2276,
+      "cable_mohm": 70,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.406,
+      "buck_margin_mv": -94,
+      "pi_margin_mv": -344
+    },
+    {
+      "scenario": "full_white",
+      "load_ma": 2276,
+      "cable_mohm": 70,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.36,
+      "buck_margin_mv": -140,
+      "pi_margin_mv": -390
+    },
+    {
+      "scenario": "full_white",
+      "load_ma": 2276,
+      "cable_mohm": 70,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.313,
+      "buck_margin_mv": -187,
+      "pi_margin_mv": -437
+    },
+    {
+      "scenario": "full_white",
+      "load_ma": 2276,
+      "cable_mohm": 106,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.324,
+      "buck_margin_mv": -176,
+      "pi_margin_mv": -426
+    },
+    {
+      "scenario": "full_white",
+      "load_ma": 2276,
+      "cable_mohm": 106,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.278,
+      "buck_margin_mv": -222,
+      "pi_margin_mv": -472
+    },
+    {
+      "scenario": "full_white",
+      "load_ma": 2276,
+      "cable_mohm": 106,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.231,
+      "buck_margin_mv": -269,
+      "pi_margin_mv": -519
+    },
+    {
+      "scenario": "full_white_tx",
+      "load_ma": 2512,
+      "cable_mohm": 25,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.484,
+      "buck_margin_mv": -16,
+      "pi_margin_mv": -266
+    },
+    {
+      "scenario": "full_white_tx",
+      "load_ma": 2512,
+      "cable_mohm": 25,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.432,
+      "buck_margin_mv": -68,
+      "pi_margin_mv": -318
+    },
+    {
+      "scenario": "full_white_tx",
+      "load_ma": 2512,
+      "cable_mohm": 25,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.381,
+      "buck_margin_mv": -119,
+      "pi_margin_mv": -369
+    },
+    {
+      "scenario": "full_white_tx",
+      "load_ma": 2512,
+      "cable_mohm": 45,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.433,
+      "buck_margin_mv": -67,
+      "pi_margin_mv": -317
+    },
+    {
+      "scenario": "full_white_tx",
+      "load_ma": 2512,
+      "cable_mohm": 45,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.382,
+      "buck_margin_mv": -118,
+      "pi_margin_mv": -368
+    },
+    {
+      "scenario": "full_white_tx",
+      "load_ma": 2512,
+      "cable_mohm": 45,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.33,
+      "buck_margin_mv": -170,
+      "pi_margin_mv": -420
+    },
+    {
+      "scenario": "full_white_tx",
+      "load_ma": 2512,
+      "cable_mohm": 70,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.371,
+      "buck_margin_mv": -129,
+      "pi_margin_mv": -379
+    },
+    {
+      "scenario": "full_white_tx",
+      "load_ma": 2512,
+      "cable_mohm": 70,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.319,
+      "buck_margin_mv": -181,
+      "pi_margin_mv": -431
+    },
+    {
+      "scenario": "full_white_tx",
+      "load_ma": 2512,
+      "cable_mohm": 70,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.268,
+      "buck_margin_mv": -232,
+      "pi_margin_mv": -482
+    },
+    {
+      "scenario": "full_white_tx",
+      "load_ma": 2512,
+      "cable_mohm": 106,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.28,
+      "buck_margin_mv": -220,
+      "pi_margin_mv": -470
+    },
+    {
+      "scenario": "full_white_tx",
+      "load_ma": 2512,
+      "cable_mohm": 106,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.229,
+      "buck_margin_mv": -271,
+      "pi_margin_mv": -521
+    },
+    {
+      "scenario": "full_white_tx",
+      "load_ma": 2512,
+      "cable_mohm": 106,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.177,
+      "buck_margin_mv": -323,
+      "pi_margin_mv": -573
+    },
+    {
+      "scenario": "full_white_ext_tx",
+      "load_ma": 3112,
+      "cable_mohm": 25,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.42,
+      "buck_margin_mv": -80,
+      "pi_margin_mv": -330
+    },
+    {
+      "scenario": "full_white_ext_tx",
+      "load_ma": 3112,
+      "cable_mohm": 25,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.356,
+      "buck_margin_mv": -144,
+      "pi_margin_mv": -394
+    },
+    {
+      "scenario": "full_white_ext_tx",
+      "load_ma": 3112,
+      "cable_mohm": 25,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.292,
+      "buck_margin_mv": -208,
+      "pi_margin_mv": -458
+    },
+    {
+      "scenario": "full_white_ext_tx",
+      "load_ma": 3112,
+      "cable_mohm": 45,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.358,
+      "buck_margin_mv": -142,
+      "pi_margin_mv": -392
+    },
+    {
+      "scenario": "full_white_ext_tx",
+      "load_ma": 3112,
+      "cable_mohm": 45,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.294,
+      "buck_margin_mv": -206,
+      "pi_margin_mv": -456
+    },
+    {
+      "scenario": "full_white_ext_tx",
+      "load_ma": 3112,
+      "cable_mohm": 45,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.23,
+      "buck_margin_mv": -270,
+      "pi_margin_mv": -520
+    },
+    {
+      "scenario": "full_white_ext_tx",
+      "load_ma": 3112,
+      "cable_mohm": 70,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.28,
+      "buck_margin_mv": -220,
+      "pi_margin_mv": -470
+    },
+    {
+      "scenario": "full_white_ext_tx",
+      "load_ma": 3112,
+      "cable_mohm": 70,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.216,
+      "buck_margin_mv": -284,
+      "pi_margin_mv": -534
+    },
+    {
+      "scenario": "full_white_ext_tx",
+      "load_ma": 3112,
+      "cable_mohm": 70,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.152,
+      "buck_margin_mv": -348,
+      "pi_margin_mv": -598
+    },
+    {
+      "scenario": "full_white_ext_tx",
+      "load_ma": 3112,
+      "cable_mohm": 106,
+      "temp_factor": 1.0,
+      "vin_min_v": 4.168,
+      "buck_margin_mv": -332,
+      "pi_margin_mv": -582
+    },
+    {
+      "scenario": "full_white_ext_tx",
+      "load_ma": 3112,
+      "cable_mohm": 106,
+      "temp_factor": 1.5,
+      "vin_min_v": 4.104,
+      "buck_margin_mv": -396,
+      "pi_margin_mv": -646
+    },
+    {
+      "scenario": "full_white_ext_tx",
+      "load_ma": 3112,
+      "cable_mohm": 106,
+      "temp_factor": 2.0,
+      "vin_min_v": 4.04,
+      "buck_margin_mv": -460,
+      "pi_margin_mv": -710
+    }
+  ],
+  "max_current": [
+    {
+      "cable_mohm": 25,
+      "temp_factor": 1.0,
+      "r_total_mohm": 106.0,
+      "i_max_ma_at_buck_4v5": 2358
+    },
+    {
+      "cable_mohm": 25,
+      "temp_factor": 1.5,
+      "r_total_mohm": 126.5,
+      "i_max_ma_at_buck_4v5": 1976
+    },
+    {
+      "cable_mohm": 25,
+      "temp_factor": 2.0,
+      "r_total_mohm": 147.0,
+      "i_max_ma_at_buck_4v5": 1701
+    },
+    {
+      "cable_mohm": 45,
+      "temp_factor": 1.0,
+      "r_total_mohm": 126.0,
+      "i_max_ma_at_buck_4v5": 1984
+    },
+    {
+      "cable_mohm": 45,
+      "temp_factor": 1.5,
+      "r_total_mohm": 146.5,
+      "i_max_ma_at_buck_4v5": 1706
+    },
+    {
+      "cable_mohm": 45,
+      "temp_factor": 2.0,
+      "r_total_mohm": 167.0,
+      "i_max_ma_at_buck_4v5": 1497
+    },
+    {
+      "cable_mohm": 70,
+      "temp_factor": 1.0,
+      "r_total_mohm": 151.0,
+      "i_max_ma_at_buck_4v5": 1656
+    },
+    {
+      "cable_mohm": 70,
+      "temp_factor": 1.5,
+      "r_total_mohm": 171.5,
+      "i_max_ma_at_buck_4v5": 1458
+    },
+    {
+      "cable_mohm": 70,
+      "temp_factor": 2.0,
+      "r_total_mohm": 192.0,
+      "i_max_ma_at_buck_4v5": 1302
+    },
+    {
+      "cable_mohm": 106,
+      "temp_factor": 1.0,
+      "r_total_mohm": 187.0,
+      "i_max_ma_at_buck_4v5": 1337
+    },
+    {
+      "cable_mohm": 106,
+      "temp_factor": 1.5,
+      "r_total_mohm": 207.5,
+      "i_max_ma_at_buck_4v5": 1205
+    },
+    {
+      "cable_mohm": 106,
+      "temp_factor": 2.0,
+      "r_total_mohm": 228.0,
+      "i_max_ma_at_buck_4v5": 1096
     }
   ],
   "obligations": [
-    "适配器 Rp 广告 3A + 线材 3A：CC 透明头实测（采购/首板轮）",
+    "适配器 Rp 广告 3A、线材 e-marker/3A、CC 透明头实测（采购/首板轮）",
+    "线缆电阻 45mΩ 为 0.5m 20AWG 估计：首板四线法/毫欧计实测；更长/更细的线必须重算",
     "F2/F3 50°C trip 电流 datasheet 未给曲线：保持电流按降额表，trip 按 25°C 值保守使用",
-    "conn_trace 40mΩ 为估计：首板毫欧计实测",
-    "全白并发 vin_min 4.566V 为计算：首板实测满载压降",
-    "适配器 3A 满限 vin_min 4.507V，仅 7mV 裕量：首板实测；不足则降设计最大电流、加第三枚 22µF 或改更低 Vin buck",
-    "浪涌 1049mA 由适配器提供，板内压降 85mV 为计算；适配器瞬态响应未计——首板示波器实测",
+    "conn_trace 40mΩ 与 F1/开关 25°C Rmax 均为估计/标称：首板实测；50°C 温度系数未取得",
+    "全白/全白+扩展/3A 在 45mΩ 线缆下均低于 TPS563201 4.5V：不是可工作点；固件必须限制为魔法灯效 60% + 1W + 扩展关，并把 WiFi TX 与音频/全白串行化",
+    "Pi 5V 输入 ≥4.75V 在适配器最低线 4.75V 下不可实现：首板实测 Pi 欠压阈值，必要时改 5.1V 适配器",
+    "浪涌 1049mA 由适配器提供，板内+线缆压降为计算；适配器瞬态响应未计——首板示波器实测",
     "TPS22965 全白功耗 129.5mW 为 I²×RON 计算；θJA/温升未实测",
     "C_OUT 22µF DC-bias 降额曲线未取得：按 ≥50% 有效值保守通过（20µF 下限）",
     "功放 3W 满功率依赖固件音量帽：M2 状态机落实验收",

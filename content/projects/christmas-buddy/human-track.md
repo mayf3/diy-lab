@@ -95,7 +95,7 @@ AI 核实了三仓库现状：EDA 工具链已就绪（PR #28），Space Buddy �
 
 **交给 Agent 完成**：
 
-结论：推荐 A（多约 ¥25、+0.2W，换来 Pi 死机时眼睛受控、晚安强制静音的硬件安全路径）。
+结论：推荐 A（多约 ¥25、+0.2W，换来 ESP32 固件可强制静音、看护 Pi 心跳与 RMT 时序隔离；K4 不是硬连线安全路径，3V3 掉电也不保证静音）。
 
 **你亲自做**：
 
@@ -107,7 +107,7 @@ AI 核实了三仓库现状：EDA 工具链已就绪（PR #28），Space Buddy �
 
 **作者进度（只读）**：**作者已完成数字模拟**（2026-11-28）；证据：architecture/architecture.json。换设备、房间或参数时需重新验证。**这不是你的进度**。
 
-**卡住或失败：** 不预设 ESP32 必须存在——B 案得分输在失效安全，不是成本
+**卡住或失败：** 不预设 ESP32 必须存在——B 案得分输在固件级静音/心跳看护与时序隔离，不是成本
 
 [展开这关的图文细节](/projects/christmas-buddy/01-workflow/)
 
@@ -147,7 +147,7 @@ AI 核实了三仓库现状：EDA 工具链已就绪（PR #28），Space Buddy �
 
 **完成时应该有：** eda/netlist.json、eda/erc_report.md、eda/environment-status.json。
 
-**怎样判断：** ERC 0 error 0 warning；UART 单驱动；AMP_SD 下拉默认静音。
+**怎样判断：** ERC 0 error 0 warning；UART 单驱动；AMP_SD 内部下拉默认 shutdown（K4/3V3 边界见 reports/15、21）。
 
 **作者进度（只读）**：**作者已完成数字模拟**（2026-11-28）；证据：eda/erc_report.md。换设备、房间或参数时需重新验证。**这不是你的进度**。
 

@@ -59,7 +59,7 @@ CONNECTORS = [
         Pin("P38", "I2S_PCM_DIN", "3.3V", "-", "IN", "BCM20 ← 麦 SD"),
         Pin("P40", "I2S_PCM_DOUT", "3.3V", "-", "OUT", "BCM21 → 功放 DIN"),
         Pin("P19", "LED_PI", "3.3V", "-", "OUT", "BCM10（方案B：焊桥 S2 选中后经 U6 缓冲进灯链）"),
-        Pin("P22", "AMP_SD", "3.3V", "-", "OUT", "BCM25，上拉默认静音（安全态）"),
+        Pin("P22", "AMP_SD", "3.3V", "-", "OUT", "BCM25 高=使能；低/高阻=功放内部下拉 shutdown"),
         Pin("P16", "BTN_K1", "3.3V", "-", "IN", "BCM23，内部上拉，按下到 GND"),
         Pin("P18", "BTN_K2", "3.3V", "-", "IN", "BCM24"),
         Pin("P24", "BTN_K3", "3.3V", "-", "IN", "BCM8"),
@@ -86,8 +86,9 @@ CONNECTORS = [
         Pin("IO6", "BTN_K1", "3.3V", "-", "IN", "与 Pi 并联读取（去抖主责在 ESP32）"),
         Pin("IO7", "BTN_K2", "3.3V", "-", "IN", ""),
         Pin("IO15", "BTN_K3", "3.3V", "-", "IN", ""),
-        Pin("IO16", "BTN_K4", "3.3V", "-", "IN", "晚安键：ESP32 本地强制安全态"),
-        Pin("IO17", "AMP_FORCE_GATE", "3.3V", "-", "OUT", "安全路径：IO17 经 2N7002 把 AMP_SD 拉地强制静音（Pi 死机仍有效）"),
+        Pin("IO16", "BTN_K4", "3.3V", "-", "IN", "晚安键输入；只到 GPIO，无直接静音路径"),
+        Pin("IO17", "AMP_FORCE_GATE", "3.3V", "-", "OUT",
+            "IO17 经 2N7002 把 AMP_SD 拉地强制静音；ESP32 固件/复位（3V3 在）时有效，不是 K4 硬连线"),
         Pin("IO18", "PI_RUNNING_N", "3.3V", "-", "IN", "监控 Pi BCM6 心跳，超时进入安全态"),
         Pin("IO3", "LED_PI", "3.3V", "-", "IN", "Pi BCM10 经缓冲来的备用数据源"),
         Pin("IO0", "BOOT_BTN", "3.3V", "-", "IN", "固件烧录按钮 + 测试点"),
@@ -149,15 +150,17 @@ TEST_POINTS = [
     {"ref": "TP6", "signal": "I2S_PCM_CLK", "note": "I2S 时钟"},
     {"ref": "TP7", "signal": "I2S_PCM_FS", "note": "I2S 帧时钟"},
     {"ref": "TP8", "signal": "I2S_PCM_DIN", "note": "麦克风数据"},
-    {"ref": "TP9", "signal": "AMP_SD", "note": "功放静音（安全路径验证）"},
+    {"ref": "TP9", "signal": "AMP_SD", "note": "功放静音节点（验证用；静音路径依赖固件/3V3）"},
     {"ref": "TP10", "signal": "LED_EYE_DIN_RAW", "note": "ESP32 RMT 波形"},
     {"ref": "TP11", "signal": "PI_RUNNING_N", "note": "Pi 心跳"},
     {"ref": "TP12", "signal": "MCU_EN", "note": "ESP32 复位"},
 ]
 
 SAFETY_NOTES = [
-    "K4（晚安）在两条路径上生效：Pi 软件（最高优先级状态）+ ESP32 硬件级 AMP_SD_FORCED 强制静音——Pi 死机时仍可静音。",
-    "AMP_SD 上拉到静音态：上电/复位/固件崩溃默认无声。",
+    "K4（晚安）只到 Pi BCM7 / ESP32 IO16：任一处理器存活时可由固件静音；没有直接到 Q1/SD 的硬连线，"
+    "两者都挂起时 K4 不保证静音。",
+    "AMP_SD 默认 shutdown 依赖 MAX98357A 内部下拉（BCM25 低/高阻）或 R_G 上拉（3V3_MCU 正常时）。"
+    "3V3_MCU 整轨掉电时 R_G 失效，Pi 仍可拉高 BCM25 使能——不是无条件“默认无声”。",
     "LED 数据缓冲 74LVC1T45 由 P_LED_BUF_EN 门控：上电默认关闭，防止 GPIO 初始化抖动点亮。",
     "USB-C 只做 5V 供电不做数据：杜绝陌生 USB 设备枚举进 Pi（隐私）；Pi 自身 USB 口用盲塞。",
     "所有外接线缆（喇叭/灯）均走 2A 额定连接器，短路与 PTC 保护兜底；不引入任何市电直连。",

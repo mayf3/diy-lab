@@ -7,10 +7,12 @@ v0.5 变更（Phase 5 B7，2026-11-29）：
     经分压使 V_SD≈0.458V（使能态），静音实际由"I2S 无时钟 → 功放 standby（官方 340µA）"
     拓扑保证；BCM2711 Table 94：GPIO25 复位默认下拉，50k 内部下拉时 V_SD≈0.168V，
     恰好越过 B0=0.16V——边缘使能，不可依赖。
-  - 默认静音改为硬件保证（方案 A）：R_G 由下拉改为 3V3_MCU 上拉 → Q1 默认导通 →
-    SD=0 → shutdown（官方 0.6–2µA）。ESP32 必须主动驱动 IO17 低才允许发声；
-    ESP32 复位/死机 → IO17 高阻 → 硬件静音。方案 B（U3 DNP）经 S3 0Ω 把栅极拉到 GND
-    （S3 仅方案 B 贴装，ERC 校验与 U3 DNP 一致）。
+  - 默认静音改为“3V3_MCU 正常时的硬件保证”（方案 A）：R_G 由下拉改为 3V3_MCU 上拉 →
+    Q1 默认导通 → SD=0 → shutdown（官方 0.6–2µA）。ESP32 必须主动驱动 IO17 低才允许发声；
+    ESP32 复位/模块失电（3V3_MCU 仍在）→ IO17 高阻 → 硬件静音。**3V3_MCU 整轨掉电时
+    R_G 失去上拉，Q1 截止，SD 回到 Pi BCM25 控制——这一状态不属于硬件默认静音**；
+    ESP32 固件挂起未复位时 IO17 保持最后电平，也不自动静音。方案 B（U3 DNP）经 S3 0Ω
+    把栅极拉到 GND（S3 仅方案 B 贴装，ERC 校验与 U3 DNP 一致）。
   A（电源）：
   - U8 由 AO3401A（60mΩ，无受控斜率、无 SOA 数据）改为 TPS22965DSGR（16mΩ/6A，
     CT 可编程斜率 SR=0.39×CT+13.4 µs/V@VBIAS 5V，QOD 225Ω）。
@@ -44,7 +46,8 @@ v0.3 变更（PR #32 Batch2，修复 4 条 Codex 审查线程 + LED 拓扑重构
         模式选择=阻值编码：direct-high=LEFT；RSMALL=94×VDDIO−100=RIGHT；
         RLARGE=222.2×VDDIO−100=(L+R)/2（VDDIO=3.3V → RLARGE=633.3kΩ）。
         设计：BCM25 → R_MODE 620kΩ → SD 节点。BCM25 高=V_SD 0.458V∈(0.16,0.77) →
-        (L+R)/2 单声道模式+输出开；BCM25 低/悬空/Pi 死机=内部下拉→shutdown。
+        (L+R)/2 单声道模式+输出开；BCM25 低=内部下拉→shutdown。BCM25 悬空时约 0.458V
+        仍是使能态；**Pi 死机不保证 BCM25 变低**（GPIO 保持最后驱动值）。
         ESP32 IO17→Q1 强制拉低为最高优先覆盖：与 Pi 高电平只争用 5.3µA（3.3V/620k），
         无电气应力。外置 R_SD 删除（避免改变内部 100k 分压，破坏模式编码）。
   P0-3  U6 DIR 接 GND → 接 VCCA。依据 TI SCES515N 功能表：DIR=L: B→A；DIR=H: A→B。
@@ -184,8 +187,10 @@ DEVICES = [
         P("IO6", "BTN_K1", "IN", "3V3", pull="up"),
         P("IO7", "BTN_K2", "IN", "3V3", pull="up"),
         P("IO15", "BTN_K3", "IN", "3V3", pull="up"),
-        P("IO16", "BTN_K4", "IN", "3V3", pull="up", note="晚安硬件级响应"),
-        P("IO17", "AMP_FORCE_GATE", "OUT", "3V3", note="低=默认（R_G 下拉）；高=Q1 导通强制静音，可覆盖 Pi"),
+        P("IO16", "BTN_K4", "IN", "3V3", pull="up",
+          note="晚安键输入；只到 GPIO，无直接静音路径——需 ESP32 固件驱动 IO17 高才静音"),
+        P("IO17", "AMP_FORCE_GATE", "OUT", "3V3",
+          note="低=ESP32 放行（Q1 截止）；高=Q1 导通强制静音，可覆盖 Pi；高阻时 R_G 上拉=默认静音"),
         P("IO18", "PI_RUNNING_N", "IN", "3V3"),
         P("IO0", "BOOT_BTN", "IN", "3V3", pull="up", note="烧录/恢复"),
         P("IO9", "JTAG_TP1", "IN", "3V3", flag="预留"),
@@ -243,8 +248,9 @@ DEVICES = [
     D("R_G", "100kΩ 静音门上拉（默认静音）", "100kΩ ±1% 0402（C25741）", [
         P("1", "AMP_FORCE_GATE", "IN", "3V3"), P("2", "3V3_MCU", "PWR", "3V3"),
     ], kind="passive",
-        note="上拉使 Q1 默认导通=SD 强制 0=shutdown（官方 0.6–2µA）；ESP32 必须驱动 IO17 低才允许发声；"
-             "方案 B 经 S3 把栅极拉到 GND（U3 DNP 时）"),
+        note="3V3_MCU 正常时上拉使 Q1 默认导通=SD 强制 0=shutdown（官方 0.6–2µA）；"
+             "ESP32 必须驱动 IO17 低才允许发声；3V3_MCU 整轨掉电时上拉消失，Q1 截止，"
+             "静音回到 Pi BCM25/停钟——不是硬件默认静音；方案 B 经 S3 把栅极拉到 GND（U3 DNP 时）"),
     D("Q1", "2N7002", "2N7002（C8545）", [
         P("G", "AMP_FORCE_GATE", "IN", "3V3"),
         P("D", "AMP_SD", "IN", "5V", note="漏极把 AMP_SD 拉到地=强制静音（与 Pi 隔离经 R_MODE）"),
@@ -347,7 +353,7 @@ DEVICES = [
         P("1", "CT_TP", "PAS", "5V"), P("2", "GND", "PWR", "0V"),
     ], kind="passive", note="官方公式 SR=0.39×CT+13.4=403.4µs/V（CT=1000pF）→ tR≈5V×403.4=2.02ms；"
          "官方 Table 1 实测 1.87ms typ——取 Table 值做浪涌计算"),
-    # ---- B7：方案 A 默认静音（Q1 默认导通），S3 仅方案 B 贴装 ----
+    # ---- B7：方案 A 默认静音（3V3_MCU 在时 Q1 默认导通），S3 仅方案 B 贴装 ----
     D("S3", "静音门方案选择（方案 B 贴装）", "0Ω ±1% 0402（C17168，仅方案 B）", [
         P("1", "AMP_FORCE_GATE", "PAS", "3V3"), P("2", "GND", "PWR", "0V"),
     ], kind="bridge", note="方案 B（U3 DNP）闭合：栅极被拉到 GND → Q1 截止 → Pi 全权控制；"
@@ -626,22 +632,32 @@ def main() -> None:
                       "refresh_ms": round((LED_COUNT_MAX * 24 * 1.25 + 50) / 1000, 2),
                       "note": "WS2812/SK6812 位时长 1.25µs×24bit=30µs/颗 @800kHz"},
         "amp_sd_arbitration": {
-            "design": "方案 A 默认静音：R_G 100k 上拉 → Q1 默认导通 → SD=0=shutdown（官方 0.6–2µA）；"
-                      "ESP32 固件必须驱动 IO17 低（<0.5V）才允许发声；BCM25 → R_MODE 620k → SD 编码 (L+R)/2；"
-                      "方案 B（U3 DNP）S3 0Ω 把栅极拉到 GND → Q1 截止 → Pi 全权控制",
+            "design": "方案 A 默认静音（仅当 3V3_MCU 正常）：R_G 100k 上拉到 3V3_MCU → Q1 默认导通 → "
+                      "SD=0=shutdown（官方 0.6–2µA）；ESP32 固件必须驱动 IO17 低（<0.5V）才允许发声；"
+                      "BCM25 → R_MODE 620k → SD 编码 (L+R)/2；方案 B（U3 DNP）S3 0Ω 把栅极拉到 GND → "
+                      "Q1 截止 → Pi 全权控制",
+            "guarantee_boundary": "R_G 的参考就是 3V3_MCU；3V3_MCU 整轨掉电时上拉消失，Q1 截止，"
+                                  "SD 回到 Pi BCM25 控制。因此“ESP32 掉电=静音”只对模块失电/复位且 3V3_MCU "
+                                  "仍在成立；3V3 轨失效不是硬件默认静音，需 Pi 心跳固件或 B8 独立监督器。",
             "cases": {
                 "Pi 高（ESP32 放行）": "V_SD=3.3×100/720=0.458V ∈ (0.16,0.77) → (L+R)/2 模式，输出开",
                 "Pi 低": "节点 0V → shutdown",
                 "Pi 悬空未配置 GPIO": "V_SD≈0.458V=使能态（B6 的『内部下拉→shutdown』说法错误）；"
                           "静音由 I2S 无时钟 → 功放 standby（官方 ISTNDBY 340µA）保证；"
                           "BCM2711 Table 94 GPIO25 复位默认下拉（50k）时 V_SD≈0.168V，恰越 B0=0.16V——边缘不可依赖",
-                "Pi 死机": "GPIO 保持最后驱动值（不保证变低）；I2S 时钟由 Pi 唯一提供 → 停钟 → standby 静音（拓扑）；"
-                        "ESP32 固件心跳超时可主动 IO17 高 → 真正 shutdown（固件层）",
-                "ESP32 复位/死机（方案 A）": "IO17 高阻 → R_G 上拉 → Q1 导通 → SD=0 → shutdown（硬件默认静音）",
+                "Pi 死机（I2S 时钟停）": "GPIO 保持最后驱动值（不保证变低）；I2S 时钟由 Pi 唯一提供 → 停钟 → "
+                        "standby 静音（拓扑）；ESP32 固件心跳超时可主动 IO17 高 → 真正 shutdown（固件层）",
+                "Pi 进程死但 I2S 时钟仍在": "拓扑不保证静音：DMA 可能继续循环旧缓冲/输出直流；"
+                        "只能靠 Pi 自身静音或 ESP32 心跳→IO17 高（固件义务，必须实测）",
+                "ESP32 复位/模块失电（3V3_MCU 仍在，方案 A）": "IO17 高阻 → R_G 上拉 → Q1 导通 → SD=0 → "
+                        "shutdown（硬件默认静音）",
                 "ESP32 固件挂起未复位": "IO17 保持最后电平（寄存器态）→ 不自动静音；需 ESP32 看门狗复位（固件义务）",
-                "两个处理器同时失效（方案 A）": "ESP32 失效触发默认静音；若两者同时挂起且未复位，"
-                                "功放处于最后状态但 Pi 不再产流 → 无声；唯一硬保证是成人断电",
-                "晚安键（K4）": "ESP32 IO17 高 → Q1 导通 → SD=0 → shutdown（硬件路径，Pi 在播也立即静音）",
+                "3V3_MCU 整轨掉电（buck 失效）": "R_G 失去上拉 → Q1 截止；SD 由 Pi BCM25 决定。"
+                        "若 Pi 仍在播，声音继续——不是硬件默认静音；需 Pi 心跳/固件或 B8 监督器",
+                "两个处理器同时挂起": "两者寄存器态保持，I2S 可能继续循环 → 不保证无声；"
+                        "唯一硬保证是成人断电（SW5）",
+                "晚安键（K4）": "K4 只把 BTN_K4 拉低，同时到 Pi BCM7 与 ESP32 IO16；没有直接到 Q1/SD 的路径。"
+                        "任一处理器存活时可由固件静音；两者都挂起时 K4 不保证静音——不是硬件路径",
                 "成人物理断电": "SW5 → TPS22965 OFF；QOD 225Ω 官方放电 470µF（τ≈106ms，<0.5V 约 0.32s，计算）",
                 "方案 B（无 ESP32）": "S3 闭合 → Q1 截止；静音仅靠 Pi 低/停钟/拔电，无默认静音（如实登记）",
             },
