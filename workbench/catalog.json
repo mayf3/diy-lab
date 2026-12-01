@@ -380,6 +380,11 @@
       "id": "cb-pcb-r1-manual-routing",
       "path": "source-data/christmas-buddy/eda/pcb-r1/manual-routing-receipt.json",
       "name": "R1 手工布线试点回执（2 网络/4 段，间距 0）"
+    },
+    {
+      "id": "cb-hold-candidates",
+      "path": "source-data/christmas-buddy/eda/hold-parts-candidates.json",
+      "name": "HOLD 件候选检索（不采购）"
     }
   ],
   "resources": [

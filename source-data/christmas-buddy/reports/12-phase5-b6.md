@@ -114,6 +114,19 @@ setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因
 - 产物：`PCB-r1-manual-routed.epcb2/.step`、`manual-routing-receipt.json`；
   这是局部关键网络走线试点，不宣称完整布线/电气/EMC/可制造性通过。
 
+## E4. 13 个 HOLD 件候选检索（可选方案，不采购）
+
+`eda/hold_parts_scan.py` 用 JLC 官方 SMT 检索 API（2026-12-01）生成
+`hold-parts-candidates.json/.md`，**仅候选，未采购/下单**：
+
+- 可进入封装/降额核验：L1 **C207840**（4.7µH/Isat 9A/Irms 5.5A/38mΩ，库存 15175）、
+  F1 **SL1206300**（3A hold/6A trip）、F3 **nSMD075**（750mA/1206）、
+  J9 **C53055320**（SH1.0-4P）、J10 **C722765**（PH2.0-6P）、U5 替代 **ICS-43434 C5656610**；
+- 待核：F2（nSMD160 库存低 / RL30-160 封装待核）；
+- **阻塞**：SW1-4/SW6 的 6×6 SMD 轻触检索结果库存均为 0 → 需改型（3×4 SMD/THT）或确认
+  JLC 内部件，不凭概率采用；U1 Pi Zero 2 W 走官方/授权代理渠道。
+- 全部保持 HOLD 状态；采用前须完成官方库封装/机械核验与采购授权。
+
 ## F. 状态
 
 - 工作台新增 4 条文档（power-authority / v05 / pilot 回执 / 绑定配方）；未新建平台模块。

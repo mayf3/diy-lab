@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T09:55:40+00:00",
+  "generated_at": "2026-12-01T11:02:17+00:00",
   "generated_by": "workbench/build_data.py",
   "notice": "派生视图：请勿手工编辑；状态由 kernel 从工件/回执/决策推导。",
   "today": "2026-12-01",
@@ -3618,6 +3618,11 @@
       "id": "cb-pcb-r1-manual-routing",
       "path": "source-data/christmas-buddy/eda/pcb-r1/manual-routing-receipt.json",
       "name": "R1 手工布线试点回执（2 网络/4 段，间距 0）"
+    },
+    {
+      "id": "cb-hold-candidates",
+      "path": "source-data/christmas-buddy/eda/hold-parts-candidates.json",
+      "name": "HOLD 件候选检索（不采购）"
     }
   ],
   "resources": [
