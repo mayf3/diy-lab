@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T23:36:10+00:00",
+  "generated_at": "2026-12-01T23:47:21+00:00",
   "generated_by": "workbench/build_data.py",
   "notice": "派生视图：请勿手工编辑；状态由 kernel 从工件/回执/决策推导。",
   "today": "2026-12-02",
@@ -16,7 +16,7 @@
       "editor_round_trip": "passed"
     },
     "probe": {
-      "checked_at": "2026-12-01T23:36:10+00:00",
+      "checked_at": "2026-12-01T23:47:21+00:00",
       "contract": "workbench/env-contract.json",
       "components": [
         {
@@ -193,15 +193,15 @@
       "id": "christmas-buddy",
       "title": "Christmas Buddy 圣诞精灵机器人",
       "kind": "m5-release",
-      "state": "stale",
-      "state_detail": "Manifest 与实时工件不一致，旧证据必须重跑",
+      "state": "in_progress",
+      "state_detail": "预研工件与证明已绑定；真实 EDA 工程连接、制造包与批准尚未完成",
       "sources": {
         "manifest": {
           "value": null,
           "source": "source-data/christmas-buddy/m5_manifest.json",
           "as_of": "2026-12-02",
           "evidence": "TESTED",
-          "sha256": "e4babf53144900e597f1f56bee2866edcd35c138273974386523e3cfb79824ac",
+          "sha256": "0ce118d0d89ded7d943b3358bb00d257c1e795d51cb20a7af251c35a4bc0aae3",
           "note": null
         },
         "release_spec": {
@@ -242,7 +242,7 @@
           "as_of": null,
           "evidence": "TESTED",
           "sha256": null,
-          "detail": "verifier exit=1"
+          "detail": "verifier exit=0"
         }
       },
       "release": {
@@ -282,22 +282,10 @@
           "detail": "精确匹配=False"
         },
         "release_hash": "c7f409d852df73d937019292503074cc3fe08d9ea6a6c80f7d40e6d005b3a9bb",
-        "manifest_hash": "ce87d24f8d60c22770d2ddb4721106f127db23b59bca3da6c3477d78cffe7ff6",
+        "manifest_hash": "a352d269833b956f12ff822b724564501e73823d3bcc958acf3bd4565d3fbd45",
         "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
-        "drift": [
-          "artifacts[architecture/architecture.json].sha256: 登记'6aa2c083acff570adabf903c60ebea4fc5c5a6a9efc49aeea6f7fabba7e5453b' ≠ 实时'3fd326f8d7b0b3f0648f9f2a832a87b478c74b3db6abbc6e6001840e9f80d7e9'",
-          "artifacts[architecture/architecture.json].bytes: 登记5516 ≠ 实时5840",
-          "artifacts[eda/netlist.json].sha256: 登记'22e810bdb3c067c6940bd6bf1a47439293e41c13d13739a653e30fac62d2d6e9' ≠ 实时'ebacbc720772b9be944c4d08d25fd97a02d613f471f3769cc2a03b23aa0477a7'",
-          "artifacts[eda/netlist.json].bytes: 登记111102 ≠ 实时112192",
-          "artifacts[eda/netlist.py].sha256: 登记'9c80ee1d52b836717d5be55e879f5b6aec11fc629bb4d60b6abd5b3224116169' ≠ 实时'ad10295313a185982a2141ce52ee00b459462ad86fe7c24aa60d33fbeb936668'",
-          "artifacts[eda/netlist.py].bytes: 登记44856 ≠ 实时46598",
-          "artifacts[interfaces/interfaces.json].sha256: 登记'90fe2540312c5e474da9dce7f77c11bbf39a50463bdca0b26259c1cbef58696f' ≠ 实时'd02271711114ea9506d9b4d8ed2843a08f494045e2226a6c008cf28f6eb26af9'",
-          "artifacts[interfaces/interfaces.json].bytes: 登记19604 ≠ 实时19853",
-          "artifacts[power/budget.json].sha256: 登记'7e2101bf42ec4bc49c1a71058db6eb3ea534967180ab31885c4912c229f537ec' ≠ 实时'59e9fa983ced778fb396847693e7cc4d9cc33073d7a19370853e40d6d5bd91c9'",
-          "artifacts[power/budget.json].bytes: 登记19590 ≠ 实时43770",
-          "权威验证器运行失败:   ! release_hash 不一致：登记 20e99e2fb2ed… ≠ 实时重算 c7f409d852df…（内容或四元组已变 → 旧批准失效，须重建并重新 GATE）"
-        ],
-        "manifest_stale": true,
+        "drift": [],
+        "manifest_stale": false,
         "manufacturing": {
           "authorized": false,
           "order_allowed": false,
@@ -305,13 +293,12 @@
           "power_on_observed": false,
           "available": true,
           "verifier": {
-            "exit_code": 1,
-            "pass": false,
+            "exit_code": 0,
+            "pass": true,
             "cmd": "python3 source-data/christmas-buddy/m5_manifest.py check",
-            "tail": "  ! eda/netlist.json: 哈希漂移（→ 新 release 候选，须重建 + 重新门禁）\n  ! eda/netlist.py: 哈希漂移（→ 新 release 候选，须重建 + 重新门禁）\n  ! interfaces/interfaces.json: 哈希漂移（→ 新 release 候选，须重建 + 重新门禁）\n  ! power/budget.json: 哈希漂移（→ 新 release 候选，须重建 + 重新门禁）\n  ! ARTIFACT_INVENTORY_MISMATCH: artifacts[architecture/architecture.json].sha256: 登记'6aa2c083acff570adabf903c60ebea4fc5c5a6a9efc49aeea6f7fabba7e5453b' ≠ 实时'3fd326f8d7b0b3f0648f9f2a832a87b478c74b3db6abbc6e6001840e9f80d7e9'; artifacts[architecture/architecture.json].bytes: 登记5516 ≠ 实时5840; artifacts[eda/netlist.json].sha256: 登记'22e810bdb3c067c6940bd6bf1a47439293e41c13d13739a653e30fac62d2d6e9' ≠ 实时'ebacbc720772b9be944c4d08d25fd97a02d613f471f3769cc2a03b23aa0477a7'; artifacts[eda/netlist.json].bytes: 登记111102 ≠ 实时112192; artifacts[eda/netlist.py].sha256: 登记'9c80ee1d52b836717d5be55e879f5b6aec11fc629bb4d60b6abd5b3224116169' ≠ 实时'ad10295313a185982a2141ce52ee00b459462ad86fe7c24aa60d33fbeb936668'（共 10 项差异）\n  ! release_hash 不一致：登记 20e99e2fb2ed… ≠ 实时重算 c7f409d852df…（内容或四元组已变 → 旧批准失效，须重建并重新 GATE）"
+            "tail": "m5_manifest check: PASS — 26 BOUND / 10 NOT_YET，release_hash=c7f409d852df… manifest_hash=a352d269833b… UNAPPROVED"
           },
           "reasons": [
-            "verification_passed: artifacts[architecture/architecture.json].sha256: 登记'6aa2c083acff570adabf903c60ebea4fc5c5a6a9efc49aeea6f7fabba7e5453b' ≠ 实时'3fd326f8d7b0b3f0648f9f2a832a87b478c74b3db6abbc6e6001840e9f80d7e9'；artifacts[architecture/architecture.json].bytes: 登记5516 ≠ 实时5840；artifacts[eda/netlist.json].sha256: 登记'22e810bdb3c067c6940bd6bf1a47439293e41c13d13739a653e30fac62d2d6e9' ≠ 实时'ebacbc720772b9be944c4d08d25fd97a02d613f471f3769cc2a03b23aa0477a7'；artifacts[eda/netlist.json].bytes: 登记111102 ≠ 实时112192；artifacts[eda/netlist.py].sha256: 登记'9c80ee1d52b836717d5be55e879f5b6aec11fc629bb4d60b6abd5b3224116169' ≠ 实时'ad10295313a185982a2141ce52ee00b459462ad86fe7c24aa60d33fbeb936668'",
             "frozen: 四元组完整=False，在册=False",
             "approved: state=UNAPPROVED",
             "order_allowed: 制造包缺件: manufacturing/gerber/, manufacturing/bom.xlsx, manufacturing/cpl.xlsx, manufacturing/pcb.step"
@@ -359,15 +346,9 @@
           "detail": "26 BOUND / 10 NOT_YET"
         },
         "verification_passed": {
-          "value": false,
+          "value": true,
           "basis": "m5_manifest.py check（工件/清单/覆盖/Gerber/封套）",
-          "detail": [
-            "artifacts[architecture/architecture.json].sha256: 登记'6aa2c083acff570adabf903c60ebea4fc5c5a6a9efc49aeea6f7fabba7e5453b' ≠ 实时'3fd326f8d7b0b3f0648f9f2a832a87b478c74b3db6abbc6e6001840e9f80d7e9'",
-            "artifacts[architecture/architecture.json].bytes: 登记5516 ≠ 实时5840",
-            "artifacts[eda/netlist.json].sha256: 登记'22e810bdb3c067c6940bd6bf1a47439293e41c13d13739a653e30fac62d2d6e9' ≠ 实时'ebacbc720772b9be944c4d08d25fd97a02d613f471f3769cc2a03b23aa0477a7'",
-            "artifacts[eda/netlist.json].bytes: 登记111102 ≠ 实时112192",
-            "artifacts[eda/netlist.py].sha256: 登记'9c80ee1d52b836717d5be55e879f5b6aec11fc629bb4d60b6abd5b3224116169' ≠ 实时'ad10295313a185982a2141ce52ee00b459462ad86fe7c24aa60d33fbeb936668'"
-          ]
+          "detail": "全部一致"
         },
         "frozen": {
           "value": false,
@@ -438,7 +419,7 @@
         "bound": {
           "value": 26,
           "source": "source-data/christmas-buddy/m5_manifest.json",
-          "source_sha256": "e4babf53144900e597f1f56bee2866edcd35c138273974386523e3cfb79824ac",
+          "source_sha256": "0ce118d0d89ded7d943b3358bb00d257c1e795d51cb20a7af251c35a4bc0aae3",
           "as_of": "2026-12-02",
           "evidence": "TESTED",
           "stale": false,
@@ -447,16 +428,16 @@
         "not_yet": {
           "value": 10,
           "source": "source-data/christmas-buddy/m5_manifest.json",
-          "source_sha256": "e4babf53144900e597f1f56bee2866edcd35c138273974386523e3cfb79824ac",
+          "source_sha256": "0ce118d0d89ded7d943b3358bb00d257c1e795d51cb20a7af251c35a4bc0aae3",
           "as_of": "2026-12-02",
           "evidence": "TESTED",
           "stale": false,
           "detail": null
         },
         "drift_count": {
-          "value": 11,
+          "value": 0,
           "source": "source-data/christmas-buddy/m5_manifest.json",
-          "source_sha256": "e4babf53144900e597f1f56bee2866edcd35c138273974386523e3cfb79824ac",
+          "source_sha256": "0ce118d0d89ded7d943b3358bb00d257c1e795d51cb20a7af251c35a4bc0aae3",
           "as_of": "2026-12-02",
           "evidence": "TESTED",
           "stale": false,
@@ -718,11 +699,10 @@
       "checks": {
         "summary": {
           "checks_total": 16,
-          "checks_pass": 9,
+          "checks_pass": 10,
           "checks_stale": [
             "eda_netlist_consistency",
             "lean_proof",
-            "m5_check",
             "models",
             "netlist_erc",
             "product_evidence",
@@ -754,10 +734,10 @@
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/conformance.json",
             "source_sha256": null,
-            "as_of": "2026-12-01T21:37:15+00:00",
+            "as_of": "2026-12-01T23:44:06+00:00",
             "evidence": "TESTED",
             "stale": false,
-            "detail": "0.05s"
+            "detail": "0.07s"
           },
           "eda_connectivity_probe": {
             "value": "PASS",
@@ -808,10 +788,10 @@
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/m5_check.json",
             "source_sha256": null,
-            "as_of": "2026-12-01T21:37:00+00:00",
+            "as_of": "2026-12-01T23:44:06+00:00",
             "evidence": "TESTED",
-            "stale": true,
-            "detail": "输入内容身份变化"
+            "stale": false,
+            "detail": "0.08s"
           },
           "mech_assembly": {
             "value": "PASS",
@@ -1571,7 +1551,7 @@
             "验收工件存在但依赖未完成：T-MDL-2"
           ],
           "evidence": [
-            "TESTED:conformance@2026-12-01T21:37:15+00:00"
+            "TESTED:conformance@2026-12-01T23:44:06+00:00"
           ],
           "risk": "只改一侧语义 → conformance 抓住"
         },
@@ -2055,7 +2035,7 @@
         {
           "id": "TR-005",
           "claim": "未批准/未冻结/未登记的候选一律不可制造；旧批准不随内容变化生效",
-          "conclusion": "unknown",
+          "conclusion": "script-verified",
           "layers": {
             "spec": [
               {
@@ -2108,8 +2088,8 @@
               "kind": "script",
               "receipt": "m5_check",
               "receipt_status": "PASS",
-              "receipt_stale": true,
-              "as_of": "2026-12-01T21:37:00+00:00",
+              "receipt_stale": false,
+              "as_of": "2026-12-01T23:44:06+00:00",
               "reason": null,
               "note": "Python 层真实文件绑定"
             },
@@ -2805,7 +2785,7 @@
         "total": 15,
         "not_yet": 5,
         "simulation_only": 2,
-        "script_verified": 6,
+        "script_verified": 7,
         "human_accepted": 0,
         "runtime_verified": 0
       }
@@ -4130,12 +4110,6 @@
     ],
     "agent_tasks": [],
     "blockers": [
-      {
-        "project": "christmas-buddy",
-        "kind": "manufacturing",
-        "reason": "verification_passed: artifacts[architecture/architecture.json].sha256: 登记'6aa2c083acff570adabf903c60ebea4fc5c5a6a9efc49aeea6f7fabba7e5453b' ≠ 实时'3fd326f8d7b0b3f0648f9f2a832a87b478c74b3db6abbc6e6001840e9f80d7e9'；artifacts[architecture/architecture.json].bytes: 登记5516 ≠ 实时5840；artifacts[eda/netlist.json].sha256: 登记'22e810bdb3c067c6940bd6bf1a47439293e41c13d13739a653e30fac62d2d6e9' ≠ 实时'ebacbc720772b9be944c4d08d25fd97a02d613f471f3769cc2a03b23aa0477a7'；artifacts[eda/netlist.json].bytes: 登记111102 ≠ 实时112192；artifacts[eda/netlist.py].sha256: 登记'9c80ee1d52b836717d5be55e879f5b6aec11fc629bb4d60b6abd5b3224116169' ≠ 实时'ad10295313a185982a2141ce52ee00b459462ad86fe7c24aa60d33fbeb936668'",
-        "evidence": "derived"
-      },
       {
         "project": "christmas-buddy",
         "kind": "manufacturing",

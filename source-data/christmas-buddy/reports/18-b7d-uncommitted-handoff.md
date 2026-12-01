@@ -111,3 +111,44 @@ U3/U5 与螺柱 3mm 偏好间距未满足、右缘连接器焊盘跨板框出边
 **结论：B7-D 方向正确、主体可用，但不能原样提交为“板框/安装孔已完成”。**
 建议采纳顺序：修孔径（8.661→86.61 mil）→ 补 apply 脚本 → 对账 11 条多余 PAD_NET →
 重跑读回/DRC → 再提交。
+
+---
+
+## 7. 2026-12-02 复核更新：2 项已修，第 3 项系我误报（撤回）
+
+后续会话已用 `7372e60`（B7-D2）、`4191838`（D3）、`f14b78f`（D4）、`b0b4ef6`/`3088f36`（E）
+继续推进。逐项复核：
+
+1. **孔径：已修**。当前 `.epcb2` 两个 NPTH `hole=86.6142 mil=2.2mm`；
+   `pcb-applied.json` 逐孔记录 expected/actual；`pcb-readback.json` 独立读回 2.2mm。位置 (23,63)/(48,63) 不变。
+2. **apply 脚本：已补**。`scripts/pcb_layout_apply.py`（445 行，`MM_PER_MIL=0.0254`，
+   `--holes --place` 可重放；含“孔不符则 modify”逻辑）。
+3. **焊盘计数：我误报，正式撤回**。235 vs 246 的 11 条差异不是错误，是同一 padNumber 对应多个
+   物理焊盘（U3 pad41=9、U5 pad3=4，共 +11）。改进后的 `pcb-readback.json` 已显式输出：
+   `logical 287 / pad_net_records 298 / wired 235 / nc 52 / multi_primitive_extra 11`，
+   `missing/extra/mismatch` 均为空。我此前把“逻辑焊盘行”与“物理焊盘实例”混为一谈，特此更正。
+
+同时确认后续轮的新事实：
+
+- **机械干涉已归零**：`4191838` 修正后 `assembly.json` 的 pcb/pi/esp32/speaker/button_board
+  等 items 干涉 0（B7-D 发现的 232.27mm³ 已解决）。
+- **麦克风**：`f14b78f` 改背面安装 + 板下 Ø0.5mm 声孔；readback 记录 `acoustic_hole` 0.5mm。
+- **B7-E 修正了我 B7 的 4 处过度声明**（我接受并记录）：
+  ① 电源 v2 漏了 USB-C 线缆压降（+45mΩ 后全白+1W VIN=4.463V，不支持；正常点须 60%+1W+扩展关）；
+  ② K4 晚安键不是纯硬件静音路径（只到 Pi BCM7/ESP32 IO16，需固件）；
+  ③ 3V3_MCU 轨掉电时 R_G 上拉消失，不是“默认静音”；
+  ④ Pi 进程死 ≠ 数据静音（停钟才是拓扑保证；DMA 循环旧缓冲需 T10 实测）。
+
+## 8. 当前 HEAD 独立验证（2026-12-02）
+
+- HEAD `3088f36`；工作树仅剩无关的 `hardware/tmpchmj_8h7.json`（Space Buddy 临时文件）。
+- `python3 -m unittest discover -s workbench`：**139 OK**；`python3 scripts/check.py`：通过。
+- 模型：61 器件 / 202 引脚 / 56 网络（schema 0.5）；budget v2.1 **16/16 PASS**（含 cable 45mΩ）。
+- 候选：readback PASS（61/61、57 网、287 逻辑/298 记录、58×66、2×Ø2.2 + 1×Ø0.5）；
+  DRC 0 error / 15 warning，ATTRMATCHCODE 仅 C_EN；布局 61/61、偏差 0.0 mil。
+- **发现并修复 M5 漂移**：B7-E 改了 netlist/architecture 等 10 个工件但未重建 manifest；
+  `m5_manifest.py check` 原报 10 项 hash 不符。已 build：release_hash `c7f409d852df…`，
+  m5_check/conformance 回执 PASS，**UNAPPROVED 不变**。
+
+剩余真阻塞（未变）：234 No Connection 未布线、C_EN 唯一 GUI 门禁、T10 等失效实测、
+线缆压降/浪涌/热实测、C1–C3 打印测量。制造授权 HOLD 不变。

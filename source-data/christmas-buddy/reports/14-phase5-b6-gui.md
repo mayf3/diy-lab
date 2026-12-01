@@ -1,5 +1,10 @@
 # Phase 5 B6：集中 GUI 操作单与首块 PCB 布局准备
 
+> **历史文档（B6，2026-11-29），安装/候选部分已作废，请勿照此施工。**
+> 现行安装契约：底边插槽 + 顶边 2×M2.5 沉头柱（局部 (23,63)/(48,63)），**不是四角螺丝孔**。
+> 现行候选与操作单：`reports/16-phase5-b7-gui-min.md`（B7-D：只剩 C_EN 一次 GUI）；
+> 板框/安装孔/布局证据以 `reports/17`、`reports/21` 与 `formal-candidate-b6/pcb-readback.json` 为准。
+
 日期：2026-11-29｜正式候选：`CB-Formal-B6-20261129-073149`（以 `eda/formal-candidate-b6/receipt.json` 的 `candidate` 为准）
 
 这份操作单只列**一次**需要人执行的动作。中间候选不再反复要求你重复同一操作；Agent 负责回读、证据、差异和布局准备。
