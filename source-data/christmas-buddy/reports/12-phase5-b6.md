@@ -103,8 +103,11 @@ setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因
   将货架间距加大到 **120mil** 重建 R1（46/188/47、0 错配、布局 0 越界）。
 - `manual_route_pcb_r1.py`：按网络 MST 边做 L 形走线，逐焊盘矩形避让 + 线段间距 34mil +
   NPTH 避让；布线后严格 DRC 校验，若出现 spacing 违例则**删除全部本次线段回滚**。
-- 结果：**2 个网络 / 4 段真实走线**（`5V_IN` D1.1→C_VBUS1.1；`LED_DIN` U6.4→J5.3），
-  DRC **间距 0**，no-connection 137→135；其余网络因跨度 >800mil 或路径阻塞跳过（逐条记录）。
+- 结果（网络感知聚类布局后）：**6 个网络 / 21 段真实走线**
+  （`5V_MAIN`、`5V_LED`、`5V_LED_EXT`、`AMP_FORCE_GATE`、`MCU_EN`、`LED_DIN`），
+  DRC **间距 0**，no-connection 137→**128**；2 段边界违例线段被选择性删除（其余保留）。
+- 布线器：MST 边 + L/Z 形路径、逐焊盘 28mil 避让、线段间距 34mil、NPTH 避让；
+  布线后 DRC 违例只删对应线段（最多 3 轮收敛），不整板回滚。
 - 产物：`PCB-r1-manual-routed.epcb2/.step`、`manual-routing-receipt.json`；
   这是局部关键网络走线试点，不宣称完整布线/电气/EMC/可制造性通过。
 
