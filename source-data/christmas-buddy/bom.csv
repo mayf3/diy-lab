@@ -12,7 +12,7 @@ B10,逻辑,N-MOSFET,含 Q1（(C8545)）,1,CHECK,https://www.lcsc.com/product-det
 B11,保护,TVS,含 D1（(C10758)）,1,CHECK,https://www.lcsc.com/product-detail/_C10758.html；(C10758)
 B12,保护,PTC 自恢复保险,含 F1、F3（(C70078) (C70170)）,3,CHECK,https://www.lcsc.com/product-detail/_C70078.html；(C70078) (C70170)
 B13,机电,电源拨动开关,含 SW5（(C22355741)）,1,CHECK,https://www.lcsc.com/product-detail/_C22355741.html；(C22355741)
-B14,机电,轻触按键,未核验组： SW1:K1 说话；JLC 内部件无 C 号身份 → HOLD（需替；SW2:K2 重复；JLC 内部件无 C 号身份 → HOLD（需替；SW3:K3 魔法；JLC 内部件无 C 号身份 → HOLD（需替；SW4:K4 晚安；JLC 内部件无 C 号身份 → HOLD（需替；SW6:BOOT；JLC 内部件无 C 号身份 → HOLD（需替换,5,HOLD,https://www.lcsc.com/ （未核项见 selection-matrix HOLD）
+B14,机电,轻触按键,含 SW1、SW2、SW3、SW4、SW6（(C318884)）,5,CHECK,https://www.lcsc.com/product-detail/_C318884.html；(C318884)
 B15,连接,USB-C 母座,含 J1（(C165948)）,1,CHECK,https://www.lcsc.com/product-detail/_C165948.html；(C165948)
 B16,连接,排母,2×20P 2.54mm（Pi 载板接口）,1,HOLD,立创商城搜索 2x20 排母 2.54（C 编号待核）
 B17,连接,PH2.0 卧贴座,含 J4、J5、J6、J7、J8（(C3029431) (C722763)）,5,CHECK,https://www.lcsc.com/product-detail/_C3029431.html；(C3029431) (C722763)

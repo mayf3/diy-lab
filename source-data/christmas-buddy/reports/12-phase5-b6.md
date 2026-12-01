@@ -145,3 +145,14 @@ setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因
 - `run_check christmas-buddy all`：**17/17 PASS**（含新增 power_authority、v05_candidate）；
 - 选型门禁 11/11、review 回归 16/16、功率门禁 PASS；
 - 站点 build/check PASS；真实决策库 0 条；未采购/下单/通电/合并。
+
+## E5. 按键转正与 R1 最新基线（2026-12-02）
+
+- **SW1-4/SW6 转正**：C318884 TS-1187A-B-A-B（库存 558579，官方库+3D）。datasheet 显示
+  A/B、C/D 两对内部短接，焊盘 1-2 上排、3-4 下排 → 逻辑脚1=[1,2]、脚2=[3,4]；
+  **装配维保留 HOLD**（5.1×5.1×1.5 vs 原 6×6，按键帽/行程需机械复核）。
+- 矩阵：**verified 57 / hold 2（F2、U1）/ NA 2**，footprint_geom 11；pad_map verified 54。
+- **R1 最新**：**57 器件 / 237 焊盘 / 48 网络**、0 错配；布线 **11 网络 / 23 段**
+  （新增 BOOT_BTN、BTN_K1-K3），DRC 间距 0；no-connection 183（更多焊盘/网络使开路计数上升）。
+- v0.5 候选 PCB 同步 57 器件重建（未布线，190 条 no-connection 属部分装配）。
+- 剩余 HOLD：F2（SMD 1.6A PTC 无合适库存）、U1（Pi 模组官方渠道）。

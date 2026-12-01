@@ -150,6 +150,18 @@
       "stock": 20718,
       "url": "https://www.lcsc.com/product-detail/_C3029431.html"
     },
+    "C318884": {
+      "refs": [
+        "SW1",
+        "SW2",
+        "SW3",
+        "SW4",
+        "SW6"
+      ],
+      "model": "TS-1187A-B-A-B",
+      "stock": 558579,
+      "url": "https://www.lcsc.com/product-detail/_C318884.html"
+    },
     "C5149201": {
       "refs": [
         "B23"
@@ -266,12 +278,7 @@
   },
   "hold": {
     "U1": "采购走官方/代理渠道（非立创 SMT）；40P 物理引脚映射与排母选型待落图（B16 排母 HOLD）",
-    "F2": "PTC 选型未核（B12）",
-    "SW1": "K1 说话；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
-    "SW2": "K2 重复；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
-    "SW3": "K3 魔法；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
-    "SW4": "K4 晚安；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
-    "SW6": "BOOT；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）"
+    "F2": "PTC 选型未核（B12）"
   },
   "alternates": {
     "U5": "ICS-43434 C5656610 库存 9734（datasheet 级替代候选，落图前复核 L/R 与焊盘）"

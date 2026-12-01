@@ -18,157 +18,157 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "53ed8b5c587e6522",
+        "primitive_id": "eb9e3699e49a82b8",
         "pads": [
           {
-            "pid": "53ed8b5c587e6522e30",
+            "pid": "eb9e3699e49a82b8e30",
             "num": "1",
-            "x": 170,
-            "y": -2184.9,
+            "x": 108.3,
+            "y": -2305.5,
             "rotation": 180,
             "layerId": 1,
             "net": "I2S_PCM_DOUT"
           },
           {
-            "pid": "53ed8b5c587e6522e31",
+            "pid": "eb9e3699e49a82b8e31",
             "num": "2",
-            "x": 189.7,
-            "y": -2184.9,
+            "x": 128,
+            "y": -2305.5,
             "rotation": 180,
             "layerId": 1,
             "net": "GAIN_STRAP"
           },
           {
-            "pid": "53ed8b5c587e6522e32",
+            "pid": "eb9e3699e49a82b8e32",
             "num": "3",
-            "x": 209.4,
-            "y": -2184.9,
+            "x": 147.7,
+            "y": -2305.5,
             "rotation": 180,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "53ed8b5c587e6522e33",
+            "pid": "eb9e3699e49a82b8e33",
             "num": "4",
-            "x": 229.1,
-            "y": -2184.9,
+            "x": 167.4,
+            "y": -2305.5,
             "rotation": 180,
             "layerId": 1,
             "net": "AMP_SD"
           },
           {
-            "pid": "53ed8b5c587e6522e34",
+            "pid": "eb9e3699e49a82b8e34",
             "num": "5",
-            "x": 258.6,
-            "y": -2155.2,
+            "x": 196.9,
+            "y": -2275.9,
             "rotation": -90.00000000000001,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "53ed8b5c587e6522e35",
+            "pid": "eb9e3699e49a82b8e35",
             "num": "6",
-            "x": 258.6,
-            "y": -2135.6,
+            "x": 196.9,
+            "y": -2256.2,
             "rotation": -90.00000000000001,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "53ed8b5c587e6522e36",
+            "pid": "eb9e3699e49a82b8e36",
             "num": "7",
-            "x": 258.6,
-            "y": -2115.9,
+            "x": 196.9,
+            "y": -2236.5,
             "rotation": -90.00000000000001,
             "layerId": 1,
             "net": "5V_MAIN"
           },
           {
-            "pid": "53ed8b5c587e6522e37",
+            "pid": "eb9e3699e49a82b8e37",
             "num": "8",
-            "x": 258.6,
-            "y": -2096.2,
+            "x": 196.9,
+            "y": -2216.8,
             "rotation": -90.00000000000001,
             "layerId": 1,
             "net": "5V_MAIN"
           },
           {
-            "pid": "53ed8b5c587e6522e38",
+            "pid": "eb9e3699e49a82b8e38",
             "num": "9",
-            "x": 229,
-            "y": -2066.7,
+            "x": 167.3,
+            "y": -2187.4,
             "rotation": 0,
             "layerId": 1,
             "net": "SPK_P"
           },
           {
-            "pid": "53ed8b5c587e6522e39",
+            "pid": "eb9e3699e49a82b8e39",
             "num": "10",
-            "x": 209.4,
-            "y": -2066.7,
+            "x": 147.6,
+            "y": -2187.4,
             "rotation": 0,
             "layerId": 1,
             "net": "SPK_N"
           },
           {
-            "pid": "53ed8b5c587e6522e40",
+            "pid": "eb9e3699e49a82b8e40",
             "num": "11",
-            "x": 189.7,
-            "y": -2066.7,
+            "x": 128,
+            "y": -2187.4,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "53ed8b5c587e6522e41",
+            "pid": "eb9e3699e49a82b8e41",
             "num": "12",
-            "x": 170,
-            "y": -2066.7,
+            "x": 108.3,
+            "y": -2187.4,
             "rotation": 0,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "53ed8b5c587e6522e42",
+            "pid": "eb9e3699e49a82b8e42",
             "num": "13",
-            "x": 140.5,
-            "y": -2096.2,
+            "x": 78.7,
+            "y": -2216.8,
             "rotation": 90,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "53ed8b5c587e6522e43",
+            "pid": "eb9e3699e49a82b8e43",
             "num": "14",
-            "x": 140.5,
-            "y": -2115.9,
+            "x": 78.7,
+            "y": -2236.5,
             "rotation": 90,
             "layerId": 1,
             "net": "I2S_PCM_FS"
           },
           {
-            "pid": "53ed8b5c587e6522e44",
+            "pid": "eb9e3699e49a82b8e44",
             "num": "15",
-            "x": 140.5,
-            "y": -2135.6,
+            "x": 78.7,
+            "y": -2256.2,
             "rotation": 90,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "53ed8b5c587e6522e45",
+            "pid": "eb9e3699e49a82b8e45",
             "num": "16",
-            "x": 140.5,
-            "y": -2155.2,
+            "x": 78.7,
+            "y": -2275.9,
             "rotation": 90,
             "layerId": 1,
             "net": "I2S_PCM_CLK"
           },
           {
-            "pid": "53ed8b5c587e6522e46",
+            "pid": "eb9e3699e49a82b8e46",
             "num": "17",
-            "x": 199.5,
-            "y": -2125.8,
+            "x": 137.8,
+            "y": -2246.4,
             "rotation": 90,
             "layerId": 1,
             "net": "GND"
@@ -191,22 +191,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "6b9a765dcd2aa100",
+        "primitive_id": "413b1d65e4391592",
         "pads": [
           {
-            "pid": "6b9a765dcd2aa100e12",
+            "pid": "413b1d65e4391592e12",
             "num": "2",
-            "x": 635.3,
-            "y": -2125.8,
+            "x": 640.2,
+            "y": -2246.4,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "6b9a765dcd2aa100e13",
+            "pid": "413b1d65e4391592e13",
             "num": "1",
-            "x": 601.2,
-            "y": -2125.8,
+            "x": 606.1,
+            "y": -2246.4,
             "rotation": 0,
             "layerId": 1,
             "net": "GAIN_STRAP"
@@ -229,85 +229,85 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "11bd514a8f0151a9",
+        "primitive_id": "a72c08c6c05b5270",
         "pads": [
           {
-            "pid": "11bd514a8f0151a9e13",
+            "pid": "a72c08c6c05b5270e13",
             "num": "1",
-            "x": 986.3,
-            "y": -2161.2,
+            "x": 900.6,
+            "y": -2281.9,
             "rotation": 90,
             "layerId": 1,
             "net": "I2S_PCM_FS"
           },
           {
-            "pid": "11bd514a8f0151a9e14",
+            "pid": "a72c08c6c05b5270e14",
             "num": "2",
-            "x": 1018.6,
-            "y": -2161.2,
+            "x": 933,
+            "y": -2281.9,
             "rotation": 90,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "11bd514a8f0151a9e15",
+            "pid": "a72c08c6c05b5270e15",
             "num": "4",
-            "x": 1018.6,
-            "y": -2090.4,
+            "x": 933,
+            "y": -2211,
             "rotation": 90,
             "layerId": 1,
             "net": "I2S_PCM_CLK"
           },
           {
-            "pid": "11bd514a8f0151a9e16",
+            "pid": "a72c08c6c05b5270e16",
             "num": "5",
-            "x": 986.3,
-            "y": -2090.4,
+            "x": 900.6,
+            "y": -2211,
             "rotation": 90,
             "layerId": 1,
             "net": "3V3_MCU"
           },
           {
-            "pid": "11bd514a8f0151a9e17",
+            "pid": "a72c08c6c05b5270e17",
             "num": "6",
-            "x": 986.3,
-            "y": -2125.8,
+            "x": 900.6,
+            "y": -2246.4,
             "rotation": 90,
             "layerId": 1,
             "net": "I2S_PCM_DIN"
           },
           {
-            "pid": "11bd514a8f0151a9e18",
+            "pid": "a72c08c6c05b5270e18",
             "num": "3",
-            "x": 1049.9,
-            "y": -2105.9,
+            "x": 964.2,
+            "y": -2226.6,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "11bd514a8f0151a9e19",
+            "pid": "a72c08c6c05b5270e19",
             "num": "3",
-            "x": 1047.8,
-            "y": -2143.6,
+            "x": 962.1,
+            "y": -2264.2,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "11bd514a8f0151a9e20",
+            "pid": "a72c08c6c05b5270e20",
             "num": "3",
-            "x": 1085.5,
-            "y": -2145.7,
+            "x": 999.8,
+            "y": -2266.3,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "11bd514a8f0151a9e21",
+            "pid": "a72c08c6c05b5270e21",
             "num": "3",
-            "x": 1087.6,
-            "y": -2108,
+            "x": 1001.9,
+            "y": -2228.6,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
@@ -330,445 +330,445 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "dcb0d109a0046aa6",
+        "primitive_id": "ee8ca8b0398d0fc0",
         "pads": [
           {
-            "pid": "dcb0d109a0046aa6e54",
+            "pid": "ee8ca8b0398d0fc0e54",
             "num": "1",
-            "x": 1163.4,
-            "y": -1775.6,
+            "x": 1101.5,
+            "y": -1896.2,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "dcb0d109a0046aa6e55",
+            "pid": "ee8ca8b0398d0fc0e55",
             "num": "2",
-            "x": 1163.4,
-            "y": -1825.6,
+            "x": 1101.5,
+            "y": -1946.2,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
           },
           {
-            "pid": "dcb0d109a0046aa6e56",
+            "pid": "ee8ca8b0398d0fc0e56",
             "num": "3",
-            "x": 1163.4,
-            "y": -1875.6,
+            "x": 1101.5,
+            "y": -1996.2,
             "rotation": 0,
             "layerId": 1,
             "net": "MCU_EN"
           },
           {
-            "pid": "dcb0d109a0046aa6e57",
+            "pid": "ee8ca8b0398d0fc0e57",
             "num": "4",
-            "x": 1163.4,
-            "y": -1925.6,
+            "x": 1101.5,
+            "y": -2046.2,
             "rotation": 0,
             "layerId": 1,
             "net": "LED_DIN_RAW"
           },
           {
-            "pid": "dcb0d109a0046aa6e58",
+            "pid": "ee8ca8b0398d0fc0e58",
             "num": "5",
-            "x": 1163.4,
-            "y": -1975.6,
+            "x": 1101.5,
+            "y": -2096.2,
             "rotation": 0,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e59",
+            "pid": "ee8ca8b0398d0fc0e59",
             "num": "6",
-            "x": 1163.4,
-            "y": -2025.6,
+            "x": 1101.5,
+            "y": -2146.2,
             "rotation": 0,
             "layerId": 1,
             "net": "BTN_K1"
           },
           {
-            "pid": "dcb0d109a0046aa6e60",
+            "pid": "ee8ca8b0398d0fc0e60",
             "num": "7",
-            "x": 1163.4,
-            "y": -2075.6,
+            "x": 1101.5,
+            "y": -2196.2,
             "rotation": 0,
             "layerId": 1,
             "net": "BTN_K2"
           },
           {
-            "pid": "dcb0d109a0046aa6e61",
+            "pid": "ee8ca8b0398d0fc0e61",
             "num": "8",
-            "x": 1163.4,
-            "y": -2125.6,
+            "x": 1101.5,
+            "y": -2246.2,
             "rotation": 0,
             "layerId": 1,
             "net": "BTN_K3"
           },
           {
-            "pid": "dcb0d109a0046aa6e62",
+            "pid": "ee8ca8b0398d0fc0e62",
             "num": "9",
-            "x": 1163.4,
-            "y": -2175.6,
+            "x": 1101.5,
+            "y": -2296.2,
             "rotation": 0,
             "layerId": 1,
             "net": "BTN_K4"
           },
           {
-            "pid": "dcb0d109a0046aa6e63",
+            "pid": "ee8ca8b0398d0fc0e63",
             "num": "10",
-            "x": 1163.4,
-            "y": -2225.6,
+            "x": 1101.5,
+            "y": -2346.2,
             "rotation": 0,
             "layerId": 1,
             "net": "AMP_FORCE_GATE"
           },
           {
-            "pid": "dcb0d109a0046aa6e64",
+            "pid": "ee8ca8b0398d0fc0e64",
             "num": "11",
-            "x": 1163.4,
-            "y": -2275.6,
+            "x": 1101.5,
+            "y": -2396.2,
             "rotation": 0,
             "layerId": 1,
             "net": "PI_RUNNING_N"
           },
           {
-            "pid": "dcb0d109a0046aa6e65",
+            "pid": "ee8ca8b0398d0fc0e65",
             "num": "12",
-            "x": 1163.4,
-            "y": -2325.6,
+            "x": 1101.5,
+            "y": -2446.2,
             "rotation": 0,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e66",
+            "pid": "ee8ca8b0398d0fc0e66",
             "num": "13",
-            "x": 1163.4,
-            "y": -2375.6,
+            "x": 1101.5,
+            "y": -2496.2,
             "rotation": 0,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e67",
+            "pid": "ee8ca8b0398d0fc0e67",
             "num": "14",
-            "x": 1163.4,
-            "y": -2425.6,
+            "x": 1101.5,
+            "y": -2546.2,
             "rotation": 0,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e68",
+            "pid": "ee8ca8b0398d0fc0e68",
             "num": "15",
-            "x": 1232.8,
-            "y": -2476,
+            "x": 1170.9,
+            "y": -2596.6,
             "rotation": 90,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e69",
+            "pid": "ee8ca8b0398d0fc0e69",
             "num": "16",
-            "x": 1282.8,
-            "y": -2476,
+            "x": 1220.9,
+            "y": -2596.6,
             "rotation": 90,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e70",
+            "pid": "ee8ca8b0398d0fc0e70",
             "num": "17",
-            "x": 1332.8,
-            "y": -2476,
+            "x": 1270.9,
+            "y": -2596.6,
             "rotation": 90,
             "layerId": 1,
             "net": "JTAG_TP1"
           },
           {
-            "pid": "dcb0d109a0046aa6e71",
+            "pid": "ee8ca8b0398d0fc0e71",
             "num": "18",
-            "x": 1382.8,
-            "y": -2476,
+            "x": 1320.9,
+            "y": -2596.6,
             "rotation": 90,
             "layerId": 1,
             "net": "JTAG_TP2"
           },
           {
-            "pid": "dcb0d109a0046aa6e72",
+            "pid": "ee8ca8b0398d0fc0e72",
             "num": "19",
-            "x": 1432.8,
-            "y": -2476,
+            "x": 1370.9,
+            "y": -2596.6,
             "rotation": 90,
             "layerId": 1,
             "net": "JTAG_TP3"
           },
           {
-            "pid": "dcb0d109a0046aa6e73",
+            "pid": "ee8ca8b0398d0fc0e73",
             "num": "20",
-            "x": 1482.8,
-            "y": -2476,
+            "x": 1420.9,
+            "y": -2596.6,
             "rotation": 90,
             "layerId": 1,
             "net": "JTAG_TP4"
           },
           {
-            "pid": "dcb0d109a0046aa6e74",
+            "pid": "ee8ca8b0398d0fc0e74",
             "num": "21",
-            "x": 1532.8,
-            "y": -2476,
+            "x": 1470.9,
+            "y": -2596.6,
             "rotation": 90,
             "layerId": 1,
             "net": "JTAG_TP5"
           },
           {
-            "pid": "dcb0d109a0046aa6e75",
+            "pid": "ee8ca8b0398d0fc0e75",
             "num": "22",
-            "x": 1582.8,
-            "y": -2476,
+            "x": 1520.9,
+            "y": -2596.6,
             "rotation": 90,
             "layerId": 1,
             "net": "JTAG_TP6"
           },
           {
-            "pid": "dcb0d109a0046aa6e76",
+            "pid": "ee8ca8b0398d0fc0e76",
             "num": "23",
-            "x": 1632.8,
-            "y": -2476,
+            "x": 1570.9,
+            "y": -2596.6,
             "rotation": 90,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e77",
+            "pid": "ee8ca8b0398d0fc0e77",
             "num": "24",
-            "x": 1682.8,
-            "y": -2476,
+            "x": 1620.9,
+            "y": -2596.6,
             "rotation": 90,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e78",
+            "pid": "ee8ca8b0398d0fc0e78",
             "num": "25",
-            "x": 1732.8,
-            "y": -2476,
+            "x": 1670.9,
+            "y": -2596.6,
             "rotation": 90,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e79",
+            "pid": "ee8ca8b0398d0fc0e79",
             "num": "26",
-            "x": 1782.8,
-            "y": -2474.8,
+            "x": 1720.9,
+            "y": -2595.5,
             "rotation": 90,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e80",
+            "pid": "ee8ca8b0398d0fc0e80",
             "num": "27",
-            "x": 1852.3,
-            "y": -2425.6,
+            "x": 1790.4,
+            "y": -2546.2,
             "rotation": 180,
             "layerId": 1,
             "net": "BOOT_BTN"
           },
           {
-            "pid": "dcb0d109a0046aa6e81",
+            "pid": "ee8ca8b0398d0fc0e81",
             "num": "28",
-            "x": 1852.3,
-            "y": -2375.6,
+            "x": 1790.4,
+            "y": -2496.2,
             "rotation": 180,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e82",
+            "pid": "ee8ca8b0398d0fc0e82",
             "num": "29",
-            "x": 1852.3,
-            "y": -2325.6,
+            "x": 1790.4,
+            "y": -2446.2,
             "rotation": 180,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e83",
+            "pid": "ee8ca8b0398d0fc0e83",
             "num": "30",
-            "x": 1852.3,
-            "y": -2275.6,
+            "x": 1790.4,
+            "y": -2396.2,
             "rotation": 180,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e84",
+            "pid": "ee8ca8b0398d0fc0e84",
             "num": "31",
-            "x": 1852.3,
-            "y": -2225.6,
+            "x": 1790.4,
+            "y": -2346.2,
             "rotation": 180,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e85",
+            "pid": "ee8ca8b0398d0fc0e85",
             "num": "32",
-            "x": 1852.3,
-            "y": -2175.6,
+            "x": 1790.4,
+            "y": -2296.2,
             "rotation": 180,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e86",
+            "pid": "ee8ca8b0398d0fc0e86",
             "num": "33",
-            "x": 1852.3,
-            "y": -2125.6,
+            "x": 1790.4,
+            "y": -2246.2,
             "rotation": 180,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e87",
+            "pid": "ee8ca8b0398d0fc0e87",
             "num": "34",
-            "x": 1852.3,
-            "y": -2075.6,
+            "x": 1790.4,
+            "y": -2196.2,
             "rotation": 180,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e88",
+            "pid": "ee8ca8b0398d0fc0e88",
             "num": "35",
-            "x": 1852.3,
-            "y": -2025.6,
+            "x": 1790.4,
+            "y": -2146.2,
             "rotation": 180,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e89",
+            "pid": "ee8ca8b0398d0fc0e89",
             "num": "36",
-            "x": 1852.3,
-            "y": -1975.6,
+            "x": 1790.4,
+            "y": -2096.2,
             "rotation": 180,
             "layerId": 1,
             "net": "UART_PI_TX"
           },
           {
-            "pid": "dcb0d109a0046aa6e90",
+            "pid": "ee8ca8b0398d0fc0e90",
             "num": "37",
-            "x": 1852.3,
-            "y": -1925.6,
+            "x": 1790.4,
+            "y": -2046.2,
             "rotation": 180,
             "layerId": 1,
             "net": "UART_ESP_TX"
           },
           {
-            "pid": "dcb0d109a0046aa6e91",
+            "pid": "ee8ca8b0398d0fc0e91",
             "num": "38",
-            "x": 1852.3,
-            "y": -1875.6,
+            "x": 1790.4,
+            "y": -1996.2,
             "rotation": 180,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e92",
+            "pid": "ee8ca8b0398d0fc0e92",
             "num": "39",
-            "x": 1852.3,
-            "y": -1825.6,
+            "x": 1790.4,
+            "y": -1946.2,
             "rotation": 180,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "dcb0d109a0046aa6e93",
+            "pid": "ee8ca8b0398d0fc0e93",
             "num": "40",
-            "x": 1852.3,
-            "y": -1775.6,
+            "x": 1790.4,
+            "y": -1896.2,
             "rotation": 180,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "dcb0d109a0046aa6e94",
+            "pid": "ee8ca8b0398d0fc0e94",
             "num": "41",
-            "x": 1503.9,
-            "y": -2134.7,
+            "x": 1442,
+            "y": -2255.3,
             "rotation": 90,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "dcb0d109a0046aa6e95",
+            "pid": "ee8ca8b0398d0fc0e95",
             "num": "41",
-            "x": 1448.8,
-            "y": -2134.7,
+            "x": 1386.9,
+            "y": -2255.3,
             "rotation": 90,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "dcb0d109a0046aa6e96",
+            "pid": "ee8ca8b0398d0fc0e96",
             "num": "41",
-            "x": 1393.7,
-            "y": -2134.7,
+            "x": 1331.8,
+            "y": -2255.3,
             "rotation": 90,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "dcb0d109a0046aa6e97",
+            "pid": "ee8ca8b0398d0fc0e97",
             "num": "41",
-            "x": 1393.7,
-            "y": -2024.4,
+            "x": 1331.8,
+            "y": -2145.1,
             "rotation": 90,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "dcb0d109a0046aa6e98",
+            "pid": "ee8ca8b0398d0fc0e98",
             "num": "41",
-            "x": 1448.8,
-            "y": -2024.4,
+            "x": 1386.9,
+            "y": -2145.1,
             "rotation": 90,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "dcb0d109a0046aa6e99",
+            "pid": "ee8ca8b0398d0fc0e99",
             "num": "41",
-            "x": 1503.9,
-            "y": -2024.4,
+            "x": 1442,
+            "y": -2145.1,
             "rotation": 90,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "dcb0d109a0046aa6e100",
+            "pid": "ee8ca8b0398d0fc0e100",
             "num": "41",
-            "x": 1503.9,
-            "y": -2079.5,
+            "x": 1442,
+            "y": -2200.2,
             "rotation": 90,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "dcb0d109a0046aa6e101",
+            "pid": "ee8ca8b0398d0fc0e101",
             "num": "41",
-            "x": 1393.7,
-            "y": -2079.5,
+            "x": 1331.8,
+            "y": -2200.2,
             "rotation": 90,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "dcb0d109a0046aa6e102",
+            "pid": "ee8ca8b0398d0fc0e102",
             "num": "41",
-            "x": 1448.8,
-            "y": -2079.5,
+            "x": 1386.9,
+            "y": -2200.2,
             "rotation": 90,
             "layerId": 1,
             "net": "GND"
@@ -791,58 +791,58 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "c66eacfeba6b819a",
+        "primitive_id": "fd4477d9862ee98b",
         "pads": [
           {
-            "pid": "c66eacfeba6b819ae7",
+            "pid": "fd4477d9862ee98be7",
             "num": "3",
-            "x": 2046.3,
-            "y": -2088.4,
+            "x": 1967.6,
+            "y": -2209,
             "rotation": 0,
             "layerId": 1,
             "net": "BUF_A"
           },
           {
-            "pid": "c66eacfeba6b819ae8",
+            "pid": "fd4477d9862ee98be8",
             "num": "2",
-            "x": 2046.3,
-            "y": -2125.8,
+            "x": 1967.6,
+            "y": -2246.4,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "c66eacfeba6b819ae9",
+            "pid": "fd4477d9862ee98be9",
             "num": "1",
-            "x": 2046.3,
-            "y": -2163.2,
+            "x": 1967.6,
+            "y": -2283.8,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
           },
           {
-            "pid": "c66eacfeba6b819ae10",
+            "pid": "fd4477d9862ee98be10",
             "num": "6",
-            "x": 1940,
-            "y": -2163.2,
+            "x": 1861.3,
+            "y": -2283.8,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_LED"
           },
           {
-            "pid": "c66eacfeba6b819ae11",
+            "pid": "fd4477d9862ee98be11",
             "num": "5",
-            "x": 1940,
-            "y": -2125.8,
+            "x": 1861.3,
+            "y": -2246.4,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
           },
           {
-            "pid": "c66eacfeba6b819ae12",
+            "pid": "fd4477d9862ee98be12",
             "num": "4",
-            "x": 1940,
-            "y": -2088.4,
+            "x": 1861.3,
+            "y": -2209,
             "rotation": 0,
             "layerId": 1,
             "net": "LED_DIN"
@@ -865,58 +865,58 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "9e00ae9c1bbf6ebd",
+        "primitive_id": "568b7183a181955a",
         "pads": [
           {
-            "pid": "9e00ae9c1bbf6ebde7",
+            "pid": "568b7183a181955ae7",
             "num": "3",
-            "x": 2215.6,
-            "y": -2088.4,
+            "x": 2316.1,
+            "y": -2209,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_MAIN"
           },
           {
-            "pid": "9e00ae9c1bbf6ebde8",
+            "pid": "568b7183a181955ae8",
             "num": "2",
-            "x": 2215.6,
-            "y": -2125.8,
+            "x": 2316.1,
+            "y": -2246.4,
             "rotation": 0,
             "layerId": 1,
             "net": "BUCK_SW"
           },
           {
-            "pid": "9e00ae9c1bbf6ebde9",
+            "pid": "568b7183a181955ae9",
             "num": "1",
-            "x": 2215.6,
-            "y": -2163.2,
+            "x": 2316.1,
+            "y": -2283.8,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "9e00ae9c1bbf6ebde10",
+            "pid": "568b7183a181955ae10",
             "num": "6",
-            "x": 2109.3,
-            "y": -2163.2,
+            "x": 2209.8,
+            "y": -2283.8,
             "rotation": 0,
             "layerId": 1,
             "net": "BUCK_BOOT"
           },
           {
-            "pid": "9e00ae9c1bbf6ebde11",
+            "pid": "568b7183a181955ae11",
             "num": "5",
-            "x": 2109.3,
-            "y": -2125.8,
+            "x": 2209.8,
+            "y": -2246.4,
             "rotation": 0,
             "layerId": 1,
             "net": "BUCK_EN"
           },
           {
-            "pid": "9e00ae9c1bbf6ebde12",
+            "pid": "568b7183a181955ae12",
             "num": "4",
-            "x": 2109.3,
-            "y": -2088.4,
+            "x": 2209.8,
+            "y": -2209,
             "rotation": 0,
             "layerId": 1,
             "net": "BUCK_FB"
@@ -939,22 +939,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "4ba797d19c9c7f7f",
+        "primitive_id": "724f20e9c0c206db",
         "pads": [
           {
-            "pid": "4ba797d19c9c7f7fe7",
+            "pid": "724f20e9c0c206dbe7",
             "num": "2",
-            "x": 2549,
-            "y": -2125.8,
+            "x": 2802.9,
+            "y": -2246.4,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
           },
           {
-            "pid": "4ba797d19c9c7f7fe8",
+            "pid": "724f20e9c0c206dbe8",
             "num": "1",
-            "x": 2306.6,
-            "y": -2125.8,
+            "x": 2560.5,
+            "y": -2246.4,
             "rotation": 0,
             "layerId": 1,
             "net": "BUCK_SW"
@@ -977,22 +977,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "93597d5050a6ed6d",
+        "primitive_id": "4cc7cb276059b967",
         "pads": [
           {
-            "pid": "93597d5050a6ed6de3",
+            "pid": "4cc7cb276059b967e3",
             "num": "1",
-            "x": 2740.1,
-            "y": -2125.8,
+            "x": 3043.5,
+            "y": -2246.4,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_IN"
           },
           {
-            "pid": "93597d5050a6ed6de4",
+            "pid": "4cc7cb276059b967e4",
             "num": "2",
-            "x": 2853.9,
-            "y": -2125.8,
+            "x": 3157.3,
+            "y": -2246.4,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_F"
@@ -1015,22 +1015,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "4c8d9419f20c759e",
+        "primitive_id": "fe4ee3a1f10923f7",
         "pads": [
           {
-            "pid": "4c8d9419f20c759ee3",
+            "pid": "fe4ee3a1f10923f7e3",
             "num": "1",
-            "x": 142.6,
-            "y": -1433,
+            "x": 80.9,
+            "y": -1433.1,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_LED"
           },
           {
-            "pid": "4c8d9419f20c759ee4",
+            "pid": "fe4ee3a1f10923f7e4",
             "num": "2",
-            "x": 256.4,
-            "y": -1433,
+            "x": 194.7,
+            "y": -1433.1,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_LED_EXT"
@@ -1053,22 +1053,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "1f0cf974e283d144",
+        "primitive_id": "b06db46931738d42",
         "pads": [
           {
-            "pid": "1f0cf974e283d144e12",
+            "pid": "b06db46931738d42e12",
             "num": "2",
-            "x": 704.8,
-            "y": -1433,
+            "x": 709.7,
+            "y": -1433.1,
             "rotation": 180,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "1f0cf974e283d144e13",
+            "pid": "b06db46931738d42e13",
             "num": "1",
-            "x": 531.6,
-            "y": -1433,
+            "x": 536.5,
+            "y": -1433.1,
             "rotation": 180,
             "layerId": 1,
             "net": "5V_IN"
@@ -1091,31 +1091,31 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "8b962abbfb529adb",
+        "primitive_id": "8e91df7fc7a01a0f",
         "pads": [
           {
-            "pid": "8b962abbfb529adbe15",
+            "pid": "8e91df7fc7a01a0fe15",
             "num": "1",
-            "x": 938.5,
-            "y": -1290.4,
+            "x": 852.8,
+            "y": -1433.1,
             "rotation": 0,
             "layerId": 12,
             "net": "5V_F"
           },
           {
-            "pid": "8b962abbfb529adbe16",
+            "pid": "8e91df7fc7a01a0fe16",
             "num": "2",
-            "x": 1036.9,
-            "y": -1290.4,
+            "x": 951.3,
+            "y": -1433.1,
             "rotation": 0,
             "layerId": 12,
             "net": "5V_MAIN"
           },
           {
-            "pid": "8b962abbfb529adbe17",
+            "pid": "8e91df7fc7a01a0fe17",
             "num": "3",
-            "x": 1135.3,
-            "y": -1290.4,
+            "x": 1049.7,
+            "y": -1433.1,
             "rotation": 0,
             "layerId": 12,
             "net": ""
@@ -1138,22 +1138,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "9ecf0baa39edba38",
+        "primitive_id": "9674e6d5e0503db5",
         "pads": [
           {
-            "pid": "9ecf0baa39edba38e12",
+            "pid": "9674e6d5e0503db5e12",
             "num": "2",
-            "x": 1524.9,
-            "y": -1433,
+            "x": 1463,
+            "y": -1553.7,
             "rotation": 0,
             "layerId": 1,
             "net": "AMP_SD"
           },
           {
-            "pid": "9ecf0baa39edba38e13",
+            "pid": "9674e6d5e0503db5e13",
             "num": "1",
-            "x": 1490.8,
-            "y": -1433,
+            "x": 1428.9,
+            "y": -1553.7,
             "rotation": 0,
             "layerId": 1,
             "net": "AMP_EN_PI"
@@ -1176,22 +1176,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "2ddf0f617dfaa1bc",
+        "primitive_id": "4e4e7c6289697336",
         "pads": [
           {
-            "pid": "2ddf0f617dfaa1bce12",
+            "pid": "4e4e7c6289697336e12",
             "num": "2",
-            "x": 2010.2,
-            "y": -1433,
+            "x": 1931.5,
+            "y": -1553.7,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "2ddf0f617dfaa1bce13",
+            "pid": "4e4e7c6289697336e13",
             "num": "1",
-            "x": 1976.1,
-            "y": -1433,
+            "x": 1897.4,
+            "y": -1553.7,
             "rotation": 0,
             "layerId": 1,
             "net": "AMP_FORCE_GATE"
@@ -1214,31 +1214,31 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "10e7823391d758ca",
+        "primitive_id": "97360f6af63af023",
         "pads": [
           {
-            "pid": "10e7823391d758cae9",
+            "pid": "97360f6af63af023e9",
             "num": "1",
-            "x": 2201.8,
-            "y": -1470.4,
+            "x": 2302.4,
+            "y": -1470.5,
             "rotation": 0,
             "layerId": 1,
             "net": "AMP_FORCE_GATE"
           },
           {
-            "pid": "10e7823391d758cae10",
+            "pid": "97360f6af63af023e10",
             "num": "2",
-            "x": 2201.8,
-            "y": -1395.6,
+            "x": 2302.4,
+            "y": -1395.7,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "10e7823391d758cae11",
+            "pid": "97360f6af63af023e11",
             "num": "3",
-            "x": 2123.1,
-            "y": -1433,
+            "x": 2223.6,
+            "y": -1433.1,
             "rotation": 0,
             "layerId": 1,
             "net": "AMP_SD"
@@ -1261,22 +1261,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "a119940f909ddc09",
+        "primitive_id": "c553bf5ad3911f9d",
         "pads": [
           {
-            "pid": "a119940f909ddc09e12",
+            "pid": "c553bf5ad3911f9de12",
             "num": "2",
-            "x": 2444.8,
-            "y": -1433,
+            "x": 2698.7,
+            "y": -1553.7,
             "rotation": 0,
             "layerId": 1,
             "net": "MCU_EN"
           },
           {
-            "pid": "a119940f909ddc09e13",
+            "pid": "c553bf5ad3911f9de13",
             "num": "1",
-            "x": 2410.8,
-            "y": -1433,
+            "x": 2664.6,
+            "y": -1553.7,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
@@ -1299,22 +1299,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "b6f7a06377248ffc",
+        "primitive_id": "dd86388d73d73924",
         "pads": [
           {
-            "pid": "b6f7a06377248ffce7",
+            "pid": "dd86388d73d73924e7",
             "num": "2",
-            "x": 2813.5,
-            "y": -1433,
+            "x": 3116.9,
+            "y": -1453.5,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "b6f7a06377248ffce8",
+            "pid": "dd86388d73d73924e8",
             "num": "1",
-            "x": 2780.5,
-            "y": -1433,
+            "x": 3083.8,
+            "y": -1453.5,
             "rotation": 0,
             "layerId": 1,
             "net": "MCU_EN"
@@ -1337,22 +1337,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "8d0caf8e90b6667d",
+        "primitive_id": "2405511794ff4d5b",
         "pads": [
           {
-            "pid": "8d0caf8e90b6667de12",
+            "pid": "2405511794ff4d5be12",
             "num": "2",
-            "x": 216.5,
-            "y": -1163.1,
+            "x": 154.8,
+            "y": -1305.8,
             "rotation": 0,
             "layerId": 1,
             "net": "BUCK_EN"
           },
           {
-            "pid": "8d0caf8e90b6667de13",
+            "pid": "2405511794ff4d5be13",
             "num": "1",
-            "x": 182.5,
-            "y": -1163.1,
+            "x": 120.8,
+            "y": -1305.8,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_MAIN"
@@ -1375,22 +1375,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "e3666c27cd93cc0c",
+        "primitive_id": "fd394a6c76d7e78d",
         "pads": [
           {
-            "pid": "e3666c27cd93cc0ce12",
+            "pid": "fd394a6c76d7e78de12",
             "num": "2",
-            "x": 635.3,
-            "y": -1163.1,
+            "x": 640.2,
+            "y": -1305.8,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "e3666c27cd93cc0ce13",
+            "pid": "fd394a6c76d7e78de13",
             "num": "1",
-            "x": 601.2,
-            "y": -1163.1,
+            "x": 606.1,
+            "y": -1305.8,
             "rotation": 0,
             "layerId": 1,
             "net": "CC1_RD"
@@ -1413,22 +1413,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "93f60f47d822c1c6",
+        "primitive_id": "180a5797e98af35a",
         "pads": [
           {
-            "pid": "93f60f47d822c1c6e12",
+            "pid": "180a5797e98af35ae12",
             "num": "2",
-            "x": 1054,
-            "y": -1163.1,
+            "x": 968.3,
+            "y": -1305.8,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "93f60f47d822c1c6e13",
+            "pid": "180a5797e98af35ae13",
             "num": "1",
-            "x": 1019.9,
-            "y": -1163.1,
+            "x": 934.2,
+            "y": -1305.8,
             "rotation": 0,
             "layerId": 1,
             "net": "CC2_RD"
@@ -1451,148 +1451,148 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "8419d222a6c7c549",
+        "primitive_id": "6d11f0ad23eeb645",
         "pads": [
           {
-            "pid": "8419d222a6c7c549e27",
+            "pid": "6d11f0ad23eeb645e27",
             "num": "B8",
-            "x": 1438.9,
-            "y": -1065.6,
+            "x": 1377,
+            "y": -1208.4,
             "rotation": 0,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "8419d222a6c7c549e28",
+            "pid": "6d11f0ad23eeb645e28",
             "num": "A5",
-            "x": 1458.6,
-            "y": -1065.6,
+            "x": 1396.7,
+            "y": -1208.4,
             "rotation": 0,
             "layerId": 1,
             "net": "CC1_RD"
           },
           {
-            "pid": "8419d222a6c7c549e29",
+            "pid": "6d11f0ad23eeb645e29",
             "num": "B7",
-            "x": 1478.3,
-            "y": -1065.6,
+            "x": 1416.4,
+            "y": -1208.4,
             "rotation": 0,
             "layerId": 1,
             "net": "USB_DN_NC"
           },
           {
-            "pid": "8419d222a6c7c549e30",
+            "pid": "6d11f0ad23eeb645e30",
             "num": "A6",
-            "x": 1498,
-            "y": -1065.6,
+            "x": 1436.1,
+            "y": -1208.4,
             "rotation": 0,
             "layerId": 1,
             "net": "USB_DP_NC"
           },
           {
-            "pid": "8419d222a6c7c549e31",
+            "pid": "6d11f0ad23eeb645e31",
             "num": "A7",
-            "x": 1517.7,
-            "y": -1065.6,
+            "x": 1455.8,
+            "y": -1208.4,
             "rotation": 0,
             "layerId": 1,
             "net": "USB_DN_NC"
           },
           {
-            "pid": "8419d222a6c7c549e32",
+            "pid": "6d11f0ad23eeb645e32",
             "num": "B6",
-            "x": 1537.4,
-            "y": -1065.6,
+            "x": 1475.5,
+            "y": -1208.4,
             "rotation": 0,
             "layerId": 1,
             "net": "USB_DP_NC"
           },
           {
-            "pid": "8419d222a6c7c549e33",
+            "pid": "6d11f0ad23eeb645e33",
             "num": "A8",
-            "x": 1557,
-            "y": -1065.6,
+            "x": 1495.1,
+            "y": -1208.4,
             "rotation": 0,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "8419d222a6c7c549e34",
+            "pid": "6d11f0ad23eeb645e34",
             "num": "B5",
-            "x": 1576.7,
-            "y": -1065.6,
+            "x": 1514.8,
+            "y": -1208.4,
             "rotation": 0,
             "layerId": 1,
             "net": "CC2_RD"
           },
           {
-            "pid": "8419d222a6c7c549e35",
+            "pid": "6d11f0ad23eeb645e35",
             "num": "A1B12",
-            "x": 1381.9,
-            "y": -1065.6,
+            "x": 1320,
+            "y": -1208.4,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "8419d222a6c7c549e36",
+            "pid": "6d11f0ad23eeb645e36",
             "num": "B1A12",
-            "x": 1633.8,
-            "y": -1065.6,
+            "x": 1571.9,
+            "y": -1208.4,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "8419d222a6c7c549e37",
+            "pid": "6d11f0ad23eeb645e37",
             "num": "B4A9",
-            "x": 1602.3,
-            "y": -1065.6,
+            "x": 1540.4,
+            "y": -1208.4,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_IN"
           },
           {
-            "pid": "8419d222a6c7c549e38",
+            "pid": "6d11f0ad23eeb645e38",
             "num": "A4B9",
-            "x": 1413.4,
-            "y": -1065.6,
+            "x": 1351.5,
+            "y": -1208.4,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_IN"
           },
           {
-            "pid": "8419d222a6c7c549e57",
+            "pid": "6d11f0ad23eeb645e57",
             "num": "2",
-            "x": 1678.1,
-            "y": -1260.5,
+            "x": 1616.2,
+            "y": -1403.2,
             "rotation": 0,
             "layerId": 12,
             "net": "GND"
           },
           {
-            "pid": "8419d222a6c7c549e58",
+            "pid": "6d11f0ad23eeb645e58",
             "num": "1",
-            "x": 1678.1,
-            "y": -1095.9,
+            "x": 1616.2,
+            "y": -1238.6,
             "rotation": 0,
             "layerId": 12,
             "net": "GND"
           },
           {
-            "pid": "8419d222a6c7c549e59",
+            "pid": "6d11f0ad23eeb645e59",
             "num": "4",
-            "x": 1337.6,
-            "y": -1095.9,
+            "x": 1275.7,
+            "y": -1238.6,
             "rotation": 0,
             "layerId": 12,
             "net": "GND"
           },
           {
-            "pid": "8419d222a6c7c549e60",
+            "pid": "6d11f0ad23eeb645e60",
             "num": "3",
-            "x": 1337.6,
-            "y": -1260.5,
+            "x": 1275.7,
+            "y": -1403.2,
             "rotation": 0,
             "layerId": 12,
             "net": "GND"
@@ -1615,22 +1615,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "a3b0d2e1e5431cdf",
+        "primitive_id": "dc2f21b8807346ff",
         "pads": [
           {
-            "pid": "a3b0d2e1e5431cdfe12",
+            "pid": "dc2f21b8807346ffe12",
             "num": "2",
-            "x": 2010.2,
-            "y": -1163.1,
+            "x": 1931.5,
+            "y": -1305.8,
             "rotation": 0,
             "layerId": 1,
             "net": "BUCK_FB"
           },
           {
-            "pid": "a3b0d2e1e5431cdfe13",
+            "pid": "dc2f21b8807346ffe13",
             "num": "1",
-            "x": 1976.1,
-            "y": -1163.1,
+            "x": 1897.4,
+            "y": -1305.8,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
@@ -1653,25 +1653,305 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "c29838fe9f4309d7",
+        "primitive_id": "d3f42aac779efcdd",
         "pads": [
           {
-            "pid": "c29838fe9f4309d7e12",
+            "pid": "d3f42aac779efcdde12",
             "num": "2",
-            "x": 2179.5,
-            "y": -1163.1,
+            "x": 2280,
+            "y": -1305.8,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "c29838fe9f4309d7e13",
+            "pid": "d3f42aac779efcdde13",
             "num": "1",
-            "x": 2145.4,
-            "y": -1163.1,
+            "x": 2245.9,
+            "y": -1305.8,
             "rotation": 0,
             "layerId": 1,
             "net": "BUCK_FB"
+          }
+        ]
+      }
+    },
+    "SW1": {
+      "ref": "SW1",
+      "c_number": "C318884",
+      "mpn": "TS-1187A-B-A-B",
+      "manufacturer": "XKB Connection(中国星坤)",
+      "package": "SMD-4P 5.1×5.1 H1.5",
+      "device_uuid": "9b1d934c3e3a4920af227bab22a915b2",
+      "symbol_uuid": "491952e4d57b4ee4a524a485d9ced403",
+      "footprint_uuid": "854f05672a2643598f85fa536d86e40f",
+      "model3d": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html",
+      "footprint_source_sha256": "f48f241457c0b2dbcd350bc541cc12515bee74d059880efbcb40ef4a3fea9418",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "faf4005e6ff20129",
+        "pads": [
+          {
+            "pid": "faf4005e6ff20129e20",
+            "num": "1",
+            "x": 2563.6,
+            "y": -1233,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BTN_K1"
+          },
+          {
+            "pid": "faf4005e6ff20129e21",
+            "num": "2",
+            "x": 2799.8,
+            "y": -1233,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BTN_K1"
+          },
+          {
+            "pid": "faf4005e6ff20129e22",
+            "num": "3",
+            "x": 2563.6,
+            "y": -1378.6,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "faf4005e6ff20129e23",
+            "num": "4",
+            "x": 2799.8,
+            "y": -1378.6,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          }
+        ]
+      }
+    },
+    "SW2": {
+      "ref": "SW2",
+      "c_number": "C318884",
+      "mpn": "TS-1187A-B-A-B",
+      "manufacturer": "XKB Connection(中国星坤)",
+      "package": "SMD-4P 5.1×5.1 H1.5",
+      "device_uuid": "9b1d934c3e3a4920af227bab22a915b2",
+      "symbol_uuid": "491952e4d57b4ee4a524a485d9ced403",
+      "footprint_uuid": "854f05672a2643598f85fa536d86e40f",
+      "model3d": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html",
+      "footprint_source_sha256": "f48f241457c0b2dbcd350bc541cc12515bee74d059880efbcb40ef4a3fea9418",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "becbc51f137a195c",
+        "pads": [
+          {
+            "pid": "becbc51f137a195ce20",
+            "num": "1",
+            "x": 2982.3,
+            "y": -1233,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BTN_K2"
+          },
+          {
+            "pid": "becbc51f137a195ce21",
+            "num": "2",
+            "x": 3218.5,
+            "y": -1233,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BTN_K2"
+          },
+          {
+            "pid": "becbc51f137a195ce22",
+            "num": "3",
+            "x": 2982.3,
+            "y": -1378.6,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "becbc51f137a195ce23",
+            "num": "4",
+            "x": 3218.5,
+            "y": -1378.6,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          }
+        ]
+      }
+    },
+    "SW3": {
+      "ref": "SW3",
+      "c_number": "C318884",
+      "mpn": "TS-1187A-B-A-B",
+      "manufacturer": "XKB Connection(中国星坤)",
+      "package": "SMD-4P 5.1×5.1 H1.5",
+      "device_uuid": "9b1d934c3e3a4920af227bab22a915b2",
+      "symbol_uuid": "491952e4d57b4ee4a524a485d9ced403",
+      "footprint_uuid": "854f05672a2643598f85fa536d86e40f",
+      "model3d": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html",
+      "footprint_source_sha256": "f48f241457c0b2dbcd350bc541cc12515bee74d059880efbcb40ef4a3fea9418",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "e9fc050889fdce00",
+        "pads": [
+          {
+            "pid": "e9fc050889fdce00e20",
+            "num": "1",
+            "x": 19.7,
+            "y": -984.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BTN_K3"
+          },
+          {
+            "pid": "e9fc050889fdce00e21",
+            "num": "2",
+            "x": 255.9,
+            "y": -984.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BTN_K3"
+          },
+          {
+            "pid": "e9fc050889fdce00e22",
+            "num": "3",
+            "x": 19.7,
+            "y": -1130.4,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "e9fc050889fdce00e23",
+            "num": "4",
+            "x": 255.9,
+            "y": -1130.4,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          }
+        ]
+      }
+    },
+    "SW4": {
+      "ref": "SW4",
+      "c_number": "C318884",
+      "mpn": "TS-1187A-B-A-B",
+      "manufacturer": "XKB Connection(中国星坤)",
+      "package": "SMD-4P 5.1×5.1 H1.5",
+      "device_uuid": "9b1d934c3e3a4920af227bab22a915b2",
+      "symbol_uuid": "491952e4d57b4ee4a524a485d9ced403",
+      "footprint_uuid": "854f05672a2643598f85fa536d86e40f",
+      "model3d": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html",
+      "footprint_source_sha256": "f48f241457c0b2dbcd350bc541cc12515bee74d059880efbcb40ef4a3fea9418",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "4d2477abf76d9019",
+        "pads": [
+          {
+            "pid": "4d2477abf76d9019e20",
+            "num": "1",
+            "x": 505,
+            "y": -984.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BTN_K4"
+          },
+          {
+            "pid": "4d2477abf76d9019e21",
+            "num": "2",
+            "x": 741.2,
+            "y": -984.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BTN_K4"
+          },
+          {
+            "pid": "4d2477abf76d9019e22",
+            "num": "3",
+            "x": 505,
+            "y": -1130.4,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "4d2477abf76d9019e23",
+            "num": "4",
+            "x": 741.2,
+            "y": -1130.4,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          }
+        ]
+      }
+    },
+    "SW6": {
+      "ref": "SW6",
+      "c_number": "C318884",
+      "mpn": "TS-1187A-B-A-B",
+      "manufacturer": "XKB Connection(中国星坤)",
+      "package": "SMD-4P 5.1×5.1 H1.5",
+      "device_uuid": "9b1d934c3e3a4920af227bab22a915b2",
+      "symbol_uuid": "491952e4d57b4ee4a524a485d9ced403",
+      "footprint_uuid": "854f05672a2643598f85fa536d86e40f",
+      "model3d": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+      "datasheet": "https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html",
+      "footprint_source_sha256": "f48f241457c0b2dbcd350bc541cc12515bee74d059880efbcb40ef4a3fea9418",
+      "source": "JLCEDA system library",
+      "retrieved": "2026-12-01",
+      "readback": {
+        "primitive_id": "a87aaedcf7003b39",
+        "pads": [
+          {
+            "pid": "a87aaedcf7003b39e20",
+            "num": "1",
+            "x": 833.2,
+            "y": -984.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BOOT_BTN"
+          },
+          {
+            "pid": "a87aaedcf7003b39e21",
+            "num": "2",
+            "x": 1069.4,
+            "y": -984.8,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "BOOT_BTN"
+          },
+          {
+            "pid": "a87aaedcf7003b39e22",
+            "num": "3",
+            "x": 833.2,
+            "y": -1130.4,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
+          },
+          {
+            "pid": "a87aaedcf7003b39e23",
+            "num": "4",
+            "x": 1069.4,
+            "y": -1130.4,
+            "rotation": 0,
+            "layerId": 1,
+            "net": "GND"
           }
         ]
       }
@@ -1691,40 +1971,40 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "8574614251712a6f",
+        "primitive_id": "120e4553c62f74db",
         "pads": [
           {
-            "pid": "8574614251712a6fe4",
+            "pid": "120e4553c62f74dbe4",
             "num": "3",
-            "x": 2540.4,
-            "y": -1228,
+            "x": 1587.7,
+            "y": -1014.8,
             "rotation": 0,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "8574614251712a6fe5",
+            "pid": "120e4553c62f74dbe5",
             "num": "4",
-            "x": 2256.9,
-            "y": -1228,
+            "x": 1304.2,
+            "y": -1014.8,
             "rotation": 0,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "8574614251712a6fe6",
+            "pid": "120e4553c62f74dbe6",
             "num": "2",
-            "x": 2438,
-            "y": -1098.1,
+            "x": 1485.3,
+            "y": -884.8,
             "rotation": 0,
             "layerId": 1,
             "net": "SPK_N"
           },
           {
-            "pid": "8574614251712a6fe7",
+            "pid": "120e4553c62f74dbe7",
             "num": "1",
-            "x": 2359.3,
-            "y": -1098.1,
+            "x": 1406.6,
+            "y": -884.8,
             "rotation": 0,
             "layerId": 1,
             "net": "SPK_P"
@@ -1747,40 +2027,40 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "e46b8becaf047fe3",
+        "primitive_id": "f01d06e63e273508",
         "pads": [
           {
-            "pid": "e46b8becaf047fe3e22",
+            "pid": "f01d06e63e273508e22",
             "num": "1",
-            "x": 2678.9,
-            "y": -1163.1,
+            "x": 1726.2,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "5V_LED"
           },
           {
-            "pid": "e46b8becaf047fe3e23",
+            "pid": "f01d06e63e273508e23",
             "num": "2",
-            "x": 2757.6,
-            "y": -1163.1,
+            "x": 1804.9,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "GND"
           },
           {
-            "pid": "e46b8becaf047fe3e24",
+            "pid": "f01d06e63e273508e24",
             "num": "3",
-            "x": 2836.4,
-            "y": -1163.1,
+            "x": 1883.6,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "LED_DIN"
           },
           {
-            "pid": "e46b8becaf047fe3e25",
+            "pid": "f01d06e63e273508e25",
             "num": "4",
-            "x": 2915.1,
-            "y": -1163.1,
+            "x": 1962.4,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "LED_CHAIN1"
@@ -1803,40 +2083,40 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "8312a220ccd5db69",
+        "primitive_id": "8536afecf13419d1",
         "pads": [
           {
-            "pid": "8312a220ccd5db69e22",
+            "pid": "8536afecf13419d1e22",
             "num": "1",
-            "x": 81.4,
-            "y": -793.4,
+            "x": 2144.9,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "5V_LED"
           },
           {
-            "pid": "8312a220ccd5db69e23",
+            "pid": "8536afecf13419d1e23",
             "num": "2",
-            "x": 160.1,
-            "y": -793.4,
+            "x": 2223.6,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "GND"
           },
           {
-            "pid": "8312a220ccd5db69e24",
+            "pid": "8536afecf13419d1e24",
             "num": "3",
-            "x": 238.9,
-            "y": -793.4,
+            "x": 2302.4,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "LED_CHAIN1"
           },
           {
-            "pid": "8312a220ccd5db69e25",
+            "pid": "8536afecf13419d1e25",
             "num": "4",
-            "x": 317.6,
-            "y": -793.4,
+            "x": 2381.1,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "LED_CHAIN2"
@@ -1859,40 +2139,40 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "a399c64c065ea7a4",
+        "primitive_id": "8d87505457345e1c",
         "pads": [
           {
-            "pid": "a399c64c065ea7a4e22",
+            "pid": "8d87505457345e1ce22",
             "num": "1",
-            "x": 500.1,
-            "y": -793.4,
+            "x": 2563.6,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "5V_LED"
           },
           {
-            "pid": "a399c64c065ea7a4e23",
+            "pid": "8d87505457345e1ce23",
             "num": "2",
-            "x": 578.8,
-            "y": -793.4,
+            "x": 2642.3,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "GND"
           },
           {
-            "pid": "a399c64c065ea7a4e24",
+            "pid": "8d87505457345e1ce24",
             "num": "3",
-            "x": 657.6,
-            "y": -793.4,
+            "x": 2721.1,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "LED_CHAIN2"
           },
           {
-            "pid": "a399c64c065ea7a4e25",
+            "pid": "8d87505457345e1ce25",
             "num": "4",
-            "x": 736.3,
-            "y": -793.4,
+            "x": 2799.8,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "LED_CHAIN3"
@@ -1915,40 +2195,40 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "958022787a5a1711",
+        "primitive_id": "9aa2cc538065d79a",
         "pads": [
           {
-            "pid": "958022787a5a1711e22",
+            "pid": "9aa2cc538065d79ae22",
             "num": "1",
-            "x": 918.8,
-            "y": -793.4,
+            "x": 2982.3,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "5V_LED_EXT"
           },
           {
-            "pid": "958022787a5a1711e23",
+            "pid": "9aa2cc538065d79ae23",
             "num": "2",
-            "x": 997.5,
-            "y": -793.4,
+            "x": 3061,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "GND"
           },
           {
-            "pid": "958022787a5a1711e24",
+            "pid": "9aa2cc538065d79ae24",
             "num": "3",
-            "x": 1076.3,
-            "y": -793.4,
+            "x": 3139.8,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "LED_CHAIN3"
           },
           {
-            "pid": "958022787a5a1711e25",
+            "pid": "9aa2cc538065d79ae25",
             "num": "4",
-            "x": 1155,
-            "y": -793.4,
+            "x": 3218.5,
+            "y": -949.8,
             "rotation": 0,
             "layerId": 12,
             "net": "LED_CHAIN_END"
@@ -1971,58 +2251,58 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "333227156981035b",
+        "primitive_id": "23bb452b1bf6b845",
         "pads": [
           {
-            "pid": "333227156981035be9",
+            "pid": "23bb452b1bf6b845e9",
             "num": "1",
-            "x": 1448.8,
-            "y": -715.2,
+            "x": 78.7,
+            "y": -699.3,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
           },
           {
-            "pid": "333227156981035be10",
+            "pid": "23bb452b1bf6b845e10",
             "num": "2",
-            "x": 1488.2,
-            "y": -715.2,
+            "x": 118.1,
+            "y": -699.3,
             "rotation": 0,
             "layerId": 1,
             "net": "UART_PI_TX"
           },
           {
-            "pid": "333227156981035be11",
+            "pid": "23bb452b1bf6b845e11",
             "num": "3",
-            "x": 1527.5,
-            "y": -715.2,
+            "x": 157.5,
+            "y": -699.3,
             "rotation": 0,
             "layerId": 1,
             "net": "UART_ESP_TX"
           },
           {
-            "pid": "333227156981035be12",
+            "pid": "23bb452b1bf6b845e12",
             "num": "4",
-            "x": 1566.9,
-            "y": -715.2,
+            "x": 196.9,
+            "y": -699.3,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "333227156981035be13",
+            "pid": "23bb452b1bf6b845e13",
             "num": "5",
-            "x": 1610.2,
-            "y": -871.7,
+            "x": 240.2,
+            "y": -855.8,
             "rotation": 0,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "333227156981035be14",
+            "pid": "23bb452b1bf6b845e14",
             "num": "6",
-            "x": 1405.5,
-            "y": -871.7,
+            "x": 35.4,
+            "y": -855.8,
             "rotation": 0,
             "layerId": 1,
             "net": ""
@@ -2045,76 +2325,76 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "88e31254afb58922",
+        "primitive_id": "8a19713bcb16ac00",
         "pads": [
           {
-            "pid": "88e31254afb58922e17",
+            "pid": "8a19713bcb16ac00e17",
             "num": "1",
-            "x": 2190,
-            "y": -752.4,
+            "x": 820,
+            "y": -736.5,
             "rotation": 0,
             "layerId": 1,
             "net": "BTN_K1"
           },
           {
-            "pid": "88e31254afb58922e18",
+            "pid": "8a19713bcb16ac00e18",
             "num": "5",
-            "x": 1875.1,
-            "y": -752.4,
+            "x": 505,
+            "y": -736.5,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "88e31254afb58922e19",
+            "pid": "8a19713bcb16ac00e19",
             "num": "4",
-            "x": 1953.8,
-            "y": -752.4,
+            "x": 583.7,
+            "y": -736.5,
             "rotation": 0,
             "layerId": 1,
             "net": "BTN_K4"
           },
           {
-            "pid": "88e31254afb58922e20",
+            "pid": "8a19713bcb16ac00e20",
             "num": "6",
-            "x": 1796.3,
-            "y": -752.4,
+            "x": 426.3,
+            "y": -736.5,
             "rotation": 0,
             "layerId": 1,
             "net": "KEY_NC"
           },
           {
-            "pid": "88e31254afb58922e21",
+            "pid": "8a19713bcb16ac00e21",
             "num": "7",
-            "x": 2288.4,
-            "y": -834.4,
+            "x": 918.4,
+            "y": -818.5,
             "rotation": 0,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "88e31254afb58922e22",
+            "pid": "8a19713bcb16ac00e22",
             "num": "8",
-            "x": 1697.9,
-            "y": -834.4,
+            "x": 327.8,
+            "y": -818.5,
             "rotation": 0,
             "layerId": 1,
             "net": ""
           },
           {
-            "pid": "88e31254afb58922e23",
+            "pid": "8a19713bcb16ac00e23",
             "num": "2",
-            "x": 2111.3,
-            "y": -752.4,
+            "x": 741.2,
+            "y": -736.5,
             "rotation": 0,
             "layerId": 1,
             "net": "BTN_K2"
           },
           {
-            "pid": "88e31254afb58922e24",
+            "pid": "8a19713bcb16ac00e24",
             "num": "3",
-            "x": 2032.5,
-            "y": -752.4,
+            "x": 662.5,
+            "y": -736.5,
             "rotation": 0,
             "layerId": 1,
             "net": "BTN_K3"
@@ -2137,22 +2417,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "539e622262e25574",
+        "primitive_id": "9462a14e60f2fd51",
         "pads": [
           {
-            "pid": "539e622262e25574e7",
+            "pid": "9462a14e60f2fd51e7",
             "num": "2",
-            "x": 2179,
-            "y": -990.8,
+            "x": 1031.4,
+            "y": -777.5,
             "rotation": 0,
             "layerId": 1,
             "net": "BUCK_SW"
           },
           {
-            "pid": "539e622262e25574e8",
+            "pid": "9462a14e60f2fd51e8",
             "num": "1",
-            "x": 2145.9,
-            "y": -990.8,
+            "x": 998.3,
+            "y": -777.5,
             "rotation": 0,
             "layerId": 1,
             "net": "BUCK_BOOT"
@@ -2175,22 +2455,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "e1bf76425ffac10d",
+        "primitive_id": "23c227a38b22b884",
         "pads": [
           {
-            "pid": "e1bf76425ffac10de15",
+            "pid": "23c227a38b22b884e15",
             "num": "2",
-            "x": 2467.2,
-            "y": -793.4,
+            "x": 1485.3,
+            "y": -777.5,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "e1bf76425ffac10de16",
+            "pid": "23c227a38b22b884e16",
             "num": "1",
-            "x": 2388.4,
-            "y": -793.4,
+            "x": 1406.6,
+            "y": -777.5,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_MAIN"
@@ -2213,22 +2493,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "c88df5b83c92f1a0",
+        "primitive_id": "a5c3bf71562bce1e",
         "pads": [
           {
-            "pid": "c88df5b83c92f1a0e7",
+            "pid": "a5c3bf71562bce1ee7",
             "num": "2",
-            "x": 2813.5,
-            "y": -793.4,
+            "x": 1931,
+            "y": -777.5,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "c88df5b83c92f1a0e8",
+            "pid": "a5c3bf71562bce1ee8",
             "num": "1",
-            "x": 2780.5,
-            "y": -793.4,
+            "x": 1897.9,
+            "y": -777.5,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_MAIN"
@@ -2251,22 +2531,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "709af5eefae06829",
+        "primitive_id": "d58fc411cee631be",
         "pads": [
           {
-            "pid": "709af5eefae06829e15",
+            "pid": "d58fc411cee631bee15",
             "num": "2",
-            "x": 238.9,
-            "y": -592,
+            "x": 2302.4,
+            "y": -777.5,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "709af5eefae06829e16",
+            "pid": "d58fc411cee631bee16",
             "num": "1",
-            "x": 160.1,
-            "y": -592,
+            "x": 2223.6,
+            "y": -777.5,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
@@ -2289,22 +2569,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "eaa5ad8b02c5cd73",
+        "primitive_id": "73eb8d1638440be1",
         "pads": [
           {
-            "pid": "eaa5ad8b02c5cd73e15",
+            "pid": "73eb8d1638440be1e15",
             "num": "2",
-            "x": 657.6,
-            "y": -592,
+            "x": 2721.1,
+            "y": -777.5,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "eaa5ad8b02c5cd73e16",
+            "pid": "73eb8d1638440be1e16",
             "num": "1",
-            "x": 578.8,
-            "y": -592,
+            "x": 2642.3,
+            "y": -777.5,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
@@ -2327,22 +2607,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "a93513595828d2d7",
+        "primitive_id": "03adc1bfc15afbe6",
         "pads": [
           {
-            "pid": "a93513595828d2d7e15",
+            "pid": "03adc1bfc15afbe6e15",
             "num": "2",
-            "x": 1076.3,
-            "y": -592,
+            "x": 3139.8,
+            "y": -777.5,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "a93513595828d2d7e16",
+            "pid": "03adc1bfc15afbe6e16",
             "num": "1",
-            "x": 997.5,
-            "y": -592,
+            "x": 3061,
+            "y": -777.5,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_MAIN"
@@ -2365,22 +2645,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "bfcb2f1a394473cc",
+        "primitive_id": "9a554d8833939f9a",
         "pads": [
           {
-            "pid": "bfcb2f1a394473cce7",
+            "pid": "9a554d8833939f9ae7",
             "num": "2",
-            "x": 1524.4,
-            "y": -592,
+            "x": 154.3,
+            "y": -478.7,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "bfcb2f1a394473cce8",
+            "pid": "9a554d8833939f9ae8",
             "num": "1",
-            "x": 1491.3,
-            "y": -592,
+            "x": 121.3,
+            "y": -478.7,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_MAIN"
@@ -2403,22 +2683,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "60b72cd8f130b88b",
+        "primitive_id": "5ad27a5b907a52e7",
         "pads": [
           {
-            "pid": "60b72cd8f130b88be7",
+            "pid": "5ad27a5b907a52e7e7",
             "num": "2",
-            "x": 2009.7,
-            "y": -592,
+            "x": 639.7,
+            "y": -478.7,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "60b72cd8f130b88be8",
+            "pid": "5ad27a5b907a52e7e8",
             "num": "1",
-            "x": 1976.6,
-            "y": -592,
+            "x": 606.6,
+            "y": -478.7,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
@@ -2441,22 +2721,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "cfaf5f48efeb4021",
+        "primitive_id": "2795740fca5a3c6a",
         "pads": [
           {
-            "pid": "cfaf5f48efeb4021e15",
+            "pid": "2795740fca5a3c6ae15",
             "num": "2",
-            "x": 2169.9,
-            "y": -592,
+            "x": 990.6,
+            "y": -478.7,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "cfaf5f48efeb4021e16",
+            "pid": "2795740fca5a3c6ae16",
             "num": "1",
-            "x": 2091.2,
-            "y": -592,
+            "x": 911.9,
+            "y": -478.7,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
@@ -2479,22 +2759,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "0af1ffe5d9f4e295",
+        "primitive_id": "cab0128dea81f856",
         "pads": [
           {
-            "pid": "0af1ffe5d9f4e295e7",
+            "pid": "cab0128dea81f856e7",
             "num": "2",
-            "x": 2444.3,
-            "y": -592,
+            "x": 1462.5,
+            "y": -478.7,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "0af1ffe5d9f4e295e8",
+            "pid": "cab0128dea81f856e8",
             "num": "1",
-            "x": 2411.3,
-            "y": -592,
+            "x": 1429.4,
+            "y": -478.7,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
@@ -2517,22 +2797,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "e069e028a515b3b8",
+        "primitive_id": "1bddfbca2e0b2b71",
         "pads": [
           {
-            "pid": "e069e028a515b3b8e7",
+            "pid": "1bddfbca2e0b2b71e7",
             "num": "2",
-            "x": 2813.5,
-            "y": -592,
+            "x": 1931,
+            "y": -478.7,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "e069e028a515b3b8e8",
+            "pid": "1bddfbca2e0b2b71e8",
             "num": "1",
-            "x": 2780.5,
-            "y": -592,
+            "x": 1897.9,
+            "y": -478.7,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_LED"
@@ -2555,22 +2835,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "baa79ed36834507a",
+        "primitive_id": "16c0d13274cdd149",
         "pads": [
           {
-            "pid": "baa79ed36834507ae15",
+            "pid": "16c0d13274cdd149e15",
             "num": "2",
-            "x": 238.9,
-            "y": -413.7,
+            "x": 2302.4,
+            "y": -478.7,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "baa79ed36834507ae16",
+            "pid": "16c0d13274cdd149e16",
             "num": "1",
-            "x": 160.1,
-            "y": -413.7,
+            "x": 2223.6,
+            "y": -478.7,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
@@ -2593,22 +2873,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "920e52ef6c682b6b",
+        "primitive_id": "63b8b38386accaf5",
         "pads": [
           {
-            "pid": "920e52ef6c682b6be7",
+            "pid": "63b8b38386accaf5e7",
             "num": "2",
-            "x": 634.8,
-            "y": -511,
+            "x": 2698.2,
+            "y": -576.1,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "920e52ef6c682b6be8",
+            "pid": "63b8b38386accaf5e8",
             "num": "1",
-            "x": 601.7,
-            "y": -511,
+            "x": 2665.1,
+            "y": -576.1,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
@@ -2631,22 +2911,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "93f3e518690d3547",
+        "primitive_id": "90ed654c8251a369",
         "pads": [
           {
-            "pid": "93f3e518690d3547e7",
+            "pid": "90ed654c8251a369e7",
             "num": "2",
-            "x": 1053.5,
-            "y": -511,
+            "x": 3116.9,
+            "y": -576.1,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "93f3e518690d3547e8",
+            "pid": "90ed654c8251a369e8",
             "num": "1",
-            "x": 1020.4,
-            "y": -511,
+            "x": 3083.8,
+            "y": -576.1,
             "rotation": 0,
             "layerId": 1,
             "net": "3V3_MCU"
@@ -2669,22 +2949,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "b76f72934d7d04e1",
+        "primitive_id": "4d4dfaa45ca35951",
         "pads": [
           {
-            "pid": "b76f72934d7d04e1e15",
+            "pid": "4d4dfaa45ca35951e15",
             "num": "2",
-            "x": 1547.2,
-            "y": -413.7,
+            "x": 177.2,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "b76f72934d7d04e1e16",
+            "pid": "4d4dfaa45ca35951e16",
             "num": "1",
-            "x": 1468.5,
-            "y": -413.7,
+            "x": 98.4,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_IN"
@@ -2707,22 +2987,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "f7ecb782a9952e4c",
+        "primitive_id": "c445b0f34857778e",
         "pads": [
           {
-            "pid": "f7ecb782a9952e4ce7",
+            "pid": "c445b0f34857778ee7",
             "num": "2",
-            "x": 2009.7,
-            "y": -511,
+            "x": 639.7,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "f7ecb782a9952e4ce8",
+            "pid": "c445b0f34857778ee8",
             "num": "1",
-            "x": 1976.6,
-            "y": -511,
+            "x": 606.6,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_IN"
@@ -2745,22 +3025,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "fea232986b4b4cf3",
+        "primitive_id": "baa73a38fc9efedb",
         "pads": [
           {
-            "pid": "fea232986b4b4cf3e7",
+            "pid": "baa73a38fc9efedbe7",
             "num": "2",
-            "x": 2179,
-            "y": -511,
+            "x": 967.8,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "fea232986b4b4cf3e8",
+            "pid": "baa73a38fc9efedbe8",
             "num": "1",
-            "x": 2145.9,
-            "y": -511,
+            "x": 934.7,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_LED"
@@ -2783,22 +3063,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "3a3db5382c135fc6",
+        "primitive_id": "d8f7c389315a8326",
         "pads": [
           {
-            "pid": "3a3db5382c135fc6e7",
+            "pid": "d8f7c389315a8326e7",
             "num": "2",
-            "x": 2444.3,
-            "y": -511,
+            "x": 1462.5,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "3a3db5382c135fc6e8",
+            "pid": "d8f7c389315a8326e8",
             "num": "1",
-            "x": 2411.3,
-            "y": -511,
+            "x": 1429.4,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_LED"
@@ -2821,22 +3101,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "e362361c2be7cbce",
+        "primitive_id": "bd6ae48082058b23",
         "pads": [
           {
-            "pid": "e362361c2be7cbcee7",
+            "pid": "bd6ae48082058b23e7",
             "num": "2",
-            "x": 2813.5,
-            "y": -511,
+            "x": 1931,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "e362361c2be7cbcee8",
+            "pid": "bd6ae48082058b23e8",
             "num": "1",
-            "x": 2780.5,
-            "y": -511,
+            "x": 1897.9,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_LED"
@@ -2859,22 +3139,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "28548cd4c5d43a29",
+        "primitive_id": "4d86fb25febf74e2",
         "pads": [
           {
-            "pid": "28548cd4c5d43a29e7",
+            "pid": "4d86fb25febf74e2e7",
             "num": "2",
-            "x": 216,
-            "y": -332.8,
+            "x": 2279.5,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "28548cd4c5d43a29e8",
+            "pid": "4d86fb25febf74e2e8",
             "num": "1",
-            "x": 183,
-            "y": -332.8,
+            "x": 2246.4,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_LED_EXT"
@@ -2897,22 +3177,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "6debc006cea192a5",
+        "primitive_id": "c5d5df0e12492e27",
         "pads": [
           {
-            "pid": "6debc006cea192a5e6",
+            "pid": "c5d5df0e12492e27e6",
             "num": "2",
-            "x": 723.3,
-            "y": -332.8,
+            "x": 2786.8,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "6debc006cea192a5e7",
+            "pid": "c5d5df0e12492e27e7",
             "num": "1",
-            "x": 513.1,
-            "y": -332.8,
+            "x": 2576.6,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_LED"
@@ -2935,22 +3215,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "a5918d84ef11ae96",
+        "primitive_id": "5df37a277762b3ed",
         "pads": [
           {
-            "pid": "a5918d84ef11ae96e15",
+            "pid": "5df37a277762b3ede15",
             "num": "2",
-            "x": 1076.3,
-            "y": -332.8,
+            "x": 3139.8,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "a5918d84ef11ae96e16",
+            "pid": "5df37a277762b3ede16",
             "num": "1",
-            "x": 997.5,
-            "y": -332.8,
+            "x": 3061,
+            "y": -397.8,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_MAIN"
@@ -2973,22 +3253,22 @@
       "source": "JLCEDA system library",
       "retrieved": "2026-12-01",
       "readback": {
-        "primitive_id": "417a681187226c1d",
+        "primitive_id": "c851c9c81766dd55",
         "pads": [
           {
-            "pid": "417a681187226c1de7",
+            "pid": "c851c9c81766dd55e7",
             "num": "2",
-            "x": 1524.4,
-            "y": -332.8,
+            "x": 154.3,
+            "y": -219.5,
             "rotation": 0,
             "layerId": 1,
             "net": "GND"
           },
           {
-            "pid": "417a681187226c1de8",
+            "pid": "c851c9c81766dd55e8",
             "num": "1",
-            "x": 1491.3,
-            "y": -332.8,
+            "x": 121.3,
+            "y": -219.5,
             "rotation": 0,
             "layerId": 1,
             "net": "5V_MAIN"
