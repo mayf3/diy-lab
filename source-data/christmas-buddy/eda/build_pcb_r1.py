@@ -55,8 +55,7 @@ def pick_family():
     m = json.loads((HERE / "selection-matrix.json").read_text(encoding="utf-8"))
     rows = m["rows"]
     fam = [r for r in rows if r["status"] == "VERIFIED" and r["c_number"]
-           and (r["package"] in ("0402", "0805") or "圆柱" in r["package"]
-                or r["identity"].startswith(("resistor", "capacitor")))]
+           and not r["identity"].startswith("pcb_feature")]
     seen, out = set(), []
     for r in fam:
         if r["ref"] not in seen:
@@ -70,6 +69,8 @@ def main() -> int:
     model = json.loads((HERE / "netlist.json").read_text(encoding="utf-8"))
     devs = {d["ref"]: d for d in model["devices"]}
     fam = pick_family()
+    _m = json.loads((HERE / "selection-matrix.json").read_text(encoding="utf-8"))
+    pad_maps = {r["ref"]: (r.get("pad_map") or {}) for r in _m["rows"]}
     receipt: dict = {"schema": "cbu-pcb-r1/1.0",
                       "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                       "inputs": {"model_sha256": sha_file(HERE / "netlist.json"),
@@ -131,10 +132,14 @@ def main() -> int:
         for i, (row, dev) in enumerate(placed):
             col, rown = i % 8, i // 8
             x, y = 400 + col * 520, 400 + rown * 460
+            pm = pad_maps.get(row["ref"], {})
+            pins_phys = {}
+            for k, pd in devs[row["ref"]]["pins"].items():
+                phys = pm.get(k) or pd.get("pin")
+                for one in (phys if isinstance(phys, list) else [phys]):
+                    pins_phys[str(one)] = pd.get("net")
             ops.append({"ref": row["ref"], "dev": {"libraryUuid": syslib, "uuid": dev["uuid"]},
-                        "x": x, "y": y,
-                        "pins": {k: {"num": pd.get("pin"), "net": pd.get("net")}
-                                 for k, pd in devs[row["ref"]]["pins"].items()}})
+                        "x": x, "y": y, "pins": pins_phys})
         js = json.dumps(ops)
         code = f'''
 const ops = {js};
@@ -176,15 +181,21 @@ const all = await eda.sch_PrimitiveComponent.getAll();
 const byPid = {{}};
 for (const c of (all || [])) byPid[c.getState_PrimitiveId()] = c;
 const pids = {json.dumps(pids)};
-let flags = 0, errs = [];
+let flags = 0, errs = [], bindings = {{}};
 for (const p of plan) {{
   const c = byPid[pids[p.ref]];
   if (!c) {{ errs.push(p.ref + ": no comp"); continue; }}
   const pins = await c.getAllPins();
   for (const pin of pins) {{
     const num = String(pin.getState_PinNumber ? pin.getState_PinNumber() : pin.getState_Num());
-    const want = p.pins[num] && p.pins[num].net;
+    const pname = String((pin.getState_PinName && pin.getState_PinName()) || "");
+    let want = p.pins[num];
+    if (!want && pname) want = p.pins[pname];
     if (!want) continue;
+    if (!bindings[p.ref]) bindings[p.ref] = {{}};
+    const bkey = pname || num;
+    if (!bindings[p.ref][bkey]) bindings[p.ref][bkey] = [];
+    bindings[p.ref][bkey].push(num);
     const kind = (want === "GND") ? "Ground" : "Power";
     try {{
       await eda.sch_PrimitiveComponent.createNetFlag(kind, want,
@@ -193,9 +204,11 @@ for (const p of plan) {{
     }} catch (e) {{ errs.push(p.ref + "." + num + ": " + String(e)); }}
   }}
 }}
-return JSON.stringify({{flags: flags, errs: errs.slice(0, 8)}});'''
+return JSON.stringify({{flags: flags, errs: errs.slice(0, 8), bindings: bindings}});'''
         r = EDA.invoke(session, flag_code, timeout_ms=180000, proc_timeout=240)
-        receipt["steps"]["net_flags"] = json.loads(r["value"]) if r.get("value") else r.get("error")
+        flag_out = json.loads(r["value"]) if r.get("value") else {}
+        name_bindings = flag_out.pop("bindings", {}) if isinstance(flag_out, dict) else {}
+        receipt["steps"]["net_flags"] = flag_out
         EDA.invoke(session, 'return await eda.sch_Document.save();')
         time.sleep(1)
         snl = EDA.invoke(session, 'return await eda.sch_Netlist.getNetlist("JLCEDA");')
@@ -253,12 +266,27 @@ return JSON.stringify(out);''')
         for ref, d in devs.items():
             if ref not in exp:
                 continue
-            want = {str(pd.get("pin", k)): pd.get("net") for k, pd in d["pins"].items()}
+            pm = pad_maps.get(ref, {})
+            nb = name_bindings.get(ref, {})
+            want, unresolved = {}, []
+            for k, pd in d["pins"].items():
+                phys = pm.get(k) or nb.get(k) or nb.get(str(k))
+                if phys is None:
+                    unresolved.append(f"{ref}.{k}")
+                    continue
+                for one in (phys if isinstance(phys, list) else [phys]):
+                    want[str(one)] = pd.get("net")
+            if unresolved:
+                receipt.setdefault("unresolved_pins", []).extend(unresolved)
             got = exp[ref]
-            bad = {p: {"model": want.get(p), "pcb": got.get(p)}
-                   for p in sorted(set(want) | set(got)) if want.get(p) != got.get(p)}
+            bad = {p: {"model": want[p], "pcb": got.get(p)}
+                   for p in sorted(want) if want[p] != got.get(p)}
+            extra_nets = {p: got[p] for p in sorted(got)
+                          if p not in want and got[p]}
             if bad:
                 mismatch[ref] = bad
+            if extra_nets:
+                receipt.setdefault("unexpected_pad_nets", {}).setdefault(ref, extra_nets)
         receipt["steps"]["readback"] = {
             "components": len(comps), "nets_in_export": len(nl.get("components", {})),
             "pins": sum(len(c.get("pins", [])) for c in comps),
@@ -308,20 +336,29 @@ return JSON.stringify(out);''')
         # 布局：按 zone 分配（每 zone 网格 4 列）
         comps = FP.read_components(session)
         zones = list(ZONES)
-        plan = []
+        # 基于真实焊盘包围盒的货架布局（大件先放，行内从左到右）
         family_refs = {r["ref"] for r in fam}
-        normal = [c for c in comps if c.get("designator") in family_refs
-                  and c.get("designator") != "C_LBULK"]
-        for i, c in enumerate(normal):
-            zx, zy = zones[i % len(zones)]
-            k = i // len(zones)
-            px = zx + (k % ZONE_COLS) * 200
-            py = zy + (k // ZONE_COLS) * 220
-            plan.append({"pid": c["primitiveId"], "x": px, "y": py})
-        # 大尺寸 470µF 固态电容单独占角（6.3×7.7mm 圆柱，避免与小件冲突）
-        for c in comps:
-            if c.get("designator") == "C_LBULK":
-                plan.append({"pid": c["primitiveId"], "x": 1950, "y": 2350})
+        supply = [c for c in comps if c.get("designator") in family_refs]
+        items = []
+        for c in supply:
+            xs = [pin["x"] for pin in c.get("pins", []) if pin.get("x") is not None]
+            ys = [pin["y"] for pin in c.get("pins", []) if pin.get("y") is not None]
+            if not xs:
+                continue
+            w = max(80, max(xs) - min(xs) + 80)
+            h = max(60, max(ys) - min(ys) + 60)
+            items.append({"pid": c["primitiveId"], "ref": c["designator"],
+                          "ox": c["x"] - min(xs), "oy": c["y"] - min(ys),
+                          "w": w, "h": h})
+        items.sort(key=lambda it: (it["h"], it["w"]), reverse=True)
+        plan = []
+        x, y, row_h = 150.0, 150.0, 0.0
+        for it in items:
+            if x + it["w"] > 2100:
+                x, y, row_h = 150.0, y + row_h + 40, 0.0
+            plan.append({"pid": it["pid"], "x": round(x + it["ox"]), "y": round(y + it["oy"])})
+            x += it["w"] + 40
+            row_h = max(row_h, it["h"])
         lay = EDA.invoke(session, '''
 const plan = %s;
 for (const p of plan) {
@@ -515,8 +552,11 @@ return plan.length;''', timeout_ms=120000, proc_timeout=180)
         noc = [v for v in viol if "Connection" in str(v.get("errorType"))]
         receipt["drc_breakdown"] = {"total": len(viol), "spacing": len(spacing),
                                       "no_connection": len(noc)}
+        unresolved = receipt.get("unresolved_pins", [])
+        unexpected = receipt.get("unexpected_pad_nets", {})
         ok = (c_json.get("comps", 0) == len(fam) and not mismatch
-              and step_bytes > 1000 and len(spacing) == 0)
+              and not unresolved and not unexpected and step_bytes > 1000
+              and len(spacing) == 0)
         receipt["result"] = "PASS" if ok else "FAIL"
         return 0 if ok else 1
     finally:

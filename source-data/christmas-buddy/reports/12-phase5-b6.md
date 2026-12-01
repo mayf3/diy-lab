@@ -59,22 +59,23 @@ setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因
 - USB：常规最坏 ≈1126mA ≤2.5A 目标；硬件最坏（Pi 520+功放 800+LED 1320）≈2.64A <3A 但超目标，
   固件禁止该组合；CC Rd 仅 sink，不假设任意充电器 3A。
 
-## E. PCB R1（本段完成，标准无源族）
+## E. PCB R1（本段完成，全部 46 个已核验器件）
 
 **网表绑定已打通**（官方导入链路，见 `footprints/NET-BINDING-BLOCKER.md` 顶部配方）：
 `sch_PrimitiveComponent.create(官方器件)` → 每引脚 `createNetFlag` → save → **关闭图页** →
 `createPcb` + `createBoard(sch,pcb)` → `importChanges(schUuid, true)`。
 
-- **33 个官方无源器件 / 66 焊盘 / 17 网络**导入真实 PCB；逐引脚网络与 v0.4 模型 **0 错配**；
+- **46 个官方器件 / 188 焊盘 / 47 网络**导入真实 PCB（含 U2/U3/U4/U6/Q1/D1/SW5/USB-C/PH 连接器）；逐引脚网络与 v0.4 模型 **0 错配**；
 - 58×66mm R0 板框 + 4×NPTH 写入并重开验证（zoom-ok；文件内 4×MH + 66 组件焊盘）；
-- 功能区粗布局（USB/电源/MCU/音频/LED/其他 3×2 区；大电解 470µF 独立角位），
-  坐标回读 33/33 一致、0 越界；
-- **DRC 原始**：56 条全部为 `No Connection`（部分装配：另一端 IC/模块未放置），
+- 采用**真实焊盘包围盒货架布局**（大件优先、行内排布），坐标回读 46/46 一致、0 越界；
+- **DRC 原始**：137 条全部为 `No Connection`（HOLD/未放置器件侧仍开路，部分装配预期），
   **间距违例 0**；不宣称“完整板 DRC 通过”；
-- 官方 STEP 20582 bytes（板+器件）；正/反面预览由 API 回读的 66 焊盘坐标绘制；
-- `footprints/registry.json`：33 个 ref 的器件/符号/封装/3D UUID、封装原文 sha256、
+- 官方 STEP 135647 bytes（板+46 器件 3D）；正/反面预览由 API 回读的 188 焊盘坐标绘制；
+- `footprints/registry.json`：46 个 ref 的器件/符号/封装/3D UUID、封装原文 sha256、
   数据手册链接、API 回读焊盘（编号/坐标/网络）。
-- 未完成：IC/模块族（SOT-23-6/TQFN/USB-C/ESP32-S3/Pi 排母）、布线、完整 DRC/制造包。
+- 多焊盘映射：U2 GND=3/11/15/EP17、VDD=7/8；J1 DP1/DP2、DN1/DN2 并接、EH 壳脚接 GND
+  （依据官方符号 C910544/C165948，2026-12-01 拉取，矩阵 pad_map 已补）。
+- 未完成：布线、完整 DRC/制造包、v0.5 原理图/PCB 重生成；Pi 模块/麦克风等 13 个 HOLD 件仍未放置。
 
 ## F. 状态
 

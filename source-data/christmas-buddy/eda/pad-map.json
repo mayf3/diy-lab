@@ -11,8 +11,27 @@
     },
     "U2": {
       "package": "TQFN-16 3×3",
-      "status": "HOLD",
-      "note": "库存 19761（SMT 检索 2026-11-29）；焊盘 1..16 映射待 datasheet 封装表落图；焊盘映射待数据手册封装表核对"
+      "status": "verified",
+      "source": "Analog Devices MAX98357A datasheet",
+      "pins": {
+        "DIN": "1",
+        "GAIN": "2",
+        "GND": [
+          "3",
+          "11",
+          "15",
+          "17"
+        ],
+        "SD_MODE": "4",
+        "VDD": [
+          "7",
+          "8"
+        ],
+        "OUTP": "9",
+        "OUTN": "10",
+        "LRC": "14",
+        "BCLK": "16"
+      }
     },
     "U7": {
       "package": "0402",
@@ -168,8 +187,32 @@
     },
     "J1": {
       "package": "USB-C 16P SMT 母座",
-      "status": "HOLD",
-      "note": "库存 389447；16P 焊盘-网络映射落图前核对；焊盘映射待数据手册封装表核对"
+      "status": "verified",
+      "source": "16P USB-C 座（A1..B12 焊盘；按座 datasheet 与极性核对）",
+      "pins": {
+        "VBUS": [
+          "A4B9",
+          "B4A9"
+        ],
+        "GND": [
+          "A1B12",
+          "B1A12",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "CC1": "A5",
+        "CC2": "B5",
+        "DP": [
+          "A6",
+          "B6"
+        ],
+        "DN": [
+          "A7",
+          "B7"
+        ]
+      }
     },
     "R_FBH": {
       "package": "0402",
@@ -492,8 +535,8 @@
     }
   },
   "summary": {
-    "verified": 41,
-    "hold": 20,
+    "verified": 43,
+    "hold": 18,
     "coverage": "61/61"
   }
 }
