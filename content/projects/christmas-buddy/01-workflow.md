@@ -153,7 +153,7 @@ Review Findings/三项设计决策（待你签字）。只绑定 127.0.0.1，动
 - **选型门禁**：BOM 混组拆分（HOLD 成员独立行，不隐藏）+ ref 级 C/MPN/封装映射比较；8 项负向测试全部拒绝非法变异；动态器件数（不再硬编码 38/150）。
 - **事故留档**：B4 HTTP 测试误写真实决策库（3 条 B4-e2e）→ 备份、按前缀清理为 0、`serve.py` 增加 `--decisions-file`；新增隔离回归测试，真实库 SHA256/条数前后不变。8135 未切换。
 - **PCB R1 打通**：官方库器件直接进原理图（网络旗标）→ 关闭图页 + `importChanges(schUuid,true)` → 46 器件/188 焊盘/47 网络导入真实 PCB（含 IC/模块/连接器），逐引脚 0 错配；58×66 板框+4×NPTH 持久化；间距 DRC 0 违例（137 条 no-connection 属部分装配）；STEP 135647B + 回读预览 + 46 条 footprint registry（U2/J1 多焊盘映射按官方符号补齐）。
-- **布线尝试**：官方 `autoRouting` 在 CLI headless 恢复会话返回 0/46（文档 `notLoaded`），如实留档 `eda/pcb-r1/routing-receipt.json`；R1 保持未布线局部布局，不伪造走线。
+- **布线尝试**：官方 `autoRouting` 在 CLI headless 返回 0/46（`notLoaded`）已留档；改用手工布线试点——加大布局间距到 120mil 后，按 MST 边 + 逐焊盘避让布通 **2 网络/4 段**（5V_IN、LED_DIN），DRC 间距 0，no-connection 137→135；其余网络逐条记录跳过原因，不宣称完整布线。
 - **v0.5 候选 PCB**：同一官方导入链路用 v0.5 网表重生成——46 器件/188 焊盘/47 网络、0 错配，R_G pad2=3V3_MCU（默认静音落地）；v0.4 工程保留。
 - 真实候选保持 UNAPPROVED；未采购、未下单、未通电、未合并。
 
@@ -164,6 +164,6 @@ Review Findings/三项设计决策（待你签字）。只绑定 127.0.0.1，动
 - **静音 v1.1**：修正高阻计算（无 3.3V 源 → 内部 RPD → 0V 静音）；单故障合同 + A/B/C 方案比较，推荐默认静音（R_G 上拉）；v0.5 候选网表 61/54、ERC 0-0，v0.4 基线归档。
 - **功率统一**：`power-authority.json` 唯一权威 + 机检；LED 22（+10 树灯）/60mA/软帽强制（bulk 118.7µs vs 80µs）；纹波修正 4.0mV；USB 硬件最坏 2.64A 需固件禁止组合。
 - **PCB R1 打通**：官方库器件直接进原理图（网络旗标）→ 关闭图页 + `importChanges(schUuid,true)` → 46 器件/188 焊盘/47 网络导入真实 PCB（含 IC/模块/连接器），逐引脚 0 错配；58×66 板框+4×NPTH 持久化；间距 DRC 0 违例（137 条 no-connection 属部分装配）；STEP 135647B + 回读预览 + 46 条 footprint registry（U2/J1 多焊盘映射按官方符号补齐）。
-- **布线尝试**：官方 `autoRouting` 在 CLI headless 恢复会话返回 0/46（文档 `notLoaded`），如实留档 `eda/pcb-r1/routing-receipt.json`；R1 保持未布线局部布局，不伪造走线。
+- **布线尝试**：官方 `autoRouting` 在 CLI headless 返回 0/46（`notLoaded`）已留档；改用手工布线试点——加大布局间距到 120mil 后，按 MST 边 + 逐焊盘避让布通 **2 网络/4 段**（5V_IN、LED_DIN），DRC 间距 0，no-connection 137→135；其余网络逐条记录跳过原因，不宣称完整布线。
 - **v0.5 候选 PCB**：同一官方导入链路用 v0.5 网表重生成——46 器件/188 焊盘/47 网络、0 错配，R_G pad2=3V3_MCU（默认静音落地）；v0.4 工程保留。
 - 真实候选保持 UNAPPROVED；未采购、未下单、未通电、未合并。

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T05:07:58+00:00",
+  "generated_at": "2026-12-01T06:20:47+00:00",
   "generated_by": "workbench/build_data.py",
   "notice": "派生视图：请勿手工编辑；状态由 kernel 从工件/回执/决策推导。",
   "today": "2026-12-01",
@@ -3613,6 +3613,11 @@
       "id": "cb-pcb-r1-v05",
       "path": "source-data/christmas-buddy/eda/pcb-r1-v05/receipt.json",
       "name": "PCB R1 v0.5 候选回执（默认静音）"
+    },
+    {
+      "id": "cb-pcb-r1-manual-routing",
+      "path": "source-data/christmas-buddy/eda/pcb-r1/manual-routing-receipt.json",
+      "name": "R1 手工布线试点回执（2 网络/4 段，间距 0）"
     }
   ],
   "resources": [

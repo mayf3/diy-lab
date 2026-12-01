@@ -364,9 +364,9 @@ return JSON.stringify(out);''')
         x, y, row_h = 150.0, 150.0, 0.0
         for it in items:
             if x + it["w"] > 2100:
-                x, y, row_h = 150.0, y + row_h + 40, 0.0
+                x, y, row_h = 150.0, y + row_h + 120, 0.0
             plan.append({"pid": it["pid"], "x": round(x + it["ox"]), "y": round(y + it["oy"])})
-            x += it["w"] + 40
+            x += it["w"] + 120
             row_h = max(row_h, it["h"])
         lay = EDA.invoke(session, '''
 const plan = %s;

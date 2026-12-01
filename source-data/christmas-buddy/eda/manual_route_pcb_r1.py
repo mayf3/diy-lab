@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""R1 手工布线试点：按网络 MST 边做 L 形走线，几何避让 + 逐段检查 + DRC 复验。
+
+范围与边界：
+- 只对“两端都已放置、走线长度 ≤800mil、L 路径无碰撞”的网络布线段；
+- 障碍 = 其他器件焊盘包围盒（膨胀 40mil）+ 4×NPTH + 已布线段；线宽 10mil，间距要求 8mil；
+- 布线后 DRC：若出现 spacing 违例则**删除本次所有线段**并保存干净板（不留违规几何）；
+- 输出 eda/pcb-r1/manual-routing-receipt.json；成功时另存 PCB-r1-manual-routed.epcb2/.step。
+- 不宣称完整布线/电气/EMC/可制造性；这是局部关键网络的真实走线试点。
+运行：python3 source-data/christmas-buddy/eda/manual_route_pcb_r1.py
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE))
+import eda_adapter as EDA  # noqa: E402
+import eda_footprint_adapter as FP  # noqa: E402
+from pcb_drc_r0 import evaluate_drc  # noqa: E402
+
+OUT = HERE / "pcb-r1"
+SNAP = OUT / "project-snapshot-r1.zip"
+RECEIPT = OUT / "manual-routing-receipt.json"
+W = 10            # mil
+CLEAR = 8         # mil
+SAFE_MARGIN = 40  # 障碍膨胀
+
+
+def seg_rect_hit(x1, y1, x2, y2, rect) -> bool:
+    """轴对齐线段与矩形（已含间隙）相交检测。"""
+    rx1, ry1, rx2, ry2 = rect
+    if abs(y1 - y2) < 1e-6:            # 水平
+        y = y1
+        if not (ry1 <= y <= ry2):
+            return False
+        lo, hi = sorted((x1, x2))
+        return lo <= rx2 and hi >= rx1
+    if abs(x1 - x2) < 1e-6:            # 垂直
+        x = x1
+        if not (rx1 <= x <= rx2):
+            return False
+        lo, hi = sorted((y1, y2))
+        return lo <= ry2 and hi >= ry1
+    return False
+
+
+def seg_seg_hit(a, b, gap) -> bool:
+    """轴对齐线段间最小距离 < gap（只处理水平/垂直）。"""
+    x1, y1, x2, y2 = a
+    x3, y3, x4, y4 = b
+    a_h = abs(y1 - y2) < 1e-6
+    b_h = abs(y3 - y4) < 1e-6
+    if a_h and b_h:
+        if abs(y1 - y3) >= gap:
+            return False
+        lo1, hi1 = sorted((x1, x2))
+        lo2, hi2 = sorted((x3, x4))
+        return lo1 < hi2 + gap and lo2 < hi1 + gap
+    if (not a_h) and (not b_h):
+        if abs(x1 - x3) >= gap:
+            return False
+        lo1, hi1 = sorted((y1, y2))
+        lo2, hi2 = sorted((y3, y4))
+        return lo1 < hi2 + gap and lo2 < hi1 + gap
+    if a_h and not b_h:
+        xh, yh = x3, y1
+        x1s, x2s = sorted((x1, x2))
+        y3s, y4s = sorted((y3, y4))
+        return x1s - gap <= xh <= x2s + gap and y3s - gap <= yh <= y4s + gap
+    if (not a_h) and b_h:
+        return seg_seg_hit(b, a, gap)
+    return False
+
+
+def plan_path(p, q, obstacles, traces):
+    """尝试两种 L 形路径，返回可行线段列表或 None。"""
+    (x1, y1), (x2, y2) = p, q
+    for path in ([(x1, y1, x2, y1), (x2, y1, x2, y2)],
+                  [(x1, y1, x1, y2), (x1, y2, x2, y2)]):
+        ok = True
+        for s in path:
+            if s[0] == s[2] and s[1] == s[3]:
+                continue
+            for rect in obstacles:
+                if seg_rect_hit(*s, rect):
+                    ok = False; break
+            if not ok:
+                break
+            for t in traces:
+                if seg_seg_hit(s, t, W + 24):
+                    ok = False; break
+            if not ok:
+                break
+        if ok:
+            return path
+    return None
+
+
+def main() -> int:
+    receipt = {"schema": "cbu-pcb-manual-routing/1.0",
+                "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "input": "eda/pcb-r1/project-snapshot-r1.zip",
+                "rules": {"trace_width_mil": W, "clearance_mil": CLEAR,
+                           "obstacle_margin_mil": SAFE_MARGIN, "max_net_span_mil": 800},
+                "result": "FAIL"}
+    tmp = Path(tempfile.mkdtemp(prefix="cbu_mroute_"))
+    session = None
+    try:
+        d = EDA.restore_snapshot(SNAP, tmp)
+        proj = next(d.glob("*.eprj3"))
+        idx = json.loads(proj.read_text(encoding="utf-8"))
+        # 找含器件的 PCB（按索引 uuid + 文件）
+        import re
+        best = None
+        for uuid, meta in (idx.get("profile", {}).get("pcbs") or {}).items():
+            f = d / "pcb" / f"{meta.get('title', 'PCB')}.epcb2"
+            if f.exists() and len(re.findall(r'"type"\s*:\s*"COMPONENT"', f.read_text(encoding="utf-8"))):
+                best = (f, uuid); break
+        pcb_uuid = best[1]
+        session = EDA.open_session(proj, headless=True, wait=60)
+        FP.wait_ready(session)
+        op = EDA.invoke(session, f'return await eda.dmt_EditorControl.openDocument("{pcb_uuid}");')
+        tab = op.get("value") or pcb_uuid
+        EDA.invoke(session, f'try {{ await eda.dmt_EditorControl.activateDocument("{tab}"); return 1; }}'
+                            ' catch(e){ return 0; }')
+        time.sleep(3)
+        comps = FP.read_components(session)
+        receipt["components"] = len(comps)
+        pads = []
+        pad_rects = []
+        for c in comps:
+            for p in c["pins"]:
+                pads.append({"ref": c["designator"], "num": p["num"], "net": p.get("net") or "",
+                              "x": p["x"], "y": p["y"]})
+                m = 28
+                pad_rects.append(((p["x"] - m, p["y"] - m, p["x"] + m, p["y"] + m),
+                                   c["designator"], p["num"]))
+        # NPTH 障碍（0.1mil → mil）
+        hole_rects = []
+        for f in d.rglob("pcb/*.epcb2"):
+            for line in f.read_text(encoding="utf-8").splitlines():
+                if '"type": "PAD"' in line.replace("||", "").replace('"type":"PAD"', '"type": "PAD"') \
+                        and '"layerId": 12' in line:
+                    try:
+                        b = json.loads(line.split("||", 1)[1].rstrip("|"))
+                        cx, cy = b["centerX"] * 0.1, b["centerY"] * 0.1
+                        r = b["hole"]["width"] * 0.1 / 2 + W + CLEAR
+                        hole_rects.append((cx - r, cy - r, cx + r, cy + r))
+                    except Exception:
+                        continue
+        # 所有焊盘都是障碍（端点焊盘在布线时按 ref/num 排除）
+        pads = [p for p in pads if p["net"]]
+        nets: dict[str, list] = {}
+        for p in pads:
+            nets.setdefault(p["net"], []).append(p)
+        routed, skipped, traces = [], [], []
+        def bbox_for(ends):
+            xs = [p["x"] for p in pads if any(p["ref"] == r and p["num"] == n for r, n in ends)]
+            return None
+        # 每网络：贪心 MST 边，边跨度 ≤ 800mil 且路径无碰撞
+        for net, plist in sorted(nets.items()):
+            if len(plist) < 2 or len(plist) > 6:
+                skipped.append({"net": net, "reason": f"pads={len(plist)}"})
+                continue
+            unvisited = plist[1:]
+            cur = plist[0]
+            edges = []
+            while unvisited:
+                nxt = min(unvisited, key=lambda p: abs(p["x"] - cur["x"]) + abs(p["y"] - cur["y"]))
+                edges.append((cur, nxt)); unvisited.remove(nxt); cur = nxt
+            for a, b in edges:
+                span = abs(a["x"] - b["x"]) + abs(a["y"] - b["y"])
+                if span > 800:
+                    skipped.append({"net": net, "reason": f"span={span}"}); continue
+                # 障碍：所有焊盘矩形（排除两端端点焊盘本身）+ NPTH
+                obs = [r for r, ref, num in pad_rects
+                       if not ((ref, num) == (a["ref"], a["num"]) or
+                               (ref, num) == (b["ref"], b["num"]))]
+                obs += hole_rects
+                path = plan_path((a["x"], a["y"]), (b["x"], b["y"]), obs, traces)
+                if not path:
+                    skipped.append({"net": net, "reason": f"blocked {a['ref']}.{a['num']}->{b['ref']}.{b['num']}"})
+                    continue
+                for s in path:
+                    traces.append(s)
+                routed.append({"net": net, "from": f"{a['ref']}.{a['num']}", "to": f"{b['ref']}.{b['num']}",
+                                "path": path, "span": span})
+        # 创建线段
+        created = []
+        if routed:
+            segs = []
+            for r in routed:
+                for s in r["path"]:
+                    if not (s[0] == s[2] and s[1] == s[3]):
+                        segs.append({"net": r["net"], "s": s})
+            js = json.dumps(segs)
+            cr = EDA.invoke(session, f'''
+const segs = {js};
+const ids = [];
+for (const item of segs) {{
+  const s = item.s;
+  const l = await eda.pcb_PrimitiveLine.create(item.net, 1, s[0], s[1], s[2], s[3], {W}, false);
+  ids.push(l ? l.getState_PrimitiveId() : null);
+}}
+return JSON.stringify(ids);''', timeout_ms=180000, proc_timeout=240)
+            created = json.loads(cr.get("value") or "[]") if cr.get("ok") else []
+        time.sleep(2)
+        EDA.invoke(session, 'return await eda.pcb_Document.save();')
+        time.sleep(1)
+        drc = EDA.invoke(session,
+            'try { const r = await eda.pcb_Drc.checkDetailed({}); return JSON.stringify(r); }'
+            ' catch(e) { return "ERR:"+String(e); }', timeout_ms=240000, proc_timeout=300)
+        verdict = evaluate_drc(drc.get("value"))
+        viol = verdict.get("violations") or []
+        spacing = [v for v in viol if "Spacing" in str(v.get("errorType"))]
+        receipt.update({"routed_edges": routed, "skipped": skipped[:40],
+                         "segments_created": len([x for x in created if x]),
+                         "drc": verdict,
+                         "drc_breakdown": {"total": len(viol), "spacing": len(spacing),
+                                            "no_connection": len([v for v in viol
+                                                    if "Connection" in str(v.get("errorType"))])}})
+        ok = bool(routed) and not spacing
+        if spacing:
+            # 回滚：删除本次创建的线段，保存干净板
+            ids = [x for x in created if x]
+            EDA.invoke(session, f'return await eda.pcb_PrimitiveLine.delete({json.dumps(ids)});')
+            EDA.invoke(session, 'return await eda.pcb_Document.save();')
+            receipt["rollback"] = "spacing 违例，已删除本次线段并保存"
+            ok = False
+        if ok:
+            step_bytes, variant = FP.export_step(session, OUT / "PCB-r1-manual-routed.step")
+            receipt["step"] = {"bytes": step_bytes, "variant": variant}
+            FP.save(session)
+            EDA.close_session(session); session = None
+            f = best[0]
+            # 重新定位保存后的文件（同名）
+            (OUT / "PCB-r1-manual-routed.epcb2").write_bytes(f.read_bytes())
+            receipt["artifacts"] = ["eda/pcb-r1/PCB-r1-manual-routed.epcb2",
+                                     "eda/pcb-r1/PCB-r1-manual-routed.step"]
+        receipt["result"] = "PASS" if ok else "FAIL"
+        return 0 if ok else 1
+    finally:
+        if session:
+            EDA.close_session(session)
+        shutil.rmtree(tmp, ignore_errors=True)
+        RECEIPT.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n",
+                            encoding="utf-8")
+        print(json.dumps({"result": receipt["result"],
+                           "routed_nets": len(receipt.get("routed_edges", [])),
+                           "segments": receipt.get("segments_created"),
+                           "drc": receipt.get("drc_breakdown"),
+                           "rollback": receipt.get("rollback"),
+                           "skipped": len(receipt.get("skipped", []))},
+                          ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

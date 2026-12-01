@@ -97,6 +97,17 @@ setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因
 - 下一步可选路径：GUI/交互会话跑一次官方布线（保存后回到 API）；或按网络手工布线
   （`pcb_PrimitiveLine.create`，先电源/USB/I2S）；或修复 headless 文档加载（待查 CLI 渲染状态）。
 
+## E2b. 手工布线试点（PASS，局部）
+
+- 发现：原货架间距 40mil < DRC 布线走廊（10mil 线 + 2×23.6mil 间距 = 57mil）→ 物理不可布；
+  将货架间距加大到 **120mil** 重建 R1（46/188/47、0 错配、布局 0 越界）。
+- `manual_route_pcb_r1.py`：按网络 MST 边做 L 形走线，逐焊盘矩形避让 + 线段间距 34mil +
+  NPTH 避让；布线后严格 DRC 校验，若出现 spacing 违例则**删除全部本次线段回滚**。
+- 结果：**2 个网络 / 4 段真实走线**（`5V_IN` D1.1→C_VBUS1.1；`LED_DIN` U6.4→J5.3），
+  DRC **间距 0**，no-connection 137→135；其余网络因跨度 >800mil 或路径阻塞跳过（逐条记录）。
+- 产物：`PCB-r1-manual-routed.epcb2/.step`、`manual-routing-receipt.json`；
+  这是局部关键网络走线试点，不宣称完整布线/电气/EMC/可制造性通过。
+
 ## F. 状态
 
 - 工作台新增 4 条文档（power-authority / v05 / pilot 回执 / 绑定配方）；未新建平台模块。
