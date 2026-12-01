@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T03:50:49+00:00",
+  "generated_at": "2026-12-01T04:06:40+00:00",
   "generated_by": "workbench/build_data.py",
   "notice": "派生视图：请勿手工编辑；状态由 kernel 从工件/回执/决策推导。",
   "today": "2026-12-01",
@@ -336,21 +336,19 @@
       "checks": {
         "summary": {
           "checks_total": 19,
-          "checks_pass": 9,
+          "checks_pass": 11,
           "checks_stale": [
             "adversarial",
             "m5_build",
             "m5_check",
-            "netlist_erc",
             "power_authority",
             "selection_gate_tests",
-            "selection_matrix",
             "site_check",
             "v05_candidate",
             "visual_specs"
           ],
           "checks_failed": [],
-          "derived_cases": 34
+          "derived_cases": 35
         },
         "receipts": {
           "adversarial": {
@@ -456,10 +454,10 @@
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/netlist_erc.json",
             "source_sha256": null,
-            "as_of": "2026-12-01T02:56:39+00:00",
+            "as_of": "2026-12-01T03:50:50+00:00",
             "evidence": "TESTED",
-            "stale": true,
-            "detail": "0.04s"
+            "stale": false,
+            "detail": "0.03s"
           },
           "power_authority": {
             "value": "PASS",
@@ -483,19 +481,19 @@
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/selection_matrix.json",
             "source_sha256": null,
-            "as_of": "2026-12-01T03:04:48+00:00",
+            "as_of": "2026-12-01T03:50:50+00:00",
             "evidence": "TESTED",
-            "stale": true,
-            "detail": "1 用例; 0.04s"
+            "stale": false,
+            "detail": "1 用例; 0.03s"
           },
           "site_check": {
             "value": "PASS",
             "source": "source-data/christmas-buddy/receipts/site_check.json",
             "source_sha256": null,
-            "as_of": "2026-12-01T03:04:48+00:00",
+            "as_of": "2026-12-01T03:50:50+00:00",
             "evidence": "TESTED",
             "stale": true,
-            "detail": "0.06s"
+            "detail": "0.05s"
           },
           "task_book": {
             "value": "PASS",
@@ -1872,7 +1870,7 @@
         {
           "id": "TR-008",
           "claim": "网表 ERC 0 error（模型层），且与 BOM 关键器件一致",
-          "conclusion": "unknown",
+          "conclusion": "script-verified",
           "layers": {
             "spec": [
               {
@@ -1921,8 +1919,8 @@
               "kind": "script",
               "receipt": "netlist_erc",
               "receipt_status": "PASS",
-              "receipt_stale": true,
-              "as_of": "2026-12-01T02:56:39+00:00",
+              "receipt_stale": false,
+              "as_of": "2026-12-01T03:50:50+00:00",
               "reason": null,
               "note": "模型层 ERC；不等于 EDA 客户端 DRC"
             },
@@ -2409,7 +2407,7 @@
         "total": 15,
         "not_yet": 6,
         "simulation_only": 2,
-        "script_verified": 3,
+        "script_verified": 4,
         "human_accepted": 0,
         "runtime_verified": 0
       }

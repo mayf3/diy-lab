@@ -110,9 +110,13 @@ def main() -> int:
             dev = by_c.get(c)
             if not dev:
                 continue
-            fp_src = FP.fetch_footprint_source(session, dev["footprintUuid"], syslib)
+            src_path = HERE / "footprints/sources" / f"{c}-footprint.txt"
+            if src_path.exists():
+                fp_src = src_path.read_text(encoding="utf-8")   # 证据稳定：已存档不重取
+            else:
+                fp_src = FP.fetch_footprint_source(session, dev["footprintUuid"], syslib)
+                src_path.write_text(fp_src, encoding="utf-8")
             fp_sha = hashlib.sha256(fp_src.encode("utf-8")).hexdigest()
-            (HERE / "footprints/sources" / f"{c}-footprint.txt").write_text(fp_src, encoding="utf-8")
             props = dev.get("otherProperty") or {}
             registry["entries"][ref] = {
                 "ref": ref, "c_number": c, "mpn": props.get("Manufacturer Part"),
@@ -445,6 +449,57 @@ return plan.length;''', timeout_ms=120000, proc_timeout=180)
             "render_bytes": shot, "drc": verdict,
         }
         FP.save(session)
+        # ---- 官方自动布线（可选 --route；作业模型，6 分钟上限）----
+        route_requested = "--route" in sys.argv
+        if route_requested:
+            lines_before = EDA.invoke(session,
+                'const l = await eda.pcb_PrimitiveLine.getAll(); return l.length;')
+            try:
+                job = EDA.invoke(session, 'const j = await eda.pcb_Document.startAutoRouting();'
+                                          ' return JSON.stringify(j);',
+                                 timeout_ms=120000, proc_timeout=180)
+                job_id = json.loads(job.get("value") or "{}").get("jobId")
+                state, progress, last, waited = "unknown", 0, None, 0
+                while job_id and waited < 360:
+                    time.sleep(6); waited += 6
+                    st = EDA.invoke(session,
+                        f'const s = await eda.pcb_Document.getAutoJobStatus("{job_id}");'
+                        ' return JSON.stringify(s);')
+                    try:
+                        last = json.loads(st.get("value") or "{}")
+                    except Exception:
+                        last = {}
+                    state = str(last.get("state", "unknown"))
+                    progress = last.get("progress", 0)
+                    if state in ("completed", "failed", "canceled"):
+                        break
+                if state != "completed" and job_id:
+                    EDA.invoke(session, f'return await eda.pcb_Document.cancelAutoJob("{job_id}");')
+                lines_after = EDA.invoke(session,
+                    'const l = await eda.pcb_PrimitiveLine.getAll(); return l.length;')
+                vias = EDA.invoke(session,
+                    'const v = await eda.pcb_PrimitiveVia.getAll(); return v.length;')
+                FP.save(session)
+                routed_drc = run_drc()
+                routed_step, routed_variant = FP.export_step(session, OUT / "PCB-r1-routed.step")
+                receipt["routing"] = {
+                    "requested": True, "job_id": job_id, "state": state,
+                    "progress": progress, "waited_s": waited,
+                    "error": (last or {}).get("error"),
+                    "lines_before": lines_before.get("value"),
+                    "lines_after": lines_after.get("value"),
+                    "vias": vias.get("value"),
+                    "drc_after": routed_drc,
+                    "drc_after_breakdown": {
+                        "total": len(routed_drc.get("violations") or []),
+                        "spacing": len([v for v in (routed_drc.get("violations") or [])
+                                          if "Spacing" in str(v.get("errorType"))]),
+                        "no_connection": len([v for v in (routed_drc.get("violations") or [])
+                                               if "Connection" in str(v.get("errorType"))])},
+                    "step_bytes": routed_step, "step_variant": routed_variant,
+                }
+            except Exception as e:
+                receipt["routing"] = {"requested": True, "error": str(e)[:300]}
         EDA.close_session(session); session = None
         # 找到最终 epcb2 并复制
         final_file, scanned = None, []
@@ -465,6 +520,15 @@ return plan.length;''', timeout_ms=120000, proc_timeout=180)
         receipt["pcb_file_chosen"] = str(final_file.relative_to(tmp)) if final_file else None
         if final_file:
             (OUT / "PCB-r1.epcb2").write_bytes(final_file.read_bytes())
+            try:
+                snap = EDA.snapshot(tmp / "CB-R1", OUT / "project-snapshot-r1.zip")
+                receipt["snapshot"] = {"path": "eda/pcb-r1/project-snapshot-r1.zip",
+                                        "entries": len(snap["entries"]),
+                                        "bytes": snap["total_bytes"]}
+            except Exception as e:
+                receipt["snapshot_error"] = str(e)[:160]
+            if "--route" in sys.argv:
+                (OUT / "PCB-r1-routed.epcb2").write_bytes(final_file.read_bytes())
                 # 离线间距分析 + 预览
             import math
             comps_f, pads_f, board = {}, [], None
