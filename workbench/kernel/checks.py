@@ -139,6 +139,14 @@ CHECKS: dict[str, dict[str, dict]] = {
             "scope": ["eda/v05/netlist_v05.py", "eda/v05/netlist.json",
                       "eda/fault-matrix.json"],
         },
+        "pcb_r1": {
+            "cmd": ["{py}", "scripts/check_pcb_r1.py"],
+            "timeout": 60,
+            "description": "PCB R1 回执/封装登记一致性（33 器件/66 焊盘/0 错配/间距 0）",
+            "scope": ["eda/pcb-r1/receipt.json", "eda/footprints/registry.json",
+                      "eda/footprints/sources/", "eda/netlist.json",
+                      "eda/selection-matrix.json", "../scripts/check_pcb_r1.py"],
+        },
         "netlist_erc": {
             "cmd": ["{py}", "source-data/christmas-buddy/eda/netlist.py"],
             "timeout": 300,
