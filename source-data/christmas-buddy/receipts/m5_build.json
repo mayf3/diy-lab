@@ -10,15 +10,15 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-30T14:48:46+00:00",
-  "duration_s": 0.11,
+  "started_at": "2026-12-01T02:55:03+00:00",
+  "duration_s": 0.09,
   "counts": null,
-  "tree_digest": "0f538ffdf94f26464426a8edc33fdf690b4363bfc083b9193fddc381d298c429",
-  "tree_files": 231,
+  "tree_digest": "c4780027bbe753aa228df40107b9b57cef75dbffcfad96b6f3af11c0e0dd7749",
+  "tree_files": 250,
   "scope": [
     "*"
   ],
   "python": "/opt/homebrew/bin/python3.14",
-  "output_sha256": "711864f952efed6bf1414a37240c540a5a52080b9e71a2aa97208a2f3cdf05ee",
-  "output_tail": "m5_manifest build: 26 BOUND, 10 NOT_YET, release_hash=bb1a4084b2e7…, manifest_hash=03c876ec12db…, UNAPPROVED"
+  "output_sha256": "38d65bcd8fd1b099788f4ef72872d391ca7616431eb70597b56a3c44488e3107",
+  "output_tail": "m5_manifest build: 26 BOUND, 10 NOT_YET, release_hash=6b04a0a43cb3…, manifest_hash=09be438c4820…, UNAPPROVED"
 }

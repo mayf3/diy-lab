@@ -152,6 +152,7 @@ Review Findings/三项设计决策（待你签字）。只绑定 127.0.0.1，动
 - **PCB R0**：真实 58×66mm 板框 + 4×Ø2.7mm NPTH；官方 `pcb_Drc.checkDetailed` 返回 `state=passed, totalCount=0`；STEP 36107 bytes；正反面预览由真实 BOARD/PAD 记录派生。元件导入/布局/布线被封装阻塞：61/61 footprint_geom HOLD，清单见 `eda/pcb-r0/BLOCKERS.md`（采购 HOLD 13、被动件 33、IC/分立 8、模块/连接器 7）。
 - **选型门禁**：BOM 混组拆分（HOLD 成员独立行，不隐藏）+ ref 级 C/MPN/封装映射比较；8 项负向测试全部拒绝非法变异；动态器件数（不再硬编码 38/150）。
 - **事故留档**：B4 HTTP 测试误写真实决策库（3 条 B4-e2e）→ 备份、按前缀清理为 0、`serve.py` 增加 `--decisions-file`；新增隔离回归测试，真实库 SHA256/条数前后不变。8135 未切换。
+- **PCB R1 打通**：官方库器件直接进原理图（网络旗标）→ 关闭图页 + `importChanges(schUuid,true)` → 33 器件/66 焊盘/17 网络导入真实 PCB，逐引脚 0 错配；58×66 板框+4×NPTH 持久化；间距 DRC 0 违例（56 条 no-connection 属部分装配）；STEP 20582B + 回读预览 + footprint registry。
 - 真实候选保持 UNAPPROVED；未采购、未下单、未通电、未合并。
 
 ## Phase 5 B6（第一段）：Review 修复 + 官方封装试点 + 静音/功率收敛（2026-11-30）
@@ -160,4 +161,5 @@ Review Findings/三项设计决策（待你签字）。只绑定 127.0.0.1，动
 - **官方封装试点（PARTIAL）**：官方 API 取 Device/Footprint/Symbol/3D，隔离工程放置 R_MODE(C137952) → 保存重开一致 → STEP 36238 bytes；**网表绑定阻塞**（10 组实验，组件焊盘网络需原理图导入链路），证据与替代方案见 `eda/footprints/NET-BINDING-BLOCKER.md`。
 - **静音 v1.1**：修正高阻计算（无 3.3V 源 → 内部 RPD → 0V 静音）；单故障合同 + A/B/C 方案比较，推荐默认静音（R_G 上拉）；v0.5 候选网表 61/54、ERC 0-0，v0.4 基线归档。
 - **功率统一**：`power-authority.json` 唯一权威 + 机检；LED 22（+10 树灯）/60mA/软帽强制（bulk 118.7µs vs 80µs）；纹波修正 4.0mV；USB 硬件最坏 2.64A 需固件禁止组合。
+- **PCB R1 打通**：官方库器件直接进原理图（网络旗标）→ 关闭图页 + `importChanges(schUuid,true)` → 33 器件/66 焊盘/17 网络导入真实 PCB，逐引脚 0 错配；58×66 板框+4×NPTH 持久化；间距 DRC 0 违例（56 条 no-connection 属部分装配）；STEP 20582B + 回读预览 + footprint registry。
 - 真实候选保持 UNAPPROVED；未采购、未下单、未通电、未合并。

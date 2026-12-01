@@ -59,9 +59,26 @@ setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因
 - USB：常规最坏 ≈1126mA ≤2.5A 目标；硬件最坏（Pi 520+功放 800+LED 1320）≈2.64A <3A 但超目标，
   固件禁止该组合；CC Rd 仅 sink，不假设任意充电器 3A。
 
-## E/F. 状态
+## E. PCB R1（本段完成，标准无源族）
 
-- PCB R1（真实元件+网络布局）**未开始**：依赖网表绑定结论；板框/安装孔/封装/3D 已就绪。
+**网表绑定已打通**（官方导入链路，见 `footprints/NET-BINDING-BLOCKER.md` 顶部配方）：
+`sch_PrimitiveComponent.create(官方器件)` → 每引脚 `createNetFlag` → save → **关闭图页** →
+`createPcb` + `createBoard(sch,pcb)` → `importChanges(schUuid, true)`。
+
+- **33 个官方无源器件 / 66 焊盘 / 17 网络**导入真实 PCB；逐引脚网络与 v0.4 模型 **0 错配**；
+- 58×66mm R0 板框 + 4×NPTH 写入并重开验证（zoom-ok；文件内 4×MH + 66 组件焊盘）；
+- 功能区粗布局（USB/电源/MCU/音频/LED/其他 3×2 区；大电解 470µF 独立角位），
+  坐标回读 33/33 一致、0 越界；
+- **DRC 原始**：56 条全部为 `No Connection`（部分装配：另一端 IC/模块未放置），
+  **间距违例 0**；不宣称“完整板 DRC 通过”；
+- 官方 STEP 20582 bytes（板+器件）；正/反面预览由 API 回读的 66 焊盘坐标绘制；
+- `footprints/registry.json`：33 个 ref 的器件/符号/封装/3D UUID、封装原文 sha256、
+  数据手册链接、API 回读焊盘（编号/坐标/网络）。
+- 未完成：IC/模块族（SOT-23-6/TQFN/USB-C/ESP32-S3/Pi 排母）、布线、完整 DRC/制造包。
+
+## F. 状态
+
+- 工作台新增 4 条文档（power-authority / v05 / pilot 回执 / 绑定配方）；未新建平台模块。
 - 工作台新增 4 条文档（power-authority / v05 / pilot 回执 / 绑定阻塞）；未新建平台模块。
 - `eda_footprint_adapter.py` 为产品无关领域适配器，可供 Space Buddy R1 复用。
 
