@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T12:05:44+00:00",
+  "generated_at": "2026-12-01T20:27:54+00:00",
   "generated_by": "workbench/build_data.py",
   "notice": "派生视图：请勿手工编辑；状态由 kernel 从工件/回执/决策推导。",
-  "today": "2026-12-01",
+  "today": "2026-12-02",
   "title": "硬件工作台",
   "objective": "把合适的电子 Lab 项目做成可使用的硬件产品：尽量由工厂完成焊接，配合 3D 打印外壳，用户主要负责插接、固定和使用。工作台只呈现从真实工件推导的状态，不维护第二份事实。",
   "environment": {
@@ -218,25 +218,25 @@
         "total": {
           "value": 34,
           "source": "source-data/christmas-buddy/bom.csv",
-          "source_sha256": "81bb5d55d8a97b71e258aea58d8399b36dad6d2cfdf759676567449d8cee6079",
+          "source_sha256": "eacedc8624510b4b52a1fab6c18c9853e30ae58b6acc16d984e637082bca3e72",
           "as_of": null,
           "evidence": "ARTIFACT",
           "stale": false,
           "detail": null
         },
         "check": {
-          "value": 22,
+          "value": 23,
           "source": "source-data/christmas-buddy/bom.csv",
-          "source_sha256": "81bb5d55d8a97b71e258aea58d8399b36dad6d2cfdf759676567449d8cee6079",
+          "source_sha256": "eacedc8624510b4b52a1fab6c18c9853e30ae58b6acc16d984e637082bca3e72",
           "as_of": null,
           "evidence": "DECLARED",
           "stale": false,
           "detail": "数据手册已核，立创编号未定"
         },
         "hold": {
-          "value": 12,
+          "value": 11,
           "source": "source-data/christmas-buddy/bom.csv",
-          "source_sha256": "81bb5d55d8a97b71e258aea58d8399b36dad6d2cfdf759676567449d8cee6079",
+          "source_sha256": "eacedc8624510b4b52a1fab6c18c9853e30ae58b6acc16d984e637082bca3e72",
           "as_of": null,
           "evidence": "DECLARED",
           "stale": false,

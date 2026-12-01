@@ -4,10 +4,10 @@
   "principle": "唯一权威：所有派生视图（BOM/selection-table/sourcing-verified/pad-map）由本文件生成，禁止多套事实。",
   "counts": {
     "total": 61,
-    "verified": 52,
-    "hold": 7,
+    "verified": 57,
+    "hold": 2,
     "na": 2,
-    "footprint_geom_verified": 6
+    "footprint_geom_verified": 11
   },
   "rows": [
     {
@@ -857,131 +857,176 @@
     {
       "ref": "SW1",
       "logical_model": "轻触开关 K1 说话",
-      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "final_mpn": "TS-1187A-B-A-B",
       "identity": "switch:tactile:hold",
-      "c_number": null,
-      "package": "6×6 SMT",
+      "c_number": "C318884",
+      "package": "SMD-4P 5.1×5.1 H1.5",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "TS-1187A 6×6 轻触",
+      "pad_map": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
       "model_3d": "",
-      "note": "K1 说话；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+      "note": "2026-12-02 转正：C318884 TS-1187A-B-A-B（库存 558579，官方库+3D）。datasheet 显示 A/B、C/D 两对内部短接，焊盘 1-2 上排/3-4 下排 → 逻辑脚1=[1,2]、脚2=[3,4]。**装配维 HOLD**：5.1×5.1×1.5 vs 原 6×6，按键帽/行程需机械复核。",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
-        "assembly": "VERIFIED"
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
+        "assembly": "HOLD"
       }
     },
     {
       "ref": "SW2",
       "logical_model": "轻触开关 K2 重复",
-      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "final_mpn": "TS-1187A-B-A-B",
       "identity": "switch:tactile:hold",
-      "c_number": null,
-      "package": "6×6 SMT",
+      "c_number": "C318884",
+      "package": "SMD-4P 5.1×5.1 H1.5",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "TS-1187A 6×6 轻触",
+      "pad_map": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
       "model_3d": "",
-      "note": "K2 重复；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+      "note": "2026-12-02 转正：C318884 TS-1187A-B-A-B（库存 558579，官方库+3D）。datasheet 显示 A/B、C/D 两对内部短接，焊盘 1-2 上排/3-4 下排 → 逻辑脚1=[1,2]、脚2=[3,4]。**装配维 HOLD**：5.1×5.1×1.5 vs 原 6×6，按键帽/行程需机械复核。",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
-        "assembly": "VERIFIED"
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
+        "assembly": "HOLD"
       }
     },
     {
       "ref": "SW3",
       "logical_model": "轻触开关 K3 魔法灯效",
-      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "final_mpn": "TS-1187A-B-A-B",
       "identity": "switch:tactile:hold",
-      "c_number": null,
-      "package": "6×6 SMT",
+      "c_number": "C318884",
+      "package": "SMD-4P 5.1×5.1 H1.5",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "TS-1187A 6×6 轻触",
+      "pad_map": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
       "model_3d": "",
-      "note": "K3 魔法；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+      "note": "2026-12-02 转正：C318884 TS-1187A-B-A-B（库存 558579，官方库+3D）。datasheet 显示 A/B、C/D 两对内部短接，焊盘 1-2 上排/3-4 下排 → 逻辑脚1=[1,2]、脚2=[3,4]。**装配维 HOLD**：5.1×5.1×1.5 vs 原 6×6，按键帽/行程需机械复核。",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
-        "assembly": "VERIFIED"
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
+        "assembly": "HOLD"
       }
     },
     {
       "ref": "SW4",
       "logical_model": "轻触开关 K4 晚安",
-      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "final_mpn": "TS-1187A-B-A-B",
       "identity": "switch:tactile:hold",
-      "c_number": null,
-      "package": "6×6 SMT",
+      "c_number": "C318884",
+      "package": "SMD-4P 5.1×5.1 H1.5",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "TS-1187A 6×6 轻触",
+      "pad_map": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
       "model_3d": "",
-      "note": "K4 晚安；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+      "note": "2026-12-02 转正：C318884 TS-1187A-B-A-B（库存 558579，官方库+3D）。datasheet 显示 A/B、C/D 两对内部短接，焊盘 1-2 上排/3-4 下排 → 逻辑脚1=[1,2]、脚2=[3,4]。**装配维 HOLD**：5.1×5.1×1.5 vs 原 6×6，按键帽/行程需机械复核。",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
-        "assembly": "VERIFIED"
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
+        "assembly": "HOLD"
       }
     },
     {
       "ref": "SW6",
       "logical_model": "BOOT 轻触",
-      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "final_mpn": "TS-1187A-B-A-B",
       "identity": "switch:tactile:hold",
-      "c_number": null,
-      "package": "6×6 SMT",
+      "c_number": "C318884",
+      "package": "SMD-4P 5.1×5.1 H1.5",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "TS-1187A 6×6 轻触",
+      "pad_map": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
       "model_3d": "",
-      "note": "BOOT；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+      "note": "2026-12-02 转正：C318884 TS-1187A-B-A-B（库存 558579，官方库+3D）。datasheet 显示 A/B、C/D 两对内部短接，焊盘 1-2 上排/3-4 下排 → 逻辑脚1=[1,2]、脚2=[3,4]。**装配维 HOLD**：5.1×5.1×1.5 vs 原 6×6，按键帽/行程需机械复核。",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
-        "assembly": "VERIFIED"
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
+        "assembly": "HOLD"
       }
     },
     {

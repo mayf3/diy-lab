@@ -263,29 +263,79 @@
       "note": "同 S1；与 S1 互斥焊接；焊盘映射待数据手册封装表核对"
     },
     "SW1": {
-      "package": "6×6 SMT",
-      "status": "HOLD",
-      "note": "K1 说话；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）；焊盘映射待数据手册封装表核对"
+      "package": "SMD-4P 5.1×5.1 H1.5",
+      "status": "verified",
+      "source": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
+      "pins": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      }
     },
     "SW2": {
-      "package": "6×6 SMT",
-      "status": "HOLD",
-      "note": "K2 重复；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）；焊盘映射待数据手册封装表核对"
+      "package": "SMD-4P 5.1×5.1 H1.5",
+      "status": "verified",
+      "source": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
+      "pins": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      }
     },
     "SW3": {
-      "package": "6×6 SMT",
-      "status": "HOLD",
-      "note": "K3 魔法；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）；焊盘映射待数据手册封装表核对"
+      "package": "SMD-4P 5.1×5.1 H1.5",
+      "status": "verified",
+      "source": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
+      "pins": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      }
     },
     "SW4": {
-      "package": "6×6 SMT",
-      "status": "HOLD",
-      "note": "K4 晚安；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）；焊盘映射待数据手册封装表核对"
+      "package": "SMD-4P 5.1×5.1 H1.5",
+      "status": "verified",
+      "source": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
+      "pins": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      }
     },
     "SW6": {
-      "package": "6×6 SMT",
-      "status": "HOLD",
-      "note": "BOOT；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）；焊盘映射待数据手册封装表核对"
+      "package": "SMD-4P 5.1×5.1 H1.5",
+      "status": "verified",
+      "source": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
+      "pins": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      }
     },
     "J4": {
       "package": "PH2.0-2P 卧式",
@@ -569,8 +619,8 @@
     }
   },
   "summary": {
-    "verified": 49,
-    "hold": 12,
+    "verified": 54,
+    "hold": 7,
     "coverage": "61/61"
   }
 }
