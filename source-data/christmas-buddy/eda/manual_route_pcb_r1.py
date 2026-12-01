@@ -268,6 +268,62 @@ return JSON.stringify(ids);''', timeout_ms=180000, proc_timeout=240)
             EDA.invoke(session, f'return await eda.pcb_PrimitiveLine.delete({json.dumps(live)});')
             EDA.invoke(session, 'return await eda.pcb_Document.save();')
             receipt["rollback"] = "仍存在 spacing 违例，已删除本次全部线段"
+        # GND 铺铜尝试（顶/底各一块；重建失败则删除铺铜，保留走线）
+        pour_info = {"attempted": True, "layers": []}
+        if ok:
+            js = '''
+const poly = eda.pcb_MathPolygon.createPolygon(['R', 120, 120, 2043, 2358, 0, 0]);
+const out = [];
+for (const layer of [1, 2]) {
+  let item = {layer: layer};
+  try {
+    const p = await eda.pcb_PrimitivePour.create("GND", layer, poly, "solid", false,
+                                                 "GND_POUR_" + layer, 5, 10, false);
+    item.id = p ? p.getState_PrimitiveId() : null;
+    try { const f = await p.rebuildCopperRegion(); item.rebuilt = !!f; }
+    catch (e) { item.rebuild_error = String(e).slice(0, 160); }
+  } catch (e) { item.error = String(e).slice(0, 160); }
+  out.push(item);
+}
+return JSON.stringify(out);'''
+            pr = EDA.invoke(session, js, timeout_ms=240000, proc_timeout=300)
+            try:
+                pour_info["layers"] = json.loads(pr.get("value") or "[]")
+            except Exception:
+                pour_info["raw"] = str(pr.get("value"))[:300]
+            EDA.invoke(session, 'return await eda.pcb_Document.save();')
+            time.sleep(2)
+            drc2 = EDA.invoke(session,
+                'try { const r = await eda.pcb_Drc.checkDetailed({}); return JSON.stringify(r); }'
+                ' catch(e) { return "ERR:"+String(e); }', timeout_ms=240000, proc_timeout=300)
+            v2 = evaluate_drc(drc2.get("value"))
+            pour_info["drc_after"] = {
+                "total": len(v2.get("violations") or []),
+                "spacing": len([v for v in (v2.get("violations") or [])
+                                  if "Spacing" in str(v.get("errorType"))]),
+                "no_connection": len([v for v in (v2.get("violations") or [])
+                                        if "Connection" in str(v.get("errorType"))])}
+            rebuilt = any(x.get("rebuilt") for x in pour_info["layers"])
+            bad = pour_info["drc_after"]["spacing"] > 0 or not rebuilt
+            if bad:
+                ids = [x["id"] for x in pour_info["layers"] if x.get("id")]
+                if ids:
+                    EDA.invoke(session, f'return await eda.pcb_PrimitivePour.delete({json.dumps(ids)});')
+                    EDA.invoke(session, 'return await eda.pcb_Document.save();')
+                pour_info["rolled_back"] = ("铺铜未重建成功" if not rebuilt
+                                             else "铺铜引入 spacing 违例")
+                drc = EDA.invoke(session,
+                    'try { const r = await eda.pcb_Drc.checkDetailed({}); return JSON.stringify(r); }'
+                    ' catch(e) { return "ERR:"+String(e); }', timeout_ms=240000, proc_timeout=300)
+                v3 = evaluate_drc(drc.get("value"))
+                receipt["drc"] = v3
+                receipt["drc_breakdown"] = {
+                    "total": len(v3.get("violations") or []),
+                    "spacing": len([v for v in (v3.get("violations") or [])
+                                      if "Spacing" in str(v.get("errorType"))]),
+                    "no_connection": len([v for v in (v3.get("violations") or [])
+                                            if "Connection" in str(v.get("errorType"))])}
+            receipt["pour"] = pour_info
         if ok:
             step_bytes, variant = FP.export_step(session, OUT / "PCB-r1-manual-routed.step")
             receipt["step"] = {"bytes": step_bytes, "variant": variant}
