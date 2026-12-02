@@ -1,0 +1,50 @@
+{
+  "schema": "cbu-slice-receipt/1.0",
+  "date": "2026-11-29",
+  "tool": "BambuStudio 02.08.02.61（macOS，命令行切片）",
+  "profiles": {
+    "machine": "BBL/Bambu Lab P1S 0.4 nozzle.json（官方内置）",
+    "process": "0.20mm Standard @BBL P1P.json 副本，仅改 compatible_printers→P1S（显式参数补丁，参数本体未改）",
+    "filament": "BBL/Bambu PLA Basic @BBL P1S 0.4 nozzle.json（官方内置）",
+    "process_patch": "process.name='0.20mm Standard (P1S 兼容副本)'; compatible_printers=['Bambu Lab P1S 0.4 nozzle']"
+  },
+  "command_template": "BambuStudio --load-settings '<machine>;<process副本>' --load-filaments '<filament>' --slice 0 --outputdir <dir> <STL>",
+  "parts": {
+    "C1-pcb-slot": {
+      "gcode": "sliced/C1-pcb-slot.gcode",
+      "gcode_sha256": "69a622a5799c7394014eb8b14650780976f48986d0b304fb859079e721b404b1",
+      "gcode_bytes": 502398,
+      "time": "12m 35s",
+      "filament_length_mm": 2455.69,
+      "filament_volume_mm3": 5906.63,
+      "estimated_weight_g": 7.32,
+      "result_json": "sliced/C1-pcb-slot.result.json"
+    },
+    "C2-hole-gauge": {
+      "gcode": "sliced/C2-hole-gauge.gcode",
+      "gcode_sha256": "1ea178f69859c4e5aaf6d5d8d4f929d8ae80660b2a469a31e8c068a4d56552f5",
+      "gcode_bytes": 216930,
+      "time": "3m 22s",
+      "filament_length_mm": 404.21,
+      "filament_volume_mm3": 972.24,
+      "estimated_weight_g": 1.21,
+      "result_json": "sliced/C2-hole-gauge.result.json"
+    },
+    "C3-usb-opening": {
+      "gcode": "sliced/C3-usb-opening.gcode",
+      "gcode_sha256": "572fada19b5e583a11e928542fa981e61aa8c286060a6fe5fe19d9abef162cf0",
+      "gcode_bytes": 172031,
+      "time": "7m 26s",
+      "filament_length_mm": 369.9,
+      "filament_volume_mm3": 889.72,
+      "estimated_weight_g": 1.1,
+      "result_json": "sliced/C3-usb-opening.result.json"
+    }
+  },
+  "totals": {
+    "estimated_weight_g": 9.63,
+    "note": "重量按体积×PLA 1.24g/cm³ 计算（官方 profile 的 weight 注释因密度字段为空显示 0.00，长度/体积为官方切片统计）。"
+  },
+  "measurement_entry": "slicing-settings.md + measurement-record.csv（人工实测）",
+  "notice": "切片可见即真实可打印；实际打印与测量仍需人工授权执行，OB-2 未解除。"
+}

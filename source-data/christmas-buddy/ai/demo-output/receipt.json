@@ -1,0 +1,19 @@
+{
+  "schema": "cbu-voice-demo/1.2",
+  "time": "2026-11-29T11:30:53",
+  "mode": "selftest（系统 TTS 合成输入 → 本地 ASR 回读；成年人测试数据）",
+  "asr_model": "mlx-community/whisper-large-v3-turbo",
+  "tts_voice": "Tingting",
+  "question_text": "小精灵，今天可以给我讲一个星星的故事吗？",
+  "asr_transcript": "小精灵,今天可以给我讲一个星形的故事吗?",
+  "security_action": null,
+  "reply_text": "我听到你说「小精灵,今天可以给我讲一个星形的故事吗?」。我是圣诞小精灵，要不要一起数星星？按住按钮再和我说话吧！",
+  "volume_factor_applied": 0.6,
+  "bedtime_window": "21:00–07:00",
+  "bedtime_limited": false,
+  "privacy": "输入音频在 TemporaryDirectory 中，处理完成即清理（保留音频副本仅用于回执）",
+  "note": "声压级需人工验证；内容过滤/云端隐私控制/硬件静音尚未实现（明确标注）",
+  "question_audio": "demo-output/question-20261129-113034.m4a",
+  "reply_audio": "demo-output/reply-20261129-113034.m4a",
+  "version_note": "v0.3 状态机驱动（VoiceSession/双预检/真停止）"
+}

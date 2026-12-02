@@ -1,0 +1,437 @@
+{
+  "schema": "cbu-designator-map/1.0",
+  "note": "位号→BOM 项的受控映射（来源：netlist.json devices 的 ref/part + bom.csv 行 + 两份选型证据）。本文件只登记映射与分类，不登记库存/价格结论——那些由生成器从 sourcing-verified.json / component-selection.json 计算。",
+  "entries": {
+    "U1": {
+      "bom": "B16",
+      "class": "onboard_tht",
+      "mpn": "2×20P 2.54 排母（Pi 载板接口）",
+      "c_override": "C5124634",
+      "note": "Pi 模块外购（B03）；载板侧 2×20 排母 C5124634（40P/2.5A/stock 6085），按官方 40Pin 表映射 BCM→物理针号"
+    },
+    "U2": {
+      "bom": "B04",
+      "class": "onboard_smt",
+      "mpn": "MAX98357AETE+T",
+      "c_override": "C910544",
+      "note": "LCSC C910544，TQFN-16 EP，stock 19770（2026-11-29）；EP 接 GND"
+    },
+    "U7": {
+      "bom": "B20-R0402-0R",
+      "class": "onboard_smt",
+      "mpn": "0Ω ±1% 0402",
+      "note": "GAIN_SLOT 接 GND=12dB；原自绘焊桥改为真实 0Ω",
+      "c_override": "C17168"
+    },
+    "U5": {
+      "bom": "B08",
+      "class": "onboard_smt",
+      "mpn": "ICS-43434",
+      "c_override": "C5656610",
+      "note": "INMP441 库存 0；电气复核后改用 ICS-43434（1.65–3.63V，SD 需 100k 下拉，L/R 低=左），封装 LGA-6 3.5×2.7，不可与 INMP441 直接互换"
+    },
+    "U3": {
+      "bom": "B05",
+      "class": "onboard_smt",
+      "mpn": "ESP32-S3-WROOM-1-N8R2"
+    },
+    "U6": {
+      "bom": "B09",
+      "class": "onboard_smt",
+      "mpn": "SN74LVC1T45DBVR"
+    },
+    "U4": {
+      "bom": "B06",
+      "class": "onboard_smt",
+      "mpn": "TPS563201DDCR"
+    },
+    "L1": {
+      "bom": "B19",
+      "class": "onboard_smt",
+      "mpn": "4.7µH/4.5A 一体成型（6×6mm）",
+      "note": "CR6045-4R7N：4.7µH，3A 额定，Isat 4.5A，DCR 24mΩ，stock 7460；TPS563201 3.3V 行推荐 4.7µH",
+      "c_override": "C520360"
+    },
+    "F1": {
+      "bom": "B12",
+      "class": "onboard_smt",
+      "mpn": "PTC 4A hold / 8A trip（6V，1206）",
+      "c_override": "C70173",
+      "note": "SL1206400：25°C 4A，50°C 3.0A；正常预算 2.3A，适配器 3A 兜底"
+    },
+    "F2": {
+      "bom": "B12",
+      "class": "onboard_smt",
+      "mpn": "PTC 2A hold / 4A trip（6V，1206）",
+      "c_override": "C70167",
+      "note": "SL1206200：50°C hold=1.5A ≥ LED 全白 1.32A（旧 nSMD150@50°C 1.17A 不足，B7 修正）"
+    },
+    "F3": {
+      "bom": "B12",
+      "class": "onboard_smt",
+      "mpn": "PTC 1.0A hold / 1.8A trip（6V，1206）",
+      "c_override": "C66453",
+      "note": "nSMD100：50°C 0.77A；扩展树灯预算 0.6A"
+    },
+    "D1": {
+      "bom": "B11",
+      "class": "onboard_smt",
+      "mpn": "SMAJ5.0A",
+      "c_override": "C10758"
+    },
+    "SW5": {
+      "bom": "B13",
+      "class": "onboard_tht",
+      "mpn": "SS-12D00-G3（500mA/24V）",
+      "c_override": "C22355741",
+      "note": "只切 AO3401A 栅极信号（<0.1mA），不再串 5V 主轨"
+    },
+    "R_MODE": {
+      "bom": "B20-R0402-620K",
+      "class": "onboard_smt",
+      "mpn": "620kΩ ±1% 0402",
+      "c_override": "C137952"
+    },
+    "R_G": {
+      "bom": "B20-R0402-100K",
+      "class": "onboard_smt",
+      "mpn": "100kΩ ±1% 0402",
+      "c_override": "C25741"
+    },
+    "Q1": {
+      "bom": "B10",
+      "class": "onboard_smt",
+      "mpn": "2N7002",
+      "c_override": "C8545"
+    },
+    "R_EN": {
+      "bom": "B20-R0402-10K",
+      "class": "onboard_smt",
+      "mpn": "10kΩ ±1% 0402",
+      "c_override": "C25744"
+    },
+    "C_EN": {
+      "bom": "B20-C0402-1U",
+      "class": "onboard_smt",
+      "mpn": "1µF 16V X7R 0402",
+      "c_override": "C49210445"
+    },
+    "R_EN2": {
+      "bom": "B20-R0402-100K",
+      "class": "onboard_smt",
+      "mpn": "100kΩ ±1% 0402",
+      "c_override": "C25741"
+    },
+    "R_CC1": {
+      "bom": "B20-R0402-5K1",
+      "class": "onboard_smt",
+      "mpn": "5.1kΩ ±1% 0402",
+      "c_override": "C25905"
+    },
+    "R_CC2": {
+      "bom": "B20-R0402-5K1",
+      "class": "onboard_smt",
+      "mpn": "5.1kΩ ±1% 0402",
+      "c_override": "C25905"
+    },
+    "J1": {
+      "bom": "B15",
+      "class": "onboard_smd_conn",
+      "mpn": "TYPE-C-31-M-12（16P/5A）",
+      "c_override": "C165948"
+    },
+    "R_FBH": {
+      "bom": "B20-R0402-33K",
+      "class": "onboard_smt",
+      "mpn": "33kΩ ±1% 0402",
+      "c_override": "C25779",
+      "note": "Vout=0.768×(1+33/10)=3.302V（0.06% 高）"
+    },
+    "R_FBL": {
+      "bom": "B20-R0402-10K",
+      "class": "onboard_smt",
+      "mpn": "10kΩ ±1% 0402",
+      "c_override": "C25744"
+    },
+    "S1": {
+      "bom": "B20-R0402-0R",
+      "class": "onboard_smt",
+      "mpn": "0Ω ±1% 0402（方案 A 贴装）",
+      "c_override": "C17168",
+      "note": "方案 A：ESP32 驱动 LED；V1 贴装"
+    },
+    "S2": {
+      "bom": "B20-R0402-0R",
+      "class": "onboard_smt",
+      "mpn": "0Ω ±1% 0402（方案 B，DNP）",
+      "c_override": "C17168",
+      "dnp": true,
+      "note": "方案 B：Pi 驱动 LED；V1 DNP，与 S1 互斥"
+    },
+    "SW1": {
+      "bom": "B14",
+      "class": "onboard_smt",
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_override": "C318884"
+    },
+    "SW2": {
+      "bom": "B14",
+      "class": "onboard_smt",
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_override": "C318884"
+    },
+    "SW3": {
+      "bom": "B14",
+      "class": "onboard_smt",
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_override": "C318884"
+    },
+    "SW4": {
+      "bom": "B14",
+      "class": "onboard_smt",
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_override": "C318884"
+    },
+    "SW6": {
+      "bom": "B14",
+      "class": "onboard_smt",
+      "mpn": "TS-1187A-B-A-B（SMD-4P 5.1×5.1）",
+      "c_override": "C318884"
+    },
+    "J4": {
+      "bom": "B17-2P",
+      "class": "onboard_smd_conn",
+      "mpn": "WAFER-PH2.0-2PWB（2P 卧贴）",
+      "c_override": "C3029440"
+    },
+    "J5": {
+      "bom": "B17-4P",
+      "class": "onboard_smd_conn",
+      "mpn": "PH2.0-4PWB-WT（4P 卧贴）",
+      "c_override": "C722764"
+    },
+    "J6": {
+      "bom": "B17-4P",
+      "class": "onboard_smd_conn",
+      "mpn": "PH2.0-4PWB-WT（4P 卧贴）",
+      "c_override": "C722764"
+    },
+    "J7": {
+      "bom": "B17-4P",
+      "class": "onboard_smd_conn",
+      "mpn": "PH2.0-4PWB-WT（4P 卧贴）",
+      "c_override": "C722764"
+    },
+    "J8": {
+      "bom": "B17-4P",
+      "class": "onboard_smd_conn_dnp",
+      "mpn": "PH2.0-4PWB-WT（4P 卧贴）",
+      "c_override": "C722764"
+    },
+    "J9": {
+      "bom": "B18",
+      "class": "onboard_smd_conn",
+      "mpn": "ZX-SH1.0-4PWT（4P 卧贴）",
+      "c_override": "C7430446"
+    },
+    "J10": {
+      "bom": "B17-6P",
+      "class": "onboard_smd_conn",
+      "mpn": "WAFER-PH2.0-6PWT-W1-P（6P 卧贴）",
+      "c_override": "C22448402",
+      "note": "6P SMD；库符号 6 信号脚 + 2 安装脚（7/8）；安装脚按机械 NC，不接 GND",
+      "footprint_override": "CONN-SMD_6P-P2.00_WAFER-PH2.0-6PWT-W1-P",
+      "symbol_override": "WAFER-PH2.0-6PWT-W1-P"
+    },
+    "C_BULK": {
+      "bom": "B21",
+      "class": "onboard_smt",
+      "mpn": "470µF/10V 铝电解",
+      "c_override": "C46550459",
+      "note": "10V 额定；软启动后，避免 6.3V 裕量不足"
+    },
+    "U8": {
+      "bom": "B29",
+      "class": "onboard_smt",
+      "mpn": "TPS22965DSGR（5.7V/6A/16mΩ，受控斜率）",
+      "c_override": "C122837",
+      "note": "AO3401A→TPS22965：16mΩ 低压差 + CT 可编程斜率 + QOD 225Ω；stock 7335（2026-11-29）"
+    },
+    "C_BST": {
+      "bom": "B20-C0402-100N",
+      "class_": "onboard_smt",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_override": "C1525"
+    },
+    "C_IN": {
+      "bom": "B20-C0805-10U",
+      "class_": "onboard_smt",
+      "mpn": "10µF 16V X7R 0805",
+      "c_override": "C326595"
+    },
+    "C_INHF": {
+      "bom": "B20-C0402-100N",
+      "class_": "onboard_smt",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_override": "C1525"
+    },
+    "C_OUT1": {
+      "bom": "B20-C1206-22U",
+      "class_": "onboard_smt",
+      "mpn": "22µF 10V X7R 1206",
+      "c_override": "C7393991"
+    },
+    "C_OUT2": {
+      "bom": "B20-C1206-22U",
+      "class_": "onboard_smt",
+      "mpn": "22µF 10V X7R 1206",
+      "c_override": "C7393991"
+    },
+    "C_AMP1": {
+      "bom": "B20-C0805-10U",
+      "class_": "onboard_smt",
+      "mpn": "10µF 16V X7R 0805",
+      "c_override": "C326595"
+    },
+    "C_AMP2": {
+      "bom": "B20-C0402-100N",
+      "class_": "onboard_smt",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_override": "C1525"
+    },
+    "C_MIC": {
+      "bom": "B20-C0402-100N",
+      "class_": "onboard_smt",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_override": "C1525"
+    },
+    "R_MIC_SD": {
+      "bom": "B20-R0402-100K",
+      "class_": "onboard_smt",
+      "mpn": "100kΩ ±1% 0402",
+      "c_override": "C25741"
+    },
+    "C_ESP1": {
+      "bom": "B20-C0805-10U",
+      "class_": "onboard_smt",
+      "mpn": "10µF 16V X7R 0805",
+      "c_override": "C326595"
+    },
+    "C_ESP2": {
+      "bom": "B20-C0402-100N",
+      "class_": "onboard_smt",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_override": "C1525"
+    },
+    "R_BOOT": {
+      "bom": "B20-R0402-10K",
+      "class_": "onboard_smt",
+      "mpn": "10kΩ ±1% 0402",
+      "c_override": "C25744"
+    },
+    "C_U6A": {
+      "bom": "B20-C0402-100N",
+      "class_": "onboard_smt",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_override": "C1525"
+    },
+    "C_U6B": {
+      "bom": "B20-C0402-100N",
+      "class_": "onboard_smt",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_override": "C1525"
+    },
+    "C_LED1": {
+      "bom": "B20-C0402-100N",
+      "class_": "onboard_smt",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_override": "C1525"
+    },
+    "C_LED2": {
+      "bom": "B20-C0402-100N",
+      "class_": "onboard_smt",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_override": "C1525"
+    },
+    "C_LED3": {
+      "bom": "B20-C0402-100N",
+      "class_": "onboard_smt",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_override": "C1525"
+    },
+    "C_LED4": {
+      "bom": "B20-C0402-100N",
+      "class_": "onboard_smt",
+      "mpn": "0.1µF 16V X7R 0402",
+      "c_override": "C1525"
+    },
+    "R_ON_PD": {
+      "bom": "B20-R0402-100K",
+      "class": "onboard_smt",
+      "mpn": "100kΩ ±1% 0402",
+      "c_override": "C25741",
+      "note": "TPS22965 ON 下拉（默认关断）；官方要求 ON 不得悬空"
+    },
+    "C_CT": {
+      "bom": "B20-C0402-1N",
+      "class": "onboard_smt",
+      "mpn": "1nF 50V X7R 0402",
+      "c_override": "C106205",
+      "note": "CT=1nF → tR≈1.87ms@5V（官方 Table 1）；CT 电容 ≥25V（官方要求）"
+    },
+    "S3": {
+      "bom": "B20-R0402-0R",
+      "class": "onboard_smt",
+      "mpn": "0Ω ±1% 0402（仅方案 B 贴装）",
+      "c_override": "C17168",
+      "dnp": true,
+      "note": "方案 B（U3 DNP）闭合：静音门拉到 GND；方案 A 不贴装，否则 IO17 对地直通（ERC 校验）"
+    }
+  },
+  "bom_only": {
+    "B01": {
+      "class": "pcb_fab",
+      "note": "载板打样（非元件）"
+    },
+    "B02": {
+      "class": "smt_service",
+      "note": "贴片加工服务（非元件）"
+    },
+    "B07": {
+      "class": "dnp",
+      "note": "AMS1117 方案 B 备选，V1 DNP；原理图未放置"
+    },
+    "B22": {
+      "class": "external_module",
+      "note": "28mm 4Ω/3W 喇叭（非贴片件）"
+    },
+    "B23": {
+      "class": "external_module",
+      "note": "3×3 SK6812 眼模组，经 J5/J6 级联（非板载芯片）"
+    },
+    "B24": {
+      "class": "external_module",
+      "note": "SK6812 星形模组，经 J7 级联"
+    },
+    "B25": {
+      "class": "mechanical",
+      "note": "M2.5 螺钉/脚垫"
+    },
+    "B26": {
+      "class": "cable",
+      "note": "PH2.0-3P 级联线（可选）"
+    },
+    "B27": {
+      "class": "external_power",
+      "note": "认证 5V/3A 电源"
+    },
+    "B28": {
+      "class": "consumable",
+      "note": "PLA 耗材"
+    },
+    "B03": {
+      "class": "external_module",
+      "note": "Raspberry Pi Zero 2 W 模块外购，不贴载板"
+    }
+  }
+}

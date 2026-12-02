@@ -1,0 +1,75 @@
+{
+  "schema": "eda-connectivity-probe/1.0",
+  "checked_at": "2026-12-01T20:14:24+00:00",
+  "project": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Connectivity-Probe/CB-Connectivity-Probe.eprj3",
+  "export": {
+    "file": "source-data/christmas-buddy/eda/probe/probe-Netlist_Schematic1_2026-12-02.enet",
+    "sha256": "4663e189f412651d057c22fd7c3ec475f139d506abacb5742f573837ffc393be",
+    "name": "Netlist_Schematic1_2026-12-02.enet",
+    "bytes": 6500
+  },
+  "designators": [
+    "R1",
+    "R2"
+  ],
+  "pin_nets": {
+    "R1": {
+      "1": "GND",
+      "2": "$1N1"
+    },
+    "R2": {
+      "1": "$1N1",
+      "2": "3V3_MCU"
+    }
+  },
+  "expected": {
+    "R1.1": "GND",
+    "R1.2": "$WIRE",
+    "R2.1": "$WIRE",
+    "R2.2": "3V3_MCU"
+  },
+  "errors": [],
+  "result": "PASS",
+  "page_structure": {
+    "documents": 11,
+    "page_wires": 3,
+    "page_wire_endpoints": [
+      {
+        "from": [
+          20,
+          0
+        ],
+        "to": [
+          380,
+          0
+        ]
+      },
+      {
+        "from": [
+          -80,
+          0
+        ],
+        "to": [
+          -20,
+          0
+        ]
+      },
+      {
+        "from": [
+          420,
+          0
+        ],
+        "to": [
+          480,
+          0
+        ]
+      }
+    ],
+    "page_net_labels": []
+  },
+  "mechanism": {
+    "wire": "页面级导线端点落在两个真实引脚连接点 → 共享自动网（$1N1）",
+    "net_flag": "网络符号必须锚定在导线端点（直接锚在引脚上不生效）",
+    "export": "sch_ManufactureData.getNetlistFile() + .text()；sch_Netlist.getNetlist 读的是未编译文档（恒为空）"
+  }
+}

@@ -1,0 +1,702 @@
+{
+  "schema": "cbu-pcb-applied/2.0",
+  "generated_at": "2026-12-02T05:29:45+08:00",
+  "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "method": {
+    "import": "not run in this replay",
+    "place": "pcb_PrimitiveComponent.modify per designator (x/y/rotation/layer)",
+    "outline": "pcb_PrimitivePolyline.create on layer 11 (BOARD_OUTLINE)",
+    "holes": "pcb_PrimitivePad.modify/create layer 12 NPTH; units=mil (2.2mm=86.614mil; 声孔 0.5mm=19.685mil)"
+  },
+  "session": {
+    "id": "3e995b90-463f-4f40-a5c9-f4dad9952f93",
+    "reused": true
+  },
+  "pcb": {
+    "uuid": "2397a69efa01f6e9",
+    "name": "PCB1"
+  },
+  "import": null,
+  "outline": {
+    "id": "9f9818ec81810800",
+    "width": 3.9400000000000004,
+    "source": [
+      0,
+      0,
+      "L",
+      0,
+      2598.43,
+      2283.46,
+      2598.43,
+      2283.46,
+      0,
+      0,
+      0
+    ],
+    "size_mil": [
+      2283.46,
+      2598.43
+    ],
+    "size_mm": [
+      58.0,
+      66.0
+    ],
+    "ok": true
+  },
+  "mount_holes": [
+    {
+      "expected_xy_mil": [
+        905.512,
+        2480.315
+      ],
+      "actual_xy_mil": [
+        905.5,
+        2480.3
+      ],
+      "hole_mil": 86.61417322834649,
+      "hole_mm": 2.2,
+      "pad": [
+        "ELLIPSE",
+        177.2,
+        177.2
+      ],
+      "metallization": false
+    },
+    {
+      "expected_xy_mil": [
+        1889.764,
+        2480.315
+      ],
+      "actual_xy_mil": [
+        1889.8,
+        2480.3
+      ],
+      "hole_mil": 86.61417322834649,
+      "hole_mm": 2.2,
+      "pad": [
+        "ELLIPSE",
+        177.2,
+        177.2
+      ],
+      "metallization": false
+    }
+  ],
+  "acoustic_hole": {
+    "expected_xy_mil": [
+      2117.362,
+      2362.205
+    ],
+    "actual_xy_mil": [
+      2117.4,
+      2362.2
+    ],
+    "hole_mil": 19.685,
+    "hole_mm": 0.5,
+    "pad": [
+      "ELLIPSE",
+      31.5,
+      31.5
+    ],
+    "metallization": false,
+    "expected_hole_mm": 0.5
+  },
+  "placement_check": {
+    "planned": 61,
+    "found": 61,
+    "missing": [],
+    "max_deviation_mil": 0.0,
+    "mismatches": [],
+    "ok": true
+  },
+  "counts": {
+    "components": 61,
+    "nets": 57,
+    "placement_plan": 61
+  },
+  "holes_ok": true,
+  "drc": {
+    "state": "failed",
+    "totalCount": 236,
+    "byRule": {
+      "copperThickness1oz": 2,
+      "Common": 234
+    },
+    "byType": {
+      "Slot Region to TH Pad": 1,
+      "Hole to Slot Region": 1,
+      "SMD Pad": 199,
+      "TH Pad": 35
+    },
+    "no_connection": 234,
+    "spacing_errors": 2,
+    "known_false_positives": [
+      {
+        "rule": "copperThickness1oz / Safe Spacing",
+        "count": 2,
+        "objects": [
+          ": e3"
+        ],
+        "reason": "U5 封装自带 package port slot region 与板下 Ø0.5 NPTH 声孔重叠。DS-000069 要求 PCB 声孔大于封装端口（0.375mm），重叠是设计意图；slot region 是封装端口表示，不是板铜。DRC 将其按铜特征查 6mil。",
+        "action": "制造前在封装库删除/放大该 slot region，或在 GUI DRC 中对该对象加例外；板孔与端口同心已由 53.781,60 几何读回确认。不把此条当作 DRC PASS。"
+      }
+    ],
+    "interpretation": "No Connection 为未布线；出制造回执前必须清零。2 条 slot-region spacing 是 U5 封装端口与板孔的已知伪冲突，不改变 0.5mm 板孔；制造前需库/GUI 例外。"
+  },
+  "ok": true,
+  "readback": {
+    "components": [
+      {
+        "id": "44baf58a44985b42",
+        "des": "C_AMP1",
+        "x": 1889.76,
+        "y": 1358.27,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "c90b260f9fe79ba3",
+        "des": "C_AMP2",
+        "x": 1574.8,
+        "y": 984.2499999999998,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "d6dd783976d4884c",
+        "des": "C_BST",
+        "x": 551.18,
+        "y": 590.55,
+        "rot": 0,
+        "layer": 2
+      },
+      {
+        "id": "eaab2a425ab4392d",
+        "des": "C_BULK",
+        "x": 531.5,
+        "y": 653.54,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "08c2fff23e02d823",
+        "des": "C_CT",
+        "x": 562.99,
+        "y": 275.59,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "234b37236ec1958f",
+        "des": "C_EN",
+        "x": 538.19,
+        "y": 1282.2799999999997,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "5f2e9e43cd51a2b8",
+        "des": "C_ESP1",
+        "x": 86.61000000000001,
+        "y": 1286.2199999999998,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "7d4f6739a0013864",
+        "des": "C_ESP2",
+        "x": 434.25,
+        "y": 1282.2800000000004,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "61befb44c5c272ae",
+        "des": "C_IN",
+        "x": 440.93999999999994,
+        "y": 1173.23,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "cb2954336776aa2b",
+        "des": "C_INHF",
+        "x": 629.92,
+        "y": 590.55,
+        "rot": 0,
+        "layer": 2
+      },
+      {
+        "id": "69822830a16cf640",
+        "des": "C_LED1",
+        "x": 1763.7799999999997,
+        "y": 807.09,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "e820e053031d4b36",
+        "des": "C_LED2",
+        "x": 1858.27,
+        "y": 807.09,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "ee62116846f11d88",
+        "des": "C_LED3",
+        "x": 1763.7799999999997,
+        "y": 866.1400000000001,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "edefeacef8d3ae46",
+        "des": "C_LED4",
+        "x": 1858.27,
+        "y": 866.1400000000001,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "829e30f6730f9dbd",
+        "des": "C_MIC",
+        "x": 2000,
+        "y": 2259.84,
+        "rot": 0,
+        "layer": 2
+      },
+      {
+        "id": "379274b444d0f88e",
+        "des": "C_OUT1",
+        "x": 466.53999999999996,
+        "y": 1086.61,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "7f59358031986f06",
+        "des": "C_OUT2",
+        "x": 679.13,
+        "y": 1086.61,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "d342536bb3e6a323",
+        "des": "C_U6A",
+        "x": 1763.7799999999997,
+        "y": 748.03,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "0d27a3cbe52e761e",
+        "des": "C_U6B",
+        "x": 1858.27,
+        "y": 748.03,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "6132bb7f39a9331f",
+        "des": "D1",
+        "x": 570.87,
+        "y": 452.76,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "ba1921c091412837",
+        "des": "F1",
+        "x": 299.21,
+        "y": 275.59,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "2516747510275752",
+        "des": "F2",
+        "x": 1771.65,
+        "y": 551.18,
+        "rot": 90,
+        "layer": 1
+      },
+      {
+        "id": "39b725779ab408cc",
+        "des": "F3",
+        "x": 1870.08,
+        "y": 551.18,
+        "rot": 90,
+        "layer": 1
+      },
+      {
+        "id": "8fe3a6fb1eec8dc1",
+        "des": "J1",
+        "x": 472.4400000000003,
+        "y": 147.6400000000001,
+        "rot": 0,
+        "layer": 2
+      },
+      {
+        "id": "ad49e8cc6751d891",
+        "des": "J4",
+        "x": 1555.12,
+        "y": 1161.42,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "4a4854362b1c6132",
+        "des": "J5",
+        "x": 2204.72,
+        "y": 413.39,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "5b3c4e7350d78847",
+        "des": "J6",
+        "x": 2204.72,
+        "y": 748.03,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "1dba10a933433016",
+        "des": "J7",
+        "x": 2204.72,
+        "y": 1082.6799999999998,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "d41dc35a9b5395aa",
+        "des": "J8",
+        "x": 2204.72,
+        "y": 1299.21,
+        "rot": 0,
+        "layer": 2
+      },
+      {
+        "id": "3b3f3c6461cbc9d1",
+        "des": "J9",
+        "x": 137.8000000000003,
+        "y": 590.55,
+        "rot": 90,
+        "layer": 2
+      },
+      {
+        "id": "99abfe31d9871669",
+        "des": "J10",
+        "x": 2204.72,
+        "y": 1771.65,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "ed7268565ceb7b13",
+        "des": "L1",
+        "x": 515.7499999999999,
+        "y": 913.39,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "d52cd7c1edd41e8b",
+        "des": "Q1",
+        "x": 1299.21,
+        "y": 1574.8000000000002,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "efb0877e7bbeb7c0",
+        "des": "R_BOOT",
+        "x": 328.74,
+        "y": 1282.2800000000002,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "81e74dabe6657dbc",
+        "des": "R_CC1",
+        "x": 255.91000000000003,
+        "y": 374.02,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "15982c87aca32fd2",
+        "des": "R_CC2",
+        "x": 374.02,
+        "y": 374.02,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "b6a4e607d2304dc2",
+        "des": "R_EN",
+        "x": 221.26,
+        "y": 1282.2800000000004,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "33a390eb5e145a54",
+        "des": "R_EN2",
+        "x": 683.07,
+        "y": 1169.29,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "93d85cd1b3208c55",
+        "des": "R_FBH",
+        "x": 790.55,
+        "y": 1169.29,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "065d8b4ae2dc3c1a",
+        "des": "R_FBL",
+        "x": 575.59,
+        "y": 1169.29,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "e5b67b8ea7e507d0",
+        "des": "R_G",
+        "x": 1220.4699999999998,
+        "y": 1496.06,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "49ef0cb74f9de330",
+        "des": "R_MIC_SD",
+        "x": 2185.04,
+        "y": 2283.46,
+        "rot": 0,
+        "layer": 2
+      },
+      {
+        "id": "08384c7547865898",
+        "des": "R_MODE",
+        "x": 1929.13,
+        "y": 1259.8399999999997,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "92a6adc1ccf21dd9",
+        "des": "R_ON_PD",
+        "x": 669.29,
+        "y": 275.59,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "57e08f961af0bfee",
+        "des": "S1",
+        "x": 1763.7799999999997,
+        "y": 681.1,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "74a2c4279f5c4279",
+        "des": "S2",
+        "x": 1858.27,
+        "y": 681.1,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "ba62af54782657ec",
+        "des": "S3",
+        "x": 1377.9500000000003,
+        "y": 1496.06,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "a65a114d916afb6b",
+        "des": "SW1",
+        "x": 1259.84,
+        "y": 511.80999999999983,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "2e0b79860e96ca22",
+        "des": "SW2",
+        "x": 1559.06,
+        "y": 511.80999999999983,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "1d4a9aaa21f2abc6",
+        "des": "SW3",
+        "x": 1259.84,
+        "y": 728.3500000000001,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "3466ffe08274e3ed",
+        "des": "SW4",
+        "x": 1559.06,
+        "y": 728.3500000000001,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "e1d27afcf07e6bfd",
+        "des": "SW5",
+        "x": 118.10999999999979,
+        "y": 275.59,
+        "rot": 90,
+        "layer": 2
+      },
+      {
+        "id": "71eea998e2b10d73",
+        "des": "SW6",
+        "x": 1377.9500000000003,
+        "y": 2440.94,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "0d5f17d8f7e0ffce",
+        "des": "U1",
+        "x": 984.25,
+        "y": 1240.1599999999999,
+        "rot": 90,
+        "layer": 1
+      },
+      {
+        "id": "30a6fc85e254aa7a",
+        "des": "U2",
+        "x": 1818.9,
+        "y": 1007.8700000000001,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "3494c5bc99a37879",
+        "des": "U3",
+        "x": 401.56999999999994,
+        "y": 1913.3899999999999,
+        "rot": 90,
+        "layer": 1
+      },
+      {
+        "id": "506a982bcbd9e50d",
+        "des": "U4",
+        "x": 807.09,
+        "y": 826.77,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "5d84feeb889a6b2a",
+        "des": "U5",
+        "x": 2086.61,
+        "y": 2362.2,
+        "rot": 0,
+        "layer": 2
+      },
+      {
+        "id": "aeecdb224c377fb9",
+        "des": "U6",
+        "x": 1830.71,
+        "y": 393.7,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "883dae2239ce9425",
+        "des": "U7",
+        "x": 1929.13,
+        "y": 1181.1,
+        "rot": 0,
+        "layer": 1
+      },
+      {
+        "id": "6f52886a0c24be88",
+        "des": "U8",
+        "x": 452.76,
+        "y": 275.59,
+        "rot": 0,
+        "layer": 1
+      }
+    ],
+    "mount_holes": [
+      {
+        "id": "4391e91d3cd21c0d",
+        "x": 905.5,
+        "y": 2480.3,
+        "hole": [
+          "ROUND",
+          86.61417322834649
+        ],
+        "pad": [
+          "ELLIPSE",
+          177.2,
+          177.2
+        ],
+        "metal": false
+      },
+      {
+        "id": "3ec60d2679af9439",
+        "x": 1889.8,
+        "y": 2480.3,
+        "hole": [
+          "ROUND",
+          86.61417322834649
+        ],
+        "pad": [
+          "ELLIPSE",
+          177.2,
+          177.2
+        ],
+        "metal": false
+      },
+      {
+        "id": "70fcba224023375c",
+        "x": 2117.4,
+        "y": 2362.2,
+        "hole": [
+          "ROUND",
+          19.685
+        ],
+        "pad": [
+          "ELLIPSE",
+          31.5,
+          31.5
+        ],
+        "metal": false
+      }
+    ],
+    "outline": {
+      "id": "9f9818ec81810800",
+      "width": 3.9400000000000004,
+      "source": [
+        0,
+        0,
+        "L",
+        0,
+        2598.43,
+        2283.46,
+        2598.43,
+        2283.46,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

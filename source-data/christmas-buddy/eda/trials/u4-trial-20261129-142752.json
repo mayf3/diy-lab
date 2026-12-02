@@ -1,0 +1,167 @@
+{
+  "schema": "cbu-u4-trial/1.0",
+  "time": "20261129-142752",
+  "candidate": "~/Documents/LCEDA-Pro/projects/CB-Trial-U4-20261129-142752",
+  "lease_identity": "11c33ade6e600ed0ada6df1754399234",
+  "steps": [
+    {
+      "step": "read_before",
+      "before": {
+        "primitiveId": "7ef75b8b2fe2f95b",
+        "name": "TPS563201（候选主选）",
+        "component": {
+          "libraryUuid": "",
+          "uuid": "9b51c6f3b953cfe3",
+          "name": "U4"
+        },
+        "symbol": {
+          "uuid": "5c1a7b0612f85140",
+          "libraryUuid": "",
+          "name": "U4"
+        },
+        "footprint": {
+          "uuid": ""
+        },
+        "pins": [
+          {
+            "n": "VIN",
+            "name": "VIN",
+            "x": 670,
+            "y": -410
+          },
+          {
+            "n": "EN",
+            "name": "EN",
+            "x": 670,
+            "y": -420
+          },
+          {
+            "n": "GND",
+            "name": "GND",
+            "x": 670,
+            "y": -430
+          },
+          {
+            "n": "SW",
+            "name": "SW",
+            "x": 770,
+            "y": -410
+          },
+          {
+            "n": "FB",
+            "name": "FB",
+            "x": 770,
+            "y": -420
+          },
+          {
+            "n": "BOOT",
+            "name": "BOOT",
+            "x": 770,
+            "y": -430
+          }
+        ]
+      }
+    },
+    {
+      "step": "read_after_reopen",
+      "after": {
+        "primitiveId": "7ef75b8b2fe2f95b",
+        "name": "TPS563201（候选主选）",
+        "component": {
+          "libraryUuid": "",
+          "uuid": "9b51c6f3b953cfe3",
+          "name": "U4"
+        },
+        "symbol": {
+          "uuid": "5c1a7b0612f85140",
+          "libraryUuid": "",
+          "name": "U4"
+        },
+        "footprint": {
+          "uuid": ""
+        },
+        "pins": [
+          {
+            "n": "VIN",
+            "name": "VIN",
+            "x": 670,
+            "y": -410
+          },
+          {
+            "n": "EN",
+            "name": "EN",
+            "x": 670,
+            "y": -420
+          },
+          {
+            "n": "GND",
+            "name": "GND",
+            "x": 670,
+            "y": -430
+          },
+          {
+            "n": "SW",
+            "name": "SW",
+            "x": 770,
+            "y": -410
+          },
+          {
+            "n": "FB",
+            "name": "FB",
+            "x": 770,
+            "y": -420
+          },
+          {
+            "n": "BOOT",
+            "name": "BOOT",
+            "x": 770,
+            "y": -430
+          }
+        ]
+      }
+    }
+  ],
+  "target_device": {
+    "uuid": "e171418f30a04756a7362a03b38a8c1d",
+    "name": "TPS563201DDCR",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "symbolUuid": "c4f119a0088b4132bdc9bf3b99ecd08d",
+    "footprintUuid": "47d9e12405e949c2b190fdcf22199fbb",
+    "symbolName": ""
+  },
+  "exported_u4": {
+    "u4": {
+      "Device": "9b51c6f3b953cfe3",
+      "Footprint": "",
+      "FootprintName": "",
+      "DeviceName": "U4",
+      "Name": "TPS563201（候选主选）",
+      "pins": {
+        "VIN": "5V_MAIN",
+        "EN": "BUCK_EN",
+        "GND": "GND",
+        "SW": "BUCK_SW",
+        "FB": "BUCK_FB",
+        "BOOT": "BUCK_BOOT"
+      }
+    },
+    "components": 38,
+    "file": "Netlist_Schematic1_2026-11-29.enet"
+  },
+  "pcb_trial": {
+    "attempted": true,
+    "pcbs": [
+      {
+        "itemType": "PCB",
+        "uuid": "61acb9d6510a243c",
+        "parentProjectUuid": "d4f358aa16ab1134b427a343ab297ba452df33d6c1af72ccee1b2887e6e5082d"
+      }
+    ],
+    "importChanges": {
+      "ok": false,
+      "error": "{\"code\": \"REQUEST_TIMEOUT\", \"message\": \"invoke timed out after 119750ms (budget 120000ms; gave up waiting; the code may still be running in the render, and its result will be discarded)\", \"cause\": {\"executionState\": \"UNKNOWN_OR_STILL_RUNNING\", \"invocationId\": \"e5c193ab-4f86-4194-862e-92724d09b44b\"}}"
+    },
+    "pcb_PrimitivePad_count": 0,
+    "pcb_PrimitiveComponent_count": 0
+  }
+}

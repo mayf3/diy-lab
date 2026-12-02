@@ -1,0 +1,123 @@
+{
+  "schema": "cbu-pcb-assembly-preview/1.0",
+  "date": "2026-12-02",
+  "shell": "scheme_a（真实 STEP 导入）",
+  "threshold_mm3": 5.0,
+  "model_note": "机械侧实体直接复用 build_mech.build_common_core()（B7-D3），电气侧大件为 PCB 布局包络；非 Pi/排母 STEP，小件由 scripts/pcb_layout_plan.py 的 61 件 AABB 检查覆盖",
+  "items": [
+    {
+      "part": "pcb",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "pi",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "esp32",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "speaker",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "button_board",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "btn_00",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "btn_01",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "btn_10",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "btn_11",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "star_module",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "mic",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "mic_tube",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "pi_header",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "c_bulk",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "l1",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "usb_c",
+      "interference_mm3": 0.0,
+      "result": "PASS"
+    },
+    {
+      "part": "mount_hole x=-6.0",
+      "limit_radius": 34.2,
+      "result": "PASS"
+    },
+    {
+      "part": "mount_hole x=19.0",
+      "limit_radius": 34.2,
+      "result": "PASS"
+    }
+  ],
+  "part_to_part": [],
+  "part_to_part_hits": [],
+  "pairs_checked": 120,
+  "mic": {
+    "part": "ICS-43434",
+    "mount": "PCB 背面（U5 翻面；端口朝板下声孔）",
+    "port_local_mm": [
+      53.781,
+      60.0
+    ],
+    "pcb_hole_d_mm": 0.5,
+    "tube_id_mm": 2.0,
+    "tube_od_mm": 3.0,
+    "note": "端口中心由真实封装 GND 环读回 +0.781mm；声管按 scheme_a 内壁裁切并导出，scheme_b 内壁更远，需加长 1.3mm 或由软垫圈补偿"
+  },
+  "unknowns": [
+    "声学密封/漏气率未实测：声管前端按 scheme_a 内壁裁切，scheme_b 约短 1.3mm，靠软垫圈压缩补偿；不能据此判定声学性能",
+    "端口在封装长轴方向的实际偏置按真实封装 GND 环读回 0.781mm 使用（数据手册图 15 为 0.710mm，差 0.071mm）",
+    "ICS-43434 在 TDK 产品页标记 EOL；LCSC 现货只够原型，长期采购需替代料/最后订购"
+  ],
+  "views": [
+    "iso.svg",
+    "front-section.svg"
+  ]
+}

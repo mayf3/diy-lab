@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f8f5" />
+  <title>硬件工作台 · Maker Lab</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
+</head>
+<body data-page="home">
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./index.html">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 23V9l8 8 8-8v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 7V3h4M25 3h4v4M29 25v4h-4M7 29H3v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>Maker Lab<small>硬件工作台 V2</small></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="./index.html" aria-current="page">总览</a>
+        <a href="./decisions.html">决策</a>
+        <a href="./verify.html">验证</a>
+        <a href="./index.html#projects">项目</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="page-head">
+      <div class="eyebrow">工作台 · 本机 8135</div>
+      <h1 id="title">硬件工作台</h1>
+      <p class="lede" id="objective">正在读取派生状态…</p>
+      <div id="env-line" style="margin-top:12px"></div>
+    </div>
+    <div id="root"><div class="loading"><span class="spin"></span>正在从真实工件推导状态…</div></div>
+  </main>
+  <footer class="foot"><span>Maker Lab / 硬件工作区</span><span id="generated">派生视图</span></footer>
+</body>
+</html>

@@ -1,0 +1,1135 @@
+{
+  "schema": "component-selection/1.0",
+  "product": "christmas-buddy-v1",
+  "generated_at": "2026-11-29T04:31:24+00:00",
+  "evidence": "嘉立创客户端云库检索；库存/价格未核，不得下单",
+  "parts": {
+    "B04": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "MAX98357A",
+          "matched": true,
+          "matches": [
+            {
+              "name": "MAX98357AETE+T_C20745475",
+              "manufacturerId": "MAX98357AETE+T",
+              "supplier": "LCSC",
+              "supplierId": "C20745475",
+              "footprint": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1",
+              "model3D": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1",
+              "symbol": "MAX98357AETE+T_C20745475",
+              "description": ""
+            },
+            {
+              "name": "MAX98357AGTE/V+",
+              "manufacturerId": "MAX98357AGTE/V+",
+              "supplier": "LCSC",
+              "supplierId": "C23890844",
+              "footprint": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1",
+              "model3D": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1",
+              "symbol": "MAX98357AGTE/V+",
+              "description": "功放类型:D类功放;扬声器通道数:单声道;输出功率:3.2W×1@4Ω;静态电流(Iq):3.35mA;"
+            },
+            {
+              "name": "MAX98357AETE+T",
+              "manufacturerId": "MAX98357AETE+T",
+              "supplier": "LCSC",
+              "supplierId": "C910544",
+              "footprint": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5",
+              "model3D": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5",
+              "symbol": "MAX98357AETE+T",
+              "description": "功放类型:D类功放;扬声器通道数:-;输出功率:3.2Wx1@4Ω;静态电流(Iq):2.4mA;"
+            },
+            {
+              "name": "MAX98357AEWL+T",
+              "manufacturerId": "MAX98357AEWL+T",
+              "supplier": "LCSC",
+              "supplierId": "C2682619",
+              "footprint": "WLP-9_L1.4-W1.3-P0.40-R3-C3-BR",
+              "model3D": "WLP-9_L1.4-W1.3-P0.40-R3-C3-BR",
+              "symbol": "MAX98357AEWL+T",
+              "description": "功放类型:D类功放;扬声器通道数:单声道；双声道;输出功率:3.2W×1@4Ω；0.93W×1@8Ω；1.8W×1@8Ω;静态电流(Iq):3.35mA;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 4
+        }
+      ],
+      "chosen": {
+        "name": "MAX98357AETE+T_C20745475",
+        "manufacturerId": "MAX98357AETE+T",
+        "supplier": "LCSC",
+        "supplierId": "C20745475",
+        "footprint": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1",
+        "model3D": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1",
+        "symbol": "MAX98357AETE+T_C20745475",
+        "description": ""
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B05": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "ESP32-S3-WROOM-1-N8R2",
+          "matched": true,
+          "matches": [
+            {
+              "name": "ESP32-S3-WROOM-1-N8R2",
+              "manufacturerId": "ESP32-S3-WROOM-1-N8R2",
+              "supplier": "LCSC",
+              "supplierId": "C2913204",
+              "footprint": "WIRELM-SMD_ESP32-S3-WROOM-1",
+              "model3D": "WIRELM-SMD_ESP32-S3-WROOM-1",
+              "symbol": "ESP32-S3-WROOM-1(N8R2)",
+              "description": "核心芯片:ESP32-S3芯片;频率:2.4GHz;天线形式:板载PCB天线;发射功率:20.5dBm;接收灵敏度:-98.2dBm;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 1
+        }
+      ],
+      "chosen": {
+        "name": "ESP32-S3-WROOM-1-N8R2",
+        "manufacturerId": "ESP32-S3-WROOM-1-N8R2",
+        "supplier": "LCSC",
+        "supplierId": "C2913204",
+        "footprint": "WIRELM-SMD_ESP32-S3-WROOM-1",
+        "model3D": "WIRELM-SMD_ESP32-S3-WROOM-1",
+        "symbol": "ESP32-S3-WROOM-1(N8R2)",
+        "description": "核心芯片:ESP32-S3芯片;频率:2.4GHz;天线形式:板载PCB天线;发射功率:20.5dBm;接收灵敏度:-98.2dBm;"
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B06": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "TPS563201",
+          "matched": true,
+          "matches": [
+            {
+              "name": "TPS563201DDCR_C9900089303",
+              "manufacturerId": "TPS563201DDCR",
+              "supplier": "LCSC",
+              "supplierId": "C9900089303",
+              "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+              "model3D": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+              "symbol": "TPS563201DDCR_C9900089303",
+              "description": ""
+            },
+            {
+              "name": "TPS563201DDCT",
+              "manufacturerId": "TPS563201DDCT",
+              "supplier": "LCSC",
+              "supplierId": "C2070819",
+              "footprint": "TSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+              "model3D": "TSOT-23-6_L2.9-W1.6-H1.1-LS2.8-P0.95",
+              "symbol": "TPS563201DDCT",
+              "description": "功能类型:降压型;工作电压:4.5V~17V;输出电压:768mV~7V;输出电流:3A;输出类型:可调;"
+            },
+            {
+              "name": "TPS563201DDCR",
+              "manufacturerId": "TPS563201DDCR",
+              "supplier": "LCSC",
+              "supplierId": "C116592",
+              "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+              "model3D": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+              "symbol": "TPS563201DDCR",
+              "description": "功能类型:降压型;工作电压:4.5V~17V;输出电压:768mV~7V;输出电流:3A;输出类型:可调;"
+            },
+            {
+              "name": "MSTPS563201DDCR",
+              "manufacturerId": "MSTPS563201DDCR",
+              "supplier": "LCSC",
+              "supplierId": "C49208507",
+              "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+              "model3D": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+              "symbol": "MSTPS563201DDCR",
+              "description": "功能类型:降压型;工作电压:4V~16V;输出电压:800mV~6V;输出电流:3A;输出类型:可调;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 4
+        }
+      ],
+      "chosen": {
+        "name": "TPS563201DDCR_C9900089303",
+        "manufacturerId": "TPS563201DDCR",
+        "supplier": "LCSC",
+        "supplierId": "C9900089303",
+        "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+        "model3D": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+        "symbol": "TPS563201DDCR_C9900089303",
+        "description": ""
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B07": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "AMS1117-3.3",
+          "matched": true,
+          "matches": [
+            {
+              "name": "AMS1117-3.3",
+              "manufacturerId": "AMS1117-3.3",
+              "supplier": "LCSC",
+              "supplierId": "C2891839",
+              "footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+              "model3D": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+              "symbol": "AMS1117-3.3_C2891839",
+              "description": "输出极性:正极;工作电压:18V;输出电压:3.3V;输出电压:3.3V;输出电流:1A;电源纹波抑制比(PSRR):60dB@(120Hz);输出类型:固定;"
+            },
+            {
+              "name": "AMS1117-3.3V_C5205141",
+              "manufacturerId": "AMS1117-3.3V",
+              "supplier": "LCSC",
+              "supplierId": "C5205141",
+              "footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+              "model3D": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+              "symbol": "AMS1117-3.3V_C5205141",
+              "description": "输出极性:正极;工作电压:15V;输出电压:3.3V;输出电流:1.2A;电源纹波抑制比(PSRR):-;输出类型:固定;"
+            },
+            {
+              "name": "AMS1117-3.3-YJLTY",
+              "manufacturerId": "AMS1117-3.3-YJLTY",
+              "supplier": "LCSC",
+              "supplierId": "C9900003397",
+              "footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+              "model3D": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+              "symbol": "AMS1117-3.3-YJLTY",
+              "description": ""
+            },
+            {
+              "name": "AMS1117-3.3V_C55488493",
+              "manufacturerId": "AMS1117-3.3V",
+              "supplier": "LCSC",
+              "supplierId": "C55488493",
+              "footprint": "SOT-223_L6.3-W3.5-P2.30-LS7.0-BR",
+              "model3D": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+              "symbol": "AMS1117-3.3V_C55488493",
+              "description": "输出极性:正极;工作电压:15V;输出电压:3.3V;输出电压:3.3V;输出电流:1.2A;输出类型:固定;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 8
+        }
+      ],
+      "chosen": {
+        "name": "AMS1117-3.3",
+        "manufacturerId": "AMS1117-3.3",
+        "supplier": "LCSC",
+        "supplierId": "C2891839",
+        "footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+        "model3D": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+        "symbol": "AMS1117-3.3_C2891839",
+        "description": "输出极性:正极;工作电压:18V;输出电压:3.3V;输出电压:3.3V;输出电流:1A;电源纹波抑制比(PSRR):60dB@(120Hz);输出类型:固定;"
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B08": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "INMP441",
+          "matched": true,
+          "matches": [
+            {
+              "name": "INMP441",
+              "manufacturerId": "INMP441",
+              "supplier": "LCSC",
+              "supplierId": "C5438445",
+              "footprint": "MIC-SMD_INMP441",
+              "model3D": "",
+              "symbol": "INMP441",
+              "description": ""
+            },
+            {
+              "name": "INMP441 Module",
+              "manufacturerId": "INMP441 Module",
+              "supplier": "LCSC",
+              "supplierId": "C9900169261",
+              "footprint": "MID-SMD_L4.7-W3.8_INMP441ACEZ",
+              "model3D": "MID-SMD_L4.7-W3.8_INMP441ACEZ",
+              "symbol": "INMP441 MODULE",
+              "description": ""
+            },
+            {
+              "name": "INMP441ACEZ-R0",
+              "manufacturerId": "INMP441ACEZ-R0",
+              "supplier": "LCSC",
+              "supplierId": "C9900149588",
+              "footprint": "SENSOR-SMD_INMP441ACEZ-R0",
+              "model3D": "SENSOR-SMD_INMP441ACEZ-R0",
+              "symbol": "INMP441ACEZ-R0",
+              "description": ""
+            },
+            {
+              "name": "INMP441ACEZ",
+              "manufacturerId": "INMP441ACEZ",
+              "supplier": "LCSC",
+              "supplierId": "C9900011556",
+              "footprint": "MID-SMD_L4.7-W3.8_INMP441ACEZ",
+              "model3D": "MID-SMD_L4.7-W3.8_INMP441ACEZ",
+              "symbol": "INMP441ACEZ",
+              "description": ""
+            }
+          ],
+          "strong": true,
+          "pool_size": 7
+        }
+      ],
+      "chosen": {
+        "name": "INMP441",
+        "manufacturerId": "INMP441",
+        "supplier": "LCSC",
+        "supplierId": "C5438445",
+        "footprint": "MIC-SMD_INMP441",
+        "model3D": "",
+        "symbol": "INMP441",
+        "description": ""
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B09": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "SN74LVC1T45DBVR",
+          "matched": true,
+          "matches": [
+            {
+              "name": "SN74LVC1T45DBVR",
+              "manufacturerId": "SN74LVC1T45DBVR",
+              "supplier": "LCSC",
+              "supplierId": "C7843",
+              "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+              "model3D": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+              "symbol": "SN74LVC1T45DBVR",
+              "description": "数据速率:420Mbps;工作电压(VCCA):1.65V~5.5V;工作电压(VCCB):1.65V~5.5V;元件数:1;每个电路通道数:1;"
+            },
+            {
+              "name": "SN74LVC1T45DBVRG4",
+              "manufacturerId": "SN74LVC1T45DBVRG4",
+              "supplier": "LCSC",
+              "supplierId": "C2677464",
+              "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-TL",
+              "model3D": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+              "symbol": "SN74LVC1T45DBVRG4",
+              "description": "数据速率:420Mbps;工作电压(VCCA):1.65V~5.5V;工作电压(VCCB):1.65V~5.5V;元件数:1;每个电路通道数:1;"
+            },
+            {
+              "name": "SN74LVC1T45DBVRE4",
+              "manufacturerId": "SN74LVC1T45DBVRE4",
+              "supplier": "LCSC",
+              "supplierId": "C4364049",
+              "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+              "model3D": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+              "symbol": "SN74LVC1T45DBVRE4",
+              "description": "数据速率:-;工作电压(VCCA):1.65V~5.5V;工作电压(VCCB):1.65V~5.5V;元件数:-;每个电路通道数:1;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 3
+        }
+      ],
+      "chosen": {
+        "name": "SN74LVC1T45DBVR",
+        "manufacturerId": "SN74LVC1T45DBVR",
+        "supplier": "LCSC",
+        "supplierId": "C7843",
+        "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+        "model3D": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95",
+        "symbol": "SN74LVC1T45DBVR",
+        "description": "数据速率:420Mbps;工作电压(VCCA):1.65V~5.5V;工作电压(VCCB):1.65V~5.5V;元件数:1;每个电路通道数:1;"
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B10": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "2N7002",
+          "matched": true,
+          "matches": [
+            {
+              "name": "2N7002",
+              "manufacturerId": "2N7002",
+              "supplier": "LCSC",
+              "supplierId": "C727149",
+              "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+              "model3D": "SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95",
+              "symbol": "2N7002_C727149",
+              "description": "数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):7.5Ω@10V;耗散功率(Pd):200mW;阈值电压(Vgs(th)):2.5V;"
+            },
+            {
+              "name": "2N7002AKM-QYL",
+              "manufacturerId": "2N7002AKM-QYL",
+              "supplier": "LCSC",
+              "supplierId": "C35138218",
+              "footprint": "DFN1006-3L_L1.0-W0.6-LS1.0-BR",
+              "model3D": "DFN1006-3L_L1.0-W0.6-H0.4-LS1.0-BR",
+              "symbol": "2N7002AKM-QYL",
+              "description": "数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):350mA;导通电阻(RDS(on)):2.2Ω@10V;耗散功率(Pd):350mW;阈值电压(Vgs(th)):1.7V;"
+            },
+            {
+              "name": "2N7002A_C9900151779",
+              "manufacturerId": "2N7002A",
+              "supplier": "LCSC",
+              "supplierId": "C9900151779",
+              "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BL-1",
+              "model3D": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4",
+              "symbol": "2N7002A_C9900151779",
+              "description": ""
+            },
+            {
+              "name": "2N7002TG",
+              "manufacturerId": "2N7002TG",
+              "supplier": "LCSC",
+              "supplierId": "C56360420",
+              "footprint": "SOT-523-3_L1.6-W1.2-P1.00-LS1.6-BR",
+              "model3D": "",
+              "symbol": "2N7002TG",
+              "description": "带ESD防护，N沟道，应用领域：开关电路、继电器、驱动器、高速信号线驱动、低边开关等。"
+            }
+          ],
+          "strong": true,
+          "pool_size": 8
+        }
+      ],
+      "chosen": {
+        "name": "2N7002",
+        "manufacturerId": "2N7002",
+        "supplier": "LCSC",
+        "supplierId": "C727149",
+        "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+        "model3D": "SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95",
+        "symbol": "2N7002_C727149",
+        "description": "数量:1个N沟道;漏源电压(Vdss):60V;连续漏极电流(Id):115mA;导通电阻(RDS(on)):7.5Ω@10V;耗散功率(Pd):200mW;阈值电压(Vgs(th)):2.5V;"
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B11": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "SMAJ5.0A",
+          "matched": true,
+          "matches": [
+            {
+              "name": "SMAJ5.0A",
+              "manufacturerId": "SMAJ5.0A",
+              "supplier": "LCSC",
+              "supplierId": "C143135",
+              "footprint": "SMA_L4.4-W2.6-LS5.0-RD",
+              "model3D": "SMA_L4.4-W2.6-LS5.0-RD",
+              "symbol": "SMAJ5.0A_C143135",
+              "description": "极性:单向;反向截止电压(Vrwm):5V;钳位电压:9.2V;峰值脉冲电流(Ipp):43.5A@10/1000us;峰值脉冲功率(Ppp):400W@10/1000us;击穿电压(VBR):7V;"
+            },
+            {
+              "name": "SMAJ5.0AHM3_A/H",
+              "manufacturerId": "SMAJ5.0AHM3_A/H",
+              "supplier": "LCSC",
+              "supplierId": "C1856711",
+              "footprint": "SMA_L4.3-W2.6-LS5.1-R-RD",
+              "model3D": "SMA_L4.3-W2.6-LS5.1-R-RD",
+              "symbol": "SMAJ5.0AHM3_A/H",
+              "description": "极性:单向;反向截止电压(Vrwm):5V;钳位电压:10.3V;峰值脉冲电流(Ipp):38.8A@10/1000us;峰值脉冲功率(Ppp):400W@10/1000us;击穿电压(VBR):7.07V;"
+            },
+            {
+              "name": "SMAJ5.0A-M3/5A",
+              "manufacturerId": "SMAJ5.0A-M3/5A",
+              "supplier": "LCSC",
+              "supplierId": "C1979411",
+              "footprint": "SMA_L4.2-W2.7-LS5.1-R-RD",
+              "model3D": "SMA_L4.2-W2.7-LS5.1-R-RD",
+              "symbol": "SMAJ5.0A-M3/5A",
+              "description": "极性:单向;反向截止电压(Vrwm):5V;钳位电压:9.2V;峰值脉冲电流(Ipp):43.5A;峰值脉冲功率(Ppp):400W@10/1000us;击穿电压(VBR):6.4V;"
+            },
+            {
+              "name": "SMAJ5.0AHE3/61",
+              "manufacturerId": "SMAJ5.0AHE3/61",
+              "supplier": "LCSC",
+              "supplierId": "C89413",
+              "footprint": "SMA_L4.3-W2.6-LS5.2-RD",
+              "model3D": "SMA_L4.3-W2.6-LS5.2-RD",
+              "symbol": "SMAJ5.0AHE3/61",
+              "description": "极性:单向;反向截止电压(Vrwm):5V;钳位电压:9.2V;峰值脉冲电流(Ipp):43.5A;峰值脉冲功率(Ppp):400W@10/1000us;击穿电压(VBR):6.4V;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 8
+        }
+      ],
+      "chosen": {
+        "name": "SMAJ5.0A",
+        "manufacturerId": "SMAJ5.0A",
+        "supplier": "LCSC",
+        "supplierId": "C143135",
+        "footprint": "SMA_L4.4-W2.6-LS5.0-RD",
+        "model3D": "SMA_L4.4-W2.6-LS5.0-RD",
+        "symbol": "SMAJ5.0A_C143135",
+        "description": "极性:单向;反向截止电压(Vrwm):5V;钳位电压:9.2V;峰值脉冲电流(Ipp):43.5A@10/1000us;峰值脉冲功率(Ppp):400W@10/1000us;击穿电压(VBR):7V;"
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B13": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "SS-12D00",
+          "matched": true,
+          "matches": [
+            {
+              "name": "SS12D00G2",
+              "manufacturerId": "SS12D00G2",
+              "supplier": "LCSC",
+              "supplierId": "C50377146",
+              "footprint": "SW-TH_SS12D00G2",
+              "model3D": "SW-TH_SS12D00G2",
+              "symbol": "SS12D00G2",
+              "description": "单排2档直插 2P2T 3脚拨动开关"
+            },
+            {
+              "name": "SS12D00G4",
+              "manufacturerId": "SS12D00G4",
+              "supplier": "LCSC",
+              "supplierId": "C50377148",
+              "footprint": "SW-TH_SS12D00G4",
+              "model3D": "SW-TH_SS12D00G4",
+              "symbol": "SS12D00G4",
+              "description": "单排2档直插 2P2T 3脚拨动开关"
+            },
+            {
+              "name": "SS12D00G3_C50377147",
+              "manufacturerId": "SS12D00G3",
+              "supplier": "LCSC",
+              "supplierId": "C50377147",
+              "footprint": "SW-TH_SS12D00G3",
+              "model3D": "",
+              "symbol": "SS12D00G3_C50377147",
+              "description": "单排2档直插 2P2T 3脚拨动开关"
+            },
+            {
+              "name": "SS12D00G6",
+              "manufacturerId": "SS12D00G6",
+              "supplier": "LCSC",
+              "supplierId": "C50377150",
+              "footprint": "SW-TH_SS12D00G4",
+              "model3D": "SW-TH_SS12D00G4",
+              "symbol": "SS12D00G6",
+              "description": "单排2档直插 2P2T 3脚拨动开关"
+            }
+          ],
+          "strong": true,
+          "pool_size": 7
+        }
+      ],
+      "chosen": {
+        "name": "SS12D00G2",
+        "manufacturerId": "SS12D00G2",
+        "supplier": "LCSC",
+        "supplierId": "C50377146",
+        "footprint": "SW-TH_SS12D00G2",
+        "model3D": "SW-TH_SS12D00G2",
+        "symbol": "SS12D00G2",
+        "description": "单排2档直插 2P2T 3脚拨动开关"
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B14": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "TS-1187A",
+          "matched": true,
+          "matches": [
+            {
+              "name": "TS-1187A-B-E-B",
+              "manufacturerId": "TS-1187A-B-E-B",
+              "supplier": "LCSC",
+              "supplierId": "C2885180",
+              "footprint": "SW-SMD_TS-1187A-B-E-B",
+              "model3D": "",
+              "symbol": "TS-1187A-B-E-B",
+              "description": "电路结构:单刀单掷;按钮形状:圆形按钮;作用力:1.6N;安装方式:立贴;开关长度:5.1mm;开关宽度:5.1mm;开关高度:2.5mm;带支架:不带支架;触点电流:50mA;额定电压:12V;带灯:无;工作寿命:10万次;"
+            },
+            {
+              "name": "TS-1187A-A-I-B",
+              "manufacturerId": "TS-1187A-A-I-B",
+              "supplier": "LCSC",
+              "supplierId": "C21262538",
+              "footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.7",
+              "model3D": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.7",
+              "symbol": "TS-1187A-A-I-B",
+              "description": "电路结构:-;按钮形状:-;作用力:1N;安装方式:-;开关长度:-;开关宽度:-;开关高度:-;带支架:-;触点电流:50mA;额定电压:12V;带灯:-;工作寿命:-;"
+            },
+            {
+              "name": "TS1187AQCHT-6x6x5.0",
+              "manufacturerId": "TS1187AQCHT-6x6x5.0",
+              "supplier": "LCSC",
+              "supplierId": "C51927285",
+              "footprint": "SW-SMD_TS1187AQCHT-6X6X5.0",
+              "model3D": "SW-SMD_TS1187AQCHT-6X6X5.0",
+              "symbol": "TS1187AQCHT-6X6X5.0",
+              "description": "电路结构:单刀单掷;按钮形状:圆形按钮;作用力:2.5N;开关长度:6mm;开关宽度:6mm;开关高度:5mm;带支架:不带支架;触点电流:50mA;额定电压:12V;带灯:无;工作寿命:10万次;"
+            },
+            {
+              "name": "TS1187AQCHT-6x6x5.5",
+              "manufacturerId": "TS1187AQCHT-6x6x5.5",
+              "supplier": "LCSC",
+              "supplierId": "C51927286",
+              "footprint": "SW-SMD_TS1187AQCHT-6X6X5.5",
+              "model3D": "SW-SMD_TS1187AQCHT-6X6X5.5",
+              "symbol": "TS1187AQCHT-6X6X5.5",
+              "description": "电路结构:单刀单掷;按钮形状:圆形按钮;作用力:2.5N;开关长度:6mm;开关宽度:6mm;开关高度:5.5mm;带支架:不带支架;触点电流:50mA;额定电压:12V;带灯:无;工作寿命:10万次;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 8
+        }
+      ],
+      "chosen": {
+        "name": "TS-1187A-B-E-B",
+        "manufacturerId": "TS-1187A-B-E-B",
+        "supplier": "LCSC",
+        "supplierId": "C2885180",
+        "footprint": "SW-SMD_TS-1187A-B-E-B",
+        "model3D": "",
+        "symbol": "TS-1187A-B-E-B",
+        "description": "电路结构:单刀单掷;按钮形状:圆形按钮;作用力:1.6N;安装方式:立贴;开关长度:5.1mm;开关宽度:5.1mm;开关高度:2.5mm;带支架:不带支架;触点电流:50mA;额定电压:12V;带灯:无;工作寿命:10万次;"
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B15": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "TYPE-C-31-M-12",
+          "matched": true,
+          "matches": [
+            {
+              "name": "TYPE-C-31-M-12",
+              "manufacturerId": "TYPE-C-31-M-12",
+              "supplier": "LCSC",
+              "supplierId": "C165948",
+              "footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
+              "model3D": "USB-C_SMD-TYPE-C-31-M-12_1",
+              "symbol": "TYPE-C-31-M-12",
+              "description": "连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:16P;端口数量:1;额定电流 - 电源:5A;工作温度:-30℃~+80℃;"
+            },
+            {
+              "name": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+              "manufacturerId": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+              "supplier": "LCSC",
+              "supplierId": "C9900015525",
+              "footprint": "USB-SMD_TYPE-C16PIN-1",
+              "model3D": "USB-SMD_TYPE-C16PIN-1",
+              "symbol": "USB_C_RECEPTACLE_HRO_TYPE-C-31-M-12",
+              "description": ""
+            },
+            {
+              "name": "TYPE-C-31-M-12A",
+              "manufacturerId": "TYPE-C-31-M-12A",
+              "supplier": "LCSC",
+              "supplierId": "C5337088",
+              "footprint": "USB-C-SMD_TYPE-C-31-M-12A",
+              "model3D": "USB-C-SMD_TYPE-C-31-M-12A",
+              "symbol": "TYPE-C-31-M-12A",
+              "description": "连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:16P;端口数量:1;额定电流 - 电源:6A;工作温度:-30℃~+80℃;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 5
+        }
+      ],
+      "chosen": {
+        "name": "TYPE-C-31-M-12",
+        "manufacturerId": "TYPE-C-31-M-12",
+        "supplier": "LCSC",
+        "supplierId": "C165948",
+        "footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
+        "model3D": "USB-C_SMD-TYPE-C-31-M-12_1",
+        "symbol": "TYPE-C-31-M-12",
+        "description": "连接器类型:Type-C;协议标准:-;公母:母;安装方式:卧贴;触点数量:16P;端口数量:1;额定电流 - 电源:5A;工作温度:-30℃~+80℃;"
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B16": {
+      "status": "HOLD",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "HDR-TH-40P",
+          "matched": false,
+          "matches": [],
+          "strong": false,
+          "pool_size": 8
+        }
+      ],
+      "chosen": null,
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "未知",
+      "verified_at": null,
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B17": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "PH2.0-2P 卧贴",
+          "matched": true,
+          "matches": [
+            {
+              "name": "PH2.0-2P",
+              "manufacturerId": "PH2.0-2P",
+              "supplier": "LCSC",
+              "supplierId": "C9900095162",
+              "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+              "model3D": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+              "symbol": "PH2.0-2P_C9900095162",
+              "description": ""
+            }
+          ],
+          "strong": true,
+          "pool_size": 8
+        },
+        {
+          "keyword": "PH2.0-4P 卧贴",
+          "matched": true,
+          "matches": [
+            {
+              "name": "HX-PH2.0-4PZZ-R",
+              "manufacturerId": "HX-PH2.0-4PZZ-R",
+              "supplier": "LCSC",
+              "supplierId": "C49009986",
+              "footprint": "CONN-TH_HX-PH2.0-4PZZ-R",
+              "model3D": "CONN-TH_HX-PH2.0-4PZZ-R",
+              "symbol": "HX-PH2.0-4PZZ-R",
+              "description": "插针结构:1x4P;间距:2mm;安装方式:直插;参考系列:PH;总PIN数:4P;排数:1;每排PIN数:4;行距:-;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;"
+            },
+            {
+              "name": "PH2.0-4P",
+              "manufacturerId": "PH2.0-4P",
+              "supplier": "LCSC",
+              "supplierId": "C9900011645",
+              "footprint": "CONN-TH_4P-P2.00_PH2.0-4P-1",
+              "model3D": "CONN-TH_4P-P2.00_PH2.0-4P-1",
+              "symbol": "PH2.0-4P_C9900011645",
+              "description": ""
+            },
+            {
+              "name": "ZX-PH2.0-4PZZ",
+              "manufacturerId": "ZX-PH2.0-4PZZ",
+              "supplier": "LCSC",
+              "supplierId": "C46533549",
+              "footprint": "CONN-TH_4P-P2.00_ZX-PH2.0-4PZZ",
+              "model3D": "CONN-TH_4P-P2.00_ZX-PH2.0-4PZZ",
+              "symbol": "ZX-PH2.0-4PZZ",
+              "description": "插针结构:1x4P;间距:2mm;安装方式:直插;参考系列:PH;总PIN数:4P;排数:1;每排PIN数:4;行距:-;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;"
+            },
+            {
+              "name": "SH-PH2.0-4PWT",
+              "manufacturerId": "SH-PH2.0-4PWT",
+              "supplier": "LCSC",
+              "supplierId": "C53477403",
+              "footprint": "CONN-SMD_SH-PH2.0-4PWT",
+              "model3D": "",
+              "symbol": "SH-PH2.0-4PWT",
+              "description": "插针结构:1x4P;间距:2mm;安装方式:卧贴;参考系列:PH;总PIN数:4P;排数:1;每排PIN数:4;行距:-;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 8
+        },
+        {
+          "keyword": "PH2.0-6P 卧贴",
+          "matched": true,
+          "matches": [
+            {
+              "name": "HX-PH2.0-6PWZ-M",
+              "manufacturerId": "HX-PH2.0-6PWZ-M",
+              "supplier": "LCSC",
+              "supplierId": "C48641690",
+              "footprint": "CONN-TH_HX-PH2.0-6PWZ-M",
+              "model3D": "CONN-TH_HX-PH2.0-6PWZ-M",
+              "symbol": "HX-PH2.0-6PWZ-M",
+              "description": "插针结构:1x6P;间距:2mm;安装方式:弯插;参考系列:PH;总PIN数:6P;排数:1;每排PIN数:6;行距:-;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;"
+            },
+            {
+              "name": "AF-PH2.0-6PWT-W1",
+              "manufacturerId": "AF-PH2.0-6PWT-W1",
+              "supplier": "LCSC",
+              "supplierId": "C55020504",
+              "footprint": "CONN-SMD_AF-PH2.0-6PWT-W1",
+              "model3D": "",
+              "symbol": "AF-PH2.0-6PWT-W1",
+              "description": "插针结构:1x6P;间距:2mm;安装方式:卧贴;参考系列:PH;总PIN数:6P;排数:1;每排PIN数:6;行距:-;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;"
+            },
+            {
+              "name": "WAFER-PH2.0-6PWT-W1-P",
+              "manufacturerId": "WAFER-PH2.0-6PWT-W1-P",
+              "supplier": "LCSC",
+              "supplierId": "C22448402",
+              "footprint": "CONN-SMD_6P-P2.00_WAFER-PH2.0-6PWT-W1-P",
+              "model3D": "",
+              "symbol": "WAFER-PH2.0-6PWT-W1-P",
+              "description": "插针结构:1x6P;间距:2mm;安装方式:卧贴;总PIN数:6P;排数:1;每排PIN数:6;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-25℃~+85℃;"
+            },
+            {
+              "name": "PH2.0-6PLT",
+              "manufacturerId": "PH2.0-6PLT",
+              "supplier": "LCSC",
+              "supplierId": "C52037417",
+              "footprint": "CONN-SMD_PH2.0-6PLT",
+              "model3D": "CONN-SMD_PH2.0-6PLT",
+              "symbol": "PH2.0-6PLT",
+              "description": "插针结构:1x6P;间距:2mm;安装方式:立贴;参考系列:PH;总PIN数:6P;排���:1;每排PIN数:6;额定电流:2A;触头材质:黄铜;触头镀层:锡;工作温度:-40℃~+85℃;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 8
+        }
+      ],
+      "chosen": {
+        "name": "PH2.0-2P",
+        "manufacturerId": "PH2.0-2P",
+        "supplier": "LCSC",
+        "supplierId": "C9900095162",
+        "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+        "model3D": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+        "symbol": "PH2.0-2P_C9900095162",
+        "description": ""
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B18": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "SH1.0-4P 卧贴",
+          "matched": true,
+          "matches": [
+            {
+              "name": "WAFER-SH1.0-4PLT-W1-P_C22448318",
+              "manufacturerId": "WAFER-SH1.0-4PLT-W1-P",
+              "supplier": "LCSC",
+              "supplierId": "C22448318",
+              "footprint": "CONN-SMD_4P-P1.00_WAFER-SH1.0-4PLT-W1-P",
+              "model3D": "CONN-SMD_4P-P1.00_WAFER-SH1.0-4PLT-W1-P",
+              "symbol": "WAFER-SH1.0-4PLT-W1-P_C22448318",
+              "description": "插针结构:1x4P;间距:1mm;安装方式:立贴;总PIN数:4P;排数:1;每排PIN数:4;额定电流:1A;触头材质:磷铜;触头镀层:锡;工作温度:-25℃~+85℃;"
+            },
+            {
+              "name": "ZX-SH1.0-4PLT",
+              "manufacturerId": "ZX-SH1.0-4PLT",
+              "supplier": "LCSC",
+              "supplierId": "C7430453",
+              "footprint": "CONN-SMD_4P-P1.00_ZX-SH1.0-4PLN",
+              "model3D": "CONN-SMD_4P-P1.00_ZX-SH1.0-4PLN",
+              "symbol": "ZX-SH1.0-4PLT",
+              "description": "插针结构:1x4P;间距:1mm;安装方式:立贴;参考系列:SH;总PIN数:4P;排数:1;每排PIN数:4;行距:-;额定电流:1A;触头材质:黄铜;触头镀层:锡;工作温度:-40℃~+85℃;"
+            },
+            {
+              "name": "ZX-SH1.0-4PWT",
+              "manufacturerId": "ZX-SH1.0-4PWT",
+              "supplier": "LCSC",
+              "supplierId": "C7430446",
+              "footprint": "CONN-SMD_4P-P1.00_MEGASTAR_ZX-SH1.0-4PWT",
+              "model3D": "CONN-SMD_4P-P1.00_MEGASTAR_ZX-SH1.0-4PWT",
+              "symbol": "ZX-SH1.0-4PWT",
+              "description": "插针结构:1x4P;间距:1mm;安装方式:卧贴;参考系列:SH;总PIN数:4P;排数:1;每排PIN数:4;行距:-;额定电流:1A;触头材质:黄铜;触头镀层:锡;工作温度:-40℃~+85℃;工作温度:-40℃~+85℃;"
+            },
+            {
+              "name": "HC-SH1.0-4PLT",
+              "manufacturerId": "HC-SH1.0-4PLT",
+              "supplier": "LCSC",
+              "supplierId": "C53454629",
+              "footprint": "CONN-SMD_4P-P1.00_HC-SH1.0-4PLT",
+              "model3D": "CONN-SMD_4P-P1.00_HC-SH1.0-4PLT",
+              "symbol": "HC-SH1.0-4PLT",
+              "description": "插针结构:1x4P;间距:1mm;安装方式:立贴;参考系列:SH;总PIN数:4P;排数:1;每排PIN数:4;额定电流:1A;触头材质:铜;触头镀层:锡;工作温度:-25℃~+70℃;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 8
+        }
+      ],
+      "chosen": {
+        "name": "WAFER-SH1.0-4PLT-W1-P_C22448318",
+        "manufacturerId": "WAFER-SH1.0-4PLT-W1-P",
+        "supplier": "LCSC",
+        "supplierId": "C22448318",
+        "footprint": "CONN-SMD_4P-P1.00_WAFER-SH1.0-4PLT-W1-P",
+        "model3D": "CONN-SMD_4P-P1.00_WAFER-SH1.0-4PLT-W1-P",
+        "symbol": "WAFER-SH1.0-4PLT-W1-P_C22448318",
+        "description": "插针结构:1x4P;间距:1mm;安装方式:立贴;总PIN数:4P;排数:1;每排PIN数:4;额定电流:1A;触头材质:磷铜;触头镀层:锡;工作温度:-25℃~+85℃;"
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B20": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "0402 5.1k",
+          "matched": true,
+          "matches": [
+            {
+              "name": "RMC04025.1K1%N",
+              "manufacturerId": "RMC04025.1K1%N",
+              "supplier": "LCSC",
+              "supplierId": "C325521",
+              "footprint": "R0402",
+              "model3D": "R0402_L1.0-W0.5-H0.4",
+              "symbol": "RMC04025.1K1%N",
+              "description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:62.5mW;工作电压:50V;温度系数:±100ppm/℃;"
+            },
+            {
+              "name": "RMC04025.1K5%N",
+              "manufacturerId": "RMC04025.1K5%N",
+              "supplier": "LCSC",
+              "supplierId": "C325524",
+              "footprint": "R0402",
+              "model3D": "R0402_L1.0-W0.5-H0.4",
+              "symbol": "RMC04025.1K5%N",
+              "description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±5%;精度:±5%;功率:62.5mW;工作电压:50V;温度系数:±100ppm/℃;温度系数:±100ppm/℃;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 8
+        },
+        {
+          "keyword": "0402 100k",
+          "matched": true,
+          "matches": [
+            {
+              "name": "RCG0402100KFKED",
+              "manufacturerId": "RCG0402100KFKED",
+              "supplier": "LCSC",
+              "supplierId": "C2077313",
+              "footprint": "R0402",
+              "model3D": "R0402_L1.0-W0.5-H0.4",
+              "symbol": "RCG0402100KFKED",
+              "description": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:62.5mW;工作电压:50V;温度系数:±100ppm/℃;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 8
+        }
+      ],
+      "chosen": {
+        "name": "RMC04025.1K1%N",
+        "manufacturerId": "RMC04025.1K1%N",
+        "supplier": "LCSC",
+        "supplierId": "C325521",
+        "footprint": "R0402",
+        "model3D": "R0402_L1.0-W0.5-H0.4",
+        "symbol": "RMC04025.1K1%N",
+        "description": "电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:62.5mW;工作电压:50V;温度系数:±100ppm/℃;"
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B21": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "470uF 6.3V 固态",
+          "matched": true,
+          "matches": [
+            {
+              "name": "SHW470UF6.3V6.3X11",
+              "manufacturerId": "SHW470UF6.3V6.3X11",
+              "supplier": "LCSC",
+              "supplierId": "C494546",
+              "footprint": "CAP-TH_BD6.3-P2.50-D1.0-FD",
+              "model3D": "CAP-TH_BD6.3-P2.50-D1.0-FD",
+              "symbol": "SHW470UF6.3V6.3X11",
+              "description": "容值:470uF;精度:±20%;额定电压:6.3V;纹波电流:900mA@100kHz;等��串联电阻(ESR):137mΩ@100kHz;"
+            },
+            {
+              "name": "XT470UF6.3V90RV0128",
+              "manufacturerId": "XT470UF6.3V90RV0128",
+              "supplier": "LCSC",
+              "supplierId": "C3148160",
+              "footprint": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.3-FD",
+              "model3D": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.3-FD",
+              "symbol": "XT470UF6.3V90RV0128",
+              "description": "容值:470uF;精度:±20%;额定电压:6.3V;纹波电流:120mA@120Hz;等效串联电阻(ESR):-;"
+            },
+            {
+              "name": "470uF6.3V5x12GF",
+              "manufacturerId": "470uF6.3V5x12GF",
+              "supplier": "LCSC",
+              "supplierId": "C55565715",
+              "footprint": "CAP-TH_BD5.0-P2.00-D0.5-FD_H12.5",
+              "model3D": "CAP-TH_BD5.0-P2.00-D0.5-FD_H12.5",
+              "symbol": "470UF6.3V5X12GF",
+              "description": "容值:470uF;精度:±20%;精度:±20%;额定电压:6.3V;"
+            }
+          ],
+          "strong": true,
+          "pool_size": 8
+        }
+      ],
+      "chosen": {
+        "name": "SHW470UF6.3V6.3X11",
+        "manufacturerId": "SHW470UF6.3V6.3X11",
+        "supplier": "LCSC",
+        "supplierId": "C494546",
+        "footprint": "CAP-TH_BD6.3-P2.50-D1.0-FD",
+        "model3D": "CAP-TH_BD6.3-P2.50-D1.0-FD",
+        "symbol": "SHW470UF6.3V6.3X11",
+        "description": "容值:470uF;精度:±20%;额定电压:6.3V;纹波电流:900mA@100kHz;等��串联电阻(ESR):137mΩ@100kHz;"
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    },
+    "B24": {
+      "status": "verified-cloud-library",
+      "force_hold_reason": null,
+      "keywords": [
+        {
+          "keyword": "SK6812 星形",
+          "matched": true,
+          "matches": [
+            {
+              "name": "SK6812RGBW-5050",
+              "manufacturerId": "SK6812RGBW-5050",
+              "supplier": "LCSC",
+              "supplierId": "C9900014122",
+              "footprint": "LED-SMD_4P-L5.0-W5.0-TL-2",
+              "model3D": "LED-SMD_4P-L5.0-W5.0-TL-2",
+              "symbol": "SK6812RGBW-5050",
+              "description": ""
+            },
+            {
+              "name": "SK6812MINI-HS-RVA",
+              "manufacturerId": "SK6812MINI-HS-RVA",
+              "supplier": "LCSC",
+              "supplierId": "C7423113",
+              "footprint": "LED-SMD_4P-L3.5-W3.5_SK6812MINI-HS-RVA",
+              "model3D": "",
+              "symbol": "SK6812MINI-HS-RVA",
+              "description": "工作电压：5V@12mA(OUT RGB)；发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps，当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD: 2KV； 符合RoHS REACH。"
+            },
+            {
+              "name": "SK6812-P6-RV",
+              "manufacturerId": "SK6812-P6-RV",
+              "supplier": "LCSC",
+              "supplierId": "C5378734",
+              "footprint": "LED-SMD_6P-L5.0-W5.0-P1.60-LS5.4-BR_SK6812",
+              "model3D": "",
+              "symbol": "SK6812-P6-RV",
+              "description": "工作电压：5V@12mA(OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps，当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD: 2KV； 符合RoHS REACH。"
+            },
+            {
+              "name": "SK6812MINIRGBW-NW-P6",
+              "manufacturerId": "SK6812MINIRGBW-NW-P6",
+              "supplier": "LCSC",
+              "supplierId": "C7423107",
+              "footprint": "LED-ARRAY-SMD_6P-L3.7-W3.5-TL-RD-1",
+              "model3D": "LED-ARRAY-SMD_6P-L3.7-W3.5-TL-RD-1",
+              "symbol": "SK6812MINIRGBW-NW-P6",
+              "description": "SK6812MINIRGBW-XW-P6-A-000 是一个集控制电路与发光电路于一体的智能外控LED光源。其外型与一个3535LED灯珠相同，每个元件即为一个像素点。像素点内部包含了智能数字接口数据锁存信号整形放大驱动电路，电源稳压电路，内置恒流电路，高精度RC振荡器，输出驱动采用专利PWM技术，有效保证了像素点内光的颜色高一致性。"
+            }
+          ],
+          "strong": true,
+          "pool_size": 8
+        }
+      ],
+      "chosen": {
+        "name": "SK6812RGBW-5050",
+        "manufacturerId": "SK6812RGBW-5050",
+        "supplier": "LCSC",
+        "supplierId": "C9900014122",
+        "footprint": "LED-SMD_4P-L5.0-W5.0-TL-2",
+        "model3D": "LED-SMD_4P-L5.0-W5.0-TL-2",
+        "symbol": "SK6812RGBW-5050",
+        "description": ""
+      },
+      "stock": "未核（禁止据此下单）",
+      "pricing": "未核",
+      "smt": "云库含封装与 3D（嘉立创贴片库）",
+      "verified_at": "2026-11-29",
+      "evidence": "嘉立创客户端 lib_Device.search 云库检索（headless CLI）"
+    }
+  }
+}

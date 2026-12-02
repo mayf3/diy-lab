@@ -1,0 +1,20 @@
+{
+  "schema": "cbu-drc-summary/1.0",
+  "generated_on": "2026-11-29",
+  "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "errors": 0,
+  "warnings": 15,
+  "by_rule": {
+    "SHOWDANDLING": 12,
+    "ATTRMATCHCODE": 1,
+    "CHECKFLOATPIN": 2
+  },
+  "floating_pins": 52,
+  "attrmatchcode_refs": [
+    "C_EN"
+  ],
+  "notes": [
+    "SHOWDANDLING=单引脚保留网络（I2C/JTAG/NC 类），CHECKFLOATPIN=显式 NC 焊盘。",
+    "ATTRMATCHCODE=云库元数据版本漂移（实测：C49210445 的 Datasheet 属性 PDF→HTML；工程内 Symbol/Footprint UUID 与云库当前 UUID 不一致）。焊盘/网络已全量比对一致（本文件 verify-state.json）；制造前必须在 GUI 用『更新为库器件』刷新被点名位号，清零后方可出制造回执。"
+  ]
+}

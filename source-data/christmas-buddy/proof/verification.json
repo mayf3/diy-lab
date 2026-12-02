@@ -1,0 +1,113 @@
+{
+  "schema": "lean-verification/1.0",
+  "product": "christmas-buddy-v1",
+  "date": "2026-12-02",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "steps": [
+    {
+      "step": "lake build",
+      "cmd": "lake build",
+      "rc": 0
+    },
+    {
+      "step": "axiom audit",
+      "cmd": "lake env lean Axioms.lean",
+      "rc": 0
+    }
+  ],
+  "theorems": {
+    "ChristmasBuddy.thm_sleep_priority": [],
+    "ChristmasBuddy.thm_goodnight_silent": [],
+    "ChristmasBuddy.thm_goodnight_terminal": [],
+    "ChristmasBuddy.thm_fatal_not_goodnight": [],
+    "ChristmasBuddy.thm_error_recoverable": [],
+    "ChristmasBuddy.thm_return_home_listening": [],
+    "ChristmasBuddy.thm_return_home_thinking": [],
+    "ChristmasBuddy.thm_return_home_speaking": [],
+    "ChristmasBuddy.thm_return_home_magic": [],
+    "ChristmasBuddy.thm_return_home_error": [],
+    "ChristmasBuddy.thm_return_home_goodnight": [],
+    "ChristmasBuddy.thm_wake_returns_idle_safe": [],
+    "ChristmasBuddy.Power.thm_magic_within_adapter": [],
+    "ChristmasBuddy.Power.thm_worst_within_adapter": [],
+    "ChristmasBuddy.Power.thm_led_capped_rail": [],
+    "ChristmasBuddy.Power.thm_led_rail_covers_uncapped": [],
+    "ChristmasBuddy.Power.thm_3v3_rail": [],
+    "ChristmasBuddy.Version.thm_mixed_version_frozen_manufacturable": [],
+    "ChristmasBuddy.Version.thm_bom_complete_nil": [],
+    "ChristmasBuddy.Version.thm_dir_manifest_pure": [],
+    "ChristmasBuddy.Version.thm_registered_exact_approval_manufacturable": [],
+    "ChristmasBuddy.Version.thm_mixed_version_manufacturing_release": [],
+    "ChristmasBuddy.Version.thm_version_change_invalidates_old_approval": [],
+    "ChristmasBuddy.r1_real_candidate_matches_approval_state": [],
+    "ChristmasBuddy.r2_isolated_registry_cannot_approve_real_candidate": [],
+    "ChristmasBuddy.reg_mixed_exact_match": [],
+    "ChristmasBuddy.reg_mixed_approver_mismatch": [],
+    "ChristmasBuddy.reg_mixed_empty_approver": [],
+    "ChristmasBuddy.reg_mixed_stale_release_hash": [],
+    "ChristmasBuddy.reg_mixed_not_frozen": [],
+    "ChristmasBuddy.reg_mixed_empty_frozen": [],
+    "ChristmasBuddy.reg_mixed_unregistered": [],
+    "ChristmasBuddy.reg_pcb_bump_invalidates": [],
+    "ChristmasBuddy.reg_cad_bump_invalidates": [],
+    "ChristmasBuddy.reg_fw_bump_invalidates": [],
+    "ChristmasBuddy.reg_bom_bump_invalidates": [],
+    "ChristmasBuddy.thm_no_audio_conflict": [
+      "propext"
+    ],
+    "ChristmasBuddy.Power.thm_rail_sum_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ChristmasBuddy.Version.thm_frozen_membership_complete": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ChristmasBuddy.Version.thm_incomplete_never_manufacturable": [
+      "propext"
+    ],
+    "ChristmasBuddy.Version.thm_frozen_manufacturable": [
+      "propext"
+    ],
+    "ChristmasBuddy.Version.thm_complete_sound": [
+      "propext"
+    ],
+    "ChristmasBuddy.Version.thm_unapproved_not_manufacturable": [
+      "propext"
+    ],
+    "ChristmasBuddy.Version.thm_registry_membership_implies_approved": [
+      "propext"
+    ],
+    "ChristmasBuddy.Version.thm_bom_complete_cons": [
+      "propext"
+    ],
+    "ChristmasBuddy.Version.thm_release_hash_mismatch_not_manufacturable": [
+      "propext"
+    ],
+    "ChristmasBuddy.Version.thm_approval_release_mismatch_not_manufacturable": [
+      "propext"
+    ],
+    "ChristmasBuddy.Version.thm_approver_identity_mismatch_not_manufacturable": [
+      "propext"
+    ],
+    "ChristmasBuddy.Version.thm_empty_approver_not_manufacturable": [
+      "propext"
+    ],
+    "ChristmasBuddy.Version.thm_unfrozen_not_manufacturable": [
+      "propext"
+    ],
+    "ChristmasBuddy.Version.thm_unregistered_record_not_manufacturable": [
+      "propext"
+    ],
+    "ChristmasBuddy.Version.thm_empty_registry_not_manufacturable": [
+      "propext"
+    ]
+  },
+  "axiom_whitelist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "violations": [],
+  "result": "PASS"
+}

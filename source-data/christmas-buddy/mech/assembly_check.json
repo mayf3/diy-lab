@@ -1,0 +1,209 @@
+{
+  "schema": "assembly-check/1.0",
+  "view_date": "2026-12-02",
+  "tool": "CadQuery 2.8 / OCCT 布尔求交",
+  "schemes": {
+    "a": {
+      "checks": [
+        {
+          "check": "总高在 120–160mm",
+          "result": "PASS",
+          "detail": "z_max=139.5mm"
+        },
+        {
+          "check": "功能内核全部位于体部内腔",
+          "result": "PASS",
+          "detail": "内腔外体积 0.000mm³（阈值 5）"
+        },
+        {
+          "check": "功能内核 ∩ 前后壳 ≈ ∅",
+          "result": "PASS",
+          "detail": "干涉体积 0.000mm³（阈值 5）"
+        },
+        {
+          "check": "功能内核 ∩ 头部 ≈ ∅",
+          "result": "PASS",
+          "detail": "干涉体积 0.000mm³"
+        },
+        {
+          "check": "功能内核 ∩ 帽 ≈ ∅",
+          "result": "PASS",
+          "detail": "干涉体积 0.000mm³"
+        },
+        {
+          "check": "Pi 迭放弦长净空（Pi 65mm @偏距 11.4mm）",
+          "result": "PASS",
+          "detail": "全程满足 + 2×1.0mm 间隙"
+        },
+        {
+          "check": "PCB 站立弦长净空（58mm）",
+          "result": "PASS",
+          "detail": "全程满足 + 2×1.0mm 间隙"
+        },
+        {
+          "check": "PCB 槽公差链（临界项）",
+          "result": "PASS",
+          "detail": "槽宽 2.0mm vs PCB 1.6 + 2×0.2 打印公差 = 2.0mm——临界，打印轮实测后冻结"
+        },
+        {
+          "check": "格栅 16 槽全部贯穿（重导入 STEP）",
+          "result": "PASS",
+          "detail": "全部贯穿",
+          "basis": "geometry(exported STEP)"
+        },
+        {
+          "check": "格栅实测开孔面积 ≥ 60% 振膜（局部坐标采样测量）",
+          "result": "PASS",
+          "detail": "实测 400mm² ≥ 需求 369mm²（369）",
+          "basis": "geometry(exported STEP)"
+        },
+        {
+          "check": "USB-C 开孔贯穿（重导入 STEP）",
+          "result": "PASS",
+          "detail": "探针干涉体积 0.000mm³",
+          "basis": "geometry(exported STEP)"
+        },
+        {
+          "check": "USB 插头包络与壳体零碰撞",
+          "result": "PASS",
+          "detail": "包络干涉 0.000mm³（含开孔通道豁免区外）",
+          "basis": "geometry(exported STEP)"
+        },
+        {
+          "check": "麦克风声孔贯穿（重导入 STEP）",
+          "result": "PASS",
+          "detail": "探针干涉体积 0.000mm³",
+          "basis": "geometry(exported STEP)"
+        }
+      ],
+      "unknowns": [
+        {
+          "item": "眼窗开孔与扩散板",
+          "why": "头部内腔与眼窗未在本轮 CAD 建模",
+          "stage": "下一 CAD 轮"
+        },
+        {
+          "item": "星星灯透光窗",
+          "why": "前壳透光缩壁未建模",
+          "stage": "下一 CAD 轮"
+        },
+        {
+          "item": "麦克风声学密封圈与后腔",
+          "why": "密封件未建模，声学性能不可据此判定",
+          "stage": "声学轮"
+        },
+        {
+          "item": "打印公差 0.2mm",
+          "why": "ASSUMPTION，试打印实测后解除（OB-2）",
+          "stage": "试打印"
+        },
+        {
+          "item": "螺丝柱/加强筋",
+          "why": "本轮壳体未建柱筋，装配强度未知",
+          "stage": "T-MEC"
+        }
+      ]
+    },
+    "b": {
+      "checks": [
+        {
+          "check": "总高在 120–160mm",
+          "result": "PASS",
+          "detail": "z_max=145.7mm"
+        },
+        {
+          "check": "功能内核全部位于体部内腔",
+          "result": "PASS",
+          "detail": "内腔外体积 0.000mm³（阈值 5）"
+        },
+        {
+          "check": "功能内核 ∩ 前后壳 ≈ ∅",
+          "result": "PASS",
+          "detail": "干涉体积 0.000mm³（阈值 5）"
+        },
+        {
+          "check": "功能内核 ∩ 头部 ≈ ∅",
+          "result": "PASS",
+          "detail": "干涉体积 0.000mm³"
+        },
+        {
+          "check": "功能内核 ∩ 帽 ≈ ∅",
+          "result": "PASS",
+          "detail": "干涉体积 0.000mm³"
+        },
+        {
+          "check": "Pi 迭放弦长净空（Pi 65mm @偏距 11.4mm）",
+          "result": "PASS",
+          "detail": "全程满足 + 2×1.0mm 间隙"
+        },
+        {
+          "check": "PCB 站立弦长净空（58mm）",
+          "result": "PASS",
+          "detail": "全程满足 + 2×1.0mm 间隙"
+        },
+        {
+          "check": "PCB 槽公差链（临界项）",
+          "result": "PASS",
+          "detail": "槽宽 2.0mm vs PCB 1.6 + 2×0.2 打印公差 = 2.0mm——临界，打印轮实测后冻结"
+        },
+        {
+          "check": "格栅 16 槽全部贯穿（重导入 STEP）",
+          "result": "PASS",
+          "detail": "全部贯穿",
+          "basis": "geometry(exported STEP)"
+        },
+        {
+          "check": "格栅实测开孔面积 ≥ 60% 振膜（局部坐标采样测量）",
+          "result": "PASS",
+          "detail": "实测 400mm² ≥ 需求 369mm²（369）",
+          "basis": "geometry(exported STEP)"
+        },
+        {
+          "check": "USB-C 开孔贯穿（重导入 STEP）",
+          "result": "PASS",
+          "detail": "探针干涉体积 0.000mm³",
+          "basis": "geometry(exported STEP)"
+        },
+        {
+          "check": "USB 插头包络与壳体零碰撞",
+          "result": "PASS",
+          "detail": "包络干涉 0.000mm³（含开孔通道豁免区外）",
+          "basis": "geometry(exported STEP)"
+        },
+        {
+          "check": "麦克风声孔贯穿（重导入 STEP）",
+          "result": "PASS",
+          "detail": "探针干涉体积 0.000mm³",
+          "basis": "geometry(exported STEP)"
+        }
+      ],
+      "unknowns": [
+        {
+          "item": "眼窗开孔与扩散板",
+          "why": "头部内腔与眼窗未在本轮 CAD 建模",
+          "stage": "下一 CAD 轮"
+        },
+        {
+          "item": "星星灯透光窗",
+          "why": "前壳透光缩壁未建模",
+          "stage": "下一 CAD 轮"
+        },
+        {
+          "item": "麦克风声学密封圈与后腔",
+          "why": "密封件未建模，声学性能不可据此判定",
+          "stage": "声学轮"
+        },
+        {
+          "item": "打印公差 0.2mm",
+          "why": "ASSUMPTION，试打印实测后解除（OB-2）",
+          "stage": "试打印"
+        },
+        {
+          "item": "螺丝柱/加强筋",
+          "why": "本轮壳体未建柱筋，装配强度未知",
+          "stage": "T-MEC"
+        }
+      ]
+    }
+  }
+}

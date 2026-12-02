@@ -1,0 +1,32 @@
+{
+  "schema": "check-receipt/2.0",
+  "project": "christmas-buddy",
+  "check": "visual_specs",
+  "description": "视觉约束（四色/尺寸/披露）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "source-data/christmas-buddy/visual/visual_specs.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "input_changed": false,
+  "inputs": [
+    "source-data/christmas-buddy/visual/visual_specs.py"
+  ],
+  "input_files": 1,
+  "input_digest": "fa1f35846b87a36c8fd29814e83cc9eda4ae4d8ad93af7967e5381a9dfe64736",
+  "post_input_digest": "fa1f35846b87a36c8fd29814e83cc9eda4ae4d8ad93af7967e5381a9dfe64736",
+  "outputs_declared": [
+    "source-data/christmas-buddy/visual/visual-specs.json",
+    "source-data/christmas-buddy/visual/visual-specs.md"
+  ],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-12-01T20:13:10+00:00",
+  "duration_s": 0.03,
+  "counts": null,
+  "output_sha256": "957287f4134decf0f81ac2c3a7f0b98355a7561db6b74a67a8834fc0024ec7aa",
+  "output_tail": "visual specs: 12/12 PASS"
+}
