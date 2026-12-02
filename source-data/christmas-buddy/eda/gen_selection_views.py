@@ -30,7 +30,7 @@ STOCK = {
  "C25744": 30734561, "C25905": 5130239, "C14445": 7758854, "C1525": 27660842, "C970704": 2546,
  "C5149201": 139422, "C5378720": 96544, "C910544": 19761, "C165948": 389447, "C19630986": 41,
  "C5656610": 9734, "C17168": 11839107, "C6119932": 57616, "C109314": 16907, "C25779": 1920193,
- "C131394": 8983740, "C207840": 15175, "C70170": 3052, "C70078": 9702, "C53055320": 20911, "C722765": 840, "C5656610": 8960, "C318884": 558579,
+ "C131394": 8983740, "C207840": 15175, "C70170": 3052, "C70078": 9702, "C53055320": 20911, "C722765": 840, "C5656610": 8960, "C318884": 558579, "C135363": 3392,
 }
 LCSC = "https://www.lcsc.com/product-detail/_%s.html"
 C_RE = re.compile(r"\bC\d{4,}\b")
@@ -157,6 +157,14 @@ def main() -> int:
             hrow[5] = "HOLD"
             hrow[6] = "https://www.lcsc.com/ （未核验项见 selection-matrix HOLD）"
         changed.append(bid)
+    # 清理已不存在的混组拆分行（例如组内 HOLD 成员全部转正后，旧 BxxH 不得残留）
+    needed_h = {bid + "H" for bid, refs_g in GROUPS.items()
+                if refs_g and any(ROWS[r]["status"] == "VERIFIED" for r in refs_g)
+                and any(ROWS[r]["status"] == "HOLD" for r in refs_g)}
+    stale_h = {hid for hid in by_id if hid.endswith("H") and hid not in needed_h
+               and hid[:-1] in GROUPS}
+    if stale_h:
+        body[:] = [r for r in body if r[0] not in stale_h]
     out = io.StringIO(); w = csv.writer(out, lineterminator="\n")
     w.writerow(header); w.writerows(body)
     bom_path.write_text(out.getvalue(), encoding="utf-8")

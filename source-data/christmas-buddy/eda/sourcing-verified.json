@@ -51,6 +51,14 @@
       "stock": 8983740,
       "url": "https://www.lcsc.com/product-detail/_C131394.html"
     },
+    "C135363": {
+      "refs": [
+        "F2"
+      ],
+      "model": "ASMD1812-160",
+      "stock": 3392,
+      "url": "https://www.lcsc.com/product-detail/_C135363.html"
+    },
     "C137952": {
       "refs": [
         "R_MODE"
@@ -277,8 +285,7 @@
     }
   },
   "hold": {
-    "U1": "采购走官方/代理渠道（非立创 SMT）；40P 物理引脚映射与排母选型待落图（B16 排母 HOLD）",
-    "F2": "PTC 选型未核（B12）"
+    "U1": "采购走官方/代理渠道（非立创 SMT）；40P 物理引脚映射与排母选型待落图（B16 排母 HOLD）"
   },
   "alternates": {
     "U5": "ICS-43434 C5656610 库存 9734（datasheet 级替代候选，落图前复核 L/R 与焊盘）"

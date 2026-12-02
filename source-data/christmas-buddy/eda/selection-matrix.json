@@ -4,10 +4,10 @@
   "principle": "唯一权威：所有派生视图（BOM/selection-table/sourcing-verified/pad-map）由本文件生成，禁止多套事实。",
   "counts": {
     "total": 61,
-    "verified": 57,
-    "hold": 2,
+    "verified": 58,
+    "hold": 1,
     "na": 2,
-    "footprint_geom_verified": 11
+    "footprint_geom_verified": 12
   },
   "rows": [
     {
@@ -350,26 +350,29 @@
     {
       "ref": "F2",
       "logical_model": "PTC 1.6A hold",
-      "final_mpn": "PTC 1.6A hold",
+      "final_mpn": "ASMD1812-160",
       "identity": "fuse:hold",
-      "c_number": null,
-      "package": "1206/1812",
+      "c_number": "C135363",
+      "package": "1812",
       "assembly": "SMT",
-      "status": "HOLD",
-      "pad_map_status": "hold",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "",
-      "model_3d": "",
-      "note": "PTC 选型未核（B12）",
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2305151204_Shenzhen-JDT-Fuse-ASMD1812-160_C135363.pdf",
+      "model_3d": "F1812_L4.5-W3.2-H1.0（官方库）",
+      "note": "2026-12-02 转正：JLC API 库存 3392（8V/1.6A hold/2.8A trip/30mΩ/800mW/4.73×3.41×1.2mm）；官方库 Device/Symbol/Footprint/3D 覆盖；封装已导入回读（2026-12-02）。备选 C207072（Littelfuse 12V/1263）同封装。",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },

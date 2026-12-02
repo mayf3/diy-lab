@@ -156,3 +156,34 @@ setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因
   （新增 BOOT_BTN、BTN_K1-K3），DRC 间距 0；no-connection 183（更多焊盘/网络使开路计数上升）。
 - v0.5 候选 PCB 同步 57 器件重建（未布线，190 条 no-connection 属部分装配）。
 - 剩余 HOLD：F2（SMD 1.6A PTC 无合适库存）、U1（Pi 模组官方渠道）。
+
+## E6. F2 转正与 R1/v0.5 重建（2026-12-02）
+
+- **F2 转正**：C135363 **ASMD1812-160**（JLC 官方 SMT 检索 2026-12-02：库存 **3392**；
+  1.6A hold / 2.8A trip / 8V max / 30mΩ / 800mW / 4.73×3.41×1.2mm；datasheet
+  `lcsc_datasheet_2305151204_Shenzhen-JDT-Fuse-ASMD1812-160_C135363.pdf`）。
+  官方库 Device/Symbol/Footprint/3D 覆盖（3D `F1812_L4.5-W3.2-H1.0`）；R1 导入回读
+  pad1=`5V_MAIN`、pad2=`5V_LED`，0 错配。备选 C207072（Littelfuse 12V，库存 1263）同封装。
+- 矩阵：**verified 58 / hold 1（U1）/ NA 2**，footprint_geom 12；pad_map verified **55** /
+  hold 6（61/61 覆盖）。B12 合并为 F1+F2+F3，陈旧 **B12H 行已消失**。
+- **生成器修复**：`gen_selection_views.py` 增加陈旧混组 `<组>H` 行清理——组内 HOLD 成员
+  全部转正后不再残留旧 HOLD 行；本轮 B12H 由 F2 转正自动移除，保持 BOM 单一权威。
+- **R1**：**58 器件 / 239 焊盘 / 48 网络**、逐引脚 **0 错配**；官方 DRC 间距 **0**；
+  no-connection **192**（未布线基线）→ 手工布线后 **185**（15 条边 / **10 个网络名** /
+  27 段）。顶层 GND 铺铜重建成功并保留；底层仍失败（如实记录）。
+- **布线变化（不粉饰）**：相对 57 器件版（11 网络名/23 段），F2 加入后布局位移，重新布线
+  结果为 `5V_MAIN`、`5V_LED`、`5V_LED_EXT`、`BOOT_BTN`、`BTN_K1-K4`、`BUCK_SW`、`MCU_EN`；
+  **`AMP_FORCE_GATE`（静音门控）与 `BUCK_FB` 因 blocked/span 超限未布**。安全检查不伪造走线；
+  下一轮必须先恢复这两条（尤其 `AMP_FORCE_GATE`）再谈完整 DRC/可制造性。
+- **v0.5 候选**：58 器件 / 239 焊盘 / 48 网络、0 错配；R_G pad2=`3V3_MCU`（默认静音）；
+  未布线（192 no-connection 属部分装配）；v0.4 工程保留。
+- **官方 autoRouting 仍阻塞**：headless 会话（旧回执）之外，本轮新增 **GUI 会话**探测：
+  58 器件/239 焊盘数据模型可读，但 `getDocumentReadyState` 连续 20 次（约 30s）仍
+  `notLoaded`；**未调用 autoRouting、未伪造布线**。回执
+  `eda/pcb-r1/gui-autorouting-probe.json`（input sha256、session、ready_states、counts）。
+- **BOM 候选证据刷新**：`hold-parts-candidates.md/.json` 更新到 2026-12-02；F2/SW 结论改为
+  已转正，仅 U1 与 SW 装配维保留 HOLD。
+- 状态：真实候选 **UNAPPROVED**；未采购/下单/通电/合并。F2 采购身份已闭合但**未下单**；
+  仅 U1（Pi Zero 2 W，官方/代理渠道）与 SW 装配维（5.1×5.1 按键帽/行程）保持 HOLD。
+- 验收：`run_check christmas-buddy all` **17/17 PASS**；`scripts/check.py` PASS；
+  `scripts/build.py` 生成 62 页。

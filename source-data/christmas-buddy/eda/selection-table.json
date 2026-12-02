@@ -204,24 +204,24 @@
     {
       "ref": "F2",
       "part": "PTC 1.6A hold",
-      "mpn": "PTC 1.6A hold",
+      "mpn": "ASMD1812-160",
       "class": "无源/连接器/结构件",
       "pins": 2,
-      "datasheet": "待补",
-      "c_number": null,
-      "c_status": "HOLD",
-      "footprint": "1206/1812",
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2305151204_Shenzhen-JDT-Fuse-ASMD1812-160_C135363.pdf",
+      "c_number": "C135363",
+      "c_status": "VERIFIED",
+      "footprint": "1812",
       "assembly": "SMT",
-      "pad_map_status": "HOLD",
+      "pad_map_status": "verified",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       },
-      "model_3d": "待补",
-      "note": "PTC 选型未核（B12）"
+      "model_3d": "F1812_L4.5-W3.2-H1.0（官方库）",
+      "note": "2026-12-02 转正：JLC API 库存 3392（8V/1.6A hold/2.8A trip/30mΩ/800mW/4.73×3.41×1.2mm）；官方库 Device/Symbol/Footprint/3D 覆盖；封装已导入回读（2026-12-02）。备选 C207072（Littelfuse 12V/1263）同封装。"
     },
     {
       "ref": "F3",

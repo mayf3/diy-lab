@@ -10,7 +10,7 @@ B08,传感,MEMS 麦克风,含 U5（(C5656610)）,1,CHECK,https://www.lcsc.com/pr
 B09,逻辑,电平转换,含 U6（(C7843)）,1,CHECK,https://www.lcsc.com/product-detail/_C7843.html；(C7843)
 B10,逻辑,N-MOSFET,含 Q1（(C8545)）,1,CHECK,https://www.lcsc.com/product-detail/_C8545.html；(C8545)
 B11,保护,TVS,含 D1（(C10758)）,1,CHECK,https://www.lcsc.com/product-detail/_C10758.html；(C10758)
-B12,保护,PTC 自恢复保险,含 F1、F3（(C70078) (C70170)）,3,CHECK,https://www.lcsc.com/product-detail/_C70078.html；(C70078) (C70170)
+B12,保护,PTC 自恢复保险,含 F1、F2、F3（(C135363) (C70078) (C70170)）,3,CHECK,https://www.lcsc.com/product-detail/_C135363.html；(C135363) (C70078) (C70170)
 B13,机电,电源拨动开关,含 SW5（(C22355741)）,1,CHECK,https://www.lcsc.com/product-detail/_C22355741.html；(C22355741)
 B14,机电,轻触按键,含 SW1、SW2、SW3、SW4、SW6（(C318884)）,5,CHECK,https://www.lcsc.com/product-detail/_C318884.html；(C318884)
 B15,连接,USB-C 母座,含 J1（(C165948)）,1,CHECK,https://www.lcsc.com/product-detail/_C165948.html；(C165948)
@@ -32,4 +32,3 @@ B30,被动,新增加工件,含 C_IN1、C_A1、C_M2、C_U1、C_VBUS1、C_P1（(C6
 B31,被动,新增加工件,含 C_OUT1、C_OUT2（(C109314)）,1,CHECK,https://www.lcsc.com/product-detail/_C109314.html；(C109314)
 B32,被动,新增加工件,含 R_FBH（(C25779)）,1,CHECK,https://www.lcsc.com/product-detail/_C25779.html；(C25779)
 B33,被动,新增加工件,含 R_FBL（(C25744)）,1,CHECK,https://www.lcsc.com/product-detail/_C25744.html；(C25744)
-B12H,保护,PTC 自恢复保险,未核验成员： F2:PTC 选型未核（B12）,1,HOLD,https://www.lcsc.com/ （未核验项见 selection-matrix HOLD）

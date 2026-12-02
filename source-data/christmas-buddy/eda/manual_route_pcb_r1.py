@@ -335,6 +335,13 @@ return JSON.stringify(out);'''
             receipt["artifacts"] = ["eda/pcb-r1/PCB-r1-manual-routed.epcb2",
                                      "eda/pcb-r1/PCB-r1-manual-routed.step"]
         receipt["result"] = "PASS" if ok else "FAIL"
+        edges = receipt.get("routed_edges", [])
+        net_names = sorted({e.get("net") for e in edges if e.get("net")})
+        receipt["coverage"] = {
+            "routed_edges": len(edges), "routed_net_names": len(net_names),
+            "nets": net_names, "segments": receipt.get("segments_created"),
+            "note": "局部试点；PASS 仅表示本次线段无间距违例，不代表完整布线/可制造。",
+        }
         return 0 if ok else 1
     finally:
         if session:
@@ -342,8 +349,11 @@ return JSON.stringify(out);'''
         shutil.rmtree(tmp, ignore_errors=True)
         RECEIPT.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n",
                             encoding="utf-8")
+        cov = receipt.get("coverage") or {}
         print(json.dumps({"result": receipt["result"],
-                           "routed_nets": len(receipt.get("routed_edges", [])),
+                           "routed_edges": cov.get("routed_edges"),
+                           "routed_net_names": cov.get("routed_net_names"),
+                           "nets": cov.get("nets"),
                            "segments": receipt.get("segments_created"),
                            "drc": receipt.get("drc_breakdown"),
                            "rollback": receipt.get("rollback"),

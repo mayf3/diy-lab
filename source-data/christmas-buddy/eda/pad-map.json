@@ -105,9 +105,13 @@
       }
     },
     "F2": {
-      "package": "1206/1812",
-      "status": "HOLD",
-      "note": "PTC 选型未核（B12）；焊盘映射待数据手册封装表核对"
+      "package": "1812",
+      "status": "verified",
+      "source": "https://www.lcsc.com/datasheet/lcsc_datasheet_2305151204_Shenzhen-JDT-Fuse-ASMD1812-160_C135363.pdf",
+      "pins": {
+        "1": "1",
+        "2": "2"
+      }
     },
     "F3": {
       "package": "1206",
@@ -619,8 +623,8 @@
     }
   },
   "summary": {
-    "verified": 54,
-    "hold": 7,
+    "verified": 55,
+    "hold": 6,
     "coverage": "61/61"
   }
 }
