@@ -17,22 +17,22 @@ API = ("https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/"
 QUERIES = {
     "L1": ("4.7uH 0630", lambda c: "4.7uH" in (c["attributes"].get("Inductance") or "")),
     "F1": ("SL1206300", None),
-    "F2": ("PTC 1.6A", None),
+    "F2": ("ASMD1812-160", None),
     "F3": ("nSMD075", None),
-    "SW": ("轻触开关 贴片 6*6", None),
+    "SW": ("TS-1187A-B-A-B", None),
     "J9": ("SH1.0 4P", None),
     "J10": ("PH2.0 6P", None),
     "U5_alt": ("ICS-43434", None),
 }
 NAMES = {"L1": "功率电感 4.7µH", "F1": "PTC 3A", "F2": "PTC 1.6A", "F3": "PTC 0.75A",
-          "SW": "6×6 轻触开关（SW1-4/SW6）", "J9": "SH1.0-4P", "J10": "PH2.0-6P",
+          "SW": "轻触开关 SW1-4/SW6（改用 5.1×5.1）", "J9": "SH1.0-4P", "J10": "PH2.0-6P",
           "U5_alt": "INMP441 替代（ICS-43434）"}
 VERDICTS = {
     "L1": "候选 C207840（4.7µH/Isat 9A/Irms 5.5A/38mΩ，库存 15175）→ 可进入官方封装核验",
     "F1": "候选 SL1206300（3A hold/6A trip/6V，库存 3052）→ 进入封装/降额核验",
-    "F2": "候选 nSMD160 / RL30-160 → 库存与封装待核（nSMD160 库存低）",
+    "F2": "已转正 C135363 ASMD1812-160（1.6A/8V/1812，库存 3392；官方库封装+3D+导入回读）",
     "F3": "候选 nSMD075（750mA/6V/1206，库存 9702）→ 进入封装核验",
-    "SW": "6×6 SMD 轻触检索结果库存均为 0 → 阻塞：需改型或确认 JLC 内部件，不凭概率采用",
+    "SW": "已转正 C318884 TS-1187A-B-A-B（库存 558579，5.1×5.1；装配维仍 HOLD 待按键帽/行程复核）",
     "J9": "候选 C53055320（SH1.0-4P，库存 20911）→ 进入封装核验",
     "J10": "候选 C722765（PH2.0-6P，库存 840）→ 进入封装核验",
     "U5_alt": "ICS-43434 C5656610 库存 8960 → 替代候选可用（引脚兼容性已有 datasheet 记录）",
@@ -96,10 +96,10 @@ def main() -> int:
                              f"[link]({c['datasheet'] or c['lcsc']}) |")
         lines.append("")
     lines += ["## 总体状态", "",
-              "- 可进入封装/降额核验：L1 C207840、F1 SL1206300、F3 nSMD075、J9 C53055320、"
-              "J10 C722765、U5 替代 ICS-43434；",
-              "- 待核：F2 库存/封装；",
-              "- 阻塞：SW1-4/SW6 的 6×6 SMD 轻触无库存 C 号；U1 Pi 模组走官方渠道——均保持 HOLD，不采购。"]
+              "- 已转正并导入 R1：L1 C207840、F1 C70170、F2 C135363、F3 C70078、"
+              "J9 C53055320、J10 C722765、U5 ICS-43434、SW1-4/SW6 C318884；",
+              "- 剩余 HOLD：U1（Pi Zero 2 W，官方/代理渠道）与 SW1-4/SW6 的装配维"
+              "（5.1×5.1 按键帽/行程机械复核）——不采购。"]
     (HERE / "hold-parts-candidates.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({k: len(v.get("candidates", [])) for k, v in out["groups"].items()},
                       ensure_ascii=False))

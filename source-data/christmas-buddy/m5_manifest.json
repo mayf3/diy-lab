@@ -1,8 +1,8 @@
 {
   "schema": "m5-release-manifest/3.0",
   "product": "christmas-buddy-v1",
-  "date": "2026-12-01",
-  "generated_at": "2026-12-01T02:55:03Z",
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T00:29:37Z",
   "release_candidate": {
     "product": "christmas-buddy-v1",
     "tuple": {
@@ -13,8 +13,8 @@
     },
     "tuple_state": "preresearch（版本由 release-spec.json 控制；冻结须 GATE 门禁人工批准）",
     "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
-    "release_hash": "6b04a0a43cb3cf43c0d07328ab691070b59f505d851b302290541e9faa6ac09e",
-    "manifest_hash": "09be438c48209d5b1870cb792959edbfb99c65b699809a3a140dfa200fbc44f9",
+    "release_hash": "94d7b58f9909ca2abd13ea0e4dcc4c637601a326e80faf8c02dc8e077eec177e",
+    "manifest_hash": "7ea414d7f7d07f85ba46f4728a7d4fb65b3094d30e2ad3882951d8c58c14ae90",
     "approval_state": "UNAPPROVED",
     "approver": null,
     "approval_records": [],
@@ -36,8 +36,8 @@
     {
       "path": "bom.csv",
       "logical_name": "采购 BOM",
-      "sha256": "57482e58ba6ef43d928bd852c821052c46239072aae03ba6ba6ddf80d8cc2d5f",
-      "bytes": 5319,
+      "sha256": "c739190921acb97303022c80571d1478895db2849547d4e4ee196756618c3afb",
+      "bytes": 4823,
       "version_slot": "bom",
       "tool": "采购执行轮",
       "tool_version": "采购执行轮",
@@ -56,7 +56,7 @@
     {
       "path": "eda/erc_report.md",
       "logical_name": "ERC 报告",
-      "sha256": "cd0843f47e064c106b7822f7a960693e17b10347f29d0eff33fc69c7e89cc3aa",
+      "sha256": "4e144451b86c6b78b19ca584ab5e13d9ca64ad5029d4ab96c3acf5d326916c52",
       "bytes": 1198,
       "version_slot": "pcb",
       "tool": "netlist.py",
@@ -66,7 +66,7 @@
     {
       "path": "eda/netlist.json",
       "logical_name": "网表",
-      "sha256": "a0d575f1d345c502b9452325676dd7e1cfe8665e2800bfadbdf8a036f2828ae9",
+      "sha256": "c110272956f523a3c53321f11f8cef500088b4086de9226a1cd863226e0ee508",
       "bytes": 102444,
       "version_slot": "pcb",
       "tool": "netlist.py",
@@ -708,7 +708,7 @@
     {
       "path": "proof/verification.json",
       "logical_name": "Lean 验证回执",
-      "sha256": "8d9486b9b2277cdb016316e407c59b1055145709d0de54db5745b141c833019e",
+      "sha256": "0aaf6f5e0e2a57b9f4d6a3d6fb4f3a8da0a5d0e2b66fc62d5b8f0437549792eb",
       "bytes": 4007,
       "version_slot": "fw",
       "tool": "verify_proof.py",
@@ -728,7 +728,7 @@
     {
       "path": "visual/visual-specs.json",
       "logical_name": "视觉约束",
-      "sha256": "117cdef905b6b610a26a6903c683826f30729caf9527b2986970d6ba735556db",
+      "sha256": "39c589133268ccbc9cc143bdcd0355c456e99573c62e59df49d427a2674f91be",
       "bytes": 4141,
       "version_slot": "design",
       "tool": "visual_specs.py",

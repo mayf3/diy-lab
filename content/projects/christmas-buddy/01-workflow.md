@@ -173,3 +173,14 @@ Review Findings/三项设计决策（待你签字）。只绑定 127.0.0.1，动
 - **按键转正 5 件**：SW1-4/SW6 → C318884 TS-1187A-B-A-B（5.1×5.1；datasheet 引脚对 + 焊盘 1-2/3-4 核实；装配维 HOLD 待按键帽机械复核）。
 - R1 最新：**57 器件/237 焊盘/48 网络**、0 错配；布线 11 网络/23 段、间距 0（no-connection 183）；v0.5 同步重建。F2/U1 仍 HOLD，不采购。
 - 真实候选保持 UNAPPROVED；未采购、未下单、未通电、未合并。
+
+
+## Phase 5 B6（第二段）：F2 转正 + R1/v0.5 重建（2026-12-02）
+
+- **F2 转正为 C135363 ASMD1812-160**：JLC 官方检索库存 3392；1.6A hold / 8V / 1812 / 30mΩ / 800mW；官方库 Device/Symbol/Footprint/3D 全覆盖；R1 回读 pad1=5V_MAIN、pad2=5V_LED，0 错配。备选 C207072（12V/1263）同封装。
+- 矩阵 **verified 58 / hold 1（U1）/ NA 2**，footprint_geom 12；pad_map 55 verified / 6 hold。B12 合并 F1+F2+F3，B12H 消失；`gen_selection_views.py` 修复陈旧 `<组>H` 行清理。
+- **R1**：58 器件/239 焊盘/48 网络、0 错配；DRC 间距 0；no-connection 192→185；手工布线 15 边/10 网络名/27 段，顶层 GND 铺铜成功、底层失败。
+- **布线回归如实记录**：F2 布局位移后 `AMP_FORCE_GATE`、`BUCK_FB` 未布（blocked/span），不得宣称完整布线；下一轮先恢复静音门控。
+- **v0.5**：58/239/48、0 错配，R_G pad2=3V3_MCU，未布线。
+- **官方 autoRouting**：GUI 会话 20×`notLoaded`，未调用、未伪造；回执 `eda/pcb-r1/gui-autorouting-probe.json`。
+- 未采购/下单/通电/合并；真实候选 UNAPPROVED；仅 U1 与 SW 装配维 HOLD。
