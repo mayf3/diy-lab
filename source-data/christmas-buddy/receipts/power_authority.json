@@ -1,0 +1,31 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "power_authority",
+  "description": "功率模型一致性（authority→budget/calcs/netlist）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/check_power_authority.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-02T01:41:22+00:00",
+  "duration_s": 0.04,
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "total": 1
+  },
+  "tree_digest": "b884c55d35e7f5734e8c19442ae9e28537e91489eecf91dbdfce9a415df27470",
+  "tree_files": 5,
+  "scope": [
+    "eda/power-authority.json",
+    "power/budget.json",
+    "eda/design-calcs.json",
+    "eda/netlist.json",
+    "../scripts/check_power_authority.py"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "3fa8cdfa114d4aa41138e89a7b64520fb2b1f53380592e3197022815317676e3",
+  "output_tail": "[PASS] 功率模型一致：LED 22/32 颗，全白 1320mA / 软帽 792.0mA，buck 实际峰值 0.558A，bulk 覆盖 118.7µs"
+}

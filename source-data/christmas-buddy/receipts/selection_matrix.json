@@ -9,14 +9,14 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T06:46:57+00:00",
-  "duration_s": 0.04,
+  "started_at": "2026-12-02T01:41:21+00:00",
+  "duration_s": 0.05,
   "counts": {
     "passed": 1,
     "failed": 0,
     "total": 1
   },
-  "tree_digest": "427d2f77ef351e245f3861332d1889b3a08057af47888c9737c5fa9e4a0d05b4",
+  "tree_digest": "535b8247fbffa9c249d1432dbf1a524a354697dd9088a41bb12954ba0edeee5c",
   "tree_files": 9,
   "scope": [
     "eda/selection-matrix.json",
@@ -30,6 +30,6 @@
     "../scripts/test_selection_gate.py"
   ],
   "python": "/opt/homebrew/bin/python3.14",
-  "output_sha256": "0256f7771f7f062e62d7e7586a83a0d87205e46c52588fb99ac6b8f6a633922d",
-  "output_tail": "[PASS] 选型矩阵一致性：61 器件 / 196 引脚，verified=46 hold=13 footprint_geom_verified=0，pad 覆盖 61/61，ref 级 C/封装映射一致"
+  "output_sha256": "8e9c07f619a844945bf28e666eb780d71fabfdabcf6ea6e45865b4712693c02b",
+  "output_tail": "[PASS] 选型矩阵一致性：61 器件 / 196 引脚，verified=58 hold=1 footprint_geom_verified=12，pad 覆盖 61/61，ref 级 C/封装映射一致"
 }

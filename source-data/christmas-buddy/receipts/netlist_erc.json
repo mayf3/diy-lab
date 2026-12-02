@@ -9,10 +9,10 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T06:46:58+00:00",
+  "started_at": "2026-12-02T01:41:22+00:00",
   "duration_s": 0.04,
   "counts": null,
-  "tree_digest": "6fd10e43402bc6feea14671f9ffd31fe062729e2aaa63fe9a7e6d94d48bd994e",
+  "tree_digest": "0cd56b02443bb027f650ebf0046505ccb78ba4fd19185dbcd18ebd2f31496ac3",
   "tree_files": 2,
   "scope": [
     "eda/netlist.py",

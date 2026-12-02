@@ -4,10 +4,10 @@
   "principle": "唯一权威：所有派生视图（BOM/selection-table/sourcing-verified/pad-map）由本文件生成，禁止多套事实。",
   "counts": {
     "total": 61,
-    "verified": 46,
-    "hold": 13,
+    "verified": 58,
+    "hold": 1,
     "na": 2,
-    "footprint_geom_verified": 0
+    "footprint_geom_verified": 12
   },
   "rows": [
     {
@@ -76,10 +76,28 @@
         "OUTP",
         "OUTN"
       ],
-      "pad_map": {},
+      "pad_map": {
+        "DIN": "1",
+        "GAIN": "2",
+        "GND": [
+          "3",
+          "11",
+          "15",
+          "17"
+        ],
+        "SD_MODE": "4",
+        "VDD": [
+          "7",
+          "8"
+        ],
+        "OUTP": "9",
+        "OUTN": "10",
+        "LRC": "14",
+        "BCLK": "16"
+      },
       "datasheet": "Analog Devices MAX98357A datasheet",
       "model_3d": "3×3×0.75",
-      "note": "库存 19761（SMT 检索 2026-11-29）；焊盘 1..16 映射待 datasheet 封装表落图",
+      "note": "pad_map 依据 JLCEDA 官方符号 C910544（2026-12-01 拉取）：GND=3/11/15/EP17，VDD=7/8；5/6/12/13 为 N.C. 不接。",
       "statuses": {
         "procurement": "VERIFIED",
         "pinmap": "HOLD",
@@ -120,12 +138,12 @@
     {
       "ref": "U5",
       "logical_model": "INMP441",
-      "final_mpn": "INMP441（HOLD；替代候选 ICS-43434 C5656610 库存 9734）",
+      "final_mpn": "ICS-43434",
       "identity": "ic:alternate-candidate",
-      "c_number": null,
-      "package": "LGA-9（底端口）",
+      "c_number": "C5656610",
+      "package": "LGA-6 3.5×2.7",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "VDD",
@@ -135,15 +153,22 @@
         "SD",
         "LRSL"
       ],
-      "pad_map": {},
-      "datasheet": "TDK InvenSense INMP441 datasheet；ICS-43434 替代需先核 L/R 与焊盘",
+      "pad_map": {
+        "WS": "1",
+        "LRSL": "2",
+        "GND": "3",
+        "SCK": "4",
+        "VDD": "5",
+        "SD": "6"
+      },
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312010321_TDK-InvenSense-ICS-43434_C5656610.pdf",
       "model_3d": "",
-      "note": "INMP441 SMT 库存 0；ICS-43434 为 datasheet 级替代候选（引脚功能对应 WS/SCK/SD/VDD/GND/LR，落图前须以替代手册复核焊盘与方向）；声孔朝外壳 Ø2.2 孔",
+      "note": "2026-12-01 候选转正：JLC API 库存+官方库封装/3D 覆盖（C5656610 ICS-43434）；官方封装/3D 已导入回读（2026-12-01）",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },
@@ -267,104 +292,116 @@
     {
       "ref": "L1",
       "logical_model": "功率电感 4.7µH/2A",
-      "final_mpn": "4.7µH/2A 一体成型（候选 C17460656 库存 15，值待核）",
+      "final_mpn": "SLO0630H4R7MTT",
       "identity": "inductor:hold",
-      "c_number": null,
-      "package": "0630",
+      "c_number": "C207840",
+      "package": "0630 7.1×6.6",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "TPS563201 datasheet 推荐电感范围",
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Sunltech-Tech-SLO0630H4R7MTT_C207840.pdf",
       "model_3d": "",
-      "note": "候选库存过低且电感值待核；需重新检索 4.7µH/≥2A/0630",
+      "note": "2026-12-01 候选转正：JLC API 库存+官方库封装/3D 覆盖（C207840 SLO0630H4R7MTT）；官方封装/3D 已导入回读（2026-12-01）",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },
     {
       "ref": "F1",
       "logical_model": "PTC 3A hold",
-      "final_mpn": "PTC 3A hold",
+      "final_mpn": "SL1206300",
       "identity": "fuse:hold",
-      "c_number": null,
-      "package": "1206/1812",
+      "c_number": "C70170",
+      "package": "1206",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "",
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_TECHFUSE-SL1206300_C70170.pdf",
       "model_3d": "",
-      "note": "PTC 选型未核（B12）",
+      "note": "2026-12-01 候选转正：JLC API 库存+官方库封装/3D 覆盖（C70170 SL1206300）；官方封装/3D 已导入回读（2026-12-01）",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },
     {
       "ref": "F2",
       "logical_model": "PTC 1.6A hold",
-      "final_mpn": "PTC 1.6A hold",
+      "final_mpn": "ASMD1812-160",
       "identity": "fuse:hold",
-      "c_number": null,
-      "package": "1206/1812",
+      "c_number": "C135363",
+      "package": "1812",
       "assembly": "SMT",
-      "status": "HOLD",
-      "pad_map_status": "hold",
+      "status": "VERIFIED",
+      "pad_map_status": "verified",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "",
-      "model_3d": "",
-      "note": "PTC 选型未核（B12）",
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2305151204_Shenzhen-JDT-Fuse-ASMD1812-160_C135363.pdf",
+      "model_3d": "F1812_L4.5-W3.2-H1.0（官方库）",
+      "note": "2026-12-02 转正：JLC API 库存 3392（8V/1.6A hold/2.8A trip/30mΩ/800mW/4.73×3.41×1.2mm）；官方库 Device/Symbol/Footprint/3D 覆盖；封装已导入回读（2026-12-02）。备选 C207072（Littelfuse 12V/1263）同封装。",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },
     {
       "ref": "F3",
       "logical_model": "PTC 0.75A hold",
-      "final_mpn": "PTC 0.75A hold",
+      "final_mpn": "nSMD075",
       "identity": "fuse:hold",
-      "c_number": null,
-      "package": "1206/1812",
+      "c_number": "C70078",
+      "package": "1206",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "",
+      "pad_map": {
+        "1": "1",
+        "2": "2"
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_TECHFUSE-nSMD075_C70078.pdf",
       "model_3d": "",
-      "note": "PTC 选型未核（B12）",
+      "note": "2026-12-01 候选转正：JLC API 库存+官方库封装/3D 覆盖（C70078 nSMD075）；官方封装/3D 已导入回读（2026-12-01）",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },
@@ -675,10 +712,33 @@
         "DP",
         "DN"
       ],
-      "pad_map": {},
+      "pad_map": {
+        "VBUS": [
+          "A4B9",
+          "B4A9"
+        ],
+        "GND": [
+          "A1B12",
+          "B1A12",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "CC1": "A5",
+        "CC2": "B5",
+        "DP": [
+          "A6",
+          "B6"
+        ],
+        "DN": [
+          "A7",
+          "B7"
+        ]
+      },
       "datasheet": "16P USB-C 座（A1..B12 焊盘；按座 datasheet 与极性核对）",
       "model_3d": "",
-      "note": "库存 389447；16P 焊盘-网络映射落图前核对",
+      "note": "pad_map 依据 JLCEDA 官方符号 C165948（2026-12-01）：DP1/DP2 与 DN1/DN2 分别并接；EH 1-4 为壳脚接 GND；SBU 未用。",
       "statuses": {
         "procurement": "VERIFIED",
         "pinmap": "HOLD",
@@ -800,131 +860,176 @@
     {
       "ref": "SW1",
       "logical_model": "轻触开关 K1 说话",
-      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "final_mpn": "TS-1187A-B-A-B",
       "identity": "switch:tactile:hold",
-      "c_number": null,
-      "package": "6×6 SMT",
+      "c_number": "C318884",
+      "package": "SMD-4P 5.1×5.1 H1.5",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "TS-1187A 6×6 轻触",
+      "pad_map": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
       "model_3d": "",
-      "note": "K1 说话；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+      "note": "2026-12-02 转正：C318884 TS-1187A-B-A-B（库存 558579，官方库+3D）。datasheet 显示 A/B、C/D 两对内部短接，焊盘 1-2 上排/3-4 下排 → 逻辑脚1=[1,2]、脚2=[3,4]。**装配维 HOLD**：5.1×5.1×1.5 vs 原 6×6，按键帽/行程需机械复核。",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
-        "assembly": "VERIFIED"
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
+        "assembly": "HOLD"
       }
     },
     {
       "ref": "SW2",
       "logical_model": "轻触开关 K2 重复",
-      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "final_mpn": "TS-1187A-B-A-B",
       "identity": "switch:tactile:hold",
-      "c_number": null,
-      "package": "6×6 SMT",
+      "c_number": "C318884",
+      "package": "SMD-4P 5.1×5.1 H1.5",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "TS-1187A 6×6 轻触",
+      "pad_map": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
       "model_3d": "",
-      "note": "K2 重复；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+      "note": "2026-12-02 转正：C318884 TS-1187A-B-A-B（库存 558579，官方库+3D）。datasheet 显示 A/B、C/D 两对内部短接，焊盘 1-2 上排/3-4 下排 → 逻辑脚1=[1,2]、脚2=[3,4]。**装配维 HOLD**：5.1×5.1×1.5 vs 原 6×6，按键帽/行程需机械复核。",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
-        "assembly": "VERIFIED"
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
+        "assembly": "HOLD"
       }
     },
     {
       "ref": "SW3",
       "logical_model": "轻触开关 K3 魔法灯效",
-      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "final_mpn": "TS-1187A-B-A-B",
       "identity": "switch:tactile:hold",
-      "c_number": null,
-      "package": "6×6 SMT",
+      "c_number": "C318884",
+      "package": "SMD-4P 5.1×5.1 H1.5",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "TS-1187A 6×6 轻触",
+      "pad_map": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
       "model_3d": "",
-      "note": "K3 魔法；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+      "note": "2026-12-02 转正：C318884 TS-1187A-B-A-B（库存 558579，官方库+3D）。datasheet 显示 A/B、C/D 两对内部短接，焊盘 1-2 上排/3-4 下排 → 逻辑脚1=[1,2]、脚2=[3,4]。**装配维 HOLD**：5.1×5.1×1.5 vs 原 6×6，按键帽/行程需机械复核。",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
-        "assembly": "VERIFIED"
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
+        "assembly": "HOLD"
       }
     },
     {
       "ref": "SW4",
       "logical_model": "轻触开关 K4 晚安",
-      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "final_mpn": "TS-1187A-B-A-B",
       "identity": "switch:tactile:hold",
-      "c_number": null,
-      "package": "6×6 SMT",
+      "c_number": "C318884",
+      "package": "SMD-4P 5.1×5.1 H1.5",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "TS-1187A 6×6 轻触",
+      "pad_map": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
       "model_3d": "",
-      "note": "K4 晚安；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+      "note": "2026-12-02 转正：C318884 TS-1187A-B-A-B（库存 558579，官方库+3D）。datasheet 显示 A/B、C/D 两对内部短接，焊盘 1-2 上排/3-4 下排 → 逻辑脚1=[1,2]、脚2=[3,4]。**装配维 HOLD**：5.1×5.1×1.5 vs 原 6×6，按键帽/行程需机械复核。",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
-        "assembly": "VERIFIED"
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
+        "assembly": "HOLD"
       }
     },
     {
       "ref": "SW6",
       "logical_model": "BOOT 轻触",
-      "final_mpn": "TS-1187A-S16（JLC 内部库存 53843，无 LCSC C 链接）",
+      "final_mpn": "TS-1187A-B-A-B",
       "identity": "switch:tactile:hold",
-      "c_number": null,
-      "package": "6×6 SMT",
+      "c_number": "C318884",
+      "package": "SMD-4P 5.1×5.1 H1.5",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
         "2"
       ],
-      "pad_map": {},
-      "datasheet": "TS-1187A 6×6 轻触",
+      "pad_map": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "3",
+          "4"
+        ]
+      },
+      "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
       "model_3d": "",
-      "note": "BOOT；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
+      "note": "2026-12-02 转正：C318884 TS-1187A-B-A-B（库存 558579，官方库+3D）。datasheet 显示 A/B、C/D 两对内部短接，焊盘 1-2 上排/3-4 下排 → 逻辑脚1=[1,2]、脚2=[3,4]。**装配维 HOLD**：5.1×5.1×1.5 vs 原 6×6，按键帽/行程需机械复核。",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
-        "assembly": "VERIFIED"
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
+        "assembly": "HOLD"
       }
     },
     {
@@ -1091,12 +1196,12 @@
     {
       "ref": "J9",
       "logical_model": "SH1.0-4P 调试座",
-      "final_mpn": "SH1.0-4P（SMT 库存 0 → HOLD）",
+      "final_mpn": "SH1.0mm-4P-WT",
       "identity": "connector:hold",
-      "c_number": null,
-      "package": "SH1.0-4P",
+      "c_number": "C53055320",
+      "package": "SH1.0-4P SMD",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
@@ -1104,27 +1209,32 @@
         "3",
         "4"
       ],
-      "pad_map": {},
-      "datasheet": "SH1.0 座",
+      "pad_map": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      },
+      "datasheet": null,
       "model_3d": "",
-      "note": "调试 UART 座；需重新检索有 C 号供货",
+      "note": "2026-12-01 候选转正：JLC API 库存+官方库封装/3D 覆盖（C53055320 SH1.0mm-4P-WT）；官方封装/3D 已导入回读（2026-12-01）",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },
     {
       "ref": "J10",
       "logical_model": "PH2.0-6P 按键卫星板座",
-      "final_mpn": "PH2.0-6P（未核）",
+      "final_mpn": "PH2.0-6P-LT",
       "identity": "connector:hold",
-      "c_number": null,
-      "package": "PH2.0-6P",
+      "c_number": "C722765",
+      "package": "PH2.0-6P SMD",
       "assembly": "SMT",
-      "status": "HOLD",
+      "status": "VERIFIED",
       "pad_map_status": "hold",
       "pins": [
         "1",
@@ -1134,15 +1244,22 @@
         "5",
         "6"
       ],
-      "pad_map": {},
-      "datasheet": "PH2.0 座",
+      "pad_map": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6"
+      },
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_CAX-PH2-0-6P-LT_C722765.pdf",
       "model_3d": "",
-      "note": "按键卫星板座；B17 仅覆盖 4P，6P 需单独核",
+      "note": "2026-12-01 候选转正：JLC API 库存+官方库封装/3D 覆盖（C722765 PH2.0-6P-LT）；官方封装/3D 已导入回读（2026-12-01）",
       "statuses": {
-        "procurement": "HOLD",
-        "pinmap": "HOLD",
-        "footprint_geom": "HOLD",
-        "model_3d": "HOLD",
+        "procurement": "VERIFIED",
+        "pinmap": "VERIFIED",
+        "footprint_geom": "VERIFIED",
+        "model_3d": "VERIFIED",
         "assembly": "VERIFIED"
       }
     },
