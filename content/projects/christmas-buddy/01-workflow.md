@@ -184,3 +184,11 @@ Review Findings/三项设计决策（待你签字）。只绑定 127.0.0.1，动
 - **v0.5**：58/239/48、0 错配，R_G pad2=3V3_MCU，未布线。
 - **官方 autoRouting**：GUI 会话 20×`notLoaded`，未调用、未伪造；回执 `eda/pcb-r1/gui-autorouting-probe.json`。
 - 未采购/下单/通电/合并；真实候选 UNAPPROVED；仅 U1 与 SW 装配维 HOLD。
+
+## Phase 5 B6（第三段）：布局溢出修复 + 关键网络布线收敛（2026-12-02）
+
+- **发现并纠正**：58 器件版沿用 120mil 货架间距、排版不检查板高，回读 **28 个器件焊盘在 58×66mm 板外**（最远 y≈3247），4 个安装孔也未避让；旧 `PASS` 未把出板/孔碰撞纳入成功条件。PCB 只含 58 个 VERIFIED SMT 器件，**U1（HOLD）与 S1/S2（焊桥，NA）不在板**，I2S/USB/5V 的 U1 侧缺失，R1 不是电气完整板。
+- **排版修复**：40mil 间距、簇内按高度排序、安装孔 120mil 禁布区、溢出 fail-fast；成功条件要求 `pad_out_of_board={}`、`mounting_hole_hits={}`、`preview_out_of_board=0`；结果改为 `PLACEMENT_PASS` + `manufacturable=false` + scope 明示。R1/v0.5 均 **58/239/48、0 错配、间距 0、no-connection 192、出板 0、孔碰撞 0**。
+- **布线**：Kruskal + 同网络焊盘/走线可接触 + 5mil A* 兜底 + API 真实焊盘尺寸；**34 边/14 网络名/178 段，间距 0，no-connection 192→157**；`AMP_FORCE_GATE`（U3.10→R_G.1）与 `BUCK_FB` 下臂（U4.4→R_FBL.1）已布通。`BUCK_FB` 上臂、`BUCK_EN`、`BUCK_BOOT`、Q1 侧长跨距仍 blocked/span；GND 铺铜两层重建均失败并回滚。
+- 178 段为局部 A* 走线（含长绕行），未做电气/EMC/热/可制造性验证；不采购/下单/通电/合并。
+- 验收：`run_check christmas-buddy all` **19/19 PASS**；`scripts/check.py` / `scripts/build.py` PASS。

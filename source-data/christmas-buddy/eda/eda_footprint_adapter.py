@@ -110,6 +110,7 @@ def read_components(session_id: str) -> list[dict]:
                    'x: p.getState_X?.() ?? p.center?.x, y: p.getState_Y?.() ?? p.center?.y, '
                    'rotation: p.getState_Rotation?.() ?? p.rotation, '
                    'layerId: p.getState_Layer?.() ?? p.layerId, '
+                   'pad: p.pad ?? null, specialPad: p.specialPad ?? [], '
                    'net: p.getState_Net?.() ?? p.net})) }); } '
                    'return JSON.stringify(out);',
                    timeout_ms=180000, proc_timeout=240)

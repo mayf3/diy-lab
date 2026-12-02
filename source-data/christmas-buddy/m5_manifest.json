@@ -2,7 +2,7 @@
   "schema": "m5-release-manifest/3.0",
   "product": "christmas-buddy-v1",
   "date": "2026-12-02",
-  "generated_at": "2026-12-02T00:29:37Z",
+  "generated_at": "2026-12-02T01:39:13Z",
   "release_candidate": {
     "product": "christmas-buddy-v1",
     "tuple": {
@@ -13,8 +13,8 @@
     },
     "tuple_state": "preresearch（版本由 release-spec.json 控制；冻结须 GATE 门禁人工批准）",
     "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
-    "release_hash": "94d7b58f9909ca2abd13ea0e4dcc4c637601a326e80faf8c02dc8e077eec177e",
-    "manifest_hash": "7ea414d7f7d07f85ba46f4728a7d4fb65b3094d30e2ad3882951d8c58c14ae90",
+    "release_hash": "a7a92f46642bb3c5b3b5f27e0097eda79a0cf2ccd845f32e367b552b33ea4839",
+    "manifest_hash": "c4224abf4eae68bc09a403da7a122e2df67ce4b32b9853fa490ba51860993a90",
     "approval_state": "UNAPPROVED",
     "approver": null,
     "approval_records": [],
@@ -708,7 +708,7 @@
     {
       "path": "proof/verification.json",
       "logical_name": "Lean 验证回执",
-      "sha256": "0aaf6f5e0e2a57b9f4d6a3d6fb4f3a8da0a5d0e2b66fc62d5b8f0437549792eb",
+      "sha256": "aad1265cb88e2efe2e10b9d4b3b387b0bd732873760d4ee1420c4cead86623e7",
       "bytes": 4007,
       "version_slot": "fw",
       "tool": "verify_proof.py",
