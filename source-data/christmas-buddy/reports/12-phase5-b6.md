@@ -187,3 +187,36 @@ setNetlist 格式、importChanges、createBoard+Footprints 属性…）；根因
   仅 U1（Pi Zero 2 W，官方/代理渠道）与 SW 装配维（5.1×5.1 按键帽/行程）保持 HOLD。
 - 验收：`run_check christmas-buddy all` **17/17 PASS**；`scripts/check.py` PASS；
   `scripts/build.py` 生成 62 页。
+
+## E7. 布局溢出修复 + 关键网络布线收敛（2026-12-02，PR #50 续）
+
+**发现（真实缺陷，纠正 E6 的“布局”口径）**：F2 转正后 58 器件仍沿用 120mil 货架间距，
+排版不检查板高；回读 **28 个器件的焊盘落在 58×66mm 板外**（最远 y≈3247 > 2598），
+4 个 M2.5 安装孔也未避让。旧 `result=PASS` 只查器件数/错配/STEP/间距，未把出板/孔碰撞
+纳入成功条件，属于**过度声明**。同时确认：PCB 只含 58 个 VERIFIED SMT 器件；
+**U1（Pi Zero 2 W，HOLD）与 S1/S2（焊桥，NA）不在 PCB**，I2S/USB/5V 的 U1 侧焊盘缺失，
+R1 不是电气完整板，不能据此宣称“整板 0 错配/可制造”。
+
+**修复**：`build_pcb_r1.py` 改为 40mil 间距、簇内按高度排序、4 个安装孔 120mil 禁布区，
+排版溢出即 fail-fast；回读校验改为**焊盘包围盒 + 安装孔间距**；成功条件新增
+`pad_out_of_board={}`、`mounting_hole_hits={}`、`preview_out_of_board=0`；
+结果语义改为 `result=PLACEMENT_PASS`、`manufacturable=false`、`result_scope` 明示
+“placement+net-binding only; routing not complete; U1/S1/S2 not in PCB”。
+R1 与 v0.5 重建：**58 器件/239 焊盘/48 网络、0 错配、间距 0、no-connection 192（未布线基线）、
+出板 0、孔碰撞 0、预览出板 0**，均 `PLACEMENT_PASS`；v0.5 的 R_G pad2 仍为 `3V3_MCU`。
+
+**布线**：`manual_route_pcb_r1.py` 改为最短边优先 **Kruskal** + **同网络焊盘/走线可接触** +
+**5mil 网格 A\* 兜底**（L/Z 失败时）+ **API 回读真实焊盘尺寸**（`pad: ["RECT",w,h,0]`，
+避免 USB-C/连接器大焊盘被 28mil 统一半宽低估）。结果：
+**34 边 / 14 网络名 / 178 段，DRC 间距 0，no-connection 192→157**。
+已布通：`AMP_FORCE_GATE`（U3.10→R_G.1，1022mil）、`BUCK_FB` 下臂（U4.4→R_FBL.1，300mil）、
+`BUCK_SW`、`5V_IN/5V_MAIN/5V_LED/5V_LED_EXT`、`AMP_SD`、`BTN_K1-K4`、`MCU_EN` 等。
+仍 blocked/span 跳过：`BUCK_FB` 上臂（R_FBL→R_FBH）、`BUCK_EN`、`BUCK_BOOT`、
+`AMP_FORCE_GATE` 的 Q1 侧长跨距（>1200mil）。GND 铺铜两层 `rebuildCopperRegion()`
+本轮均返回空，已删除铺铜、保留走线；no-connection 157 含 GND 与未布网络。
+
+**边界**：178 段是 A* 局部走线，含长绕行；未做电气/EMC/热/可制造性验证；
+U1/S1/S2 未入板；真实候选 **UNAPPROVED**；未采购/下单/通电/合并。
+
+**验收（E7 轮）**：`python3 workbench/run_check.py christmas-buddy all` **19/19 PASS**
+（含 site_check）；`scripts/check.py` PASS；`scripts/build.py` 生成站点成功。

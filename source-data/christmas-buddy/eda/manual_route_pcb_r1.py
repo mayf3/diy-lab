@@ -11,7 +11,9 @@
 """
 from __future__ import annotations
 
+import heapq
 import json
+import math
 import shutil
 import sys
 import tempfile
@@ -79,7 +81,7 @@ def seg_seg_hit(a, b, gap) -> bool:
     return False
 
 
-def plan_path(p, q, obstacles, traces):
+def plan_path(p, q, obstacles, traces, net=None):
     """尝试两种 L 形路径，返回可行线段列表或 None。"""
     (x1, y1), (x2, y2) = p, q
     candidates = [[(x1, y1, x2, y1), (x2, y1, x2, y2)],
@@ -101,13 +103,131 @@ def plan_path(p, q, obstacles, traces):
             if not ok:
                 break
             for t in traces:
-                if seg_seg_hit(s, t, W + 24):
+                # 同网络走线允许接触/交叉（电气上等价），仍避让异网络走线
+                tnet = t[4] if len(t) > 4 else None
+                if net is not None and tnet == net:
+                    continue
+                if seg_seg_hit(s, t[:4], W + 24):
                     ok = False; break
             if not ok:
                 break
         if ok:
             return path
     return None
+
+
+BOARD_W, BOARD_H = 2283.0, 2598.0
+GRID = 5.0
+GRID_NX = int(BOARD_W / GRID) + 1
+GRID_NY = int(BOARD_H / GRID) + 1
+
+
+def _raster_rect(blocked, rect):
+    x1, y1, x2, y2 = rect
+    ix1 = max(0, int(math.floor(x1 / GRID)))
+    ix2 = min(GRID_NX - 1, int(math.ceil(x2 / GRID)))
+    iy1 = max(0, int(math.floor(y1 / GRID)))
+    iy2 = min(GRID_NY - 1, int(math.ceil(y2 / GRID)))
+    for iy in range(iy1, iy2 + 1):
+        base = iy * GRID_NX
+        for ix in range(ix1, ix2 + 1):
+            blocked[base + ix] = 1
+
+
+def build_base_grid(net, pad_rects, hole_rects):
+    """每个网络一张基础禁布网格：异网络焊盘 + NPTH + 板边。"""
+    blocked = bytearray(GRID_NX * GRID_NY)
+    for rect, ref, num, pnet in pad_rects:
+        if pnet != net:
+            _raster_rect(blocked, rect)
+    for rect in hole_rects:
+        _raster_rect(blocked, rect)
+    _raster_rect(blocked, (-1, -1, 20, BOARD_H + 1))
+    _raster_rect(blocked, (BOARD_W - 20, -1, BOARD_W + 1, BOARD_H + 1))
+    _raster_rect(blocked, (-1, -1, BOARD_W + 1, 20))
+    _raster_rect(blocked, (-1, BOARD_H - 20, BOARD_W + 1, BOARD_H + 1))
+    return blocked
+
+
+def plan_path_astar(p, q, net, base_blocked, traces):
+    """5mil 网格 A* 兜底；同网络焊盘/走线可接触，异网络按 34mil 走廊阻挡。"""
+    blocked = bytearray(base_blocked)
+    for t in traces:
+        tnet = t[4] if len(t) > 4 else None
+        if tnet == net:
+            continue
+        sx1, sy1, sx2, sy2 = t[:4]
+        pad = W + 24
+        _raster_rect(blocked, (min(sx1, sx2) - pad, min(sy1, sy2) - pad,
+                               max(sx1, sx2) + pad, max(sy1, sy2) + pad))
+    sx = max(0, min(GRID_NX - 1, int(round(p[0] / GRID))))
+    sy = max(0, min(GRID_NY - 1, int(round(p[1] / GRID))))
+    gx = max(0, min(GRID_NX - 1, int(round(q[0] / GRID))))
+    gy = max(0, min(GRID_NY - 1, int(round(q[1] / GRID))))
+    if blocked[sy * GRID_NX + sx]:
+        blocked[sy * GRID_NX + sx] = 0
+    if blocked[gy * GRID_NX + gx]:
+        blocked[gy * GRID_NX + gx] = 0
+    start, goal = sy * GRID_NX + sx, gy * GRID_NX + gx
+    openh = [(abs(sx - gx) + abs(sy - gy), 0, sx, sy)]
+    gscore = {start: 0}
+    came = {}
+    while openh:
+        _, g, x, y = heapq.heappop(openh)
+        idx = y * GRID_NX + x
+        if idx == goal:
+            break
+        if g != gscore.get(idx):
+            continue
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nx, ny = x + dx, y + dy
+            if not (0 <= nx < GRID_NX and 0 <= ny < GRID_NY):
+                continue
+            nidx = ny * GRID_NX + nx
+            if blocked[nidx]:
+                continue
+            ng = g + 1
+            if ng < gscore.get(nidx, 1 << 30):
+                gscore[nidx] = ng
+                came[nidx] = idx
+                heapq.heappush(openh, (ng + abs(nx - gx) + abs(ny - gy), ng, nx, ny))
+    if goal not in gscore:
+        return None
+    cells = [goal]
+    while cells[-1] != start:
+        cells.append(came[cells[-1]])
+    cells.reverse()
+    pts = [((idx % GRID_NX) * GRID, (idx // GRID_NX) * GRID) for idx in cells]
+    merged = [pts[0]]
+    for pt in pts[1:]:
+        if pt == merged[-1]:
+            continue
+        if len(merged) >= 2:
+            a, b = merged[-2], merged[-1]
+            if (a[0] == b[0] == pt[0]) or (a[1] == b[1] == pt[1]):
+                merged[-1] = pt
+                continue
+        merged.append(pt)
+    if len(merged) < 2:
+        return None
+    return [(merged[i][0], merged[i][1], merged[i + 1][0], merged[i + 1][1])
+            for i in range(len(merged) - 1)]
+
+
+def pad_dimensions(pin):
+    """从 API 回读的 pad 定义取物理宽高（mil）；未知时退回 56×56 保守值。"""
+    pad = pin.get("pad")
+    if isinstance(pad, (list, tuple)) and len(pad) >= 3:
+        shape = str(pad[0]).upper()
+        try:
+            w, h = float(pad[1]), float(pad[2])
+        except (TypeError, ValueError):
+            return 56.0, 56.0
+        if shape in ("CIRCLE", "ROUND"):
+            return w, w
+        if w > 0 and h > 0:
+            return w, h
+    return 56.0, 56.0
 
 
 def main() -> int:
@@ -140,15 +260,18 @@ def main() -> int:
         time.sleep(3)
         comps = FP.read_components(session)
         receipt["components"] = len(comps)
+        receipt["pad_size_source"] = "pcb_PrimitiveComponent 回读 pad 定义"
         pads = []
         pad_rects = []
         for c in comps:
             for p in c["pins"]:
                 pads.append({"ref": c["designator"], "num": p["num"], "net": p.get("net") or "",
                               "x": p["x"], "y": p["y"]})
-                m = 28
-                pad_rects.append(((p["x"] - m, p["y"] - m, p["x"] + m, p["y"] + m),
-                                   c["designator"], p["num"]))
+                pw, ph = pad_dimensions(p)
+                hw = max(28.0, pw / 2 + 13.0)
+                hh = max(28.0, ph / 2 + 13.0)
+                pad_rects.append(((p["x"] - hw, p["y"] - hh, p["x"] + hw, p["y"] + hh),
+                                   c["designator"], p["num"], p.get("net") or ""))
         # NPTH 障碍（0.1mil → mil）
         hole_rects = []
         for f in d.rglob("pcb/*.epcb2"):
@@ -168,10 +291,11 @@ def main() -> int:
         for p in pads:
             nets.setdefault(p["net"], []).append(p)
         routed, skipped, traces = [], [], []
+        base_grids: dict[str, bytearray] = {}
         def bbox_for(ends):
             xs = [p["x"] for p in pads if any(p["ref"] == r and p["num"] == n for r, n in ends)]
             return None
-        # 每网络：贪心 MST 边，边跨度 ≤ 800mil 且路径无碰撞
+        # 每网络：最短边优先的 Kruskal 森林；同网络焊盘不作为障碍
         for net, plist in sorted(nets.items()):
             if net == "GND":
                 skipped.append({"net": net, "reason": "ground_plane_deferred"})
@@ -179,27 +303,45 @@ def main() -> int:
             if len(plist) < 2 or len(plist) > 12:
                 skipped.append({"net": net, "reason": f"pads={len(plist)}"})
                 continue
-            unvisited = plist[1:]
-            cur = plist[0]
-            edges = []
-            while unvisited:
-                nxt = min(unvisited, key=lambda p: abs(p["x"] - cur["x"]) + abs(p["y"] - cur["y"]))
-                edges.append((cur, nxt)); unvisited.remove(nxt); cur = nxt
-            for a, b in edges:
-                span = abs(a["x"] - b["x"]) + abs(a["y"] - b["y"])
+            pairs = []
+            for i in range(len(plist)):
+                for j in range(i + 1, len(plist)):
+                    a, b = plist[i], plist[j]
+                    span = abs(a["x"] - b["x"]) + abs(a["y"] - b["y"])
+                    pairs.append((span, i, j))
+            pairs.sort(key=lambda t: t[0])
+            parent = list(range(len(plist)))
+
+            def find(i):
+                while parent[i] != i:
+                    parent[i] = parent[parent[i]]
+                    i = parent[i]
+                return i
+
+            for span, ia, ib in pairs:
+                a, b = plist[ia], plist[ib]
                 if span > 1200:
-                    skipped.append({"net": net, "reason": f"span={span}"}); continue
-                # 障碍：所有焊盘矩形（排除两端端点焊盘本身）+ NPTH
-                obs = [r for r, ref, num in pad_rects
-                       if not ((ref, num) == (a["ref"], a["num"]) or
-                               (ref, num) == (b["ref"], b["num"]))]
+                    skipped.append({"net": net, "reason": f"span={span}"})
+                    continue
+                if find(ia) == find(ib):
+                    continue
+                # 障碍：其他网络焊盘 + NPTH（同网络焊盘允许直接接触）
+                obs = [r for r, ref, num, pnet in pad_rects if pnet != net]
                 obs += hole_rects
-                path = plan_path((a["x"], a["y"]), (b["x"], b["y"]), obs, traces)
+                path = plan_path((a["x"], a["y"]), (b["x"], b["y"]), obs, traces, net)
+                if not path:
+                    base = base_grids.get(net)
+                    if base is None:
+                        base = build_base_grid(net, pad_rects, hole_rects)
+                        base_grids[net] = base
+                    path = plan_path_astar((a["x"], a["y"]), (b["x"], b["y"]),
+                                           net, base, traces)
                 if not path:
                     skipped.append({"net": net, "reason": f"blocked {a['ref']}.{a['num']}->{b['ref']}.{b['num']}"})
                     continue
+                parent[find(ia)] = find(ib)
                 for s in path:
-                    traces.append(s)
+                    traces.append((*s, net))
                 routed.append({"net": net, "from": f"{a['ref']}.{a['num']}", "to": f"{b['ref']}.{b['num']}",
                                 "path": path, "span": span})
         # 创建线段
@@ -255,7 +397,12 @@ return JSON.stringify(ids);''', timeout_ms=180000, proc_timeout=240)
             verdict = evaluate_drc(drc.get("value"))
             viol = verdict.get("violations") or []
             spacing = [v for v in viol if "Spacing" in str(v.get("errorType"))]
-        receipt.update({"routed_edges": routed, "skipped": skipped[:40],
+        skip_summary: dict[str, int] = {}
+        for s in skipped:
+            key = str(s.get("reason", "")).split(" ")[0] or "unknown"
+            skip_summary[key] = skip_summary.get(key, 0) + 1
+        receipt.update({"routed_edges": routed, "skipped": skipped,
+                         "skipped_summary": skip_summary,
                          "segments_created": len(live),
                          "segments_deleted": deletions,
                          "drc": verdict,

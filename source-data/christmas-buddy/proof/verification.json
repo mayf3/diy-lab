@@ -15,7 +15,7 @@
       "rc": 0
     }
   ],
-  "inputs_sha256": "eba26303b3eecca77f54cc7a91e8085576fc35fb37df8dd39f0f5296470e710e",
+  "inputs_sha256": "61d7403fa3daa770bef8300a5adba264e62a4ad0726da3975921adb8e97bdff4",
   "theorems": {
     "ChristmasBuddy.thm_sleep_priority": [],
     "ChristmasBuddy.thm_goodnight_silent": [],

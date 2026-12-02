@@ -388,18 +388,56 @@ return JSON.stringify(out);''')
             clusters.append(comp)
         clusters.sort(key=lambda c: max((by_ref[r]["w"] * by_ref[r]["h"] for r in c), default=0),
                       reverse=True)
+        # 板内安全区/安装孔禁布区（mil）：板 0..2283 x 0..2598，孔心同 NPTH
+        BOARD_W, BOARD_H = 2283.0, 2598.0
+        X0, Y0, X_MAX = 150.0, 150.0, 2100.0
+        GAP = 40.0
+        HOLE_KEEPOUT = 120.0
+        holes = [(216.5, 216.5), (2066.9, 216.5), (216.5, 2381.9), (2066.9, 2381.9)]
+        keepouts = [(hx - HOLE_KEEPOUT, hy - HOLE_KEEPOUT,
+                     hx + HOLE_KEEPOUT, hy + HOLE_KEEPOUT) for hx, hy in holes]
+
+        def first_keepout_hit(x1, y1, x2, y2):
+            for k in keepouts:
+                if x1 < k[2] and x2 > k[0] and y1 < k[3] and y2 > k[1]:
+                    return k
+            return None
+
         ordered = []
         for c in clusters:
-            ordered.extend(sorted(c, key=lambda r: by_ref[r]["w"] * by_ref[r]["h"], reverse=True))
+            # 簇内按高度降序：压低货架行高，避免 58 器件时溢出板框
+            ordered.extend(sorted(c, key=lambda r: by_ref[r]["h"], reverse=True))
         items = [by_ref[r] for r in ordered]
         plan = []
-        x, y, row_h = 150.0, 150.0, 0.0
+        x, y, row_h = X0, Y0, 0.0
         for it in items:
-            if x + it["w"] > 2100:
-                x, y, row_h = 150.0, y + row_h + 120, 0.0
-            plan.append({"pid": it["pid"], "x": round(x + it["ox"]), "y": round(y + it["oy"])})
-            x += it["w"] + 120
-            row_h = max(row_h, it["h"])
+            w, h = it["w"], it["h"]
+            for _ in range(16):
+                if x + w > X_MAX:
+                    x, y, row_h = X0, y + row_h + GAP, 0.0
+                hit = first_keepout_hit(x, y, x + w, y + h)
+                if not hit:
+                    break
+                # 左侧安装孔：右移避开；右侧安装孔：换行
+                if hit[2] <= BOARD_W / 2 and hit[2] + GAP + w <= X_MAX:
+                    x = hit[2] + GAP
+                else:
+                    x, y, row_h = X0, y + row_h + GAP, 0.0
+            if y + h > BOARD_H - 50:
+                raise RuntimeError(
+                    f"布局溢出：{it['ref']} 需要 y+h={y + h:.0f} > {BOARD_H - 50:.0f}")
+            plan.append({"pid": it["pid"], "ref": it["ref"],
+                         "x": round(x + it["ox"]), "y": round(y + it["oy"]),
+                         "rect": [round(x), round(y), round(x + w), round(y + h)]})
+            x += w + GAP
+            row_h = max(row_h, h)
+        receipt["steps"]["layout_plan"] = {
+            "board_mil": [BOARD_W, BOARD_H], "safe_origin": [X0, Y0],
+            "x_max": X_MAX, "gap_mil": GAP, "hole_keepout_mil": HOLE_KEEPOUT,
+            "components": len(plan),
+            "max_rect_y": max(p["rect"][3] for p in plan),
+            "plan": plan,
+        }
         lay = EDA.invoke(session, '''
 const plan = %s;
 for (const p of plan) {
@@ -415,10 +453,26 @@ return plan.length;''' % json.dumps(plan), timeout_ms=180000, proc_timeout=240)
         bad_pos = {k: v for k, v in pos_check.items()
                    if v["want"] and (abs(v["got"][0] - v["want"][0]) > 1
                                       or abs(v["got"][1] - v["want"][1]) > 1)}
-        oob = {k: v for k, v in pos_check.items()
-               if not (100 <= v["got"][0] <= 2183 and 100 <= v["got"][1] <= 2498)}
+
+        def comp_pad_bbox(c):
+            xs = [p["x"] for p in c.get("pins", [])]
+            ys = [p["y"] for p in c.get("pins", [])]
+            return (min(xs), min(ys), max(xs), max(ys)) if xs else None
+
+        pad_oob, hole_hits = {}, {}
+        for c in moved:
+            bb = comp_pad_bbox(c)
+            if not bb:
+                continue
+            if bb[0] < 20 or bb[1] < 20 or bb[2] > BOARD_W - 20 or bb[3] > BOARD_H - 20:
+                pad_oob[c["designator"]] = {"bbox": [round(v, 1) for v in bb]}
+            for hx, hy in holes:
+                if bb[0] - 40 <= hx <= bb[2] + 40 and bb[1] - 40 <= hy <= bb[3] + 40:
+                    hole_hits.setdefault(c["designator"], []).append([hx, hy])
         receipt["steps"]["layout_positions"] = {
-            "checked": len(pos_check), "bad": bad_pos, "out_of_board": oob,
+            "checked": len(pos_check), "bad": bad_pos,
+            "out_of_board": pad_oob, "pad_out_of_board": pad_oob,
+            "mounting_hole_hits": hole_hits,
             "sample": dict(list(pos_check.items())[:4])}
         FP.save(session)
         EDA.close_session(session); session = None
@@ -451,20 +505,44 @@ return plan.length;''' % json.dumps(plan), timeout_ms=180000, proc_timeout=240)
             for c in comps2:
                 for pin in c.get("pins", []):
                     pad_owner[pin.get("pid")] = (c["designator"], c["primitiveId"])
-            move_plan = []
+            move_plan, skipped_moves = [], []
             seen = set()
             for v in sp:
                 for key in ("obj1", "obj2"):
                     owner = pad_owner.get(v.get(key))
                     if owner and owner[1] not in seen:
                         seen.add(owner[1])
-                        move_plan.append({"pid": owner[1], "ref": owner[0]})
+                        c = next((cc for cc in comps2
+                                  if cc["primitiveId"] == owner[1]), None)
+                        if not c:
+                            continue
+                        bb = comp_pad_bbox(c)
+                        chosen = None
+                        if bb:
+                            for dx, dy in ((60, 0), (-60, 0), (0, 60), (0, -60),
+                                           (120, 0), (-120, 0), (0, 120), (0, -120)):
+                                nb = (bb[0] + dx, bb[1] + dy, bb[2] + dx, bb[3] + dy)
+                                if nb[0] < 20 or nb[1] < 20 or nb[2] > BOARD_W - 20 \
+                                        or nb[3] > BOARD_H - 20:
+                                    continue
+                                if any(nb[0] - 40 <= hx <= nb[2] + 40
+                                       and nb[1] - 40 <= hy <= nb[3] + 40
+                                       for hx, hy in holes):
+                                    continue
+                                chosen = (dx, dy); break
+                        if chosen:
+                            move_plan.append({"pid": owner[1], "ref": owner[0],
+                                              "dx": chosen[0], "dy": chosen[1]})
+                        else:
+                            skipped_moves.append({"ref": owner[0],
+                                                  "reason": "no_in_board_nudge"})
             if not move_plan:
+                spacing_fixes.append({"moved": 0, "refs": [],
+                                      "skipped": skipped_moves,
+                                      "violations_before": len(sp)})
                 break
-            # 把涉及的组件错开：偶数 +400mil X，奇数 +400mil Y
-            js = json.dumps([{"pid": m["pid"], "dx": 400 if i % 2 == 0 else 0,
-                               "dy": 0 if i % 2 == 0 else 400}
-                              for i, m in enumerate(move_plan)])
+            # 板内微移，禁止 +400mil 盲移导致出板
+            js = json.dumps(move_plan)
             mv = EDA.invoke(session, f'''
 const plan = {js};
 for (const p of plan) {{
@@ -475,6 +553,7 @@ for (const p of plan) {{
 return plan.length;''', timeout_ms=120000, proc_timeout=180)
             spacing_fixes.append({"moved": mv.get("value"),
                                    "refs": [m["ref"] for m in move_plan],
+                                   "skipped": skipped_moves,
                                    "violations_before": len(sp)})
             FP.save(session); time.sleep(1)
             comps2 = FP.read_components(session)
@@ -655,10 +734,18 @@ return plan.length;''', timeout_ms=120000, proc_timeout=180)
                                       "no_connection": len(noc)}
         unresolved = receipt.get("unresolved_pins", [])
         unexpected = receipt.get("unexpected_pad_nets", {})
+        lay_pos = receipt.get("steps", {}).get("layout_positions", {})
+        placement_ok = (not lay_pos.get("pad_out_of_board")
+                        and not lay_pos.get("mounting_hole_hits")
+                        and receipt.get("preview_out_of_board") == 0)
         ok = (c_json.get("comps", 0) == len(fam) and not mismatch
               and not unresolved and not unexpected and step_bytes > 1000
-              and len(spacing) == 0)
-        receipt["result"] = "PASS" if ok else "FAIL"
+              and len(spacing) == 0 and placement_ok)
+        receipt["placement_pass"] = bool(placement_ok)
+        receipt["manufacturable"] = False
+        receipt["result_scope"] = ("placement+net-binding only; routing not complete; "
+                                   "U1/S1/S2 not in PCB; not manufacturable")
+        receipt["result"] = "PLACEMENT_PASS" if ok else "FAIL"
         return 0 if ok else 1
     finally:
         if session:
