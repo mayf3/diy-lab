@@ -12,7 +12,7 @@
 - 原生 MCP 的握手、工具发现和 doctor 调用已经实测通过，并已登记到本地 Codex 的 lceda-pro 服务。实际工程读写仍需完成首次激活。详情见 docs/eda/environment-status.json。
 - 本次尚未生成原理图、PCB 或可下单制造资料，没有采购或提交制造订单。HachimoDock 的既有 PCB 是历史设计，仍须复审。
 
-本次记录位于独立工作区 `/Users/yanfenma/Documents/DIY/diy-lab-pcba`，分支 `codex/eda-pcba-setup-20261126`，基于 `origin/main@370786b`。不改动正在使用的其他工作区，也不更新站点数据。
+本次记录位于独立工作区 `~/Documents/DIY/diy-lab-pcba`，分支 `codex/eda-pcba-setup-20261126`，基于 `origin/main@370786b`。不改动正在使用的其他工作区，也不更新站点数据。
 
 ## 项目路线
 

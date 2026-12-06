@@ -64,7 +64,7 @@ def _probe_lake() -> dict:
 
 
 def _probe_jlc() -> dict:
-    executable = shutil.which("lceda-pro") or "/Users/yanfenma/.local/bin/lceda-pro"
+    executable = shutil.which("lceda-pro") or str(Path.home() / '.local/bin/lceda-pro')
     if not Path(executable).exists():
         return {"status": "missing", "detail": "lceda-pro CLI 不存在"}
     rc, out, err = _run([executable, "doctor"], timeout=15)
