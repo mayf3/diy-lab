@@ -104,6 +104,8 @@ def main() -> int:
             if src.is_file():
                 (repo / row[0]).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, repo / row[0])
+            elif src.is_dir():
+                shutil.copytree(src, repo / row[0])  # 目录工件（scheme_a/scheme_b/print-coupon）
         (repo / "manufacturing/gerber").mkdir(parents=True, exist_ok=True)
         (repo / "manufacturing/gerber/top.gbr").write_bytes(b"G04 top v1\n")
         (repo / "manufacturing/gerber/bottom.gbr").write_bytes(b"G04 bottom v1\n")

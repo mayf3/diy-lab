@@ -86,3 +86,13 @@ Lean/脚本验证了「现实中的人」的身份。
 | 字段权威性 | 权威字段（schema/product/artifacts/not_yet/release_candidate）参与哈希与逐字段检查；非权威说明字段（date/generated_at/hash_basis/rule/note/tuple_state）仅人读 | — | — | m5_manifest.py NON_AUTHORITATIVE_FIELDS 登记 |
 
 双层哈希语义与 source_commit 生命周期设计未改动；无新增 Lean 定理（52 条保持）。
+
+## Batch4.3.3 CAD 制造工件覆盖完整性
+
+| 检查器 | 正向 | 负向 | 故障注入 | 证据 |
+|---|---|---|---|---|
+| REQUIRED_PRODUCT_ARTIFACTS 覆盖规则（双端） | A28-P：scheme_a/scheme_b/print-coupon 以 BOUND 目录工件登记（kind=dir/slot=cad），重复 build/check 双哈希稳定 | A33/A34 从 ARTIFACT_TABLE 删除 scheme_a/scheme_b 登记 → **build 拒绝（重建也不放过）** | **A34-FI 禁用 required_artifact_coverage 后拒绝消失** | 对抗矩阵 v4（39 案） |
+| CAD 产物内容身份 | 显式演示：修改 scheme_a/base.step → release_hash 0c678f2b…→0a8fde53…（双层内容身份覆盖 CAD 产物） | A29 改 base.step / A30 删 base.step / A31 新增 STEP（清单漂移）/ A32 改 scheme_b/core/pcb.step → 不重建即 FAIL（目录哈希漂移/清单不一致） | — | 同上 |
+| PCB 制造工件分类一致性 | 真实仓 gerber 等保持 NOT_YET（26 BOUND / 10 NOT_YET） | 文件不存在却标 BOUND / 已存在却未升级 → 专用诊断 | — | required_artifact_coverage |
+
+机械交付物登记：scheme_a（32 文件 STEP/STL）、scheme_b（36 文件）、print-coupon（C1-C3 测件 + README + measurement-record.csv），全部走 directory_manifest 确定性目录哈希（临时文件排除、符号链接规则不变）。双层哈希语义、source_commit 生命周期、Lean 定理（52 条）均未改动。

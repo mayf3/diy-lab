@@ -51,6 +51,8 @@ def fresh_tree() -> Path:
         if src.is_file():
             (tmp / row[0]).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, tmp / row[0])
+        elif src.is_dir():
+            shutil.copytree(src, tmp / row[0])  # 目录工件（scheme_a/scheme_b/print-coupon）
     (tmp / "manufacturing/gerber").mkdir(parents=True, exist_ok=True)
     (tmp / "manufacturing/gerber/top.gbr").write_bytes(b"G04 top v1\n")
     (tmp / "manufacturing/gerber/bottom.gbr").write_bytes(b"G04 bottom v1\n")
@@ -416,6 +418,94 @@ def main() -> int:
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
     a26fi()
+
+    # ---- Batch4.3.3 CAD 制造工件覆盖完整性 ----
+
+    REQ = M5.REQUIRED_PRODUCT_ARTIFACTS
+
+    # A28-P 正向：CAD 目录工件 BOUND 登记 + 重复 build/check 哈希稳定
+    def a28p():
+        tmp = fresh_tree()
+        try:
+            m1 = M5.build(tmp)
+            r1 = run_check(tmp)
+            m2 = M5.build(tmp)
+            r2 = run_check(tmp)
+            arts = {a["path"]: a for a in m2["artifacts"]}
+            cov_ok = all(arts.get(rel, {}).get("kind") == "directory"
+                         and arts[rel].get("status") == "BOUND"
+                         and arts[rel].get("version_slot") == "cad" for rel in REQ)
+            results.append(("A28-P CAD 目录工件 BOUND 登记（kind=dir/slot=cad）+ 重复 build/check 双哈希稳定",
+                            cov_ok
+                            and m1["release_candidate"]["release_hash"] == m2["release_candidate"]["release_hash"]
+                            and m1["release_candidate"]["manifest_hash"] == m2["release_candidate"]["manifest_hash"]
+                            and "m5_manifest check: PASS" in r1 and "m5_manifest check: PASS" in r2))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a28p()
+
+    # A29–A32：CAD 文件变更/删除/新增 → 不重建即 FAIL
+    def cad_case(tag, needle, mutate):
+        tmp = fresh_tree()
+        try:
+            M5.build(tmp)
+            mutate(tmp)
+            out = run_check(tmp)
+            results.append((f"{tag} → FAIL", "FAIL" in out and needle in out))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    cad_case("A29 修改 scheme_a/base.step（不重建）", "目录哈希漂移",
+             lambda t: (t / "mech/outputs/scheme_a/base.step").write_bytes(
+                 (t / "mech/outputs/scheme_a/base.step").read_bytes() + b"\n/* drift */\n"))
+    cad_case("A30 删除 scheme_a/base.step", "目录哈希漂移",
+             lambda t: (t / "mech/outputs/scheme_a/base.step").unlink())
+    cad_case("A31 新增 STEP 文件（清单漂移）", "ARTIFACT_INVENTORY_MISMATCH",
+             lambda t: (t / "mech/outputs/scheme_a/ghost.step").write_bytes(b"G04 ghost\n"))
+    cad_case("A32 修改 scheme_b/core/pcb.step", "目录哈希漂移",
+             lambda t: (t / "mech/outputs/scheme_b/core/pcb.step").write_bytes(
+                 (t / "mech/outputs/scheme_b/core/pcb.step").read_bytes() + b"\n/* drift */\n"))
+
+    # A33/A34：从 ARTIFACT_TABLE 删除必需目录登记 → 即使重建也必须拒绝（覆盖规则）
+    def table_removal_case(tag, rel):
+        tmp = fresh_tree()
+        try:
+            orig = M5.ARTIFACT_TABLE
+            M5.ARTIFACT_TABLE = [row for row in orig if row[0] != rel]
+            try:
+                M5.build(tmp)
+                results.append((f"{tag} → build 拒绝（覆盖规则）", False))
+            except ValueError as e:
+                results.append((f"{tag} → build 拒绝（覆盖规则：{str(e)[:36]}…）",
+                                "覆盖完整性" in str(e)))
+            finally:
+                M5.ARTIFACT_TABLE = orig
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    table_removal_case("A33 删除 scheme_a 表登记", "mech/outputs/scheme_a/")
+    table_removal_case("A34 删除 scheme_b 表登记", "mech/outputs/scheme_b/")
+
+    # A34-FI 故障注入：禁用覆盖检查器后，表删除的拒绝必须消失
+    def a34fi():
+        tmp = fresh_tree()
+        try:
+            orig_table, orig_cov = M5.ARTIFACT_TABLE, M5.required_artifact_coverage
+            M5.ARTIFACT_TABLE = [row for row in orig_table if row[0] != "mech/outputs/scheme_a/"]
+            M5.required_artifact_coverage = lambda *a, **k: []
+            try:
+                M5.build(tmp)
+                disabled_ok = True
+            except Exception:
+                disabled_ok = False
+            finally:
+                M5.ARTIFACT_TABLE, M5.required_artifact_coverage = orig_table, orig_cov
+            results.append(("A34-FI 故障注入自检（禁用覆盖检查器后拒绝消失）", disabled_ok))
+            if not disabled_ok:
+                results.append(("A34-META 套件完整性（覆盖检查失效仍拒绝 = 断言依赖错误）", False))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    a34fi()
 
     for name, r in results:
         print(f"  [{'PASS' if r else 'FAIL'}] {name}")
