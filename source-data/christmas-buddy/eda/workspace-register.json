@@ -1,0 +1,37 @@
+{
+  "schema": "cbu-eda-workspace/1.0",
+  "date": "2026-11-29",
+  "project": {
+    "name": "ChristmasBuddy-V1",
+    "path": "~/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3",
+    "format": "folder (.eprj3)",
+    "editor": "嘉立创EDA(专业版) V4.1.105",
+    "uuids": {
+      "project": "ee0d88b67e3ff66b0ed7cd69938d8f261b70c932e83963e30ec4eb3994bd307b",
+      "board": "3811d28a70123dfd",
+      "schematic": "e6e56f6cc30a21d3",
+      "sheet_p1": "c138ddee69522e8b",
+      "pcb": "61acb9d6510a243c"
+    },
+    "open_command": "/Applications/嘉立创EDA(专业版).app/Contents/MacOS/LCEDA-Pro open --path ~/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3"
+  },
+  "schematic_status": {
+    "version": "v0.1（自绘矩形符号 + 真实引脚 + 网络名导线）",
+    "components": 38,
+    "pins_connected_wires": 150,
+    "symbols": "custom embedded (SYMBOL+DEVICE docs)，正式库符号/封装在 T12 后续轮锁定 C 编号后替换",
+    "verification_receipts": [
+      "sch_PrimitiveComponent.getAll → 38 组件（U1..J10，位号/名称/part 正确）",
+      "sch_SourcePrimitiveWire.add ×150 → 全部 ok:true（pins 零错误）",
+      "磁盘双向同步：P1.esch2 321B → 494KB（记录逐条落盘）",
+      "关闭重开验证：新会话加载同一工程，组件回读一致"
+    ]
+  },
+  "pcb_status": "PCB1 文档已建（空板，T13 布局待做）",
+  "known_limits": [
+    "beta API sch_ManufactureData.getPngFile 返回不可用 File 壳（headless/GUI 均如此）→ 截图证据用同源数据生成布局预览 + 编辑器人工查看",
+    "未接嘉立创云库：符号为自绘（引脚名/网络准确），封装与 C 编号锁定在 T12 下一轮",
+    "无真实 Gerber 导出（M5 保持 NOT_YET）"
+  ],
+  "next": ["T12 续：按 netlist 锁定每个器件的 C 编号/封装并替换为库符号", "T13：板框 58×66 候选 + 布局布线 + DRC", "T14：PCB STEP 联合验证"]
+}
