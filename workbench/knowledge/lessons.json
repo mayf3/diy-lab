@@ -1,0 +1,572 @@
+{
+  "schema": "engineering-lessons/1.0",
+  "updated": "2026-11-29",
+  "scope_note": "来源：PR #28–#43 的真实提交、检查器源码、负向测试与 Review Finding。每条经验必须引用可达提交或现存源码；不得只写聊天结论。",
+  "lessons": [
+    {
+      "id": "LES-CAD-01",
+      "topic": "CAD 几何：占位尺寸与真实干涉",
+      "original_problem": "外壳第一版出现实心腔体、螺柱与圆角干涉；USB 两孔重叠被合并成一个错误开孔。",
+      "root_cause": "建模脚本只做布尔并集，没有对导出 STEP 重新做几何检查；尺寸来源混合了官方图、估读与占位值。",
+      "counterexample": "G2-0 版：腔体未被切除、螺柱与圆角相交；G2-1 初版：USB 开孔 11.2×8.5 实际是两个重叠孔。",
+      "fix": "新增 check_case.py 几何检查器：STEP 重导入后按体积/面积/探针判断；尺寸三态来源登记（官方/实测/占位）；开孔改为两个独立孔。",
+      "fix_refs": [
+        {
+          "commit": "9b14179",
+          "files": [
+            "source-data/agent-button-deck/pcba-v1/cad/check_case.py"
+          ]
+        },
+        {
+          "commit": "40ffc9a",
+          "files": [
+            "source-data/agent-button-deck/pcba-v1/cad/g2-case-r1.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "source-data/agent-button-deck/pcba-v1/cad/check_case.py --self-test"
+        ],
+        "negative_cases": 5,
+        "assertion": "删除孔/缩小槽/盲孔三种注入必须 FAIL"
+      },
+      "applies_to": [
+        "任何参数化 CAD",
+        "STEP 导出链"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "几何检查器 + 负向自检可作为硬件领域适配器原语；但当前只有两个项目用例，先保留在领域层。",
+      "prevention_rule": "任何 CAD 结论必须来自导出后的几何探针，不得只凭建模脚本返回值；占位尺寸不得进入冻结版本。"
+    },
+    {
+      "id": "LES-CHK-01",
+      "topic": "检查器故障注入：PASS 必须证明规则真的执行",
+      "original_problem": "测试通过但目标规则可能根本没跑（例如禁用目录哈希后仍 PASS），形成假安全感。",
+      "root_cause": "测试只断言最终结果，没有证明检查器是失败的必要条件。",
+      "counterexample": "A11 只断言 BOM 缺行诊断；若 approval_consistency 被绕过，诊断消失但套件仍 PASS。",
+      "fix": "引入 *-FI 故障注入：临时禁用目标检查器，断言诊断必须消失；再恢复并断言诊断存在。",
+      "fix_refs": [
+        {
+          "commit": "85e0452",
+          "files": [
+            "source-data/christmas-buddy/manifest_adversarial_tests.py"
+          ]
+        },
+        {
+          "commit": "f086ca7",
+          "files": [
+            "source-data/christmas-buddy/manifest_adversarial_tests.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "source-data/christmas-buddy/manifest_adversarial_tests.py"
+        ],
+        "negative_cases": 8,
+        "assertion": "A11-FI / A15-FI / A26-FI / A34-FI / A41-FI / A49-FI / A55-FI 必须全部 PASS"
+      },
+      "applies_to": [
+        "所有检查器",
+        "所有自动化验收"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "故障注入是通用测试治理原语，不依赖硬件领域。",
+      "prevention_rule": "新增检查器必须同时提交正向、负向和故障注入三类证据；缺一不得标记 TESTED。"
+    },
+    {
+      "id": "LES-MAP-01",
+      "topic": "模型代码一致性：生成文件必须可逐字节重现",
+      "original_problem": "Lean 生成文件可被手改而检查仍通过；模型与 Python 检查器语义可能各改一边。",
+      "root_cause": "生成文件只被当作普通工件哈希，没有“同一纯函数重新渲染”的约束。",
+      "counterexample": "手改 ReleaseCurrent.lean 的 currentTuple/Registry/R1 但保留正确哈希串。",
+      "fix": "render_lean 纯函数；check 用同一函数重渲染并逐字节比对；手改后重新 build 自愈；MAP.md 登记三层分工。",
+      "fix_refs": [
+        {
+          "commit": "c22cc7d",
+          "files": [
+            "source-data/christmas-buddy/m5_manifest.py",
+            "source-data/christmas-buddy/proof/MAP.md"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "source-data/christmas-buddy/manifest_lean_gen_tests.py"
+        ],
+        "negative_cases": 5,
+        "assertion": "R-×5 手改五项全部 FAIL；regen 后自愈"
+      },
+      "applies_to": [
+        "代码生成",
+        "模型↔实现映射"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "模型中心开发的通用要求：生成物是受控投影。",
+      "prevention_rule": "凡由模型生成的代码/数据，必须提供同函数重渲染比对；禁止把生成物当手工编辑对象。"
+    },
+    {
+      "id": "LES-HASH-01",
+      "topic": "双层哈希：内容身份与批准封套解环",
+      "original_problem": "合法批准记录在数学上无法生成：manifest_hash 包含 approval_records，而记录又要求等于 manifest_hash。",
+      "root_cause": "批准元数据进入内容基线，形成 H = SHA256(Payload(H)) 固定点。",
+      "counterexample": "PR #37 Review #4727422072：POS-B 全链在旧模型下不可完成。",
+      "fix": "release_hash（内容，不含批准元数据）+ manifest_hash（封套，含 release_hash 但不含自身）；批准记录绑定 release_hash。",
+      "fix_refs": [
+        {
+          "commit": "626981a",
+          "files": [
+            "source-data/christmas-buddy/m5_manifest.py",
+            "source-data/christmas-buddy/reports/06-two-layer-release-hash.md"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "source-data/christmas-buddy/manifest_lean_gen_tests.py"
+        ],
+        "negative_cases": 8,
+        "assertion": "解环：批准元数据变化 → release_hash 稳定、manifest_hash 变化；N1–N8 精确 FAIL"
+      },
+      "applies_to": [
+        "发布合同",
+        "任何带批准记录的哈希模型"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "内容身份与授权元数据分离是可复用合同设计。",
+      "prevention_rule": "哈希基线不得包含自身的派生值；授权元数据不得进入内容身份。"
+    },
+    {
+      "id": "LES-GIT-01",
+      "topic": "Git 生命周期：source_commit 受控固定与可达性",
+      "original_problem": "批准提交后 HEAD 前移，若 source_commit 取当前 HEAD，候选身份会漂移；不可达提交可能静默通过。",
+      "root_cause": "构建时自动取 HEAD；缺少历史可达性校验。",
+      "counterexample": "在 A 提交内容、B 提交批准，重建候选时 source_commit 变成 B。",
+      "fix": "release-spec.json 受控固定 source_commit；git merge-base --is-ancestor 校验；独立临时 Git 仓做 A→B→C 生命周期测试。",
+      "fix_refs": [
+        {
+          "commit": "c22cc7d",
+          "files": [
+            "source-data/christmas-buddy/m5_manifest.py",
+            "source-data/christmas-buddy/manifest_git_lifecycle_tests.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "source-data/christmas-buddy/manifest_git_lifecycle_tests.py"
+        ],
+        "negative_cases": 12,
+        "assertion": "缺失/非法/不可达 source_commit 必须 build 拒绝；A→B 后身份不变；C 后旧批准失效"
+      },
+      "applies_to": [
+        "发布候选",
+        "可复现构建"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "版本证据绑定不可变提交是通用发布原语。",
+      "prevention_rule": "证据必须绑定不可变提交；禁止用构建时 HEAD 代表候选内容版本。"
+    },
+    {
+      "id": "LES-MAN-01",
+      "topic": "Manifest 覆盖：登记清单必须与实时扫描逐字段一致",
+      "original_problem": "删除/新增/篡改 Manifest 登记条目后 check 仍 PASS，因为哈希基于实时扫描而不是登记清单。",
+      "root_cause": "只比较哈希，没有比较“登记投影”与“实时扫描”。",
+      "counterexample": "A17 删除 BOUND 条目；A18 增加虚构条目；A22 改目录 files。",
+      "fix": "artifact_inventory_diffs 逐字段比较；schema/product 权威性划分；REQUIRED_PRODUCT_ARTIFACTS 双端覆盖；REQUIRED_MANUFACTURING_PENDING 双向闭合。",
+      "fix_refs": [
+        {
+          "commit": "76d4c3e",
+          "files": [
+            "source-data/christmas-buddy/m5_manifest.py"
+          ]
+        },
+        {
+          "commit": "f086ca7",
+          "files": [
+            "source-data/christmas-buddy/m5_manifest.py"
+          ]
+        },
+        {
+          "commit": "b8f2e8c",
+          "files": [
+            "source-data/christmas-buddy/m5_manifest.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "source-data/christmas-buddy/manifest_adversarial_tests.py"
+        ],
+        "negative_cases": 17,
+        "assertion": "A17–A27 / A29–A41 全部精确诊断；删除登记后重建仍拒绝"
+      },
+      "applies_to": [
+        "清单/Manifest",
+        "交付物完整性"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "登记清单与实时状态的一致性检查可跨项目复用。",
+      "prevention_rule": "Manifest 的权威字段必须逐字段与实时扫描比对；关键交付物必须有覆盖规则，不能靠自愿登记。"
+    },
+    {
+      "id": "LES-GER-01",
+      "topic": "Gerber 角色识别：锚定末尾层标识，前缀不参与",
+      "original_problem": "项目名前缀含 Top 时，缺失的顶层铜/阻焊被前缀词错误补足，不完整包被判 BOUND。",
+      "root_cause": "用整名 token 集合匹配层角色，前缀词污染判定。",
+      "counterexample": "Review #4729238041：Top-Copper_Bottom / Top-SolderMask_Bottom 被误判为包含 TOP_COPPER。",
+      "fix": "LayerIdentity Parser 只取文件名末尾完整层标识；五词前缀污染对抗；空目录不得 BOUND。",
+      "fix_refs": [
+        {
+          "commit": "b8f2e8c",
+          "files": [
+            "source-data/christmas-buddy/m5_manifest.py"
+          ]
+        },
+        {
+          "commit": "bd2ff1f",
+          "files": [
+            "source-data/christmas-buddy/m5_manifest.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "source-data/christmas-buddy/manifest_adversarial_tests.py"
+        ],
+        "negative_cases": 8,
+        "assertion": "A50–A55 精确缺层；旧 parser 下 bug 重现（A55-FI）"
+      },
+      "applies_to": [
+        "Gerber/制造包",
+        "文件角色识别"
+      ],
+      "primitive_candidate": false,
+      "primitive_rationale": "层命名属于 EDA 领域适配器，不进通用原语。",
+      "prevention_rule": "制造文件角色必须按末尾层标识判定并登记解析器实测；首次真实导出后必须按实际文件复核映射。"
+    },
+    {
+      "id": "LES-ENV-01",
+      "topic": "环境漂移：默认解释器不能代表全链环境",
+      "original_problem": "2026-11-29 起默认 python3 变为 3.15（无 cadquery/mistune），全链静默失败。",
+      "root_cause": "脚本与文档默认依赖 PATH 上的 python3，没有版本合同。",
+      "counterexample": "同一命令在 3.14 通过、在 3.15 报 ModuleNotFoundError。",
+      "fix": "工作台 env-contract.json + 实时探针；检查命令统一用受检解释器；回执记录 python 路径。",
+      "fix_refs": [
+        {
+          "commit": "bd2ff1f",
+          "files": [
+            "source-data/christmas-buddy/reports/04-checker-governance.md"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "workbench/test_kernel.py"
+        ],
+        "negative_cases": 2,
+        "assertion": "探针报告 drift；check 命令解析到 3.14"
+      },
+      "applies_to": [
+        "所有本机自动化",
+        "CI"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "环境合同与探针是跨项目通用能力。",
+      "prevention_rule": "任何证据回执必须记录解释器/工具版本；禁止用未经检查的系统默认解释器跑验收。"
+    },
+    {
+      "id": "LES-HUM-01",
+      "topic": "人工授权：方案选择不得自动升级为制造授权",
+      "original_problem": "架构/外观选择容易被当成“可以下单”，或 Agent 代替用户签字。",
+      "root_cause": "决策记录与授权记录混在同一状态字段。",
+      "counterexample": "A15 APPROVED 但注册表无精确记录；工作台若无独立门禁，会把选择当批准。",
+      "fix": "决策回执带 authorization_kind 与 candidate；制造授权独立门禁并要求候选完整、Manifest 无漂移、回执绑定 release_hash。",
+      "fix_refs": [
+        {
+          "commit": "2658ae4",
+          "files": [
+            "source-data/christmas-buddy/release-spec.json",
+            "source-data/christmas-buddy/m5_manifest.py"
+          ]
+        },
+        {
+          "commit": "626981a",
+          "files": [
+            "source-data/christmas-buddy/reports/06-two-layer-release-hash.md"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "workbench/test_gates.py"
+        ],
+        "negative_cases": 4,
+        "assertion": "decision 回执不得关闭 fabrication；旧候选授权失效；Agent 不能代替人写回执"
+      },
+      "applies_to": [
+        "所有人工门禁",
+        "付款/打样/通电"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "决策与授权的分离是通用治理原语。",
+      "prevention_rule": "决策回执与制造授权必须是不同 kind；授权必须绑定候选身份并可失效。"
+    },
+    {
+      "id": "LES-EVID-01",
+      "topic": "证据分层：模拟、脚本、实物不得互相冒充",
+      "original_problem": "CAD/数值模型通过被写成产品验证通过；渲染被当成实物照片。",
+      "root_cause": "只有通过/失败，没有证据类型。",
+      "counterexample": "mech_assembly PASS 被写成“装配已验证”；render-provenance 未标注数字模拟。",
+      "fix": "三级证据标签（PROVEN/TESTED/RUNTIME/HUMAN/NOT_YET）；digest 绑定；traceability.json 强制 runtime.status 与 receipt。",
+      "fix_refs": [
+        {
+          "commit": "85e0452",
+          "files": [
+            "source-data/christmas-buddy/reports/04-checker-governance.md"
+          ]
+        },
+        {
+          "commit": "bd2ff1f",
+          "files": [
+            "source-data/christmas-buddy/proof/MAP.md"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "workbench/kernel/conformance.py --negative"
+        ],
+        "negative_cases": 2,
+        "assertion": "把 simulation 标成 physical、或 TESTED 不引用回执必须 FAIL"
+      },
+      "applies_to": [
+        "所有验收",
+        "对外文档"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "证据等级是通用治理原语。",
+      "prevention_rule": "每条状态必须带证据等级与来源；模拟证据不得进入实物验收结论。"
+    },
+    {
+      "id": "LES-AUTH-02",
+      "topic": "权威唯一入口：工作台不得复制资格规则",
+      "original_problem": "derive.py 用「批准记录非空即授权」的简化规则判定可制造，旧候选记录会让未批准候选显示为可制造（Review #4729587868）。",
+      "root_cause": "工作台复制了 M5 的判定逻辑，但缺精确三元匹配与冻结成员资格。",
+      "counterexample": "APPROVED + 任意一条旧 releaseHash 记录 + 空 frozen_registry → 工作台显示可授权，而 m5 approval_consistency 拒绝。",
+      "fix": "新增 kernel/adapters/m5.py：importlib 加载 m5_manifest.py 本体，调用 scan_artifacts/artifact_inventory_diffs/required_artifact_coverage/release_hash/approval_consistency/manifest_hash；derive 七态阶梯全部来自适配器；验证器不可用 → 一切制造结论 HOLD。",
+      "fix_refs": [
+        {
+          "commit": "72ddd85",
+          "files": [
+            "workbench/kernel/adapters/m5.py",
+            "workbench/kernel/derive.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "workbench/test_kernel.py",
+          "workbench/test_freeze_flow.py"
+        ],
+        "negative_cases": 3,
+        "assertion": "旧候选记录/空冻结表不得授权；适配器与 m5 check 结论一致"
+      },
+      "applies_to": [
+        "任何派生视图",
+        "验证器复用"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "权威单一入口 + 适配器是治理通用模式。",
+      "prevention_rule": "派生层出现与验证器重复的资格判断即为缺陷；只能调用验证器函数或其子进程。"
+    },
+    {
+      "id": "LES-REC-02",
+      "topic": "回执失效模型：输入/输出分离",
+      "original_problem": "lean_proof 每天重写 verification.json 导致自己立即过期（Review #4729587872）；Manifest 因是生成文件被全局排除，M5 回执反而不绑定它（A4）。",
+      "root_cause": "回执只有“整树哈希”一种粒度，没有输入/输出/外部工件的概念。",
+      "counterexample": "改日期 → 新回执 stale；改 mech_params → 固件证据同时失效（过度）；改 Manifest → m5 回执仍现势（不足）。",
+      "fix": "检查声明 inputs/outputs/external/toolchain；新鲜度只看 inputs 内容身份（realpath 归一）；outputs 不参与；外部工程按快照绑定；运行前后输入摘要不一致 → INPUT_CHANGED；回执校验 project/check 身份与 scope 声明。",
+      "fix_refs": [
+        {
+          "commit": "72ddd85",
+          "files": [
+            "workbench/kernel/receipts.py",
+            "workbench/kernel/checks.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "workbench/test_kernel.py::ReceiptFreshnessTests"
+        ],
+        "negative_cases": 7,
+        "assertion": "CAD 改动不失效固件；Lean 源改动失效证明；改日期不自失效；EDA 工程改动失效 EDA 证据"
+      },
+      "applies_to": [
+        "所有自动化证据"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "证据绑定是通用治理原语。",
+      "prevention_rule": "新增检查必须同时声明 inputs/outputs；缺声明不得产出 PASS 回执。"
+    },
+    {
+      "id": "LES-EDA-02",
+      "topic": "EDA 读写不对称与并行写入事故",
+      "original_problem": "4.1.105：源级写入（addNetFlag/wire）可用，但 SourceNetlist/SourceDrc/SourceNet 全部 UNSUPPORTED，网表编译只能在 GUI；同时两个 Agent 在同一工程交错写入（ticket 5295–5302 vs 5345/5348）。",
+      "root_cause": "客户端 beta API 覆盖不完整 + 多会话无写入锁。",
+      "counterexample": "放置网络符号后 getNetlist 仍 0 net；pcb_PrimitiveLine.create 参数合法时内部抛 undefined.primitiveId。",
+      "fix": "reports/08 记录全部变体与错误串；workspace-register 增加 writer_lock 协议；探测全程 rollback 且 getAll 复核零污染；合规导出改为“人在 GUI 更新网表后入库”。",
+      "fix_refs": [
+        {
+          "commit": "72ddd85",
+          "files": [
+            "source-data/christmas-buddy/reports/08-connectivity-board-outline.md",
+            "source-data/christmas-buddy/eda/workspace-register.json"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "scripts/eda_probe.py"
+        ],
+        "negative_cases": 2,
+        "assertion": "探测只读；写动作前后有落盘/计数复核"
+      },
+      "applies_to": [
+        "EDA 自动化",
+        "多会话协作"
+      ],
+      "primitive_candidate": false,
+      "primitive_rationale": "客户端版本相关，属领域适配器。",
+      "prevention_rule": "写外部工程前必须持 writer_lock；分析 API 不可用时不得用写入侧数据冒充导出。"
+    },
+    {
+      "id": "LES-EDA-03",
+      "topic": "EDA 导出 API 用错导致假结论（0 net）",
+      "original_problem": "上一轮用 sch_Netlist.getNetlist 判定原理图未连接（0 net），据此把 T-ELEC-2 标 failed。",
+      "root_cause": "该 API 读取未编译的网表文档；真实导出是 sch_ManufactureData.getNetlistFile() 的 .enet（components[*].pinInfoMap[*].net）。",
+      "counterexample": "同一工程：getNetlist→0 网；getNetlistFile→150/150 引脚有网，且与模型 0 差异。",
+      "fix": "新增 scripts/check_eda_netlist.py（真实导出+逐引脚比较）与 scripts/check_eda_probe.py（最小工程验收）；eda_probe 改用制造数据导出。",
+      "fix_refs": [
+        {
+          "commit": "671b1fc",
+          "files": [
+            "scripts/check_eda_netlist.py",
+            "scripts/check_eda_probe.py",
+            "scripts/eda_probe.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "scripts/check_eda_probe.py",
+          "workbench/run_check.py christmas-buddy eda_netlist_consistency"
+        ],
+        "negative_cases": 1,
+        "assertion": "不以 net 数判完成；逐引脚差异必须为 0 才 PASS"
+      },
+      "applies_to": [
+        "EDA 自动化",
+        "验收判据"
+      ],
+      "primitive_candidate": false,
+      "primitive_rationale": "客户端版本相关。",
+      "prevention_rule": "导出与读取必须区分“编辑态文档”和“制造数据导出”；验收只认后者并保留导出哈希。"
+    },
+    {
+      "id": "LES-LEASE-01",
+      "topic": "外部工程写锁：realpath 身份 + 租约 + 安全恢复",
+      "original_problem": "两个 Agent 会话在同一 EDA 工程交错写入（ticket 5295–5302 vs 5345/5348），无锁可查。",
+      "root_cause": "外部工程（~/Documents/LCEDA-Pro）不受 git 分支隔离；工作树不同也能同时写同一真实路径。",
+      "counterexample": "同一工程路径 A/B 两会话同时 addNetFlag，均 ok:true，记录交错。",
+      "fix": "workbench/kernel/eda_lease.py：realpath→sha256 身份、flock 临界区、O(1) 租约文件、token/scope/pid/心跳校验、死进程与超时可 reclaim（保留事件审计）；scripts/eda_connect.py 写入前必须 verify。",
+      "fix_refs": [
+        {
+          "commit": "671b1fc",
+          "files": [
+            "workbench/kernel/eda_lease.py",
+            "scripts/eda_connect.py",
+            "workbench/test_eda_lease.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "workbench/test_eda_lease.py"
+        ],
+        "negative_cases": 7,
+        "assertion": "8 并发仅 1 成功；token/scope/身份/过期全部拒绝；reclaim 留痕"
+      },
+      "applies_to": [
+        "任何外部共享资源写入"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "外部资源租约可抽象为通用原语（当前先做 EDA 领域最小实现）。",
+      "prevention_rule": "写外部工程前必须持有可验证租约；不同工作树不构成隔离。"
+    },
+    {
+      "id": "LES-EDA-04",
+      "topic": "正式库替换按引脚名保持网络连通",
+      "original_problem": "自绘符号 150/150 逻辑网表一致，但符号引脚是自定名（BCM/GND1），不能当物理焊盘。",
+      "root_cause": "逻辑连通 ≠ 可制造：需要库符号引脚号 ↔ 封装焊盘号 ↔ 数据手册。",
+      "counterexample": "U1 BCM18 是 GPIO 名，封装上不存在编号 18。",
+      "fix": "lib_Symbol/lib_Footprint getGeometry 逐引脚号对齐焊盘；sch_SourcePrimitiveComponent.replace 在候选工程替换 30 个位号，关闭重开导出后 pin-net 差异 0；替换前后网名保持（按引脚名连通）。",
+      "fix_refs": [
+        {
+          "commit": "4591333",
+          "files": [
+            "scripts/build_pad_map.py",
+            "scripts/formal_replace.py"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "scripts/check_product_evidence.py"
+        ],
+        "negative_cases": 2,
+        "assertion": "替换位号 ⊆ 焊盘 verified；pin-net 差异必须 0"
+      },
+      "applies_to": [
+        "EDA 正式化",
+        "封装映射"
+      ],
+      "primitive_candidate": false,
+      "primitive_rationale": "EDA 领域适配。",
+      "prevention_rule": "进入 PCB 前必须有焊盘级映射；逻辑名不得当焊盘号。"
+    },
+    {
+      "id": "LES-SUP-01",
+      "topic": "云库存在 ≠ 有库存：C 号唯一化与语义分离",
+      "original_problem": "同一 MPN 出现两个 C 号（云库贴片库 C990… 与商城 C116592），BOM 用同一个 C 覆盖不同阻值/容值。",
+      "root_cause": "把“库里有器件”当成“可采购”，且 BOM 行是组合项。",
+      "counterexample": "B20 一行含 5.1k/100k/1µF/100nF，却共用一个 C；J10 6P 连接器被 4P 的 C 覆盖。",
+      "fix": "selection-table-v2：逐位号拆行、每值唯一 C；c_number 选库存证据优先者，其余进 alternates 并标来源；stock=0/无 C 单独状态；B17 按 2P/4P/6P 拆分。",
+      "fix_refs": [
+        {
+          "commit": "4591333",
+          "files": [
+            "scripts/build_selection_table.py",
+            "source-data/christmas-buddy/eda/designator-map.json"
+          ]
+        }
+      ],
+      "regression": {
+        "tests": [
+          "scripts/check_product_evidence.py"
+        ],
+        "negative_cases": 3,
+        "assertion": "同 C 不同值/无库存冒充 ready/BOM 缺口 全部 FAIL"
+      },
+      "applies_to": [
+        "采购",
+        "BOM"
+      ],
+      "primitive_candidate": true,
+      "primitive_rationale": "证据语义分离可抽象。",
+      "prevention_rule": "库存、价格、库存在三个不同证据，不得混写一个 'available'。"
+    }
+  ]
+}

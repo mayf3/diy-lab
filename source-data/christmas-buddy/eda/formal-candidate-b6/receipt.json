@@ -1,0 +1,52 @@
+{
+  "schema": "cbu-formal-b6/1.0",
+  "generated_at": "2026-11-29T08:32:33+00:00",
+  "candidate": "~/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "lease": "7f4bab59b2752d432bfa4c05db0139d7",
+  "method": "add + wire(net) per physical pad; no replace",
+  "devices": 61,
+  "wired_pads": 235,
+  "nc_pads": 52,
+  "add_failures": [],
+  "pin_mismatches": [],
+  "missing_export_pins": [],
+  "unexpected_export_nets": [],
+  "result": "PASS",
+  "candidate_snapshot": "source-data/christmas-buddy/eda/formal-candidate-b6/project-snapshot.zip",
+  "pcb": {
+    "updated": true,
+    "components": 61,
+    "nets": 57,
+    "board_mm": [
+      58.0,
+      66.0
+    ],
+    "mount_holes": 2,
+    "method": "pcb_Document.importChanges(force=true); no GUI import needed",
+    "placement": "mech/outputs/pcb-placement.json",
+    "drc": "pcb-drc.json",
+    "state": "PLACED_UNROUTED",
+    "drc_no_connection": 234,
+    "drc_spacing": 0,
+    "mount_hole_mm": 2.2,
+    "mount_hole_mil": 86.614,
+    "placed": 61,
+    "placement_deviation_mil": 0.0,
+    "logical_pads": 287,
+    "pad_net_records": 298,
+    "pad_level_readback": "PASS",
+    "board_outline_ok": true,
+    "holes_ok": true,
+    "placement_ok": true,
+    "drc_by_rule": {
+      "Common": 234
+    },
+    "drc_by_type": {
+      "SMD Pad": 203,
+      "TH Pad": 31
+    }
+  },
+  "candidate_snapshot_sha256": "8132461b83cff5988aaf3624a214a8f44889f9975f1cb6043e09e9b305bbb7b5",
+  "candidate_snapshot_bytes": 250203,
+  "pcb_verified_at": "2026-12-02T02:29:41+08:00"
+}

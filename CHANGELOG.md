@@ -1,5 +1,186 @@
 # 版本记录
 
+## Christmas Buddy Phase 5 B7-E：独立复核——线缆压降、失效安全边界与首板门禁（2026-12-02）
+
+B7 的 PCB/机械成果成立，但电源模型与失效安全合同有 4 处会误导采购/固件/测试；本轮只改模型、合同、文档与测试计划，不改电路/PCB。
+
+- **电源 v2.1 加入线缆**：v2 的压降链只有 F1+TPS22965+板内 40mΩ，**漏了 USB-C 线缆**。0.5m 20AWG 约 45mΩ 后：全白 2276mA → VIN **4.463V**、3A 满限 → **4.372V**，均低于 TPS563201 推荐 4.5V；全白+扩展+TX 3112mA 超 3A。常规可工作点收到 **60% 灯 + 1W + 扩展关**（1438mA/4.569V），WiFi TX 并发 1674mA/4.539V 需串行化。新增线缆/温度敏感性表与最大持续电流表（45mΩ/1.5× 约 1706mA）。
+- **Pi 输入下限是 HOLD，不是 PASS**：Pi 官方 brief 只写 5V/2.5A，未给容差；按 USB 5V−5%=4.75V 校核时，适配器最低线本身=4.75V，任何压降都不满足。首板必须实测 Pi 欠压阈值，必要时改 5.1V 适配器；换更低 Vin buck 只救 3V3，不救 Pi/功放 5V 轨。
+- **K4 不是硬件静音**：网表 `BTN_K4` 只到 Pi BCM7/ESP32 IO16，没有直接到 Q1/SD 的路径；任一处理器存活时可由固件静音，两者挂起时 K4 不保证静音。
+- **3V3 整轨掉电不是默认静音**：`R_G` 上拉参考就是 3V3_MCU；该轨掉电时上拉消失，Q1 截止，SD 回到 Pi BCM25。只有“ESP32 复位/模块失电且 3V3 仍在”才是硬件静音；ESP32-S3 datasheet v2.2 Table 2-1 确认 GPIO17 复位态仅 `IE`，支持原复位结论。
+- **Pi 进程死≠数据静音**：停钟才是拓扑保证；I2S 时钟/DMA 仍在时可能循环旧缓冲/输出直流，必须实测 T10。新增 T8（K4+ESP32 reset）、T9（3V3 失效）、T10（I2S 仍在）测试计划，全部未执行。
+- **B8 选择**：K4 硬件化（PNP+2R 或双极开关）、3V3 监督器（TPS3823 类）、独立看门狗；本轮不擅自加器件，冻结前由用户定。
+- **派生视图**：`architecture` A 的可靠性分 5→3（加权 3.75 vs 3.43，仍推荐 A，但理由改为固件级静音/心跳+RMT 时序隔离）；`interfaces`/`proof`/`workflow` 同步更正。`workbench.json` 因工件变化变为 **stale**，未擅自 freeze。
+- **验证**：电源模型 16/16 模型检查 PASS（5 LIMIT/1 HOLD）；网表 61/56、ERC 0/0、负向测试 ALL PASS；工作台 **139 测试 OK**；`check.py` 通过；站点 **62 页**；`budget.json`/`netlist.json` 两次生成同哈希。
+- **证据**：`reports/21-phase5-b7e-independent-review.md`、`power/budget.json|md`、`eda/netlist.json`；报告 15/16/17/18/00/13 已同步更正。
+- 仍 HOLD：不采购/下单/通电/代签/合并 main；C_EN GUI、234 NC、U5 slot region、声学密封、首板实测均未闭合。
+
+## Christmas Buddy Phase 5 B7-D4：ICS-43434 背面安装 + 板下声孔/声管（2026-12-02）
+
+B7-D3 的 `pcb×mic 10.88mm³` 是真实的安装方向错误，不是公差：ICS-43434 是底部拾音孔，U5 却在 PCB 正面。本轮按 DS-000069 与真实封装读回把它改到背面，并补齐板下声孔与声管。
+
+- **数据手册硬事实**：DS-000069 Rev 1.2：3.50×2.65×0.98mm、Bottom port Ø0.375mm、密封环 Ø1.025/Ø1.625、PCB 声孔**最小 Ø0.5mm**；端口在长轴距底边 1.040mm，偏离封装中心 0.710mm（Figure 15）。
+- **真实封装读回**：U5 GND 环心 `(2117.365,2362.2)mil`，相对 U5 原点 **+0.781mm（+X）**；翻到 `layer=2` 时 EDA 镜像 **Y 轴**，X 偏置与端口绝对坐标 `(53.781,60.0)` 不变。
+- **PCB 修正**：U5/C_MIC/R_MIC_SD 全部背面；新增板下 **Ø0.5mm NPTH**（pad 0.8mm，非金属化）在 `(53.781,60.0)`；61 件布局重放 **0.0mil** 偏差；文件级读回 **PASS**（287 逻辑焊盘/298 PAD_NET/0 差异；3 孔 = 2×Ø2.2 + 1×Ø0.5）。
+- **DRC**：**234 No Connection**（未布线）；新增 **2 条 U5 封装 package-port slot-region 伪冲突**（`5d84feeb889a6b2ae27` vs 0.5mm 板孔）。数据手册要求板孔大于端口，重叠是设计意图；slot region 不是板铜。已写入 `pcb-drc.json.known_false_positives`，制造前需封装库/GUI 例外；**不宣称 DRC PASS**。
+- **机械**：U5 背面包络 y=−1.78…−0.8；声管 ID2.0/OD3.0/法兰 Ø6×1，与各方案 `cavity` 求交裁切；`build_mech` **26/26 PASS**，`pcb×mic` 与 `mic_tube×壳` 均 **0mm³**，件-件 120 对全部 <0.01mm³。声管包络 24.77mm（A）/25.96mm（B，含法兰），声学中心线约 23.28/24.55mm。
+- **未证**：声学密封/漏气率、scheme_b +1.3mm 软垫圈补偿、端口偏置 0.781 vs 0.710 的 0.071mm 差、ICS-43434 EOL、234 NC、C_EN GUI、首板实测。
+- **证据**：`mech/pcb-layout-prep.json`（3.1）、`mech/outputs/pcb-placement.json`、`pcb-applied.json`、`pcb-readback.json`、`pcb-drc.json`、`mech/outputs/pcb-assembly/assembly.json`、`reports/20-phase5-b7d4-mic.md`。
+- 仍 HOLD：不采购/下单/通电/代签/合并 main。
+
+## Christmas Buddy Phase 5 B7-D3：真实 CAD 干涉复核 + 前端布局修正（2026-12-02）
+
+B7-D 的机械件-件检查脚本复制了一套与真实 CAD 不同的坐标，把 462mm³ 少报成 232mm³；本轮先修证据再修布局。
+
+- **证据修正**：`scripts/mech_pcb_assembly.py` 改为直接复用 `build_mech.build_common_core()`，不再维护第二份喇叭/按键/星星坐标。真实 CAD 复数：喇叭×按键板 **116.14mm³**、喇叭×星星灯 **220.69mm³**、喇叭×下排按键帽 **2×62.54mm³**，合计 **461.91mm³**（旧报告只报 232.27mm³）。
+- **前端布局修正**：喇叭 z 38→**39**；按键卫星板 16→**14mm 高**、z 52→**17.5**、y 参数化 29.5；星星灯 z 26→**61.5**、y 参数化 30.5；格栅行改由 `openings.py` 按喇叭 z±6 派生（33/45）。方案 A/B 真实实体 `mech/assembly_check` **26/26 PASS**，喇叭/按键/星星灯件-件干涉 **0**。
+- **新暴露阻塞（未修）**：真实 CAD `pcb×mic = 10.88mm³`。TDK 产品页 2026-12-02 确认 **ICS-43434 为底部拾音孔（Port Location=Bottom）**，当前机械模型与 PCB 布局都把 U5 放正面，底部端口无法朝向前壳声孔；正确方向需 U5 背面 + 板下 NPTH 声孔 + 约 33mm 声管/密封，或改 top-port/柔性板。本轮不改 PCB 布局，登记在 `assembly.json.blockers` 与 `unknowns`，留 B8 声学/PCB 轮。
+- **采购事实**：TDK 产品页把 ICS-43434 标为 **EOL**；LCSC 现货只够原型，长期复刻需替代料/最后订购。
+- **同步**：`mech/pcb-layout-prep.json` 的 J4/按键/mic 注记、`reports/15/16/17` 的旧 232mm³ 结论、`mech/outputs/pcb-floorplan.*` 已更新；新增 `reports/19-phase5-b7d3-mech.md`。
+- **验证**：`verify_all.py` 22 步 PASS；工作台 **139 测试 OK**；M5 `release_hash=41af5f41…`（26 BOUND / 10 NOT_YET，UNAPPROVED）；站点 62 页。`run_check all` 仍只有已知 `eda_netlist_consistency` FAIL（注册旧工程 150 引脚 vs 模型 202），本轮未改 EDA 工程，如实保留。
+- 仍 HOLD：不采购/下单/通电/代签/合并 main；布线 234 NC、C_EN ATTRMATCHCODE、首板实测、麦克风声学通道均未闭合。
+
+## Christmas Buddy Phase 5 B7-D2：B7-D 采纳阻塞修复（2026-12-02）
+
+B7-D 方向正确，但 18 号交接报告指出的 3 个采纳阻塞必须先修；本轮逐项复算并修复后，B7-D 证据才可提交。
+
+- **安装孔孔径修正（真实工程）**：B7-D 写入的 NPTH 孔径实为 **8.661mil=0.22mm**（2.2mm 换算 ×0.1 十进制错误）；已用官方 `pcb_PrimitivePad.modify` 改为 **86.614mil=2.2mm**，焊盘 177.2mil=4.5mm、位置 (23,63)/(48,63) 不变，保存后文件级读回 2.2mm。
+- **补可重放写回脚本**：新增 `scripts/pcb_layout_apply.py`（import / outline / holes / place 分步 + 读回回执），实测 `--holes --place` 重放 61/61、坐标偏差 **0.0mil**；单位强制 mil，避免再次把 2.2mm 写成 0.22mm。
+- **焊盘计数对账**：物理网表 **287 逻辑焊盘**（235 有网+52 NC）vs PCB **298 条 PAD_NET**；多出 11 条全部是同一 (ref,pad) 的同网重复图元——U3 散热焊盘 41 的 9 个 GND 图元 + U5 焊盘 3 的 4 个 GND 图元；按位号/脚号对账 **0 缺失/0 多余/0 网络差异**。`scripts/pcb_readback.py` 已改为焊盘级对账并输出 `multi_primitive_pads`。
+- **DRC 重跑**：`pcb_Drc.check(true,false,true)` 返回的是分组树（1 个 Connection Error 组）；D2 递归展平后 **234 No Connection**（SMD 203 + TH 31）、间距 0。**不宣称 DRC PASS**。
+- **快照刷新**：`project-snapshot.zip` **250203 bytes**，sha256 `8132461b…`（取代 B7-D 的 `eb1f3a8e…`/241119）。
+- **ATTRMATCHCODE 明确为 1 项 GUI 门禁**：C_EN 的库 UUID 漂移（工程 Device/Symbol/Footprint vs 云库当前）；已实测 `update({properties:{Name}})` 不清警告、`update` 拒绝改 Device、`replace` 返回 INTERNAL_ERROR“数据未找到”。U8/C_LOAD_SS 已不存在（B7 换 TPS22965/CT），只剩 **C_EN**；制造前必须在 GUI『从库更新器件』清零。
+- **电源预算模型修正（17/17 PASS）**：浪涌压降原为 178218mV（错误地把 470µF 电荷全压到 11µF 输入电容），改为 **85mV 板内压降**并明确电荷由适配器 3A 提供；新增“开机+浪涌”保守叠加 **2185mA / 4.573V**、适配器 3A 满限 **4.507V（7mV）**、TPS22965 全白损耗 **129.5mW**、C_OUT DC-bias 保守 **22µF≥20µF**、USB-C 母座/线材 ≥3A 检查；`full_white_ext` 2876mA 标签从“不支持”改为“条件支持（17mV 裕量）”，真正禁区仍是 3562mA。
+- **机械联动**：Pi 30×65 方向使 scheme_b 体部顶 z=78 < Pi 顶 z=79，`build_mech` 抓到 **126mm³** 内腔外体积；scheme_b 体部/颈环顶 78→80，两方案均 0 FAIL，`mech_assembly` 回执重跑 **PASS**。`mech/params.py`、`mech_params.json`、`architecture/*` 的 INMP441 残留同步为 **ICS-43434**。
+- **可复现性修正**：`eda/netlist.py` 与 `visual/visual_specs.py` 改用固定 `VIEW_DATE=2026-11-29`（不是运行当天），跨天重生成 `netlist.json`/`visual-specs.json` 哈希保持稳定（`22e810bd…`/`80da51b5…`），dual-path 回执的 `model_sha256` 不再因日期变化误报失效；`check_product_evidence` 0 error。
+- **证据刷新**：`proof/verification.json` 重跑（52 theorems，0 violations）；`m5_manifest build/check` = **26 BOUND / 10 NOT_YET**，release_hash `458bf55e…`、UNAPPROVED；工作台 139 测试 OK；`verify_all.py`（Python 3.14）全链 PASS。站点侧顺手修正 christmas-buddy 工作流页两张盲评图的相对路径（`../../`→`../../../`），`verify_site.py` 2265 条本地引用全通过。
+- 仍 HOLD：不采购/下单/通电/代签/合并 main。
+
+## Christmas Buddy Phase 5 B7-D：真实 PCB 更新 + 板框/首板布局 + 契约 v3（2026-11-30 续轮）
+
+- **推翻 B7 的“importChanges 无 GUI 返回 false”**：官方 `pcb_Document.importChanges(undefined, true)`（force=true，要求同 Board 关联）返回 true；PCB 已导入 **61 器件/57 网络**，读回 61/61、关键网 8/8、0 缺失。
+- **真实板框与安装孔**：58.00×66.00mm（层 11 Board Outline，0.1mm），2×NPTH **目标** Ø2.2mm/pad Ø4.5mm（局部 23,63 / 48,63）。**注：写入孔径实为 8.661mil=0.22mm，已由 B7-D2 修正为 86.614mil=2.2mm。**
+- **61 件首板布局**：`scripts/pcb_layout_plan.py` 参数化装箱 + 手工边缘连接器；写回 `pcb_PrimitiveComponent.modify`；逐器件坐标偏差 **0.0 mil**；同面 AABB **0 碰撞**、硬 keepout **0**、软警告 2（U3/U5 与 M2.5 柱 3mm 偏好间距，实测 4.14/3.64mm）。
+- **真实 DRC**：间距 **0**；**234 No Connection（未布线）**。`state=failed` 仅表示未布线，不宣称 DRC PASS。
+- **布局契约 v3**（`mech/pcb-layout-prep.json`）：删除已不存在的 C_VBUS；补全 15 个未分区位号（F2/F3/J8/U6/Q1/S1–S3/R_G/R_MODE/R_CC1/R_CC2/C_U6A/C_U6B/C_LED4）；Pi 方向 65(X)×30(Z) → **30(X)×65(Z)**；ESP32 x0–18 与排母区 x15–25 重叠 → 排母移 x20–30（净空 4.45mm）；新增“61 位号全覆盖”强制校验。
+- **机械件-件碰撞补检**：B7 只做“包络 vs 壳体”；新增两两布尔求交，发现 **Ø28 喇叭 @ z_g=38 与按键卫星板 26×16 @ z_g=52 干涉 232.27 mm³**——列为机械轮阻塞项；Pi/排母、ESP32、C_BULK、L1、USB-C 均 0。
+- **证据**：`pcb-applied.json`、`pcb-readback.json`、`pcb-drc.json`、`mech/outputs/pcb-placement.json`、候选快照 sha256 `8132461b…`（250203 bytes，B7-D2 刷新）；报告 17。
+- **最小 GUI 单缩到 1 步**：只剩 C_EN『从库更新器件』清 ATTRMATCHCODE；更新 PCB 已由 Agent 完成。
+- 制造 HOLD 不变：不采购/下单/通电/代签/合并 main；布线、首板实测、固件义务、机械干涉仍未闭合。
+
+## Christmas Buddy Phase 5 B7：电源收口 + 默认静音 + 机械协同（2026-11-29 第七轮）
+
+- **电路修订（61 器件/202 引脚，netlist.py v0.5，两次生成同哈希）**：
+  - U8：AO3401A → **TPS22965DSGR**（C122837，16mΩ/6A，CT 受控斜率，QOD 225Ω）——解决
+    "3A 输入 4.47V<4.5V"（现 4.51V）与"栅极 RC 被当浪涌依据"；浪涌改用官方 tR=1869µs × C_bulk(min) = **1049mA（计算）**。
+  - R_LOAD_SW/R_BLEED 删除（QOD 官方放电）；R_LOAD_PU→R_ON_PD；C_LOAD_SS→C_CT 1nF/50V（C106205）。
+  - F2：nSMD150（50°C 1.17A）→ **SL1206200**（C70167，50°C 1.5A ≥ LED 全白 1.32A）——用户指定冲突硬件解决。
+  - **默认静音（方案 A）**：R_G 改 3V3 上拉 → Q1 默认导通 → shutdown；**新增 S3**（仅方案 B 贴装，ERC 强制校验与 U3 DNP 一致，防 IO17 对地直通）。
+  - **修正 B6 错误结论**：Pi 悬空/死机 ≠ shutdown（实际 V_SD≈0.458V 使能态）；静音由"I2S 停钟 → standby"拓扑保证；
+    BCM2711 Table 94：GPIO25 复位默认下拉，50k 时 V_SD≈0.168V 边缘使能——不可依赖。
+- **电源预算 v2**（power-budget/2.0）：逐场景压降链（适配器 4.75V 低线 → F1 → 开关 → 连接/走线 → buck）；
+  常规最坏 1438mA（×1.5≤3A）、全白并发 2276mA；唯一超限组合"全白+扩展+功放满功率+Pi 峰值=3562mA"登记为不支持（固件帽义务）；
+  未证义务 7 项（CC 广告 3A 实测、浪涌示波器、毫欧、DC-bias 曲线等）。
+- **失效安全合同**（报告 15 §3）：10 个状态逐条标注 拓扑/硬件/固件 层级 + 7 项实物测试计划（全部未执行，如实登记）。
+- **正式候选重建**：61 器件/235 焊盘/52 NC/0 pin-net 差异；finalize 全量读回 + 逐器件身份 61/61；
+  ERC 0 error/15 warning；**ATTRMATCHCODE 根因查明**=云库元数据漂移（C49210445 Datasheet PDF→HTML），
+  纯 API 重放无法清零 → 登记为制造前 GUI『更新为库器件』门禁（1 分钟）。
+- **机械协同**：安装契约统一——底边插槽 + 顶边 2×M2.5 沉头柱（局部 (23,63)/(48,63)），B6 四角螺丝假设作废；
+  mech_params 增加 mount_holes；参数化布局规划图 `pcb-floorplan.svg`（12 区块坐标表）。
+- **3D 装配预览（真实几何）**：PCB+Pi+排母+ESP32+470µF+L1+USB-C+喇叭+按键板 vs scheme_a 真实 STEP
+  布尔求交——11 项干涉全 0，iso/剖视 SVG 入 `mech/outputs/pcb-assembly/`。
+- **PCB 工具链**：`pcb_readback.py`（.epcb2 解析读回，GUI 更新后即比对）、`formal_finalize.py`（真实导出+身份+ERC 摘要）、
+  `formal_resync_attrs.py`（有界属性重同步，结论如实：需 GUI）。
+- **最小 GUI 操作单**：4 步约 5 分钟（报告 16）——ERC+刷新 C_EN、更新 PCB、保存；自动布局失败则按 12 区块摆放。
+- 门禁：component_selection 修复（B12 链接、B24→HOLD）；m5 重建（release_hash e188eae5…，UNAPPROVED）；
+  139 测试 OK；站点 62 页。`eda_netlist_consistency` 维持诚实 FAIL（旧注册工程 150 vs 模型 202，待 GUI 更新后换正式候选）。
+- 未采购/下单/通电/代签/合并 main；制造授权 HOLD。
+
+## Christmas Buddy Phase 5 B6：完整电路设计与正式候选（2026-11-29 第六轮）
+
+- **唯一权威源**：`eda/netlist.py` 成为唯一设计输入；C_BULK、分压值不再只存在于生成 JSON。连续两次生成哈希一致：62 器件 / 56 网络 / 200 引脚，ERC 脚本 0 error。
+- **逐芯片 datasheet 复核**：TPS563201 补 C_BST 0.1µF、C_IN 10µF+0.1µF、C_OUT 22µF×2；MAX98357A 补 10µF+0.1µF、EP 接 GND；ESP32-S3 补 10µF+0.1µF、GPIO0 10k 上拉；U6/LED 链接口补去耦。
+- **5V 主轨 P0 修正**：SS-12D00 实测额定仅 500mA，不能串 5V 主轨；改为只驱动 AO3401A P-MOS 栅极，新增 100k/10k/1µF 软启动与 10k 泄放；470µF 改 10V；PTC 改为 F1 4A、F2 1.5A、F3 1A，并按 50°C 降额（3.0A/1.17A/0.77A）。
+- **麦克风替换**：INMP441 库存 0；按 datasheet 电气复核改用 ICS-43434（C5656610，1.65–3.63V，SD 需 100k 下拉，L/R 低=左），C_MIC 0.1µF；封装不同，不可直接互换。
+- **J10/焊盘/映射**：J10 正式网络 5=GND、6=KEY_NC；旧 2P 描述不再显示；33 个空 footprint 清零（`lib_Footprint.get` 读真实封装名）；Pi 重复电源映射改为 P5V1→2/P5V2→4；新增同焊盘冲突拒绝与去重；安装脚/EP/NC 全部显式策略，物理网表 blocked 0/errors 0。
+- **选型/BOM**：B20 组合阻容拆成真实 BOM 行；62 位号 60 ready + 2 DNP + 0 blocked；C 号/库存快照/封装/数据手册链接入 `stock-snapshot-20261129.json`。
+- **正式 add 候选**：`CB-Formal-B6-20261129-073149`，62 器件、231 焊盘连线、52 NC、0 add 失败、0 pin-net 差异、0 意外网络；真实导出 `formal-netlist.enet` 与快照入仓。
+- **真实 ERC**：0 error / 15 warning（12 组单引脚保留网络、2 组显式 NC 浮空、1 组属性匹配提示）；不宣称 ERC PASS，待 GUI 复核。
+- **集中 GUI 操作单**：`reports/14-phase5-b6-gui.md`；首块 PCB 布局约束 `mech/pcb-layout-prep.json`。
+- 仍 HOLD：制造授权、ERC 人工复核、PCB 更新/58×66 板框、热/浪涌/3A 低压实测、USB-C 3A 适配器/线、天线 Keepout/声学结构。未采购/下单/通电/代签/合并 main。
+
+## Christmas Buddy Phase 5 B5：真实封装落地前置（2026-11-29 第五轮）
+
+- **证伪 replace**：`sch_SourcePrimitiveComponent.replace` 空操作（U4 身份/封装不变，导出 Footprint 空）；旧 30 次替换回执标 INVALID，保留失败历史。
+- **验证 add 路径**：库器件 `add(libraryUuid,name)` 真实持久化（U4=SOT-23-6、J10=6P CONN-SMD），关闭重开导出仍存在；带 net 短导线可赋网络。
+- **J10 修正**：C9900095162/2P → C22448402/WAFER-PH2.0-6PWT-W1-P（8 脚=6 信号+2 安装，安装脚策略 pending datasheet）。
+- **三层物理网表**：逻辑→映射合同（多焊盘/别名/成对/NC/EP）→物理；36/39 可映射、errors=0、阻塞 9 项明确；比较器能抓缺失/额外/缺失供电地/未定义策略/错焊盘。
+- **U1 官方 40Pin**：pi40-map（BCM→物理针号）+ 2×20 排母 C19679440（40/40 verified）；Pi 模块归外购 B03。
+- **模型修正**：新增 C_BULK（B21 470µF）；L1=4.7µH/3A C9900003590；R_FBH=33k/R_FBL=10k（3.30V）；模型 39 器件/152 引脚。
+- **双路径**：模型重建 152/152 PASS；旧基线 150/152 → MODEL_AHEAD 明确记录，不回退模型。
+- 工作台：product_evidence 改为读真实 trial/物理网表（不再信旧 PASS）；新增物理网表展示行。
+
+## Christmas Buddy Phase 5 B4：统一产品工程 + 正式元件/焊盘 + PCB 前置（2026-11-29 第四轮）
+
+- **唯一集成基座**：PR #45 `4591333`（内核/回执 2.0/测试隔离/租约全部保留）。PR #47 的基线是更早的 72ddd85，**未整分支合并**，只移植产品增量；PR #46 只取产物不取其 V1 工作台。8136 保留为历史隔离入口。
+- **逐位号选型表 v2**（`eda/selection-table-v2.json`，生成器 `scripts/build_selection_table.py`）：38 位号全覆盖、BOM 缺口 0；B17 拆 2P/4P/6P，B20 按 5.1k/100k/10k/620k/1µF 拆行；同一 C 号不再跨不同值；云库存在 vs 真实库存分离（C990…/C116592 等互记 alternates）。状态：ready 18、ready_stock_unverified 7、blocked_stock 3（MAX98357A/INMP441/USB-C）、blocked_c 3（PTC）、blocked_value 3（电感/分压）、blocked_mapping 1（U1）、custom_jumper 3。
+- **物理焊盘映射 v2**（`eda/pad-map-v2.json`，生成器 `scripts/build_pad_map.py`）：云库 symbol/footprint geometry 逐引脚编号对齐焊盘；30/38 verified（ESP32 41 pins/49 pads、USB-C 16/16），8 HOLD 均带原因。
+- **正式库替换**（`scripts/formal_replace.py`）：在仓库外独立候选 `CB-Formal-Candidate`（快照恢复、租约保护）替换 30 个位号为真实库器件，关闭重开后再导出：**pin-net 差异 0**；候选快照与真实 .enet 入仓。
+- **双路径可复现**：快照恢复→导出 150/150；从 netlist 重建→导出 150/150，回执绑定模型/快照 SHA256。
+- **真实切片**：BambuStudio 02.08.02.61 命令行切片 C1/C2/C3，gcode/result/receipt 入仓（材料估计、测量指引沿用）。
+- **语音 v0.3**：voice_loop/voice_tests/新 demo 音频入仓，25 项测试 OK；GPT 仍未接入，模拟回复不得称为真实对话。
+- **决策候选失效**：设计候选门禁的回执绑定 release_hash；候选变化后旧回执自动失效（新增测试）。
+- **单一产品证据检查器**（`scripts/check_product_evidence.py`）替代碎片检查：选型/焊盘/替换/双路径/切片/语音一致性 0 error。
+
+仍阻塞：U1 接口建模选择（拆排母/保留模块）、L1 与 PTC 定值、U2/U5/J1 供应、ERC 与 PCB 板框需一次人工 GUI 操作、B21 470µF 缺位号。
+
+## 工作台收口 + EDA 真实连接突破（2026-11-29 第三轮）
+
+- **A1 独立复核**：`reports/10-pr45-review-audit.md` 逐条对码验证四项 Finding（不看 outdated 状态）；四项均 RESOLVED，制造批准 UI disabled + 服务端 403 保持。
+- **A2 测试隔离**：负向/恢复测试改为 `dist/` 临时 CAD 副本（check_project.py 支持 `DIY_CAD_DIR`）；新增“生产工件哈希不变”验收；不再有任何测试直接写真实 dims/checks/receipt。
+- **A3 EDA 资源租约**：`kernel/eda_lease.py`（realpath 身份、flock、token/scope/pid/心跳、死进程安全 reclaim 留痕）+ `workbench/eda_lease.py` CLI + `scripts/eda_connect.py` 写入入口强制 verify；7 条测试（含 8 并发单写者）。复用检索结论：primitives/agent-core 无现成资源租约，故为领域最小实现。
+- **A4 授权语义**：允许下单（结构批准+验证+制造包）与允许通电分离；通电需 5 项前置（到货/版本一致/装配检查/通电前电气检查/限流方案）+ 本人授权，新增 4 个证据门禁；限流方案文档 `power/current-limit-plan.md`（计划，未执行）。
+- **B EDA 突破**：发现真实导出通道 `sch_ManufactureData.getNetlistFile()` + `.text()`。独立探测工程 CB-Connectivity-Probe（真实库器件 0402 10K ×2 + 页面级导线 + GND/3V3 网络符号）关闭重开后导出仍为 `R1.1=GND / R1.2=R2.1=$1N1 / R2.2=3V3_MCU`；机制规则：网络符号必须锚定导线端点（直接锚引脚无效）。正式工程 38 器件 **150/150 引脚有网，与模型 0 差异**（上一轮“0 net”结论作废：用错了 `sch_Netlist`）。
+- **C 选型**：真实云库核实从 14 行增至 **16 行**（新增 USB-C `C165948` TYPE-C-31-M-12、0402 电阻 `C325521`）；12 行诚实 HOLD（整机/五金/声学/耗材/参数待定）。
+- **D PCB**：停止 API 探测；改为 GUI 步骤 + `eda_pcb_outline` 人工回执门禁（58×66 四角参数已给）。
+- **F 体验**：首页新增“需要你执行”分步卡（ERC、打印测件、板框）与工程写入责任人（租约状态）。
+
+## 工作台 V2 收口 + Christmas Buddy 选型/连接推进（2026-11-29 第二轮，PR #45 Review 修复）
+
+四项 Codex Review Findings 全部修复：
+
+- **#4729587868（批准资格错误）**：删除 `derive.py` 的第二套制造资格规则；新增 `kernel/adapters/m5.py` 以 importlib 加载 `m5_manifest.py` 本体，调用其真实的 scan/artifact_inventory/coverage/release_hash/approval_consistency/manifest_hash 函数，输出七态阶梯（存在→验证→冻结→批准→下单→通电→实测）。验证器不可用即整体 HOLD。
+- **#4729587872（Lean 回执自我失效）**：回执模型重构（A4）——检查显式声明 inputs/outputs/external/toolchain；`verification.json` 是 lean 检查的**输出**，不参与新鲜度；`ReleaseCurrent.lean` 是**输入**，候选重建即失效；Manifest 通过 `m5_dynamic` 成为 M5 回执的真实输入，不再全局排除。
+- **#4729587874（freeze 生成非法批准记录）**：`freeze.py` 重写——`ApprovalRecord.release` 必须是四元组 dict、`releaseHash` 由 M5 自己的 `release_hash()` 对冻结后候选计算（不允许产品名/null）；`--approve` 要求四元组完整、已在 frozen_registry、且存在绑定当前候选的人工制造授权回执；隔离全链测试 `test_freeze_flow.py`（冻结→确切候选→旧授权不升级→回执→build/check→Lean→Gate 关闭→生产文件零改动）。
+- **#4729587875（Lean 新鲜度纪元错误）**：删除 `toordinal()` vs `st_mtime` 的错误比较；Lean 现势性由 `lean_proof` 回执（内容身份绑定）判定，不再使用 mtime。
+
+其他 A 轨：回执校验 project/check 身份与 scope 声明（不得复用）；运行前后输入摘要不一致 → `INPUT_CHANGED` 不算 PASS；realpath 修复 /tmp 符号链接误判；conformance 增加**证据现势性**校验与 `scope_limitation` 声明（引用存在 ≠ 全代码被数学模型证明）；HTTP 制造批准入口禁用（`manufacturing_approval_disabled`），`workbench/ROLLBACK.md` 提供旧版回滚。
+
+B 轨（Christmas Buddy）：
+
+- **PR #44 并入**（merge，保留 source_commit 可达）：AI 语音回执/打印入口/EDA 工程登记进入工作台（DECLARED/RUNTIME 证据分层展示）。
+- **元件选型（T-ELEC-1 完成）**：`scripts/component_select.py` 用嘉立创客户端云库 `lib_Device.search` 核实 **14 行**（MAX98357A C20745475、ESP32-S3-WROOM-1-N8R2 C2913204、TPS563201 C9900089303、INMP441 C5438445、SN74LVC1T45 C7843、2N7002 C727149、SMAJ5.0A C143135、SS-12D00 C50377146、TS-1187A C2885180、SH1.0-4P C22448318、PH2.0 C9900095162、470µF C3148160、SK6812 星形 C9900014122、40P 排母候选→HOLD），**13 行诚实 HOLD**（整机/五金/声学/耗材/待定参数；不编造编号）；库存与价格未核，禁止据此下单。
+- **连接机制验证（B3）**：解析 P1.esch2 的 81 个嵌套文档，证明「150 导线」全在符号内部、页面级 0 连接——0 网表根因落定；`addNetFlag` 真实写入 GND@J1.GND、3V3_MCU@J9.1（落盘 ticket 5345/5348，器件数 38→40）；但 4.1.105 的 SourceNetlist/SourceDrc/SourceNet 全部 UNSUPPORTED，机读网表导出仍需 GUI「更新网表」（不得用 setNetlist 冒充导出）。
+- **并行写入事故（B1 红线）**：检测到另一会话在同一工程交错写入（ticket 5295–5302/5342）；本会话立即停写并建立 `writer_lock` 协议（写前登记持锁者）。
+- **PCB 板框（B4 阻断）**：反推出 `pcb_PrimitiveLine.create(layer,net,x1,y1,x2,y2,width,lock)` 参数序，但参数合法时编辑器内部抛 `undefined.primitiveId`；命令组内外、全变体探测均零污染（getAll 复核 + rollback）。58×66 参数已备好，等 API 修复或人工 GUI 画线。
+
+验证：130+2 项单测（新增 A4 失效传播 7 例 + 隔离批准全链）；m5 check PASS（release_hash=c0882287…，UNAPPROVED）；对抗矩阵 61/61；真实浏览器四页回归（制造批准按钮禁用 + API 403）。
+
+## 硬件工作台 V2 + Christmas Buddy 真实采用（2026-11-29）
+
+- **单一权威来源**：新增 `workbench/kernel`（sources / receipts / derive / dag / verify / gates / envprobe / ops / conformance）。`web/workbench.json` 降级为可重建派生视图，`test_consistency` 逐字段重建比对，手工编辑即失败；`catalog.json` 只剩身份/文案/文档白名单，状态字段回归测试禁止。
+- **删除手写数字**：任务书不再写“Lean 23 定理”，改为由 `proof/verification.json` 回执给出（当前 52）；`workbench-register.json` 从 19 条命令副本缩为指向 `kernel/checks.py` 的登记，不再保存“39 案”等手写计数。
+- **任务 DAG**：`gen_eng_tasks.py` 从串行 14 阶段升级为 21 任务 / 8 通道 DAG；电子、机械、软件、视觉、模型在需求冻结后并行，门禁任务强制人工；状态只由回执/工件推导（当前前沿 5 项可并行）。
+- **门禁与回执**：决策收件箱 + 结构化回执（仓库外），绑定候选 `release_hash`；普通选择永不构成制造授权，制造授权需双确认且候选不完整时保持开启；首次通电必须已过制造门禁。
+- **验证中心**：`proof/traceability.json` 15 条七层追溯（Spec→Model→Proof→Impl→Artifact→Runtime→Human），`conformance.py --negative` 六类注入必须被抓住；模拟证据不得记成实物。
+- **环境合同**：`workbench/env-contract.json` + 实时探针；实测 `python3` 已漂移到 3.15（无 cadquery），全链固定 3.14；Lean 4.19.0 / Lake 5.0.0 / 嘉立创 EDA 4.1.105 / FreeCAD 1.1.4 / Blender 5.2.0。
+- **真实 EDA（只读）**：`scripts/eda_probe.py` 打开本地 `ChristmasBuddy-V1.eprj3`，实测 **38 器件 / 150 导线 / 导出网表 0 网**；`eda_schematic` 检查如实 FAIL（器件未连接），证据含工程文件哈希与网表摘要。板框写入尝试因 API 参数语义未知失败，工程未被修改（`getAll()` 复核）。
+- **软件原型**：`firmware/state_machine.py` 与 Lean `step` 逐分支镜像；`smoke.py` 解析 Lean 规则并穷举 84 个转移比对（23 项全 PASS），覆盖晚安优先、静音、音频互斥、离线端到端与“云端未配置必须失败”。
+- **CAD 确定性修复**：OCCT 导出的 STEP `FILE_NAME` 时间戳导致每次重建产生“新工件”；`build_mech.py` 归一化时间戳，连续两次构建目录哈希完全一致（`9d7d072e…`），Manifest 不再无意义漂移。
+- **工件漂移实证**：`mech_params.json` 与生成器 `params.py` 不一致（USB 插头包络 10×4.6 vs 13.4×7.4、喇叭栅格 polar 布局），重跑模型后 CAD 输出真实变化——M5 check 捕获并重建候选（release_hash `086d4775…`，UNAPPROVED）。
+- **Space Buddy 第二采用**：工作台复用同一内核展示四元组、CAD 证据状态与制造缺件；`check_project.py` 仍为该项目唯一校验器，证明共性可复用、差异留在领域适配器。
+- 8135 服务（LaunchAgent）已指向集成工作树；旧 plist 备份为 `.bak-v1-20261129`。桌面/手机布局与四个页面已用真实浏览器验收。
+
 ## 亲子教学随身记录器合并前收尾 v4.1（2026-11-19）
 
 - GO 3S 最近对焦 0.5m 来源升级为官方硬件规格表（onlinemanual.insta360.com/go3s/en-us/specs/hardware 直列 Minimum Focusing Distance 0.5m，查看 2026-11-19），替代此前第三方转述证据链。

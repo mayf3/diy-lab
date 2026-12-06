@@ -1,0 +1,46 @@
+{
+  "schema": "check-receipt/2.0",
+  "project": "christmas-buddy",
+  "check": "models",
+  "description": "电源/接口/架构/机械参数模型检查",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/check_models.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "input_changed": false,
+  "inputs": [
+    "scripts/check_models.py",
+    "source-data/christmas-buddy/power/power_budget.py",
+    "source-data/christmas-buddy/interfaces/interfaces.py",
+    "source-data/christmas-buddy/architecture/architecture.py",
+    "source-data/christmas-buddy/mech/params.py"
+  ],
+  "input_files": 5,
+  "input_digest": "0b1c41bd9db70d7622501380daf03999478f2ede227a2488cc6f9d2250eab2ce",
+  "post_input_digest": "0b1c41bd9db70d7622501380daf03999478f2ede227a2488cc6f9d2250eab2ce",
+  "outputs_declared": [
+    "source-data/christmas-buddy/power/budget.json",
+    "source-data/christmas-buddy/interfaces/interfaces.json",
+    "source-data/christmas-buddy/architecture/architecture.json",
+    "source-data/christmas-buddy/mech/mech_params.json",
+    "source-data/christmas-buddy/power/budget.md",
+    "source-data/christmas-buddy/interfaces/interfaces.md",
+    "source-data/christmas-buddy/architecture/architecture.md"
+  ],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7",
+    "cadquery": "2.8.0"
+  },
+  "started_at": "2026-12-01T21:35:50+00:00",
+  "duration_s": 0.16,
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4
+  },
+  "output_sha256": "0858673d02ef23a788ae102adc37d02949a8ea759a66b97b695e7f30787e6737",
+  "output_tail": "[PASS] 电源预算: power_budget v2: 17/17 PASS；常规最坏 1438mA；全白 2276mA；浪涌 1049mA\n[PASS] 接口定义: interfaces: 9 connectors, 12 test points, 80 pins\n[PASS] 架构比较: architecture: A=4.15 B=3.43, recommended=A\n[PASS] 机械参数: mech_params.json written\n结果: ALL PASS"
+}

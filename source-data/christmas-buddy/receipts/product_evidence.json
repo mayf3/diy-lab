@@ -1,0 +1,38 @@
+{
+  "schema": "check-receipt/2.0",
+  "project": "christmas-buddy",
+  "check": "product_evidence",
+  "description": "选型表/焊盘映射/正式替换/双路径/切片/语音证据一致性",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/check_product_evidence.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "input_changed": false,
+  "inputs": [
+    "scripts/check_product_evidence.py",
+    "source-data/christmas-buddy/eda/selection-table-v2.json",
+    "source-data/christmas-buddy/eda/pad-map-v2.json",
+    "source-data/christmas-buddy/eda/formal-candidate/",
+    "source-data/christmas-buddy/eda/formal-candidate-b6/",
+    "source-data/christmas-buddy/eda/physical-netlist.json",
+    "source-data/christmas-buddy/eda/dual-path-receipt.json",
+    "source-data/christmas-buddy/eda/netlist.json",
+    "source-data/christmas-buddy/mech/outputs/print-coupon/sliced/",
+    "source-data/christmas-buddy/ai/demo-output/"
+  ],
+  "input_files": 39,
+  "input_digest": "a6350166833c9aed8ba9e1c418c8bcb82e1c09afce4c0649d780a5b9cfc0a03d",
+  "post_input_digest": "a6350166833c9aed8ba9e1c418c8bcb82e1c09afce4c0649d780a5b9cfc0a03d",
+  "outputs_declared": [],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-12-01T21:37:00+00:00",
+  "duration_s": 0.04,
+  "counts": null,
+  "output_sha256": "17e869e4fee53b2cbcd359ca754c19ef8a91191d4bd48542a02f7f73f88d18fc",
+  "output_tail": "   \"hold\": 0\n  },\n  \"formal_trial\": {\n   \"footprints\": {\n    \"U4X\": \"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-B\",\n    \"J10X\": \"CONN-SMD_6P-P2.00_WAFER-PH2.0-6P\"\n   }\n  },\n  \"formal_b6\": {\n   \"result\": \"PASS\",\n   \"devices\": 61,\n   \"wired_pads\": 235,\n   \"nc_pads\": 52,\n   \"erc_errors\": 0,\n   \"erc_warnings\": 15\n  },\n  \"u1\": {\n   \"header\": \"C5124634\",\n   \"pins\": 40\n  },\n  \"physical_netlist\": {\n   \"model_devices\": 61,\n   \"physical_devices\": 61,\n   \"blocked\": 0,\n   \"errors\": 0\n  },\n  \"dual_path\": {\n   \"result\": \"MODEL_AHEAD\",\n   \"reason\": \"基线快照仅覆盖 148/202 模型引脚；B6 已按 datasheet 新增必要外围件，路径2 从 netlist.json 重新生成 202/202 全匹配\"\n  },\n  \"slicing\": {\n   \"parts\": 3,\n   \"tool\": \"BambuStudio 02.08.02.61（macOS，命令行切片）\"\n  },\n  \"voice\": {\n   \"audio_files\": 4\n  }\n },\n \"errors\": []\n}"
+}

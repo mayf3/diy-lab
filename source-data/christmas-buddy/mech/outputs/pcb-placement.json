@@ -1,0 +1,902 @@
+{
+  "schema": "cbu-pcb-placement/1.1",
+  "date": "2026-12-02",
+  "board": {
+    "w_mm": 58.0,
+    "h_mm": 66.0,
+    "origin": "left-bottom",
+    "units": "mm"
+  },
+  "coverage": {
+    "netlist": 61,
+    "zone_refs": 61,
+    "placed": 61,
+    "missing": [],
+    "extra": [],
+    "duplicates": [],
+    "ok": true
+  },
+  "placements": [
+    {
+      "ref": "C_AMP1",
+      "x": 48.0,
+      "z": 34.5,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        3.4,
+        1.35
+      ],
+      "source": "manual",
+      "x_mil": 1889.76,
+      "z_mil": 1358.27
+    },
+    {
+      "ref": "C_AMP2",
+      "x": 40.0,
+      "z": 25.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1574.8,
+      "z_mil": 984.25
+    },
+    {
+      "ref": "C_BST",
+      "x": 14.0,
+      "z": 15.0,
+      "rot": 0,
+      "side": "bottom",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 551.18,
+      "z_mil": 590.55
+    },
+    {
+      "ref": "C_BULK",
+      "x": 13.5,
+      "z": 16.6,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        8.84,
+        6.3
+      ],
+      "source": "manual",
+      "x_mil": 531.5,
+      "z_mil": 653.54
+    },
+    {
+      "ref": "C_CT",
+      "x": 14.3,
+      "z": 7.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 562.99,
+      "z_mil": 275.59
+    },
+    {
+      "ref": "C_EN",
+      "x": 13.67,
+      "z": 32.57,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "packed",
+      "x_mil": 538.19,
+      "z_mil": 1282.28
+    },
+    {
+      "ref": "C_ESP1",
+      "x": 2.2,
+      "z": 32.67,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        3.4,
+        1.35
+      ],
+      "source": "packed",
+      "x_mil": 86.61,
+      "z_mil": 1286.22
+    },
+    {
+      "ref": "C_ESP2",
+      "x": 11.03,
+      "z": 32.57,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "packed",
+      "x_mil": 434.25,
+      "z_mil": 1282.28
+    },
+    {
+      "ref": "C_IN",
+      "x": 11.2,
+      "z": 29.8,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        3.4,
+        1.35
+      ],
+      "source": "manual",
+      "x_mil": 440.94,
+      "z_mil": 1173.23
+    },
+    {
+      "ref": "C_INHF",
+      "x": 16.0,
+      "z": 15.0,
+      "rot": 0,
+      "side": "bottom",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 629.92,
+      "z_mil": 590.55
+    },
+    {
+      "ref": "C_LED1",
+      "x": 44.8,
+      "z": 20.5,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1763.78,
+      "z_mil": 807.09
+    },
+    {
+      "ref": "C_LED2",
+      "x": 47.2,
+      "z": 20.5,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1858.27,
+      "z_mil": 807.09
+    },
+    {
+      "ref": "C_LED3",
+      "x": 44.8,
+      "z": 22.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1763.78,
+      "z_mil": 866.14
+    },
+    {
+      "ref": "C_LED4",
+      "x": 47.2,
+      "z": 22.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1858.27,
+      "z_mil": 866.14
+    },
+    {
+      "ref": "C_MIC",
+      "x": 50.8,
+      "z": 57.4,
+      "rot": 0,
+      "side": "bottom",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 2000.0,
+      "z_mil": 2259.84
+    },
+    {
+      "ref": "C_OUT1",
+      "x": 11.85,
+      "z": 27.6,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        4.7,
+        1.7
+      ],
+      "source": "manual",
+      "x_mil": 466.54,
+      "z_mil": 1086.61
+    },
+    {
+      "ref": "C_OUT2",
+      "x": 17.25,
+      "z": 27.6,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        4.7,
+        1.7
+      ],
+      "source": "manual",
+      "x_mil": 679.13,
+      "z_mil": 1086.61
+    },
+    {
+      "ref": "C_U6A",
+      "x": 44.8,
+      "z": 19.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1763.78,
+      "z_mil": 748.03
+    },
+    {
+      "ref": "C_U6B",
+      "x": 47.2,
+      "z": 19.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        1.94,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1858.27,
+      "z_mil": 748.03
+    },
+    {
+      "ref": "D1",
+      "x": 14.5,
+      "z": 11.5,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        6.4,
+        2.6
+      ],
+      "source": "manual",
+      "x_mil": 570.87,
+      "z_mil": 452.76
+    },
+    {
+      "ref": "F1",
+      "x": 7.6,
+      "z": 7.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        4.1,
+        1.7
+      ],
+      "source": "manual",
+      "x_mil": 299.21,
+      "z_mil": 275.59
+    },
+    {
+      "ref": "F2",
+      "x": 45.0,
+      "z": 14.0,
+      "rot": 90,
+      "side": "top",
+      "courtyard": [
+        1.7,
+        4.1
+      ],
+      "source": "manual",
+      "x_mil": 1771.65,
+      "z_mil": 551.18
+    },
+    {
+      "ref": "F3",
+      "x": 47.5,
+      "z": 14.0,
+      "rot": 90,
+      "side": "top",
+      "courtyard": [
+        1.7,
+        4.1
+      ],
+      "source": "manual",
+      "x_mil": 1870.08,
+      "z_mil": 551.18
+    },
+    {
+      "ref": "J1",
+      "x": 12.0,
+      "z": 3.75,
+      "rot": 0,
+      "side": "bottom",
+      "courtyard": [
+        9.85,
+        3.5
+      ],
+      "source": "manual",
+      "x_mil": 472.44,
+      "z_mil": 147.64
+    },
+    {
+      "ref": "J10",
+      "x": 56.0,
+      "z": 45.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        12.0,
+        5.5
+      ],
+      "source": "manual",
+      "x_mil": 2204.72,
+      "z_mil": 1771.65
+    },
+    {
+      "ref": "J4",
+      "x": 39.5,
+      "z": 29.5,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        8.2,
+        5.0
+      ],
+      "source": "manual",
+      "x_mil": 1555.12,
+      "z_mil": 1161.42
+    },
+    {
+      "ref": "J5",
+      "x": 56.0,
+      "z": 10.5,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        8.5,
+        5.0
+      ],
+      "source": "manual",
+      "x_mil": 2204.72,
+      "z_mil": 413.39
+    },
+    {
+      "ref": "J6",
+      "x": 56.0,
+      "z": 19.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        8.5,
+        5.0
+      ],
+      "source": "manual",
+      "x_mil": 2204.72,
+      "z_mil": 748.03
+    },
+    {
+      "ref": "J7",
+      "x": 56.0,
+      "z": 27.5,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        8.5,
+        5.0
+      ],
+      "source": "manual",
+      "x_mil": 2204.72,
+      "z_mil": 1082.68
+    },
+    {
+      "ref": "J8",
+      "x": 56.0,
+      "z": 33.0,
+      "rot": 0,
+      "side": "bottom",
+      "courtyard": [
+        8.5,
+        5.0
+      ],
+      "source": "manual",
+      "x_mil": 2204.72,
+      "z_mil": 1299.21
+    },
+    {
+      "ref": "J9",
+      "x": 3.5,
+      "z": 15.0,
+      "rot": 90,
+      "side": "bottom",
+      "courtyard": [
+        5.5,
+        6.4
+      ],
+      "source": "manual",
+      "x_mil": 137.8,
+      "z_mil": 590.55
+    },
+    {
+      "ref": "L1",
+      "x": 13.1,
+      "z": 23.2,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        7.2,
+        5.7
+      ],
+      "source": "manual",
+      "x_mil": 515.75,
+      "z_mil": 913.39
+    },
+    {
+      "ref": "Q1",
+      "x": 33.0,
+      "z": 40.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        3.0,
+        2.6
+      ],
+      "source": "manual",
+      "x_mil": 1299.21,
+      "z_mil": 1574.8
+    },
+    {
+      "ref": "R_BOOT",
+      "x": 8.35,
+      "z": 32.57,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "packed",
+      "x_mil": 328.74,
+      "z_mil": 1282.28
+    },
+    {
+      "ref": "R_CC1",
+      "x": 6.5,
+      "z": 9.5,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 255.91,
+      "z_mil": 374.02
+    },
+    {
+      "ref": "R_CC2",
+      "x": 9.5,
+      "z": 9.5,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 374.02,
+      "z_mil": 374.02
+    },
+    {
+      "ref": "R_EN",
+      "x": 5.62,
+      "z": 32.57,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "packed",
+      "x_mil": 221.26,
+      "z_mil": 1282.28
+    },
+    {
+      "ref": "R_EN2",
+      "x": 17.35,
+      "z": 29.7,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 683.07,
+      "z_mil": 1169.29
+    },
+    {
+      "ref": "R_FBH",
+      "x": 20.08,
+      "z": 29.7,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 790.55,
+      "z_mil": 1169.29
+    },
+    {
+      "ref": "R_FBL",
+      "x": 14.62,
+      "z": 29.7,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 575.59,
+      "z_mil": 1169.29
+    },
+    {
+      "ref": "R_G",
+      "x": 31.0,
+      "z": 38.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1220.47,
+      "z_mil": 1496.06
+    },
+    {
+      "ref": "R_MIC_SD",
+      "x": 55.5,
+      "z": 58.0,
+      "rot": 0,
+      "side": "bottom",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 2185.04,
+      "z_mil": 2283.46
+    },
+    {
+      "ref": "R_MODE",
+      "x": 49.0,
+      "z": 32.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1929.13,
+      "z_mil": 1259.84
+    },
+    {
+      "ref": "R_ON_PD",
+      "x": 17.0,
+      "z": 7.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 669.29,
+      "z_mil": 275.59
+    },
+    {
+      "ref": "S1",
+      "x": 44.8,
+      "z": 17.3,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1763.78,
+      "z_mil": 681.1
+    },
+    {
+      "ref": "S2",
+      "x": 47.2,
+      "z": 17.3,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1858.27,
+      "z_mil": 681.1
+    },
+    {
+      "ref": "S3",
+      "x": 35.0,
+      "z": 38.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1377.95,
+      "z_mil": 1496.06
+    },
+    {
+      "ref": "SW1",
+      "x": 32.0,
+      "z": 13.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        7.0,
+        4.45
+      ],
+      "source": "manual",
+      "x_mil": 1259.84,
+      "z_mil": 511.81
+    },
+    {
+      "ref": "SW2",
+      "x": 39.6,
+      "z": 13.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        7.0,
+        4.45
+      ],
+      "source": "manual",
+      "x_mil": 1559.06,
+      "z_mil": 511.81
+    },
+    {
+      "ref": "SW3",
+      "x": 32.0,
+      "z": 18.5,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        7.0,
+        4.45
+      ],
+      "source": "manual",
+      "x_mil": 1259.84,
+      "z_mil": 728.35
+    },
+    {
+      "ref": "SW4",
+      "x": 39.6,
+      "z": 18.5,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        7.0,
+        4.45
+      ],
+      "source": "manual",
+      "x_mil": 1559.06,
+      "z_mil": 728.35
+    },
+    {
+      "ref": "SW5",
+      "x": 3.0,
+      "z": 7.0,
+      "rot": 90,
+      "side": "bottom",
+      "courtyard": [
+        3.9,
+        8.8
+      ],
+      "source": "manual",
+      "x_mil": 118.11,
+      "z_mil": 275.59
+    },
+    {
+      "ref": "SW6",
+      "x": 35.0,
+      "z": 62.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        7.0,
+        4.45
+      ],
+      "source": "manual",
+      "x_mil": 1377.95,
+      "z_mil": 2440.94
+    },
+    {
+      "ref": "U1",
+      "x": 25.0,
+      "z": 31.5,
+      "rot": 90,
+      "side": "through",
+      "courtyard": [
+        5.1,
+        51.0
+      ],
+      "source": "manual",
+      "x_mil": 984.25,
+      "z_mil": 1240.16
+    },
+    {
+      "ref": "U2",
+      "x": 46.2,
+      "z": 25.6,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        3.6,
+        3.6
+      ],
+      "source": "manual",
+      "x_mil": 1818.9,
+      "z_mil": 1007.87
+    },
+    {
+      "ref": "U3",
+      "x": 10.2,
+      "z": 48.6,
+      "rot": 90,
+      "side": "top",
+      "courtyard": [
+        18.0,
+        25.5
+      ],
+      "source": "manual",
+      "x_mil": 401.57,
+      "z_mil": 1913.39
+    },
+    {
+      "ref": "U4",
+      "x": 20.5,
+      "z": 21.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        3.8,
+        2.5
+      ],
+      "source": "manual",
+      "x_mil": 807.09,
+      "z_mil": 826.77
+    },
+    {
+      "ref": "U5",
+      "x": 53.0,
+      "z": 60.0,
+      "rot": 0,
+      "side": "bottom",
+      "courtyard": [
+        3.5,
+        2.7
+      ],
+      "source": "manual",
+      "x_mil": 2086.61,
+      "z_mil": 2362.2
+    },
+    {
+      "ref": "U6",
+      "x": 46.5,
+      "z": 10.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        3.8,
+        2.5
+      ],
+      "source": "manual",
+      "x_mil": 1830.71,
+      "z_mil": 393.7
+    },
+    {
+      "ref": "U7",
+      "x": 49.0,
+      "z": 30.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.03,
+        1.14
+      ],
+      "source": "manual",
+      "x_mil": 1929.13,
+      "z_mil": 1181.1
+    },
+    {
+      "ref": "U8",
+      "x": 11.5,
+      "z": 7.0,
+      "rot": 0,
+      "side": "top",
+      "courtyard": [
+        2.4,
+        2.0
+      ],
+      "source": "manual",
+      "x_mil": 452.76,
+      "z_mil": 275.59
+    }
+  ],
+  "mic_port": {
+    "x_mm": 53.781,
+    "z_mm": 60.0,
+    "u5_origin_mm": [
+      53.0,
+      60.0
+    ],
+    "port_offset_mm": 0.781,
+    "pcb_hole_d_mm": 0.5,
+    "note": "端口中心 = U5 原点 + 0.781mm（真实封装 GND 环读回）；U5 翻面后需按 EDA 镜像方向复核"
+  },
+  "overflows": {},
+  "collisions": [],
+  "keepout_violations": [],
+  "keepout_warnings": [
+    {
+      "ref": "U3",
+      "rule": "mount_hole(23.0,63.0) r+3 preferred",
+      "dist": 4.14
+    },
+    {
+      "ref": "U5",
+      "rule": "mount_hole(48.0,63.0) r+3 preferred",
+      "dist": 3.64
+    }
+  ],
+  "ok": true
+}

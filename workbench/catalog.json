@@ -1,0 +1,282 @@
+{
+  "schema": "workbench-catalog/2.0",
+  "title": "硬件工作台",
+  "objective": "把合适的电子 Lab 项目做成可使用的硬件产品：尽量由工厂完成焊接，配合 3D 打印外壳，用户主要负责插接、固定和使用。工作台只呈现从真实工件推导的状态，不维护第二份事实。",
+  "note": "本文件只保存身份与展示信息（标题/分类/路径/文档白名单）。阶段、数量、通过与否全部由 workbench/kernel 从工件、检查回执与决策回执推导；测试会拒绝把状态字段写回这里。",
+  "projects": {
+    "christmas-buddy": {
+      "tagline": "圣诞精灵 AI 机器人：先把电子、机械、软件三条线真实跑通",
+      "category": "M5 发布合同 · 真实 EDA 推进中",
+      "workspace": "source-data/christmas-buddy",
+      "source": {
+        "label": "Christmas Buddy V1 预研与验证线（PR #32–#43）",
+        "url": "https://github.com/mayf3/diy-lab/tree/feat/christmas-buddy-v1-batch4341/source-data/christmas-buddy"
+      }
+    },
+    "space-buddy-r1": {
+      "tagline": "宇航员主题四键键盘：本工作台的第二个真实采用项目",
+      "category": "硬件工程校验器 · 四元组与证据失效",
+      "workspace": "hardware/space-buddy-r1",
+      "source": {
+        "label": "Space Buddy R1 工程（PR #29 线）",
+        "url": "https://github.com/mayf3/diy-lab/tree/feat/hardware-studio-a/hardware/space-buddy-r1"
+      }
+    }
+  },
+  "legacy": [
+    {
+      "name": "HachimoDock",
+      "note": "已有 PCB 复刻研究；四项上游疑点仍 open，未接入内核状态。",
+      "doc": "hachimo-blockers"
+    },
+    {
+      "name": "亲子教学随身记录器",
+      "note": "模块整合路线；最新采购与组装方案在教程站点维护。",
+      "url": "https://diy-lab.mayf3.com/projects/parent-child-recorder/"
+    },
+    {
+      "name": "Christmas Magic Tent / KURA",
+      "note": "结构与装饰项目，电子扩展暂缓；状态在教程站点维护。",
+      "url": "https://diy-lab.mayf3.com/projects/christmas-magic-tent/"
+    },
+    {
+      "name": "SO101 画树机器人",
+      "note": "成熟控制方案，按整机问题推进；未接入内核。",
+      "doc": "robot-workflow"
+    }
+  ],
+  "documents": [
+    {
+      "id": "cb-manifest",
+      "path": "source-data/christmas-buddy/m5_manifest.json",
+      "name": "Christmas Buddy M5 Manifest"
+    },
+    {
+      "id": "cb-release-spec",
+      "path": "source-data/christmas-buddy/release-spec.json",
+      "name": "Release Spec（受控版本输入）"
+    },
+    {
+      "id": "cb-verification",
+      "path": "source-data/christmas-buddy/proof/verification.json",
+      "name": "Lean 验证回执"
+    },
+    {
+      "id": "cb-traceability",
+      "path": "source-data/christmas-buddy/proof/traceability.json",
+      "name": "追溯映射（机器可读）"
+    },
+    {
+      "id": "cb-map",
+      "path": "source-data/christmas-buddy/proof/MAP.md",
+      "name": "模型↔实现 MAP"
+    },
+    {
+      "id": "cb-dag",
+      "path": "source-data/christmas-buddy/tasks/christmas-buddy-v1.tasks.json",
+      "name": "工程任务 DAG"
+    },
+    {
+      "id": "cb-traceability-md",
+      "path": "source-data/christmas-buddy/tasks/traceability.md",
+      "name": "任务书（人读视图）"
+    },
+    {
+      "id": "cb-checker-governance",
+      "path": "source-data/christmas-buddy/reports/04-checker-governance.md",
+      "name": "检查器治理与故障注入"
+    },
+    {
+      "id": "cb-two-layer",
+      "path": "source-data/christmas-buddy/reports/06-two-layer-release-hash.md",
+      "name": "双层 Release 哈希规范"
+    },
+    {
+      "id": "cb-netlist",
+      "path": "source-data/christmas-buddy/eda/netlist.json",
+      "name": "网表模型"
+    },
+    {
+      "id": "lessons",
+      "path": "workbench/knowledge/lessons.json",
+      "name": "工程经验库（机器可读）"
+    },
+    {
+      "id": "env-contract",
+      "path": "workbench/env-contract.json",
+      "name": "环境合同"
+    },
+    {
+      "id": "button-brief",
+      "path": "source-data/agent-button-deck/pcba-v1/product-brief.md",
+      "name": "Button Deck 产品需求"
+    },
+    {
+      "id": "button-interface",
+      "path": "source-data/agent-button-deck/pcba-v1/interface-contract.md",
+      "name": "Button Deck 接口与装配约定"
+    },
+    {
+      "id": "g2-case-taskbook",
+      "path": "source-data/agent-button-deck/pcba-v1/g2-case-cad-taskbook.md",
+      "name": "G2 外壳 CAD 任务书"
+    },
+    {
+      "id": "factory-delivery-plan",
+      "path": "source-data/agent-button-deck/pcba-v1/factory-delivery-plan.md",
+      "name": "工厂代制造交付方案（零焊接）"
+    },
+    {
+      "id": "hachimodock-study",
+      "path": "source-data/agent-button-deck/pcba-v1/reference-studies/hachimodock-study.md",
+      "name": "HachimoDock 参考工程研究"
+    },
+    {
+      "id": "project-routes",
+      "path": "source-data/productization/projects.json",
+      "name": "Lab 产品化路线"
+    },
+    {
+      "id": "eda-environment",
+      "path": "docs/eda/environment-status.json",
+      "name": "EDA 环境验证记录"
+    },
+    {
+      "id": "eda-handbook",
+      "path": "docs/eda/README.md",
+      "name": "EDA 工具链说明"
+    },
+    {
+      "id": "activation-guide",
+      "path": "workbench/activation.md",
+      "name": "在外面取得免费激活文件"
+    },
+    {
+      "id": "hachimo-blockers",
+      "path": "source-data/hachimodock/blockers.csv",
+      "name": "HachimoDock 待核实清单"
+    },
+    {
+      "id": "recorder-bom",
+      "path": "source-data/parent-child-recorder/bom.csv",
+      "name": "记录器历史 BOM（待确认最终部件）"
+    },
+    {
+      "id": "robot-workflow",
+      "path": "source-data/robot-lab-draw-tree/workflow.json",
+      "name": "SO101 工作流"
+    },
+    {
+      "id": "button-concept",
+      "path": "source-data/agent-button-deck/pcba-v1/renders/concept-r1.png",
+      "name": "R1 概念效果图"
+    },
+    {
+      "id": "button-firmware",
+      "path": "source-data/agent-button-deck/pcba-v1/firmware-hid/AgentButtonDeckHID.ino",
+      "name": "HID 固件草稿"
+    },
+    {
+      "id": "r1-revision",
+      "path": "source-data/agent-button-deck/pcba-v1/revision-r1-usb-hid.md",
+      "name": "R1 设计修订（USB HID）"
+    },
+    {
+      "id": "g1-devkitc-sku-check",
+      "path": "source-data/agent-button-deck/pcba-v1/g1-devkitc-sku-check.md",
+      "name": "G1 DevKitC SKU 核查"
+    },
+    {
+      "id": "g1-switch-candidates",
+      "path": "source-data/agent-button-deck/pcba-v1/g1-silent-tactile-candidates.md",
+      "name": "G1 静音段落轴候选与样轴清单"
+    },
+    {
+      "id": "bom-batch1-user",
+      "path": "source-data/agent-button-deck/pcba-v1/bom-batch1-user.md",
+      "name": "第一批采购清单（用户视角）"
+    },
+    {
+      "id": "jlc-dfm-checklist",
+      "path": "source-data/agent-button-deck/pcba-v1/jlc-dfm-checklist.md",
+      "name": "嘉立创工艺确认话术"
+    },
+    {
+      "id": "assembly-guide-draft",
+      "path": "source-data/agent-button-deck/pcba-v1/assembly-guide-draft.md",
+      "name": "组装说明（用户视角草稿）"
+    },
+    {
+      "id": "component-dimensions-registry",
+      "path": "source-data/agent-button-deck/pcba-v1/component-dimensions-registry.md",
+      "name": "实物尺寸统一登记表"
+    },
+    {
+      "id": "cb-selection-table",
+      "path": "source-data/christmas-buddy/eda/selection-table-v2.md",
+      "name": "逐位号选型表 v2"
+    },
+    {
+      "id": "cb-pad-map",
+      "path": "source-data/christmas-buddy/eda/pad-map-v2.md",
+      "name": "物理焊盘映射 v2"
+    },
+    {
+      "id": "cb-formal-receipt",
+      "path": "source-data/christmas-buddy/eda/formal-candidate/receipt.json",
+      "name": "正式库替换回执"
+    },
+    {
+      "id": "cb-dual-path",
+      "path": "source-data/christmas-buddy/eda/dual-path-receipt.json",
+      "name": "EDA 双路径可复现回执"
+    },
+    {
+      "id": "cb-slicing",
+      "path": "source-data/christmas-buddy/mech/outputs/print-coupon/sliced/slicing-receipt.json",
+      "name": "BambuStudio 真实切片回执"
+    },
+    {
+      "id": "cb-voice-demo",
+      "path": "source-data/christmas-buddy/ai/demo-output/reply-20261129-113034.wav",
+      "name": "AI 语音试听（TTS 回复）"
+    }
+  ],
+  "resources": [
+    {
+      "name": "外壳五视图 / G4 联合装配",
+      "url": "/g4-assembly-viewer.html",
+      "detail": "G4-0 三维装配检查（STEP 实算）；与外壳五视图共用查看页。"
+    },
+    {
+      "name": "外壳第一版（可旋转查看）",
+      "url": "/case-r1-viewer.html",
+      "detail": "G2-3 冻结外观原型；占位尺寸不冻结。"
+    },
+    {
+      "name": "免费激活文件",
+      "url": "https://lceda.cn/page/desktop-client-activation",
+      "detail": "登录本人账号获取；工作台不接收激活文件。"
+    },
+    {
+      "name": "官方激活说明",
+      "url": "https://prodocs.lceda.cn/cn/faq/client/",
+      "detail": "官方客户端支持导入文件或粘贴完整激活内容。"
+    },
+    {
+      "name": "嘉立创 EDA 文档",
+      "url": "https://prodocs.lceda.cn/cn/",
+      "detail": "原理图、PCB、工厂装配与导出说明。"
+    },
+    {
+      "name": "EDA 自动化 CLI",
+      "url": "https://prodocs.lceda.cn/cn/api/guide/cli.html",
+      "detail": "当前客户端的原生命令与 MCP 接口。"
+    },
+    {
+      "name": "原来的 Maker Lab",
+      "url": "https://diy-lab.mayf3.com/",
+      "detail": "公开教程站点（8123 / 线上），与本机私有工作台分离。"
+    }
+  ]
+}

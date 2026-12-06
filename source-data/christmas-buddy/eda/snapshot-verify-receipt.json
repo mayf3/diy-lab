@@ -1,0 +1,42 @@
+{
+  "schema": "cbu-eda-snapshot-verify/1.0",
+  "date": "2026-11-29",
+  "steps": [
+    {
+      "step": "① 快照真实工程（剥离账号字段）",
+      "ok": true,
+      "detail": "4 项 / 566344 bytes"
+    },
+    {
+      "step": "①b 快照无账号/昵称泄漏",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "② 恢复到独立目录",
+      "ok": true,
+      "detail": "/var/folders/jh/5k4x44w12ps1kbrch8__f6b80000gp/T/cbu_restore_56dpyrcv"
+    },
+    {
+      "step": "②b 编辑器重开恢复副本并回读 38 器件",
+      "ok": true,
+      "detail": "getAll=38"
+    },
+    {
+      "step": "②c 恢复副本真实网表导出",
+      "ok": true,
+      "detail": "91328 chars"
+    },
+    {
+      "step": "③ 适配器从 netlist.json 全新生成工程",
+      "ok": true,
+      "detail": "1434 records / 452324 bytes / 38 instances"
+    },
+    {
+      "step": "③b 生成工程编辑器回读 38 器件",
+      "ok": true,
+      "detail": "getAll=38"
+    }
+  ],
+  "result": "PASS"
+}

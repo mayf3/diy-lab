@@ -1,0 +1,39 @@
+{
+  "schema": "check-receipt/2.0",
+  "project": "christmas-buddy",
+  "check": "eda_schematic",
+  "description": "真实 EDA 工程只读探针（器件/导线/网表/DRC）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/eda_probe.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "input_changed": false,
+  "inputs": [
+    "scripts/eda_probe.py",
+    "source-data/christmas-buddy/eda/workspace-register.json"
+  ],
+  "input_files": 3,
+  "input_digest": "b92c12e6db705f822bc41915808db2e92590ad2e01dc0437b179867abe438546",
+  "post_input_digest": "b92c12e6db705f822bc41915808db2e92590ad2e01dc0437b179867abe438546",
+  "outputs_declared": [
+    "source-data/christmas-buddy/eda/eda-project.json",
+    "source-data/christmas-buddy/eda/eda-netlist-export.json"
+  ],
+  "external": [
+    "eda_project"
+  ],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-12-01T20:14:24+00:00",
+  "duration_s": 3.59,
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "total": 1
+  },
+  "output_sha256": "9fca36aead07080038fd9d4d94118a74b327205e943cba0afd78100199ad565c",
+  "output_tail": "[PASS] EDA project: 40 器件 / 页级导线 150 / 54 网 / 网络符号 0\n  证据: source-data/christmas-buddy/eda/eda-project.json\n  网表摘要: source-data/christmas-buddy/eda/eda-netlist-export.json\n  状态: connected — 真实导出 54 网 / 引脚级连接已导出"
+}

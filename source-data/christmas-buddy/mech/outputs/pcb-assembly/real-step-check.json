@@ -1,0 +1,269 @@
+{
+  "schema": "cbu-pcb-step-shell/1.0",
+  "generated_at": "2026-12-02T04:42:20+00:00",
+  "step": {
+    "path": "/tmp/cb_formal_b6_pcb.step",
+    "bytes": 32075337,
+    "sha256": "19526b215c555aeaf0fe1b98e16ca7f311671aa5d2c966424a2b9d67a007233a"
+  },
+  "transform": {
+    "x": "x_eda - w/2",
+    "y": "z_eda - t/2",
+    "z": "y_eda + z0",
+    "w_mm": 58.0,
+    "h_mm": 66.0,
+    "t_mm": 1.6,
+    "z0_mm": 10.0,
+    "note": "线性部分为镜射（det=-1），OCCT gp_Trsf.SetMirror 实现"
+  },
+  "solids": {
+    "total": 269,
+    "used_volume_gt_0.05": 108,
+    "board_found": true
+  },
+  "stats": {
+    "board_bbox": {
+      "xmin": -28.987,
+      "xmax": 28.987,
+      "ymin": -0.8,
+      "ymax": 0.8,
+      "zmin": 10.013,
+      "zmax": 75.988,
+      "xlen": 57.975,
+      "ylen": 1.6,
+      "zlen": 65.975
+    },
+    "front_max_y": 11.64,
+    "back_min_y": -7.7,
+    "overhang_x": [
+      -35.201,
+      33.0
+    ],
+    "overhang_z": [
+      10.9,
+      74.601
+    ],
+    "tallest_front": [
+      {
+        "bbox": {
+          "xmin": -6.5,
+          "xmax": -1.5,
+          "ymin": -4.2,
+          "ymax": 11.64,
+          "zmin": 15.85,
+          "zmax": 67.16,
+          "xlen": 5.0,
+          "ylen": 15.84,
+          "zlen": 51.31
+        },
+        "volume_mm3": 2585.3
+      },
+      {
+        "bbox": {
+          "xmin": -19.15,
+          "xmax": -11.85,
+          "ymin": 0.8,
+          "ymax": 8.5,
+          "zmin": 23.3,
+          "zmax": 29.9,
+          "xlen": 7.3,
+          "ylen": 7.7,
+          "zlen": 6.6
+        },
+        "volume_mm3": 246.2
+      },
+      {
+        "bbox": {
+          "xmin": 21.0,
+          "xmax": 33.0,
+          "ymin": 0.8,
+          "ymax": 6.5,
+          "zmin": 16.35,
+          "zmax": 24.35,
+          "xlen": 12.0,
+          "ylen": 5.7,
+          "zlen": 8.0
+        },
+        "volume_mm3": 178.6
+      },
+      {
+        "bbox": {
+          "xmin": 21.0,
+          "xmax": 33.0,
+          "ymin": 0.8,
+          "ymax": 6.5,
+          "zmin": 24.85,
+          "zmax": 32.85,
+          "xlen": 12.0,
+          "ylen": 5.7,
+          "zlen": 8.0
+        },
+        "volume_mm3": 178.6
+      },
+      {
+        "bbox": {
+          "xmin": 21.0,
+          "xmax": 33.0,
+          "ymin": 0.8,
+          "ymax": 6.5,
+          "zmin": 33.35,
+          "zmax": 41.35,
+          "xlen": 12.0,
+          "ylen": 5.7,
+          "zlen": 8.0
+        },
+        "volume_mm3": 178.6
+      }
+    ],
+    "deepest_back": [
+      {
+        "bbox": {
+          "xmin": -27.1,
+          "xmax": -24.9,
+          "ymin": -7.7,
+          "ymax": -2.0,
+          "zmin": 13.1,
+          "zmax": 18.9,
+          "xlen": 2.2,
+          "ylen": 5.7,
+          "zlen": 5.8
+        },
+        "volume_mm3": 33.8
+      },
+      {
+        "bbox": {
+          "xmin": 21.0,
+          "xmax": 33.0,
+          "ymin": -6.5,
+          "ymax": -0.8,
+          "zmin": 39.15,
+          "zmax": 47.15,
+          "xlen": 12.0,
+          "ylen": 5.7,
+          "zlen": 8.0
+        },
+        "volume_mm3": 178.6
+      },
+      {
+        "bbox": {
+          "xmin": -27.95,
+          "xmax": -24.05,
+          "ymin": -4.7,
+          "ymax": -0.789,
+          "zmin": 12.599,
+          "zmax": 21.401,
+          "xlen": 3.9,
+          "ylen": 3.911,
+          "zlen": 8.801
+        },
+        "volume_mm3": 18.9
+      },
+      {
+        "bbox": {
+          "xmin": -6.5,
+          "xmax": -1.5,
+          "ymin": -4.2,
+          "ymax": 11.64,
+          "zmin": 15.85,
+          "zmax": 67.16,
+          "xlen": 5.0,
+          "ylen": 15.84,
+          "zlen": 51.31
+        },
+        "volume_mm3": 2585.3
+      },
+      {
+        "bbox": {
+          "xmin": -21.47,
+          "xmax": -12.53,
+          "ymin": -4.05,
+          "ymax": 0.05,
+          "zmin": 10.9,
+          "zmax": 18.8,
+          "xlen": 8.94,
+          "ylen": 4.1,
+          "zlen": 7.9
+        },
+        "volume_mm3": 125.9
+      }
+    ],
+    "esp32_antenna": {
+      "bbox": {
+        "xmin": -35.201,
+        "xmax": -9.7,
+        "ymin": 0.8,
+        "ymax": 3.91,
+        "zmin": 49.599,
+        "zmax": 67.601,
+        "xlen": 25.501,
+        "ylen": 3.11,
+        "zlen": 18.002
+      },
+      "volume_mm3": 1002.4
+    }
+  },
+  "schemes": {
+    "scheme_a": {
+      "interference_mm3": 0.146,
+      "hits": [
+        {
+          "interference_mm3": 0.146,
+          "bbox": {
+            "xmin": -35.201,
+            "xmax": -34.933,
+            "ymin": 0.81,
+            "ymax": 1.61,
+            "zmin": 66.072,
+            "zmax": 67.6,
+            "xlen": 0.268,
+            "ylen": 0.8,
+            "zlen": 1.528
+          }
+        }
+      ],
+      "result": "CONTACT_REVIEW"
+    },
+    "scheme_b": {
+      "interference_mm3": 0.0,
+      "hits": [],
+      "result": "PASS"
+    }
+  },
+  "antenna_clearance": [
+    {
+      "shift_x_mm": 0.0,
+      "interference_mm3": 0.146
+    },
+    {
+      "shift_x_mm": 0.5,
+      "interference_mm3": 0.0
+    },
+    {
+      "shift_x_mm": 1.0,
+      "interference_mm3": 0.0
+    },
+    {
+      "shift_x_mm": 1.5,
+      "interference_mm3": 0.0
+    },
+    {
+      "shift_x_mm": 2.0,
+      "interference_mm3": 0.0
+    }
+  ],
+  "preview": {
+    "svg": "source-data/christmas-buddy/mech/outputs/pcb-assembly/real-pcb-scheme_a-iso.svg",
+    "png": "source-data/christmas-buddy/mech/outputs/pcb-assembly/real-pcb-scheme_a-iso.png",
+    "note": "前壳移除；只保留板体与体积≥50mm³的器件；线框是 CAD 几何预览，不是实物照片"
+  },
+  "result": "CONTACT_REVIEW",
+  "caveats": [
+    "模型级检查，不是实物测量；0.146mm³ 量级接触需首板/卡尺复核",
+    "build_common_core() 的 ESP32 盒未按 rot=90 旋转（18×25.5 vs 真实 25.5×18，中心约差 2.45mm）；本回执只报告真实 STEP，未改该模型",
+    "U1 排母/J1 USB-C 的 STEP 3D 模型与机械包络存在高度/深度差异，需按 C 编号核对",
+    "STEP 为 EDA 4.1.105 导出，含器件 3D 模型；模型与实物可能有公差",
+    "未检查丝印/铜层（体积≈0），只检查板体 + 器件实体",
+    "机械侧 speaker/button_board/star_module/mic 仍是简化包络；其中 mic/esp32 与真实 STEP 的同名实体重叠属重复表示，不记为碰撞",
+    "不改变 PCB/外壳；不构成制造授权，仍 HOLD"
+  ]
+}

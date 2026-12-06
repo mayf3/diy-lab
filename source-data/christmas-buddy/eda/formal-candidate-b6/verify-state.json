@@ -1,0 +1,57 @@
+{
+  "schema": "cbu-formal-verify/1.0",
+  "generated_at": "2026-12-02T02:29:41+08:00",
+  "candidate": "~/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "model_devices": 61,
+  "exported_refs": 61,
+  "pin_mismatches": [],
+  "unexpected_export_nets": [],
+  "identity_missing": [],
+  "drc": {
+    "errors": 0,
+    "warnings": 15,
+    "by_rule": {
+      "SHOWDANDLING": 12,
+      "ATTRMATCHCODE": 1,
+      "CHECKFLOATPIN": 2
+    }
+  },
+  "pcb": {
+    "updated": true,
+    "method": "importChanges(force=true) + API placement",
+    "components": 61,
+    "nets": 57,
+    "board_mm": [
+      58.0,
+      66.0
+    ],
+    "mount_holes": 2,
+    "placement_plan": "mech/outputs/pcb-placement.json",
+    "placement_deviation_mil": 0.0,
+    "drc_state": "failed",
+    "drc_total": 234,
+    "drc_spacing": 0,
+    "drc_no_connection": 234,
+    "evidence": [
+      "pcb-applied.json",
+      "pcb-drc.json",
+      "pcb-readback.json"
+    ],
+    "mount_hole_mm": 2.2,
+    "mount_hole_mil": 86.614,
+    "logical_pads": 287,
+    "pad_net_records": 298,
+    "pad_level_readback": "PASS",
+    "board_outline_ok": true,
+    "holes_ok": true,
+    "placement_ok": true,
+    "drc_by_rule": {
+      "Common": 234
+    },
+    "drc_by_type": {
+      "SMD Pad": 203,
+      "TH Pad": 31
+    },
+    "candidate_snapshot_sha256": "8132461b83cff5988aaf3624a214a8f44889f9975f1cb6043e09e9b305bbb7b5"
+  }
+}

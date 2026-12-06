@@ -1,0 +1,32 @@
+{
+ "created_at": "2026-11-29T07:21:11",
+ "tool": "3.11.14",
+ "freecad_version": "1.1.4.20260928 (Git shallow).Unknown.2026/09/28 13:46:34.(HEAD detached at 4fd3bf320).4fd3bf320d9566a27e60069fc8387448aaa3a094",
+ "execution_result": {
+  "ok": true,
+  "failed": []
+ },
+ "checks_failed_list": [],
+ "inputs": {
+  "model_script_sha256": "35d5603dbbd3ad031fd2fcade18f0c7f9ab8f22d3f0f7a8b7dd6a8cd4c700024",
+  "checker_sha256": "312f26675b46659343ff1b87bee32da744988c2b9bd1db7f9e97bfbbe68358f5",
+  "draft_json_sha256": "a8a5b7fb2f6641460afe52739f499093d86b027085be0f5a91d35f147e4d07dd"
+ },
+ "outputs": {
+  "step_sha256::body": "d5c8de1a4c1dadb7e7df76fcc083d5a1a490f9b9cf233c19c4a35b9cbdb47b5b",
+  "step_sha256::base": "75d1ec99a421e7bac32f852a09e6f3da2e219529ba0c5cc3ed3ef39025f2aa61",
+  "step_sha256::carrier": "715231061872e12794344df0ee9c00a35fa74bfcc30d5ef113006b888d48fdc7",
+  "step_sha256::header-j1": "773ba1b758e875afab3059d26947c1d039bd4b3463e532a9c8ea78bc2e3a5f10",
+  "step_sha256::header-j3": "30f1ab12a6c63d40f7220ba9ea032aa4d4922be9db769d3aa1557fc3facda57b",
+  "step_sha256::devkitc": "4aebabd366999b890a2d9b4d57e84738c8409187a2e50b28876563d7607ef998",
+  "step_sha256::switch-k1": "5cab4228271cd693b3aea4ab0ff2653dd86a30d8207b69abda5b9751cb680eac",
+  "step_sha256::switch-k2": "6ef6f86e95eb726d58b4a31accb5c6686b642dd8043c8a999ff936c97f73923f",
+  "step_sha256::switch-k3": "f6a0d4526454222eac6800a318326ec414b90b13c9ca35aabf4bd63d615fb999",
+  "step_sha256::switch-k4": "a32a9a46d236d2ffc8b171a8bf8e9458b7425f76b9cb4b0fb2016ab01210ad9f",
+  "step_sha256::cap-a": "332c59b2bd1ab619bc528860cfca11796bbc28aa43a3ccede38a0b5d3e6abe8c",
+  "step_sha256::cap-b": "b93e57318d0e21381b3bfe832a474b0d63c97ce5670f191b4d4324a762028aef",
+  "step_sha256::cap-c": "d05851ae312f3f37bf302ab03f02c3807b0245a8a6a84a80f7b6678889c662d2",
+  "step_sha256::cap-d": "5d59b50c52f0e463adf2c3169de3cd28e4f594a8247ed1395efafa97277b54f3"
+ },
+ "checks_sha256": "e71bb9b7fe4f9b4e66101994564d5c617d4a5d31c6be4f3d80817c63d3fef659"
+}

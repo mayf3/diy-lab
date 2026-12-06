@@ -1,0 +1,39 @@
+{
+  "schema": "check-receipt/2.0",
+  "project": "christmas-buddy",
+  "check": "eda_netlist_consistency",
+  "description": "真实 EDA 导出网表 ↔ 设计模型逐引脚比较（不以 net 数判完成）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/check_eda_netlist.py"
+  ],
+  "exit_code": 1,
+  "status": "FAIL",
+  "input_changed": false,
+  "inputs": [
+    "scripts/check_eda_netlist.py",
+    "source-data/christmas-buddy/eda/netlist.json",
+    "source-data/christmas-buddy/eda/workspace-register.json"
+  ],
+  "input_files": 4,
+  "input_digest": "d399299f08f42c5ff8fd1793bfc6e5cef51f4fc1e1d09f82f95f6b75a2920e3d",
+  "post_input_digest": "d399299f08f42c5ff8fd1793bfc6e5cef51f4fc1e1d09f82f95f6b75a2920e3d",
+  "outputs_declared": [
+    "source-data/christmas-buddy/eda/exports/"
+  ],
+  "external": [
+    "eda_project"
+  ],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7"
+  },
+  "started_at": "2026-12-01T20:14:17+00:00",
+  "duration_s": 3.57,
+  "counts": {
+    "passed": 1,
+    "failed": 1,
+    "total": 2
+  },
+  "output_sha256": "89e2d43b44144559daae0f91036b556458e7e6dbd32097650c6b85b3562e2e11",
+  "output_tail": "[PASS] 真实导出: Netlist_Schematic1_2026-12-02.enet (91328B, sha256=4d1a8a586f9e…) 38 器件 / 150/150 引脚有网\n[FAIL] pin 级比较: EDA 150 vs 模型 202，差异 54 引脚 / 13 网；报告 source-data/christmas-buddy/eda/exports/netlist-compare.json\n  GND: 模型缺 23，EDA 多 0，净不同 1\n  5V_LED_EXT: 模型缺 1，EDA 多 0，净不同 0\n  I2S_PCM_DIN: 模型缺 1，EDA 多 0，净不同 0\n  3V3_MCU: 模型缺 7，EDA 多 0，净不同 0\n  BUCK_SW: 模型缺 1，EDA 多 0，净不同 0\n  5V_MAIN: 模型缺 6，EDA 多 0，净不同 1"
+}

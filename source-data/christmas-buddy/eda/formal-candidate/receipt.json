@@ -1,0 +1,11 @@
+{
+  "schema": "cbu-formal-replace/1.1",
+  "generated_at": "2026-11-29T04:53:37+00:00",
+  "result": "INVALID",
+  "candidate": "~/Documents/LCEDA-Pro/projects/CB-Formal-Candidate/ChristmasBuddy-V1.eprj3",
+  "reason": "replace API 返回 ok 但不改变 Device/Symbol/Footprint 身份：U4 替换后重开仍为旧 component 9b51…、footprint 为空（见 eda/trials/u4-trial-*.json）。30 次 replace 不能作为成功证据；正式重建必须使用 add(libraryUuid,name) 路径（见 u4-j10-trial）。",
+  "replaced": [],
+  "skipped": [],
+  "pin_net_mismatches": [],
+  "superseded_by": "eda/trials/u4-j10-trial-*.json（add 路径真实封装持久化）"
+}

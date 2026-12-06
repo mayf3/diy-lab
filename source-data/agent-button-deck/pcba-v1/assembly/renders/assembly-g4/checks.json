@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "failed": [],
+ "checks": {
+  "两两干涉=0（除设计内接合）": true,
+  "bad_pairs_detail": "none",
+  "DevKitC 底面元件高于地板": true,
+  "载板底=母排顶（焊接接触）": true,
+  "母排底=引脚停止面": true,
+  "轴顶=草案推导": true,
+  "键帽在轴顶之上（stub 接合）": true,
+  "轴体上部穿过键孔（15.6<24.4 允许）": true,
+  "键区×插座区 XY 重叠但 Z 分离（堆叠成立）": true,
+  "USB 插头包络×壳体=0（开孔通过）": true,
+  "USB 插头包络×底座=0（裙壁缺口生效）": true,
+  "插头尖端抵达连接器对接面（≤0.6mm）": true,
+  "DevKitC 整体在地板之上": true,
+  "支承柱顶=载板底（19.2）": true,
+  "负向：人为平移制造干涉可检出": true,
+  "负向：DevKitC 下坠穿地板可检出": true
+ },
+ "measured": {
+  "pair_interference_mm3": {
+   "body~base(designed-fit)": 6.122
+  },
+  "clearances": {
+   "dev_bottom_gap_to_floor": 3.0,
+   "hdr_bottom": 10.7,
+   "carrier_bottom": 19.2,
+   "carrier_top": 20.8,
+   "switch_top": 32.4,
+   "cap_top": 41.6,
+   "usb_reach_mm": 0.05
+  },
+  "designed_engagement_mm3": {
+   "switch-k1~cap-a": 121.48,
+   "switch-k2~cap-c": 121.48,
+   "switch-k3~cap-b": 121.48,
+   "switch-k4~cap-d": 121.48
+  }
+ },
+ "note": "全部数值从 STEP 实际几何重算（check_assembly.py），参数仅作期望值对比"
+}

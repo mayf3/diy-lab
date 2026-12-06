@@ -1,0 +1,314 @@
+{
+  "schema": "cbu-pcb-layout-prep/3.1",
+  "date": "2026-12-02",
+  "supersedes": "3.0（B7 版：C_VBUS 已不存在、15 个位号无分区、ESP32/排母区重叠、Pi 65/30 方向与排母矛盾）；3.1 为 B7-D4 麦克风背面安装修订",
+  "coordinate_contract": {
+    "pcb_local": "origin=板左下角；x 0→58 向右，z 0→66 向上；front=+Y（器件面），back=−Y",
+    "global_mech": "x_g = x_local − 29；z_g = z_local + 10（PCB z0=10 站立在体内）；front=+Y",
+    "side": "PCB 竖装：58(X)×66(Z)，厚 1.6，2 层 1oz",
+    "pi_orientation": "Pi Zero 2 W 为 30(X)×65(Z)×4.2(Y)，长边沿 Z 与 2×20 排母一致；B7 的 pi.w=65/d=30 为方向错误，本版更正"
+  },
+  "coverage_rule": "每个 netlist 位号必须在且只在一个 zone 出现；zone 不得引用网表不存在的位号。由 scripts/pcb_layout_plan.py 强制校验。",
+  "mic_port": {
+    "u5_origin_local_mm": [53.0, 60.0],
+    "port_local_mm": [53.781, 60.0],
+    "port_offset_mm": 0.781,
+    "pcb_hole_d_mm": 0.5,
+    "pcb_hole_pad_mm": 0.8,
+    "mount": "U5/C_MIC/R_MIC_SD 背面；端口朝板下声孔；正面仅声管法兰",
+    "source": "DS-000069 Rev1.2 Figure 15 + 嘉立创封装 GND 环读回（2026-12-02）"
+  },
+  "mounting": {
+    "bottom": "底边插入底座槽：槽宽 2.0mm vs 板厚 1.6+2×0.2 公差（临界项，打印轮实测后冻结）；z_local 0–2 禁器件",
+    "top": "2×M2.5 沉头螺钉柱：PCB 孔 Ø2.2 + 沉头 Ø4.5×90°（正面进）；局部 (23,63) 与 (48,63)；背面塑料柱 Ø5×6（壳体 CAD 下轮建模——assembly_check 仍标 UNKNOWN 的『螺丝柱』项由此解）",
+    "keepouts": [
+      {
+        "around": "mount holes",
+        "clearance_mm": 3.0
+      },
+      {
+        "around": "bottom edge slot",
+        "z_local": "0–2 禁器件，0–4 禁过孔"
+      },
+      {
+        "around": "ESP32 天线",
+        "rect": [
+          0,
+          18,
+          58,
+          66
+        ],
+        "note": "天线端 Keepout Zone 禁铜/禁器件/禁过孔（模组图 3.1/7.1）"
+      },
+      {
+        "around": "mic 声孔",
+        "rect": [
+          51.2,
+          54.8,
+          58.6,
+          61.4
+        ],
+        "note": "前壳 Ø2.2 声孔 + 板下 Ø0.5 NPTH 声孔 + 正面 Ø2.0 声管法兰；法兰投影区禁前侧器件/走线，板下声孔周围禁铜"
+      }
+    ],
+    "bom_link": "B25：M2.5 自攻 ×4（合壳）+ M2.5 沉头 ×2（PCB 顶边柱）——BOM 早已一致，作废的只是 B6 布局假设"
+  },
+  "zones": [
+    {
+      "name": "pi_header",
+      "refs": [
+        "U1"
+      ],
+      "rect": [
+        20.0,
+        30.0,
+        6.0,
+        57.0
+      ],
+      "side": "through",
+      "note": "2×20 排母 THT 51×5.1×8.5；旋转 90° 使长边沿 Z；体 x_local 22.45–27.55；Pi 反扣背面 x_local 10–40、z_local 4–69（30×65）"
+    },
+    {
+      "name": "esp32",
+      "refs": [
+        "U3",
+        "C_ESP1",
+        "C_ESP2",
+        "R_EN",
+        "C_EN",
+        "R_BOOT"
+      ],
+      "rect": [
+        0.0,
+        18.0,
+        31.5,
+        61.5
+      ],
+      "side": "front",
+      "note": "模组 18×25.5 天线朝上（z_local 58–66 Keepout）；U3 占 z 36–61.5，去耦件放 z 32–35 一排"
+    },
+    {
+      "name": "usb_c_power",
+      "refs": [
+        "J1",
+        "F1",
+        "D1",
+        "R_CC1",
+        "R_CC2",
+        "R_ON_PD",
+        "SW5",
+        "U8",
+        "C_CT"
+      ],
+      "rect": [
+        0.0,
+        16.0,
+        0.0,
+        11.0
+      ],
+      "side": "back+front",
+      "note": "USB-C 背面（−Y，对后壳开口 x_g=−17→x_local 12）；F1/D1/R_CC1/R_CC2 紧贴 VBUS/CC；TPS22965/C_CT/R_ON_PD 正面近边；SW5 后壳拨杆开口（壳体下轮核对）"
+    },
+    {
+      "name": "buck_3v3",
+      "refs": [
+        "C_BULK",
+        "C_IN",
+        "C_INHF",
+        "U4",
+        "L1",
+        "C_OUT1",
+        "C_OUT2",
+        "C_BST",
+        "R_FBH",
+        "R_FBL",
+        "R_EN2"
+      ],
+      "rect": [
+        9.0,
+        22.0,
+        12.0,
+        31.8
+      ],
+      "side": "front",
+      "note": "功率环最小化；L1 6×6×4.5、C_BULK Ø6.3×7.7 高件；与排母体（x≥22.45）留 ≥0.95mm"
+    },
+    {
+      "name": "amp_speaker",
+      "refs": [
+        "U2",
+        "C_AMP1",
+        "C_AMP2",
+        "J4",
+        "R_MODE",
+        "U7"
+      ],
+      "rect": [
+        38.0,
+        50.0,
+        24.0,
+        34.0
+      ],
+      "side": "front",
+      "note": "J4 出线到前壳 Ø28 喇叭（z_g=39，B7-D3 为星星灯让 0.5mm）；右缘 x50–58 让给 LED 链接插件；EP 过孔阵列；远离 mic"
+    },
+    {
+      "name": "mic",
+      "refs": [
+        "U5",
+        "C_MIC",
+        "R_MIC_SD"
+      ],
+      "rect": [
+        50.0,
+        56.0,
+        57.0,
+        63.0
+      ],
+      "side": "back",
+      "note": "B7-D4 已改：ICS-43434 底端口，U5/C_MIC/R_MIC_SD 全部贴 PCB 背面；端口经板下 Ø0.5 NPTH 声孔（局部 53.781,60）到正面 Ø2.0 声管，再到前壳 Ø2.2 声孔（x_g=24.781,z_g=70）。U5 原点局部 53,60；端口在封装 +X 侧 0.781mm。正面只留声管法兰（Ø6），mic 区前侧不得放器件"
+    },
+    {
+      "name": "led_chain",
+      "refs": [
+        "J5",
+        "J6",
+        "J7",
+        "J8"
+      ],
+      "rect": [
+        50.0,
+        58.0,
+        8.0,
+        32.0
+      ],
+      "side": "front+back",
+      "note": "右缘 4P 卧贴出线到前壳模组；J5/J6/J7 正面 z≈10.5/19/27.5（引脚排沿 Z，出线朝 +X）；J8 DNP 背面 z≈33 对位；C_LED1–4 移到 led_buffer_power 统一去耦"
+    },
+    {
+      "name": "debug_j9",
+      "refs": [
+        "J9"
+      ],
+      "rect": [
+        0.0,
+        7.0,
+        11.0,
+        17.0
+      ],
+      "side": "back",
+      "note": "SH1.0 对后壳/底座检修口（开口下轮定）"
+    },
+    {
+      "name": "satellite_j10",
+      "refs": [
+        "J10"
+      ],
+      "rect": [
+        50.0,
+        58.2,
+        38.0,
+        52.0
+      ],
+      "side": "front",
+      "note": "6P 出线到前壳按键卫星板（B7-D3 改为 26×14 @z_g=17.5，避开 Ø28 喇叭；J10 仍在右缘 z_local 38–52，排线约 35mm）；SW1–4 主板件与本座二选一装配"
+    },
+    {
+      "name": "boot_sw6",
+      "refs": [
+        "SW6"
+      ],
+      "rect": [
+        30.0,
+        40.0,
+        60.0,
+        64.5
+      ],
+      "side": "front",
+      "note": "BOOT 侧键在顶边操作区；避让螺丝孔 keepout（≥3mm）"
+    },
+    {
+      "name": "reserved_sw1_4",
+      "refs": [
+        "SW1",
+        "SW2",
+        "SW3",
+        "SW4"
+      ],
+      "rect": [
+        28.5,
+        43.5,
+        10.0,
+        22.0
+      ],
+      "side": "front",
+      "note": "装配轮决定：卫星板方案则 DNP（J10 出线），主板方案则占此区；不冻结"
+    },
+    {
+      "name": "mute_gate",
+      "refs": [
+        "Q1",
+        "R_G",
+        "S3"
+      ],
+      "rect": [
+        30.0,
+        40.0,
+        36.0,
+        44.0
+      ],
+      "side": "front",
+      "note": "默认静音门：R_G 上拉→Q1 导通→SD=0；S3 仅方案 B 贴装（DNP）；靠近 U2 的 SD_MODE"
+    },
+    {
+      "name": "led_buffer_power",
+      "refs": [
+        "U6",
+        "S1",
+        "S2",
+        "C_U6A",
+        "C_U6B",
+        "F2",
+        "F3",
+        "C_LED1",
+        "C_LED2",
+        "C_LED3",
+        "C_LED4"
+      ],
+      "rect": [
+        44.0,
+        50.0,
+        8.0,
+        24.0
+      ],
+      "side": "front",
+      "note": "U6 电平缓冲 + S1/S2 数据源选择；F2（2A hold）主 LED 保护、F3（1A hold）扩展保护；C_U6A/B 贴 VCCA/VCCB；C_LED1–4 各自接口去耦"
+    }
+  ],
+  "routing": {
+    "5v_main": "≥2mm 等效铺铜（全白 2.28A）；USB-C→F1→U8→分配，回路 GND 完整",
+    "5v_led": "≥1.2mm 或铺铜；C_LED×3 靠各自接口",
+    "5v_led_ext": "≥0.8mm（V1 DNP）",
+    "3v3_mcu": "≥0.8mm；C_OUT×2 紧贴 U4 输出，第三枚预留位（DC-bias 义务）",
+    "amp_out": "SPK_P/N 短等长远离 mic；EP 4×0.3mm 过孔",
+    "i2s": "短走线；SD 下拉 R_MIC_SD 靠 U5",
+    "gnd": "整面铺铜；功放/麦克风/功率分区单点汇合；USB-C 壳地策略维持 J1 EH→GND"
+  },
+  "assembly_interlocks": [
+    "USB-C 插头包络已由 mech assembly_check PASS（recess≤15mm）；B7 只锁定 PCB 位置，插头再入深度在壳体冻结轮复核",
+    "按键卫星板/星灯/喇叭都在前壳（不在 PCB）——由 J10/J7/J4 出线；线长在装配轮核对",
+    "Pi 反扣背面：x_local 10–40、z_local 4–69、y<0；PCB 背面 z_local 4–34 内禁高件（>3mm）",
+    "Pi 65mm 长边沿 Z；B7 装配脚本的 65(X)×30(Z) 包络作废，本版按 30(X)×65(Z) 复核",
+    "麦克风 B7-D4：U5/C_MIC/R_MIC_SD 背面；U5 端口经板下 Ø0.5 声孔到正面 Ø2.0 声管法兰（Ø6）；正面 mic 区禁器件"
+  ],
+  "gaps": [
+    "EDA 内实际摆放：B7 已用官方 importChanges(force=true) 生成 61 器件 PCB；本版布局由 scripts/pcb_layout_plan.py 参数化生成并写回",
+    "壳体螺丝柱/加强筋未建模（T-MEC UNKNOWN）——孔位契约已给，壳体下轮建模",
+    "后壳 SW5 拨杆开口与 USB-C 开口的同壳开孔未核对（壳体冻结轮）",
+    "Pi 安装孔与 PCB 顶边 M2.5 柱的相对位置需按 Pi 官方机械图核对（本轮按排母中心对齐，未取得 Pi 孔位坐标）",
+    "声学：声管按 scheme_a 内壁裁切；scheme_b 短约 1.3mm 由软垫圈补偿；漏气率/频响未实测"
+  ],
+  "layout_image": "mech/outputs/pcb-floorplan.svg（参数化规划图，由 scripts/pcb_floorplan.py 生成）",
+  "placement_plan": "mech/outputs/pcb-placement.json（由 scripts/pcb_layout_plan.py 生成并写回 EDA）",
+  "assembly_preview": "mech/outputs/pcb-assembly/（cadquery 真实布尔：PCB+包络 vs 壳 STEP）"
+}

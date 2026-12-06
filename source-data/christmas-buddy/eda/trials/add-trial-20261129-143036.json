@@ -1,0 +1,98 @@
+{
+  "schema": "cbu-add-trial/1.0",
+  "time": "20261129-143036",
+  "device": {
+    "uuid": "e171418f30a04756a7362a03b38a8c1d",
+    "name": "TPS563201DDCR",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "symbolUuid": "c4f119a0088b4132bdc9bf3b99ecd08d",
+    "footprintUuid": "47d9e12405e949c2b190fdcf22199fbb"
+  },
+  "add": {
+    "ok": true,
+    "value": {
+      "primitiveId": "f642c46ba32e149f",
+      "designator": "U99"
+    }
+  },
+  "identity": {
+    "component": {
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "uuid": "4c0b08d289b7f6a3",
+      "name": "TPS563201DDCR"
+    },
+    "symbol": {
+      "uuid": "757f7878546788e8",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "TPS563201DDCR"
+    },
+    "footprint": {
+      "uuid": "b2065c898d76c8a1",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "name": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR"
+    }
+  },
+  "pins": [
+    {
+      "n": "1",
+      "name": "GND",
+      "x": -50,
+      "y": 10
+    },
+    {
+      "n": "2",
+      "name": "SW",
+      "x": -50,
+      "y": 0
+    },
+    {
+      "n": "3",
+      "name": "VIN",
+      "x": -50,
+      "y": -10
+    },
+    {
+      "n": "4",
+      "name": "VFB",
+      "x": 50,
+      "y": -10
+    },
+    {
+      "n": "5",
+      "name": "EN",
+      "x": 50,
+      "y": 0
+    },
+    {
+      "n": "6",
+      "name": "VBST",
+      "x": 50,
+      "y": 10
+    }
+  ],
+  "wire": {
+    "ok": true,
+    "value": {
+      "primitiveId": "e827e8f8c6287767",
+      "net": "5V_MAIN"
+    }
+  },
+  "exported": {
+    "props": {
+      "Device": "4c0b08d289b7f6a3",
+      "Footprint": "b2065c898d76c8a1",
+      "FootprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+      "DeviceName": "TPS563201DDCR",
+      "Name": "={Manufacturer Part}"
+    },
+    "pins": {
+      "1": "",
+      "2": "",
+      "3": "5V_MAIN",
+      "4": "I2S_PCM_DOUT",
+      "5": "I2S_PCM_DIN",
+      "6": "I2S_PCM_FS"
+    }
+  },
+  "importChanges_sig": "async importChanges(t,i=!1){return await T.extensionApiMessageBus2.rpcCall(\"extensionApi.PCB_Document.importChanges\",{uuid:t,force:i})}"
+}

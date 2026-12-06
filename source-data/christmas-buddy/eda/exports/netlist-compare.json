@@ -1,0 +1,183 @@
+{
+  "schema": "eda-netlist-compare/1.0",
+  "generated_at": "2026-12-01T20:14:20+00:00",
+  "export": {
+    "file": "source-data/christmas-buddy/eda/exports/Netlist_Schematic1_2026-12-02.enet",
+    "sha256": "4d1a8a586f9ee4b9d41178fe2d2f0baeab3cb45490e83219aaf848c11d727fa3",
+    "bytes": 91328
+  },
+  "eda_stats": {
+    "components": 38,
+    "pins": 150,
+    "pins_with_net": 150
+  },
+  "designators": {
+    "in_model_not_eda": [
+      "C_AMP1",
+      "C_AMP2",
+      "C_BST",
+      "C_BULK",
+      "C_CT",
+      "C_ESP1",
+      "C_ESP2",
+      "C_IN",
+      "C_INHF",
+      "C_LED1",
+      "C_LED2",
+      "C_LED3",
+      "C_LED4",
+      "C_MIC",
+      "C_OUT1",
+      "C_OUT2",
+      "C_U6A",
+      "C_U6B",
+      "R_BOOT",
+      "R_MIC_SD",
+      "R_ON_PD",
+      "S3",
+      "U8"
+    ],
+    "in_eda_not_model": []
+  },
+  "eda_pin_nets": 150,
+  "model_pin_nets": 202,
+  "mismatched_pins": 54,
+  "mismatched_nets": 13,
+  "detail": {
+    "GND": {
+      "in_model_not_eda": [
+        "C_AMP1.2",
+        "C_AMP2.2",
+        "C_BULK.2",
+        "C_CT.2",
+        "C_ESP1.2",
+        "C_ESP2.2",
+        "C_IN.2",
+        "C_INHF.2",
+        "C_LED1.2",
+        "C_LED2.2",
+        "C_LED3.2",
+        "C_LED4.2",
+        "C_MIC.2",
+        "C_OUT1.2",
+        "C_OUT2.2",
+        "C_U6A.2",
+        "C_U6B.2",
+        "R_MIC_SD.2",
+        "R_ON_PD.1",
+        "S3.2",
+        "U2.EP",
+        "U8.EP",
+        "U8.GND"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": [
+        "R_G.2"
+      ]
+    },
+    "5V_LED_EXT": {
+      "in_model_not_eda": [
+        "C_LED4.1"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": []
+    },
+    "I2S_PCM_DIN": {
+      "in_model_not_eda": [
+        "R_MIC_SD.1"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": []
+    },
+    "3V3_MCU": {
+      "in_model_not_eda": [
+        "C_ESP1.1",
+        "C_ESP2.1",
+        "C_MIC.1",
+        "C_OUT1.1",
+        "C_OUT2.1",
+        "C_U6A.1",
+        "R_BOOT.1"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": []
+    },
+    "BUCK_SW": {
+      "in_model_not_eda": [
+        "C_BST.2"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": []
+    },
+    "5V_MAIN": {
+      "in_model_not_eda": [
+        "C_AMP1.1",
+        "C_AMP2.1",
+        "C_BULK.1",
+        "C_IN.1",
+        "C_INHF.1",
+        "U8.VOUT"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": [
+        "SW5.2"
+      ]
+    },
+    "5V_F": {
+      "in_model_not_eda": [
+        "U8.VBIAS",
+        "U8.VIN"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": []
+    },
+    "5V_LED": {
+      "in_model_not_eda": [
+        "C_LED1.1",
+        "C_LED2.1",
+        "C_LED3.1",
+        "C_U6B.1"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": []
+    },
+    "MAIN_ON": {
+      "in_model_not_eda": [
+        "R_ON_PD.2",
+        "U8.ON"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": []
+    },
+    "BOOT_BTN": {
+      "in_model_not_eda": [
+        "R_BOOT.2"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": []
+    },
+    "CT_TP": {
+      "in_model_not_eda": [
+        "C_CT.1",
+        "U8.CT"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": []
+    },
+    "AMP_FORCE_GATE": {
+      "in_model_not_eda": [
+        "S3.1"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": []
+    },
+    "BUCK_BOOT": {
+      "in_model_not_eda": [
+        "C_BST.1"
+      ],
+      "in_eda_not_model": [],
+      "both_different_net": []
+    }
+  },
+  "note": "以真实编辑器导出的 pinInfoMap.net 为准；不以 net 数>0 作为完成判据。差异明细见 detail：in_model_not_eda / in_eda_not_model / both_different_net。"
+}

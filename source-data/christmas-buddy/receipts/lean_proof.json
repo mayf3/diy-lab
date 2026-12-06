@@ -1,0 +1,37 @@
+{
+  "schema": "check-receipt/2.0",
+  "project": "christmas-buddy",
+  "check": "lean_proof",
+  "description": "Lean 编译 + 公理白名单审计（含生成文件）",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "source-data/christmas-buddy/proof/verify_proof.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "input_changed": false,
+  "inputs": [
+    "source-data/christmas-buddy/proof/verify_proof.py",
+    "source-data/christmas-buddy/proof/src/",
+    "source-data/christmas-buddy/proof/Axioms.lean",
+    "source-data/christmas-buddy/proof/lakefile.toml",
+    "source-data/christmas-buddy/proof/lake-manifest.json",
+    "source-data/christmas-buddy/proof/lean-toolchain"
+  ],
+  "input_files": 10,
+  "input_digest": "94a77effab636dfb92d4c93b7226c9627e4da624ed0480d1f04cd5d173068388",
+  "post_input_digest": "94a77effab636dfb92d4c93b7226c9627e4da624ed0480d1f04cd5d173068388",
+  "outputs_declared": [
+    "source-data/christmas-buddy/proof/verification.json"
+  ],
+  "external": [],
+  "toolchain": {
+    "python": "/opt/homebrew/bin/python3.14@3.14.7",
+    "lean": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)"
+  },
+  "started_at": "2026-12-01T20:12:54+00:00",
+  "duration_s": 0.31,
+  "counts": null,
+  "output_sha256": "c07a8ae0ceed2cc72500cd7f0c19ca5e1eb5496f684e806d5f87c0c056ce36fd",
+  "output_tail": "lean verification: PASS — 52 theorems, 0 violations"
+}

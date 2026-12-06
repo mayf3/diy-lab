@@ -1,0 +1,19 @@
+{
+  "schema": "cbu-pi40-map/1.0",
+  "checked_on": "2026-11-29",
+  "source": "Raspberry Pi 官方文档 Raspberry Pi GPIO pinout（40-pin header）https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio",
+  "rule": "BCM 逻辑名只能映射到官方物理针号；不得把 BCM18 直接当 PCB 焊盘号。载板侧物理焊盘 = 2×20 排母 pad(1..40)，与官方针号 1:1。",
+  "header": {"c_number": "C19679440", "device": "2222", "pads": 40, "note": "2.54mm 2×20 排母；JLC 库存 0（#47），需外购/预焊方案"},
+  "power": {"5V": [2, 4], "3V3": [1, 17], "GND": [6, 9, 14, 20, 25, 30, 34, 39]},
+  "reserved": {"ID_SD": 27, "ID_SC": 28, "note": "EEPROM ID 保留针，载板不得占用"},
+  "bcm_to_pin": {
+    "BCM0": 27, "BCM1": 28, "BCM2": 3, "BCM3": 5, "BCM4": 7, "BCM5": 29, "BCM6": 31,
+    "BCM7": 26, "BCM8": 24, "BCM9": 21, "BCM10": 19, "BCM11": 23, "BCM12": 32, "BCM13": 33,
+    "BCM14": 8, "BCM15": 10, "BCM16": 36, "BCM17": 11, "BCM18": 12, "BCM19": 35, "BCM20": 38,
+    "BCM21": 40, "BCM22": 15, "BCM23": 16, "BCM24": 18, "BCM25": 22, "BCM26": 37, "BCM27": 13
+  },
+  "assembly_options": [
+    {"id": "presoldered", "label": "Pi 端预焊排针 + 载板排母", "note": "免焊接装配；需购买预焊排针版或请商家加焊"},
+    {"id": "solderless", "label": "免焊压接/排线替代", "note": "仅原型验证，不作为 V1 量产装配"}
+  ]
+}

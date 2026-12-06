@@ -1,0 +1,49 @@
+{
+  "schema": "cbu-eda-render/1.0",
+  "generated_at": "2026-12-02T04:32:06+00:00",
+  "candidate": "~/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "session": "3e995b90-463f-4f40-a5c9-f4dad9952f93",
+  "pcb_uuid": "2397a69efa01f6e9",
+  "method": "dmt_Pcb.getAllPcbsInfo → dmt_EditorControl.openDocument → waitForDocumentReady → zoomToAllPrimitives → getCurrentRenderedAreaImage → sys_FileSystem.saveFileToFileSystem",
+  "notes": [
+    "原始图含编辑器标尺/网格；蓝色飞线=未布线 No Connection，不是走线",
+    "这是画布渲染，不是制造 Gerber/贴片图；DRC 未 PASS"
+  ],
+  "full": {
+    "path": "source-data/christmas-buddy/eda/formal-candidate-b6/render/pcb-top-full.png",
+    "width": 1474,
+    "height": 804,
+    "bytes": 345840,
+    "sha256": "55c29aacc73b9724d9beb34f8e3af763378ab0769d0e8151ce074ca1aab9b3ae"
+  },
+  "crop": {
+    "path": "source-data/christmas-buddy/eda/formal-candidate-b6/render/pcb-top.png",
+    "width": 850,
+    "height": 804,
+    "bytes": 321628,
+    "sha256": "96af97adf483fe922d9c8235098e87da100c893731dbf3c16f6feb9e1ba435fa",
+    "box": {
+      "tool": "sips",
+      "x": 350,
+      "y": 0,
+      "width": 850,
+      "height": 804
+    }
+  },
+  "step": {
+    "path": "/tmp/cb_formal_b6_pcb.step",
+    "bytes": 32075337,
+    "sha256": "19526b215c555aeaf0fe1b98e16ca7f311671aa5d2c966424a2b9d67a007233a",
+    "size_reported": 32075337,
+    "committed": false,
+    "note": "32MB 级二进制不入 Git；本回执记哈希，重建命令见脚本"
+  },
+  "board_state": {
+    "components": 61,
+    "nets": 57,
+    "no_connection": 234,
+    "spacing_errors": 2,
+    "drc_state": "failed",
+    "state": "PLACED_UNROUTED"
+  }
+}
