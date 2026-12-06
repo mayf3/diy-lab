@@ -132,6 +132,27 @@ class GateNegativeTests(unittest.TestCase):
         self.fx.write_bom(rows)
         self.assertRejected("B20H")
 
+    def test_modify_nondevice_c_number_in_table(self):
+        """#4730386570：改非网表项（B23）的 C 号必须被拒绝。"""
+        t = self.fx.json("eda/selection-table.json")
+        row = next(r for r in t["rows"] if r["ref"] == "B23")
+        row["c_number"] = "C999999999"
+        self.fx.write("eda/selection-table.json", t)
+        self.assertRejected("B23")
+
+    def test_modify_nondevice_c_number_in_matrix(self):
+        t = self.fx.json("eda/selection-matrix.json")
+        row = next(n for n in t["non_devices"] if n["bom_id"] == "B23")
+        row["c_number"] = "C888888888"
+        self.fx.write("eda/selection-matrix.json", t)
+        self.assertRejected("B23")
+
+    def test_delete_nondevice_row(self):
+        t = self.fx.json("eda/selection-table.json")
+        t["rows"] = [r for r in t["rows"] if r["ref"] != "B24"]
+        self.fx.write("eda/selection-table.json", t)
+        self.assertRejected("B24")
+
     def test_generator_splits_mixed_group(self):
         """生成器必须拆分混组，不隐藏 HOLD 成员（修复后的正向行为）。"""
         m = self.fx.json("eda/selection-matrix.json")

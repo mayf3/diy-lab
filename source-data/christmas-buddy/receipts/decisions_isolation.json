@@ -9,19 +9,19 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T06:46:57+00:00",
-  "duration_s": 1.41,
+  "started_at": "2026-12-02T01:41:21+00:00",
+  "duration_s": 0.89,
   "counts": {
     "passed": 5,
     "failed": 0,
     "total": 5
   },
-  "tree_digest": "88bfdfaa80c3576bbbe4ebfdd0b13d9fa2c546130ec16ad8c3d3f2ea94c17b99",
+  "tree_digest": "c809c4816bbc91d658767afc8d012ba830807d444d4e512679e6e9e82fe4b266",
   "tree_files": 3,
   "scope": [
-    "workbench/serve.py",
-    "workbench/kernel/gates.py",
-    "workbench/test_decisions_isolation.py"
+    "../workbench/serve.py",
+    "../workbench/kernel/gates.py",
+    "../workbench/test_decisions_isolation.py"
   ],
   "python": "/opt/homebrew/bin/python3.14",
   "output_sha256": "70bd885d3b53b0cc7255946123e39d1484c60ad77692f3fb02033ce5490bbfbc",

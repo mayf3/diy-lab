@@ -51,6 +51,14 @@
       "stock": 8983740,
       "url": "https://www.lcsc.com/product-detail/_C131394.html"
     },
+    "C135363": {
+      "refs": [
+        "F2"
+      ],
+      "model": "ASMD1812-160",
+      "stock": 3392,
+      "url": "https://www.lcsc.com/product-detail/_C135363.html"
+    },
     "C137952": {
       "refs": [
         "R_MODE"
@@ -82,6 +90,14 @@
       "model": "0Ω 0402 (GAIN strap)",
       "stock": 11839107,
       "url": "https://www.lcsc.com/product-detail/_C17168.html"
+    },
+    "C207840": {
+      "refs": [
+        "L1"
+      ],
+      "model": "SLO0630H4R7MTT",
+      "stock": 15175,
+      "url": "https://www.lcsc.com/product-detail/_C207840.html"
     },
     "C22355741": {
       "refs": [
@@ -142,6 +158,18 @@
       "stock": 20718,
       "url": "https://www.lcsc.com/product-detail/_C3029431.html"
     },
+    "C318884": {
+      "refs": [
+        "SW1",
+        "SW2",
+        "SW3",
+        "SW4",
+        "SW6"
+      ],
+      "model": "TS-1187A-B-A-B",
+      "stock": 558579,
+      "url": "https://www.lcsc.com/product-detail/_C318884.html"
+    },
     "C5149201": {
       "refs": [
         "B23"
@@ -150,6 +178,14 @@
       "stock": 139422,
       "url": "https://www.lcsc.com/product-detail/_C5149201.html"
     },
+    "C53055320": {
+      "refs": [
+        "J9"
+      ],
+      "model": "SH1.0mm-4P-WT",
+      "stock": 20911,
+      "url": "https://www.lcsc.com/product-detail/_C53055320.html"
+    },
     "C5378720": {
       "refs": [
         "B24"
@@ -157,6 +193,14 @@
       "model": "SK6812 星形模组",
       "stock": 96544,
       "url": "https://www.lcsc.com/product-detail/_C5378720.html"
+    },
+    "C5656610": {
+      "refs": [
+        "U5"
+      ],
+      "model": "ICS-43434",
+      "stock": 8960,
+      "url": "https://www.lcsc.com/product-detail/_C5656610.html"
     },
     "C6119932": {
       "refs": [
@@ -171,6 +215,22 @@
       "stock": 57616,
       "url": "https://www.lcsc.com/product-detail/_C6119932.html"
     },
+    "C70078": {
+      "refs": [
+        "F3"
+      ],
+      "model": "nSMD075",
+      "stock": 9702,
+      "url": "https://www.lcsc.com/product-detail/_C70078.html"
+    },
+    "C70170": {
+      "refs": [
+        "F1"
+      ],
+      "model": "SL1206300",
+      "stock": 3052,
+      "url": "https://www.lcsc.com/product-detail/_C70170.html"
+    },
     "C722763": {
       "refs": [
         "J5",
@@ -181,6 +241,14 @@
       "model": "PH2.0-4P",
       "stock": 58000,
       "url": "https://www.lcsc.com/product-detail/_C722763.html"
+    },
+    "C722765": {
+      "refs": [
+        "J10"
+      ],
+      "model": "PH2.0-6P-LT",
+      "stock": 840,
+      "url": "https://www.lcsc.com/product-detail/_C722765.html"
     },
     "C7843": {
       "refs": [
@@ -217,19 +285,7 @@
     }
   },
   "hold": {
-    "U1": "采购走官方/代理渠道（非立创 SMT）；40P 物理引脚映射与排母选型待落图（B16 排母 HOLD）",
-    "U5": "INMP441 SMT 库存 0；ICS-43434 为 datasheet 级替代候选（引脚功能对应 WS/SCK/SD/VDD/GND/LR，落图前须以替代手册复核焊盘与方向）；声孔朝外壳 Ø2.2 孔",
-    "L1": "候选库存过低且电感值待核；需重新检索 4.7µH/≥2A/0630",
-    "F1": "PTC 选型未核（B12）",
-    "F2": "PTC 选型未核（B12）",
-    "F3": "PTC 选型未核（B12）",
-    "SW1": "K1 说话；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
-    "SW2": "K2 重复；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
-    "SW3": "K3 魔法；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
-    "SW4": "K4 晚安；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
-    "SW6": "BOOT；JLC 内部件无 C 号身份 → HOLD（需替换为有 C 号 6×6 轻触或确认 JLC 内部件可用性）",
-    "J9": "调试 UART 座；需重新检索有 C 号供货",
-    "J10": "按键卫星板座；B17 仅覆盖 4P，6P 需单独核"
+    "U1": "采购走官方/代理渠道（非立创 SMT）；40P 物理引脚映射与排母选型待落图（B16 排母 HOLD）"
   },
   "alternates": {
     "U5": "ICS-43434 C5656610 库存 9734（datasheet 级替代候选，落图前复核 L/R 与焊盘）"

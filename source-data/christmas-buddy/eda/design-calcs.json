@@ -1,6 +1,6 @@
 {
-  "schema": "cbu-design-calcs/1.0",
-  "date": "2026-11-29",
+  "schema": "cbu-design-calcs/1.1",
+  "date": "2026-11-30",
   "inputs": {
     "vin": 5.0,
     "vin_min": 4.75,
@@ -9,28 +9,50 @@
     "fsw": 580000.0,
     "vref_tps": 0.768,
     "led_count": 32,
-    "led_iavg_ma": 12
+    "led_iavg_ma": 60,
+    "led_count_onboard": 22,
+    "led_count_max": 32,
+    "led_soft_cap_ratio": 0.6,
+    "iout_actual_max_a": 0.3514
   },
   "buck": {
     "duty": "D=Vout/Vin=0.660",
     "inductor_ripple": "ΔI_L=(Vin−Vout)·Vout/(Vin·L·fsw)=(1.7×3.3)/(5×4.7e−6×5.8e5)=0.412A",
     "inductor_peak": "I_L,pk=Iout+ΔI/2=1.5+0.206=1.71A → L 选型 Isat≥2.5A（降额 1.46×），Rdc 影响效率",
-    "output_ripple": "ΔV=ΔI/(8·fsw·C)=0.41/(8×5.8e5×44e−6)=2.0mV（22µF×2，含 X5R 直流偏压降额取 50%）",
-    "input_cap_rms": "I_rms≈Iout·√(D(1−D))=1.5×0.474=0.71A → 10µF/25V X7R + 0.1µF（0805 降额 ≥6µF@5V）",
+    "output_ripple": "ΔV=ΔI/(8·fsw·C)=0.412/(8×5.8e5×22e−6)=4.0mV（2×22µF 含 X5R 直流偏压降额取 50% → 22µF 有效；v1.0 的 2.0mV 误用 44µF）",
+    "input_cap_rms": "设计包线 Iout=1.5A：I_rms≈0.71A；实际最大 3V3 负载 0.351A：≈0.167A → 10µF/25V X7R + 0.1µF（0805 降额 ≥6µF@5V）",
     "fb_divider": "Vout=Vref(1+R_FBH/R_FBL) → 3.30=0.768(1+33k/10k)；误差：1% 电阻 + Vref ±1.5% → ±2.2%",
     "boot_cap": "VBST–SW 0.1µF/25V（datasheet 参考值）",
     "layout": [
       "输入电容紧贴 VIN/GND，SW 走线短且宽",
       "FB 取样点在输出电容之后，远离 SW 节点",
       "电感下方禁走信号（datasheet 布局要点）"
-    ]
+    ],
+    "inductor_actual": "实际峰值 0.351+0.206=0.558A；Isat 2.5A 留 4.5×；设计包线 1.71A 留 1.46×",
+    "iout_actual_max_a": 0.3514,
+    "peak_actual_a": 0.558,
+    "vout_ripple_mv": 4.0,
+    "c_out_uf_effective": 22
   },
   "led_rail": {
-    "peak_current": "32×12mA=384mA（全白全亮）；刷新瞬态由 C_LBULK 470µF 供，0.1µF×4 高频",
-    "bulk_check": "允许 ΔV=200mV 时 470µF 供 ΔQ=94µC，对应 384mA 下约 0.24ms——覆盖 SK6812 复位/刷新窗口"
+    "peak_current": "22×60mA=1320mA（板载全白硬件最坏）；软件帽 0.6 → 792mA；接树灯 32 颗需帽 ≤0.5",
+    "bulk_check": "ΔQ=470µF×200mV=94µC；792mA → 119µs（>80µs 复位窗口）；1320mA → 71µs（<80µs，禁止全白长亮）",
+    "count_basis": "板载 22（9+9+4）+ 预留树灯 10 = 最多 32",
+    "count_onboard": 22,
+    "count_max": 32,
+    "onboard_full_white_ma": 1320,
+    "onboard_soft_capped_ma": 792,
+    "bulk_coverage_us_soft_cap": 118.7,
+    "bulk_coverage_us_full_white": 71.2
   },
   "usb_input": {
     "vbus_caps": "10µF/16V + 0.1µF（热插浪涌，配 D1 SMAJ5.0A）",
     "cc": "Rd 5.1k×2（v0.3 在位）→ 5V/3A 适配器识别"
-  }
+  },
+  "authority": "eda/power-authority.json（本文件数值必须与之一致）",
+  "checks": [
+    "LED 软帽为强制项（bulk 覆盖窗口约束）",
+    "树灯扩展需降帽到 ≤0.5",
+    "USB 常规最坏 ≤2.5A；硬件最坏 2.64A 仅理论组合，固件禁止"
+  ]
 }

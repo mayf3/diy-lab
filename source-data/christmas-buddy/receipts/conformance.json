@@ -10,10 +10,10 @@
   ],
   "exit_code": 0,
   "status": "PASS",
-  "started_at": "2026-11-29T06:46:58+00:00",
-  "duration_s": 0.05,
+  "started_at": "2026-12-02T01:41:22+00:00",
+  "duration_s": 0.07,
   "counts": null,
-  "tree_digest": "94908202cc166373abf6794b91686e8074bf230a4442f0ce83a8d1b45250c590",
+  "tree_digest": "487badae9a8c718ef050e6d3f35c9a34359b1851856353cf510918e74d706546",
   "tree_files": 4,
   "scope": [
     "proof/traceability.json",

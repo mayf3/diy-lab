@@ -1,0 +1,41 @@
+{
+  "schema": "cbu-autorouting-probe/1.0",
+  "time": "2026-12-02T00:28:10+00:00",
+  "input": "eda/pcb-r1/project-snapshot-r1.zip",
+  "input_sha256": "054eaff019d4af239a5a2c6f86bb70fc57603c34769e3dc5976621fff86bd27e",
+  "method": "LCEDA-Pro open --headless false（GUI 会话）；未调用 autoRouting",
+  "editor": "嘉立创EDA(专业版) V4.1.105",
+  "ready_states": [
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\"",
+    "\"notLoaded\""
+  ],
+  "conclusion": "BLOCKED_NOT_LOADED",
+  "pcb_uuid": "15d0d7a1f0d78044",
+  "session": "dd685b2c-376e-43f6-a369-e866046dcabb",
+  "open_document": "15d0d7a1f0d78044@979cb41c51fb323e6b329d68bb19232c3623cea685064458e11573bc381cfa6e",
+  "pcb_info": "{\"itemType\":\"PCB\",\"uuid\":\"15d0d7a1f0d78044\",\"name\":\"PCB2\",\"parentProjectUuid\":\"979cb41c51fb323e6b329d68bb19232c3623cea685064458e11573bc381cfa6e\",\"parentBoardName\":\"Board1_1\"}",
+  "counts": {
+    "comps": 58,
+    "pads": 239,
+    "lines": 0,
+    "vias": 0
+  }
+}

@@ -1,0 +1,4987 @@
+{
+  "schema": "cbu-netlist/0.3",
+  "product": "christmas-buddy-v1",
+  "date": "2026-11-29",
+  "architecture": "A（Pi Zero 2 W + ESP32-S3 协处理器；方案 B 变化点以 flag 标注）",
+  "datasheet_facts": {
+    "esp32_en": "ESP32-S3 WROOM-1 Datasheet §Pin Definitions: EN High=on/Low=off，不得悬空；§DC Characteristics: VIH=0.75×VDD1，绝对上限 VDD1+0.3V；§Strapping: tSU=0ms/tH=3ms",
+    "max98357_sd": "MAX98357A Datasheet §SD_MODE and shutdown operation: 内部 RPD 92–108kΩ；RLARGE(kΩ)=222.2×VDDIO−100 → (L+R)/2 模式，VDDIO=3.3V → 633.3kΩ；比较点 B0=0.16V/B1=0.77V/B2=1.4V (typ)；GAIN_SLOT=GND→+12dB（官方正文）",
+    "lvc1t45": "TI SCES515N: DIR=L: B→A / DIR=H: A→B；DIR 参考 VCCA，VIH(DIR)=2V@3–3.6V；VCC isolation：任一 VCC=GND 两端口高阻"
+  },
+  "led_chain": {
+    "stages": [
+      {
+        "net": "LED_DIN",
+        "module": "J5",
+        "leds": [
+          0,
+          8
+        ]
+      },
+      {
+        "net": "LED_CHAIN1",
+        "module": "J6",
+        "leds": [
+          9,
+          17
+        ]
+      },
+      {
+        "net": "LED_CHAIN2",
+        "module": "J7",
+        "leds": [
+          18,
+          21
+        ]
+      },
+      {
+        "net": "LED_CHAIN3",
+        "module": "J8",
+        "leds": [
+          22,
+          31
+        ]
+      }
+    ],
+    "max_leds": 32,
+    "refresh_ms": 1.01,
+    "note": "WS2812/SK6812 位时长 1.25µs×24bit=30µs/颗 @800kHz"
+  },
+  "amp_sd_arbitration": {
+    "design": "BCM25 → R_MODE 620k → SD 节点；Q1（ESP32 IO17 门控）拉低强制静音；SD 内部 100k 下拉提供默认 shutdown（官方）",
+    "cases": {
+      "Pi 高": "V_SD=3.3×100/720=0.458V ∈ (0.16,0.77) → (L+R)/2 模式，输出开",
+      "Pi 低": "节点 0V → shutdown",
+      "Pi 悬空/死机": "内部 100k 下拉 → 0V → shutdown（安全默认）",
+      "ESP32 强制（K4）": "Q1 导通 → 0V；Pi 高仅灌 3.3/620k=5.3µA，无争用应力",
+      "ESP32 死机": "R_G 下拉 → Q1 截止 → Pi 正常控制"
+    }
+  },
+  "devices": [
+    {
+      "ref": "U1",
+      "part": "Raspberry Pi Zero 2 W",
+      "mpn": "RP3A0（SC0542）",
+      "kind": "module",
+      "note": "512MB；云 AI/音频主控；USB 数据不接",
+      "attrs": {},
+      "pins": {
+        "P5V1": {
+          "pin": "P5V1",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "2A 额定",
+          "flag": null
+        },
+        "P5V2": {
+          "pin": "P5V2",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "2A 额定",
+          "flag": null
+        },
+        "GND1": {
+          "pin": "GND1",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "BCM18": {
+          "pin": "BCM18",
+          "net": "I2S_PCM_CLK",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "BCM19": {
+          "pin": "BCM19",
+          "net": "I2S_PCM_FS",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "BCM20": {
+          "pin": "BCM20",
+          "net": "I2S_PCM_DIN",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "BCM21": {
+          "pin": "BCM21",
+          "net": "I2S_PCM_DOUT",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "BCM25": {
+          "pin": "BCM25",
+          "net": "AMP_EN_PI",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "高=允许发声((L+R)/2 模式)；低/悬空=静音；经 R_MODE 隔离",
+          "flag": null
+        },
+        "BCM23": {
+          "pin": "BCM23",
+          "net": "BTN_K1",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": "up",
+          "note": "",
+          "flag": null
+        },
+        "BCM24": {
+          "pin": "BCM24",
+          "net": "BTN_K2",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": "up",
+          "note": "",
+          "flag": null
+        },
+        "BCM8": {
+          "pin": "BCM8",
+          "net": "BTN_K3",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": "up",
+          "note": "",
+          "flag": null
+        },
+        "BCM7": {
+          "pin": "BCM7",
+          "net": "BTN_K4",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": "up",
+          "note": "晚安，最高优先",
+          "flag": null
+        },
+        "BCM14": {
+          "pin": "BCM14",
+          "net": "UART_PI_TX",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "BCM15": {
+          "pin": "BCM15",
+          "net": "UART_ESP_TX",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "BCM10": {
+          "pin": "BCM10",
+          "net": "LED_PI",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "仅方案B"
+        },
+        "BCM6": {
+          "pin": "BCM6",
+          "net": "PI_RUNNING_N",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "心跳",
+          "flag": null
+        },
+        "BCM2": {
+          "pin": "BCM2",
+          "net": "I2C_SDA",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": "up",
+          "note": "",
+          "flag": "预留"
+        },
+        "BCM3": {
+          "pin": "BCM3",
+          "net": "I2C_SCL",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": "up",
+          "note": "",
+          "flag": "预留"
+        },
+        "BCM5": {
+          "pin": "BCM5",
+          "net": "P_LED_BUF_EN",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "预留"
+        },
+        "BCM26": {
+          "pin": "BCM26",
+          "net": "SPARE_GPIO",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "预留"
+        },
+        "P3V3": {
+          "pin": "P3V3",
+          "net": "3V3_PI",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "仅方案B"
+        }
+      },
+      "pin_list": [
+        "P5V1",
+        "P5V2",
+        "GND1",
+        "BCM18",
+        "BCM19",
+        "BCM20",
+        "BCM21",
+        "BCM25",
+        "BCM23",
+        "BCM24",
+        "BCM8",
+        "BCM7",
+        "BCM14",
+        "BCM15",
+        "BCM10",
+        "BCM6",
+        "BCM2",
+        "BCM3",
+        "BCM5",
+        "BCM26",
+        "P3V3"
+      ]
+    },
+    {
+      "ref": "U2",
+      "part": "MAX98357A",
+      "mpn": "MAX98357AETE+（C 编号待核）",
+      "kind": "ic",
+      "note": "I2S Class-D，3W@4Ω 上限，V1 软件限 1W",
+      "attrs": {},
+      "pins": {
+        "VDD": {
+          "pin": "VDD",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "GND": {
+          "pin": "GND",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "SD_MODE": {
+          "pin": "SD_MODE",
+          "net": "AMP_SD",
+          "dir": "IN",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "内部 100kΩ 下拉（官方 92–108kΩ）；<0.16V=shutdown；0.16–0.77V=(L+R)/2 模式；本设计经 R_MODE 620k 上拉到 3.3V 逻辑 → 0.458V=(L+R)/2 单声道",
+          "flag": null
+        },
+        "GAIN": {
+          "pin": "GAIN",
+          "net": "GAIN_STRAP",
+          "dir": "IN",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "经 U7 接 GND=+12dB（官方正文）",
+          "flag": null
+        },
+        "DIN": {
+          "pin": "DIN",
+          "net": "I2S_PCM_DOUT",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": true,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "BCLK": {
+          "pin": "BCLK",
+          "net": "I2S_PCM_CLK",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": true,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "LRC": {
+          "pin": "LRC",
+          "net": "I2S_PCM_FS",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": true,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "OUTP": {
+          "pin": "OUTP",
+          "net": "SPK_P",
+          "dir": "OUT",
+          "vdom": "5V_AUDIO",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "OUTN": {
+          "pin": "OUTN",
+          "net": "SPK_N",
+          "dir": "OUT",
+          "vdom": "5V_AUDIO",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "VDD",
+        "GND",
+        "SD_MODE",
+        "GAIN",
+        "DIN",
+        "BCLK",
+        "LRC",
+        "OUTP",
+        "OUTN"
+      ]
+    },
+    {
+      "ref": "U7",
+      "part": "GAIN 脚接地带",
+      "mpn": "0Ω 跨接（或直接铺铜）",
+      "kind": "passive",
+      "note": "12dB 固定增益（官方接法），音量由软件控制",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "GAIN_STRAP",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "U5",
+      "part": "INMP441",
+      "mpn": "INMP441（C 编号待核）",
+      "kind": "ic",
+      "note": "底端口 MEMS 麦，声学密封垫 + 前壳 Ø2.2 孔",
+      "attrs": {},
+      "pins": {
+        "VDD": {
+          "pin": "VDD",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "GND": {
+          "pin": "GND",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "SCK": {
+          "pin": "SCK",
+          "net": "I2S_PCM_CLK",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "WS": {
+          "pin": "WS",
+          "net": "I2S_PCM_FS",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "SD": {
+          "pin": "SD",
+          "net": "I2S_PCM_DIN",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "LRSL": {
+          "pin": "LRSL",
+          "net": "GND",
+          "dir": "IN",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "左声道帧输出",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "VDD",
+        "GND",
+        "SCK",
+        "WS",
+        "SD",
+        "LRSL"
+      ]
+    },
+    {
+      "ref": "U3",
+      "part": "ESP32-S3-WROOM-1-N8R2",
+      "mpn": "C 编号待核（扩展库）",
+      "kind": "module",
+      "note": "方案 B：本器件 DNP",
+      "attrs": {},
+      "pins": {
+        "3V3": {
+          "pin": "3V3",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "EN": {
+          "pin": "EN",
+          "net": "MCU_EN",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": "up",
+          "note": "官方：不得悬空；R_EN 上拉到 3V3_MCU（VIH=0.75×VDD1，5V 域违规）+ C_EN 1µF，RC=10ms>tH 3ms",
+          "flag": null
+        },
+        "GND": {
+          "pin": "GND",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "RXD0": {
+          "pin": "RXD0",
+          "net": "UART_PI_TX",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "TXD0": {
+          "pin": "TXD0",
+          "net": "UART_ESP_TX",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "IO4": {
+          "pin": "IO4",
+          "net": "LED_DIN_RAW",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "RMT 驱动眼/星/树灯链",
+          "flag": null
+        },
+        "IO6": {
+          "pin": "IO6",
+          "net": "BTN_K1",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": "up",
+          "note": "",
+          "flag": null
+        },
+        "IO7": {
+          "pin": "IO7",
+          "net": "BTN_K2",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": "up",
+          "note": "",
+          "flag": null
+        },
+        "IO15": {
+          "pin": "IO15",
+          "net": "BTN_K3",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": "up",
+          "note": "",
+          "flag": null
+        },
+        "IO16": {
+          "pin": "IO16",
+          "net": "BTN_K4",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": "up",
+          "note": "晚安硬件级响应",
+          "flag": null
+        },
+        "IO17": {
+          "pin": "IO17",
+          "net": "AMP_FORCE_GATE",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "低=默认（R_G 下拉）；高=Q1 导通强制静音，可覆盖 Pi",
+          "flag": null
+        },
+        "IO18": {
+          "pin": "IO18",
+          "net": "PI_RUNNING_N",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "IO0": {
+          "pin": "IO0",
+          "net": "BOOT_BTN",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": "up",
+          "note": "烧录/恢复",
+          "flag": null
+        },
+        "IO9": {
+          "pin": "IO9",
+          "net": "JTAG_TP1",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "预留"
+        },
+        "IO10": {
+          "pin": "IO10",
+          "net": "JTAG_TP2",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "预留"
+        },
+        "IO11": {
+          "pin": "IO11",
+          "net": "JTAG_TP3",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "预留"
+        },
+        "IO12": {
+          "pin": "IO12",
+          "net": "JTAG_TP4",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "预留"
+        },
+        "IO13": {
+          "pin": "IO13",
+          "net": "JTAG_TP5",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "预留"
+        },
+        "IO14": {
+          "pin": "IO14",
+          "net": "JTAG_TP6",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "预留"
+        }
+      },
+      "pin_list": [
+        "3V3",
+        "EN",
+        "GND",
+        "RXD0",
+        "TXD0",
+        "IO4",
+        "IO6",
+        "IO7",
+        "IO15",
+        "IO16",
+        "IO17",
+        "IO18",
+        "IO0",
+        "IO9",
+        "IO10",
+        "IO11",
+        "IO12",
+        "IO13",
+        "IO14"
+      ]
+    },
+    {
+      "ref": "U6",
+      "part": "SN74LVC1T45",
+      "mpn": "SN74LVC1T45DBVR（C 编号待核）",
+      "kind": "ic",
+      "note": "3.3→5V LED 数据缓冲（A→B 方向）",
+      "attrs": {
+        "translator": {
+          "a_to_b_when_dir": "HIGH"
+        }
+      },
+      "pins": {
+        "VCCA": {
+          "pin": "VCCA",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "A": {
+          "pin": "A",
+          "net": "BUF_A",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "GND": {
+          "pin": "GND",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "DIR": {
+          "pin": "DIR",
+          "net": "3V3_MCU",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "官方功能表 DIR=H: A→B；DIR 参考 VCCA，接 VCCA 即高",
+          "flag": null
+        },
+        "VCCB": {
+          "pin": "VCCB",
+          "net": "5V_LED",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "B": {
+          "pin": "B",
+          "net": "LED_DIN",
+          "dir": "OUT",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "VCCA",
+        "A",
+        "GND",
+        "DIR",
+        "VCCB",
+        "B"
+      ]
+    },
+    {
+      "ref": "U4",
+      "part": "TPS563201（候选主选）",
+      "mpn": "TPS563201DRLR（C 编号待核）",
+      "kind": "power",
+      "note": "5V→3.3V buck；备选 AMS1117-3.3（DNP，发热需实测）",
+      "attrs": {},
+      "pins": {
+        "VIN": {
+          "pin": "VIN",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "EN": {
+          "pin": "EN",
+          "net": "BUCK_EN",
+          "dir": "IN",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "经 R_EN2 上电即启",
+          "flag": null
+        },
+        "GND": {
+          "pin": "GND",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "SW": {
+          "pin": "SW",
+          "net": "BUCK_SW",
+          "dir": "OUT",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "FB": {
+          "pin": "FB",
+          "net": "BUCK_FB",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "分压反馈，阻值按数据手册公式核算（CALC）",
+          "flag": null
+        },
+        "BOOT": {
+          "pin": "BOOT",
+          "net": "BUCK_BOOT",
+          "dir": "IN",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "自举电容",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "VIN",
+        "EN",
+        "GND",
+        "SW",
+        "FB",
+        "BOOT"
+      ]
+    },
+    {
+      "ref": "L1",
+      "part": "功率电感 4.7µH/2A",
+      "mpn": "（选型轮按 datasheet 公式核定）",
+      "kind": "passive",
+      "note": "CHECK：数值为候选",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "BUCK_SW",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "F1",
+      "part": "PTC 3A hold",
+      "mpn": "（1206 PTC，C 编号待核）",
+      "kind": "protect",
+      "note": "",
+      "attrs": {
+        "ptc_hold_a": 3.0
+      },
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_IN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "5V_F",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "F2",
+      "part": "PTC 1.6A hold",
+      "mpn": "（1206 PTC，C 编号待核）",
+      "kind": "protect",
+      "note": "",
+      "attrs": {
+        "ptc_hold_a": 1.6
+      },
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "5V_LED",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "F3",
+      "part": "PTC 0.75A hold",
+      "mpn": "（0805 PTC，C 编号待核）",
+      "kind": "protect",
+      "note": "",
+      "attrs": {
+        "ptc_hold_a": 0.75
+      },
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "5V_LED_EXT",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "D1",
+      "part": "TVS SMAJ5.0A",
+      "mpn": "（C 编号待核）",
+      "kind": "protect",
+      "note": "",
+      "attrs": {
+        "tvs_standoff_v": 5.0,
+        "tvs_vbr_min": 6.4,
+        "tvs_vc_5a": 9.2
+      },
+      "pins": {
+        "K": {
+          "pin": "K",
+          "net": "5V_IN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "A": {
+          "pin": "A",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "K",
+        "A"
+      ]
+    },
+    {
+      "ref": "SW5",
+      "part": "电源侧键",
+      "mpn": "（SS-12D00 拨动，C 编号待核）",
+      "kind": "mech",
+      "note": "硬断电开关（后壳）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_F",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "R_MODE",
+      "part": "620kΩ ±1% ((L+R)/2 模式电阻)",
+      "mpn": "0402（C 编号待核）",
+      "kind": "passive",
+      "note": "官方公式 RLARGE=222.2×VDDIO−100=633.3kΩ@3.3V → 620k 实值；BCM25 高时 V_SD=3.3×100/(620+100)=0.458V∈(0.16,0.77)→(L+R)/2 单声道；BCM25 低/悬空→内部 100k 下拉→shutdown；Q1 强制拉低时 Pi 高仅灌 5.3µA",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "AMP_EN_PI",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "AMP_SD",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": true,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "R_G",
+      "part": "100kΩ 下拉",
+      "mpn": "0402（C 编号待核）",
+      "kind": "passive",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "AMP_FORCE_GATE",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "Q1",
+      "part": "2N7002",
+      "mpn": "（C 编号待核）",
+      "kind": "discrete",
+      "note": "ESP32 硬件静音路径；官方 SD_MODE 内部下拉提供默认 shutdown",
+      "attrs": {},
+      "pins": {
+        "G": {
+          "pin": "G",
+          "net": "AMP_FORCE_GATE",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "D": {
+          "pin": "D",
+          "net": "AMP_SD",
+          "dir": "IN",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "漏极把 AMP_SD 拉到地=强制静音（与 Pi 隔离经 R_MODE）",
+          "flag": null
+        },
+        "S": {
+          "pin": "S",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "G",
+        "D",
+        "S"
+      ]
+    },
+    {
+      "ref": "R_EN",
+      "part": "10kΩ 上拉",
+      "mpn": "0402（C 编号待核）",
+      "kind": "passive",
+      "note": "官方：EN 不得悬空；上拉必须在 3.3V 域（VIH=0.75×VDD1，5V 违规）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "MCU_EN",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_EN",
+      "part": "1µF",
+      "mpn": "0402（C 编号待核）",
+      "kind": "passive",
+      "note": "RC 复位：τ=10ms > 官方 strapping tH=3ms",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "MCU_EN",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "R_EN2",
+      "part": "100kΩ",
+      "mpn": "0402（C 编号待核）",
+      "kind": "passive",
+      "note": "buck EN（宽输入器件，5V 域合法）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "BUCK_EN",
+          "dir": "IN",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "R_CC1",
+      "part": "5.1kΩ Rd",
+      "mpn": "0402（C 编号待核）",
+      "kind": "passive",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "CC1_RD",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "R_CC2",
+      "part": "5.1kΩ Rd",
+      "mpn": "0402（C 编号待核）",
+      "kind": "passive",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "CC2_RD",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "J1",
+      "part": "USB-C 16pin 母座",
+      "mpn": "（板载 5A，C 编号待核）",
+      "kind": "conn",
+      "note": "仅 5V 供电，不接数据（隐私边界）",
+      "attrs": {},
+      "pins": {
+        "VBUS": {
+          "pin": "VBUS",
+          "net": "5V_IN",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "GND": {
+          "pin": "GND",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "CC1": {
+          "pin": "CC1",
+          "net": "CC1_RD",
+          "dir": "IN",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "CC2": {
+          "pin": "CC2",
+          "net": "CC2_RD",
+          "dir": "IN",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "DP": {
+          "pin": "DP",
+          "net": "USB_DP_NC",
+          "dir": "IN",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "dnp"
+        },
+        "DN": {
+          "pin": "DN",
+          "net": "USB_DN_NC",
+          "dir": "IN",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "dnp"
+        }
+      },
+      "pin_list": [
+        "VBUS",
+        "GND",
+        "CC1",
+        "CC2",
+        "DP",
+        "DN"
+      ]
+    },
+    {
+      "ref": "R_FBH",
+      "part": "分压上臂（CALC）",
+      "mpn": "0402（C 编号待核）",
+      "kind": "passive",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "BUCK_FB",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "R_FBL",
+      "part": "分压下臂（CALC）",
+      "mpn": "0402（C 编号待核）",
+      "kind": "passive",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "BUCK_FB",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "S1",
+      "part": "焊桥（方案A：ESP32 驱动 LED）",
+      "mpn": "PCB 焊桥",
+      "kind": "bridge",
+      "note": "方案A 闭合",
+      "attrs": {
+        "bridge_group": "LED_SRC",
+        "closed_in": "A"
+      },
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "LED_DIN_RAW",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "BUF_A",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "S2",
+      "part": "焊桥（方案B：Pi 驱动 LED）",
+      "mpn": "PCB 焊桥",
+      "kind": "bridge",
+      "note": "方案B 闭合（与 S1 互斥）",
+      "attrs": {
+        "bridge_group": "LED_SRC",
+        "closed_in": "B"
+      },
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "LED_PI",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "BUF_A",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "SW1",
+      "part": "轻触开关 K1 说话",
+      "mpn": "TS-1187A（C 编号待核）",
+      "kind": "mech",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "BTN_K1",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "按下对地导通",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "SW2",
+      "part": "轻触开关 K2 重复",
+      "mpn": "TS-1187A",
+      "kind": "mech",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "BTN_K2",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "按下对地导通",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "SW3",
+      "part": "轻触开关 K3 魔法灯效",
+      "mpn": "TS-1187A",
+      "kind": "mech",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "BTN_K3",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "按下对地导通",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "SW4",
+      "part": "轻触开关 K4 晚安",
+      "mpn": "TS-1187A",
+      "kind": "mech",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "BTN_K4",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "按下对地导通",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "SW6",
+      "part": "BOOT 轻触",
+      "mpn": "侧键 2 脚",
+      "kind": "mech",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "BOOT_BTN",
+          "dir": "OUT",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "按下对地导通",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "J4",
+      "part": "PH2.0-2P 扬声器座",
+      "mpn": "PH2.0 卧贴",
+      "kind": "conn",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "SPK_P",
+          "dir": "PAS",
+          "vdom": "5V_AUDIO",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "SPK_N",
+          "dir": "PAS",
+          "vdom": "5V_AUDIO",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "J5",
+      "part": "PH2.0-4P 左眼模组（链级1）",
+      "mpn": "PH2.0 卧贴",
+      "kind": "conn",
+      "note": "模组 LED0–8；DOUT 返回板内进链级2",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "3": {
+          "pin": "3",
+          "net": "LED_DIN",
+          "dir": "IN",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "4": {
+          "pin": "4",
+          "net": "LED_CHAIN1",
+          "dir": "OUT",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "ref": "J6",
+      "part": "PH2.0-4P 右眼模组（链级2）",
+      "mpn": "PH2.0 卧贴",
+      "kind": "conn",
+      "note": "模组 LED9–17",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "3": {
+          "pin": "3",
+          "net": "LED_CHAIN1",
+          "dir": "IN",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "4": {
+          "pin": "4",
+          "net": "LED_CHAIN2",
+          "dir": "OUT",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "ref": "J7",
+      "part": "PH2.0-4P 星星灯（链级3）",
+      "mpn": "PH2.0 卧贴",
+      "kind": "conn",
+      "note": "模组 LED18–21",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "3": {
+          "pin": "3",
+          "net": "LED_CHAIN2",
+          "dir": "IN",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "4": {
+          "pin": "4",
+          "net": "LED_CHAIN3",
+          "dir": "OUT",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "ref": "J8",
+      "part": "PH2.0-4P 树灯扩展（链级4，V1 不装配）",
+      "mpn": "PH2.0 卧贴",
+      "kind": "conn",
+      "note": "LED22–31（上限 10 颗）；末级 DOUT 悬空盲盖",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED_EXT",
+          "dir": "PWR",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "3": {
+          "pin": "3",
+          "net": "LED_CHAIN3",
+          "dir": "IN",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "4": {
+          "pin": "4",
+          "net": "LED_CHAIN_END",
+          "dir": "OUT",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "ref": "J9",
+      "part": "SH1.0-4P 调试座",
+      "mpn": "SH1.0 卧贴",
+      "kind": "conn",
+      "note": "",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PWR",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "UART_PI_TX",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "3": {
+          "pin": "3",
+          "net": "UART_ESP_TX",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "4": {
+          "pin": "4",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "ref": "J10",
+      "part": "PH2.0-6P 按键卫星板座",
+      "mpn": "PH2.0 卧贴",
+      "kind": "conn",
+      "note": "卫星板上的 4 键与此并联（SW1-4 在主板上，二者取其一装配——装配轮决定）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "BTN_K1",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "BTN_K2",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "3": {
+          "pin": "3",
+          "net": "BTN_K3",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "4": {
+          "pin": "4",
+          "net": "BTN_K4",
+          "dir": "IN",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "5": {
+          "pin": "5",
+          "net": "GND",
+          "dir": "PWR",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "6": {
+          "pin": "6",
+          "net": "KEY_NC",
+          "dir": "NC",
+          "vdom": "-",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": "dnp"
+        }
+      },
+      "pin_list": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "ref": "C_BOOT",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394（0.1µF 套件）",
+      "kind": "passive",
+      "note": "TPS563201 VBST–SW 自举（datasheet 要求 0.1µF）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "BUCK_BOOT",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "BUCK_SW",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_IN1",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "C6119932",
+      "kind": "passive",
+      "note": "buck 输入储能：I_rms≈Iout√(D(1−D))=1.5×0.474=0.71A → 10µF/25V 降额后 ≥6µF@5V",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_IN2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "buck 输入高频旁路",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_OUT1",
+      "part": "22µF 0805 X5R 10V",
+      "mpn": "C109314",
+      "kind": "passive",
+      "note": "输出纹波 ΔV=ΔI/(8fC)=0.41A/(8×580k×44µF)=2.0mV≪33mV 预算",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_OUT2",
+      "part": "22µF 0805 X5R 10V",
+      "mpn": "C109314",
+      "kind": "passive",
+      "note": "输出第二颗（并联保证直流偏压降额后 ≥20µF）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_A1",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "C6119932",
+      "kind": "passive",
+      "note": "MAX98357A 本地储能（瞬态 1W 音频）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_A2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "MAX98357A 高频旁路",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_M1",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "INMP441 高频旁路",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_M2",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "C6119932",
+      "kind": "passive",
+      "note": "INMP441 电源储能",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_B1",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "SN74LVC1T45 VCCA 去耦",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_B2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "SN74LVC1T45 VCCB 去耦（缓冲后的 LED 数据域）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_U1",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "C6119932",
+      "kind": "passive",
+      "note": "ESP32-S3 本地储能",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_U2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "ESP32-S3 旁路 1",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_U3",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "ESP32-S3 旁路 2（天线/射频侧）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_VBUS1",
+      "part": "10µF 0805 X7R 16V",
+      "mpn": "C6119932",
+      "kind": "passive",
+      "note": "USB-C 热插浪涌储能（配 D1 TVS）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_IN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_VBUS2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "USB-C 高频旁路",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_IN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_L1",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "J5 眼模组链级去耦",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_L2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "J6 眼模组链级去耦",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_L3",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "J7 星灯链级去耦",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_L4",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "J8 树灯扩展链级去耦（DNP 时仍贴，保护座）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED_EXT",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_LBULK",
+      "part": "470µF 6.3V 固态",
+      "mpn": "C970704",
+      "kind": "passive",
+      "note": "LED 链储能：32×12mA=384mA 峰值，SK6812 刷新瞬态由 bulk 供（配 C_L1..4 高频）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_P1",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "C6119932",
+      "kind": "passive",
+      "note": "Pi Zero 2W 5V 入口储能",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_P2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "Pi Zero 2W 入口旁路",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    }
+  ],
+  "nets": {
+    "3V3_MCU": [
+      {
+        "ref": "C_B1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_M1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_M2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_OUT1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_OUT2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U3",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J9",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "L1",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_EN",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_FBH",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "3V3",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U5",
+        "pin": "VDD",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U6",
+        "pin": "DIR",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U6",
+        "pin": "VCCA",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "3V3_PI": [
+      {
+        "ref": "U1",
+        "pin": "P3V3",
+        "dir": "PWR",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": "仅方案B"
+      }
+    ],
+    "5V_F": [
+      {
+        "ref": "F1",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "SW5",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "5V_IN": [
+      {
+        "ref": "C_VBUS1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_VBUS2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "D1",
+        "pin": "K",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "F1",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J1",
+        "pin": "VBUS",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "5V_LED": [
+      {
+        "ref": "C_B2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L3",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_LBULK",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "F2",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "F3",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J5",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J6",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J7",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U6",
+        "pin": "VCCB",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "5V_LED_EXT": [
+      {
+        "ref": "C_L4",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "F3",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J8",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "5V_MAIN": [
+      {
+        "ref": "C_A1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_A2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_IN1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_IN2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_P1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_P2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "F2",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_EN2",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "SW5",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U1",
+        "pin": "P5V1",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U1",
+        "pin": "P5V2",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U2",
+        "pin": "VDD",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U4",
+        "pin": "VIN",
+        "dir": "PWR",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "AMP_EN_PI": [
+      {
+        "ref": "R_MODE",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U1",
+        "pin": "BCM25",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "AMP_FORCE_GATE": [
+      {
+        "ref": "Q1",
+        "pin": "G",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_G",
+        "pin": "1",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "IO17",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "AMP_SD": [
+      {
+        "ref": "Q1",
+        "pin": "D",
+        "dir": "IN",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_MODE",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": true,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U2",
+        "pin": "SD_MODE",
+        "dir": "IN",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "BOOT_BTN": [
+      {
+        "ref": "SW6",
+        "pin": "1",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "IO0",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": "up",
+        "flag": null
+      }
+    ],
+    "BTN_K1": [
+      {
+        "ref": "J10",
+        "pin": "1",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "SW1",
+        "pin": "1",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U1",
+        "pin": "BCM23",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": "up",
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "IO6",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": "up",
+        "flag": null
+      }
+    ],
+    "BTN_K2": [
+      {
+        "ref": "J10",
+        "pin": "2",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "SW2",
+        "pin": "1",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U1",
+        "pin": "BCM24",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": "up",
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "IO7",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": "up",
+        "flag": null
+      }
+    ],
+    "BTN_K3": [
+      {
+        "ref": "J10",
+        "pin": "3",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "SW3",
+        "pin": "1",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U1",
+        "pin": "BCM8",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": "up",
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "IO15",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": "up",
+        "flag": null
+      }
+    ],
+    "BTN_K4": [
+      {
+        "ref": "J10",
+        "pin": "4",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "SW4",
+        "pin": "1",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U1",
+        "pin": "BCM7",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": "up",
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "IO16",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": "up",
+        "flag": null
+      }
+    ],
+    "BUCK_BOOT": [
+      {
+        "ref": "C_BOOT",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U4",
+        "pin": "BOOT",
+        "dir": "IN",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "BUCK_EN": [
+      {
+        "ref": "R_EN2",
+        "pin": "2",
+        "dir": "IN",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U4",
+        "pin": "EN",
+        "dir": "IN",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "BUCK_FB": [
+      {
+        "ref": "R_FBH",
+        "pin": "2",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_FBL",
+        "pin": "1",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U4",
+        "pin": "FB",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "BUCK_SW": [
+      {
+        "ref": "C_BOOT",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "L1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U4",
+        "pin": "SW",
+        "dir": "OUT",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "BUF_A": [
+      {
+        "ref": "S1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "S2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U6",
+        "pin": "A",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "CC1_RD": [
+      {
+        "ref": "J1",
+        "pin": "CC1",
+        "dir": "IN",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_CC1",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "CC2_RD": [
+      {
+        "ref": "J1",
+        "pin": "CC2",
+        "dir": "IN",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_CC2",
+        "pin": "1",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "GAIN_STRAP": [
+      {
+        "ref": "U2",
+        "pin": "GAIN",
+        "dir": "IN",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U7",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "GND": [
+      {
+        "ref": "C_A1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_A2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_B1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_B2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_EN",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_IN1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_IN2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L3",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L4",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_LBULK",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_M1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_M2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_OUT1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_OUT2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_P1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_P2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U3",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_VBUS1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_VBUS2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "D1",
+        "pin": "A",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J1",
+        "pin": "GND",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J10",
+        "pin": "5",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J5",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J6",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J7",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J8",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J9",
+        "pin": "4",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "Q1",
+        "pin": "S",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_CC1",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_CC2",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_FBL",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_G",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "SW1",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "SW2",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "SW3",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "SW4",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "SW6",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U1",
+        "pin": "GND1",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U2",
+        "pin": "GND",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "GND",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U4",
+        "pin": "GND",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U5",
+        "pin": "GND",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U5",
+        "pin": "LRSL",
+        "dir": "IN",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U6",
+        "pin": "GND",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U7",
+        "pin": "2",
+        "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "I2C_SCL": [
+      {
+        "ref": "U1",
+        "pin": "BCM3",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": "up",
+        "flag": "预留"
+      }
+    ],
+    "I2C_SDA": [
+      {
+        "ref": "U1",
+        "pin": "BCM2",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": "up",
+        "flag": "预留"
+      }
+    ],
+    "I2S_PCM_CLK": [
+      {
+        "ref": "U1",
+        "pin": "BCM18",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U2",
+        "pin": "BCLK",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": true,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U5",
+        "pin": "SCK",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "I2S_PCM_DIN": [
+      {
+        "ref": "U1",
+        "pin": "BCM20",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U5",
+        "pin": "SD",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "I2S_PCM_DOUT": [
+      {
+        "ref": "U1",
+        "pin": "BCM21",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U2",
+        "pin": "DIN",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": true,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "I2S_PCM_FS": [
+      {
+        "ref": "U1",
+        "pin": "BCM19",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U2",
+        "pin": "LRC",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": true,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U5",
+        "pin": "WS",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "JTAG_TP1": [
+      {
+        "ref": "U3",
+        "pin": "IO9",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": "预留"
+      }
+    ],
+    "JTAG_TP2": [
+      {
+        "ref": "U3",
+        "pin": "IO10",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": "预留"
+      }
+    ],
+    "JTAG_TP3": [
+      {
+        "ref": "U3",
+        "pin": "IO11",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": "预留"
+      }
+    ],
+    "JTAG_TP4": [
+      {
+        "ref": "U3",
+        "pin": "IO12",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": "预留"
+      }
+    ],
+    "JTAG_TP5": [
+      {
+        "ref": "U3",
+        "pin": "IO13",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": "预留"
+      }
+    ],
+    "JTAG_TP6": [
+      {
+        "ref": "U3",
+        "pin": "IO14",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": "预留"
+      }
+    ],
+    "KEY_NC": [
+      {
+        "ref": "J10",
+        "pin": "6",
+        "dir": "NC",
+        "vdom": "-",
+        "tol5v": false,
+        "pull": null,
+        "flag": "dnp"
+      }
+    ],
+    "LED_CHAIN1": [
+      {
+        "ref": "J5",
+        "pin": "4",
+        "dir": "OUT",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J6",
+        "pin": "3",
+        "dir": "IN",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "LED_CHAIN2": [
+      {
+        "ref": "J6",
+        "pin": "4",
+        "dir": "OUT",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J7",
+        "pin": "3",
+        "dir": "IN",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "LED_CHAIN3": [
+      {
+        "ref": "J7",
+        "pin": "4",
+        "dir": "OUT",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "J8",
+        "pin": "3",
+        "dir": "IN",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "LED_CHAIN_END": [
+      {
+        "ref": "J8",
+        "pin": "4",
+        "dir": "OUT",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "LED_DIN": [
+      {
+        "ref": "J5",
+        "pin": "3",
+        "dir": "IN",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U6",
+        "pin": "B",
+        "dir": "OUT",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "LED_DIN_RAW": [
+      {
+        "ref": "S1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "IO4",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "LED_PI": [
+      {
+        "ref": "S2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U1",
+        "pin": "BCM10",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": "仅方案B"
+      }
+    ],
+    "MCU_EN": [
+      {
+        "ref": "C_EN",
+        "pin": "1",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "R_EN",
+        "pin": "2",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "EN",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": "up",
+        "flag": null
+      }
+    ],
+    "PI_RUNNING_N": [
+      {
+        "ref": "U1",
+        "pin": "BCM6",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "IO18",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "P_LED_BUF_EN": [
+      {
+        "ref": "U1",
+        "pin": "BCM5",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": "预留"
+      }
+    ],
+    "SPARE_GPIO": [
+      {
+        "ref": "U1",
+        "pin": "BCM26",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": "预留"
+      }
+    ],
+    "SPK_N": [
+      {
+        "ref": "J4",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "5V_AUDIO",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U2",
+        "pin": "OUTN",
+        "dir": "OUT",
+        "vdom": "5V_AUDIO",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "SPK_P": [
+      {
+        "ref": "J4",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V_AUDIO",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U2",
+        "pin": "OUTP",
+        "dir": "OUT",
+        "vdom": "5V_AUDIO",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "UART_ESP_TX": [
+      {
+        "ref": "J9",
+        "pin": "3",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U1",
+        "pin": "BCM15",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "TXD0",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "UART_PI_TX": [
+      {
+        "ref": "J9",
+        "pin": "2",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U1",
+        "pin": "BCM14",
+        "dir": "OUT",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "U3",
+        "pin": "RXD0",
+        "dir": "IN",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      }
+    ],
+    "USB_DN_NC": [
+      {
+        "ref": "J1",
+        "pin": "DN",
+        "dir": "IN",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": "dnp"
+      }
+    ],
+    "USB_DP_NC": [
+      {
+        "ref": "J1",
+        "pin": "DP",
+        "dir": "IN",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": "dnp"
+      }
+    ]
+  },
+  "net_attrs": {
+    "GND": {
+      "kind": "power",
+      "vdom": "0V"
+    },
+    "5V_IN": {
+      "kind": "power",
+      "vdom": "5V"
+    },
+    "5V_F": {
+      "kind": "power",
+      "vdom": "5V"
+    },
+    "5V_MAIN": {
+      "kind": "power",
+      "vdom": "5V"
+    },
+    "5V_LED": {
+      "kind": "power",
+      "vdom": "5V"
+    },
+    "5V_LED_EXT": {
+      "kind": "power",
+      "vdom": "5V"
+    },
+    "3V3_MCU": {
+      "kind": "power",
+      "vdom": "3V3"
+    },
+    "3V3_PI": {
+      "kind": "power",
+      "vdom": "3V3"
+    },
+    "5V_AUDIO": {
+      "kind": "power",
+      "vdom": "5V_AUDIO",
+      "note": "Class-D 输出，差分对"
+    },
+    "AMP_EN_PI": {
+      "kind": "logic",
+      "note": "BCM25 经 R_MODE 隔离进 AMP_SD（驱动隔离规则的被隔离侧）"
+    },
+    "AMP_SD": {
+      "kind": "analog",
+      "note": "MAX98357A SD_MODE：内部 100k 下拉；Q1 拉低=强制静音；R_MODE 隔离 Pi 驱动——任何推挽 OUT 不得直连本网（P0-2 规则）"
+    },
+    "GAIN_STRAP": {
+      "kind": "analog",
+      "note": "经 U7 接地=+12dB（官方）"
+    },
+    "BUF_A": {
+      "kind": "analog",
+      "note": "S1/S2 焊桥互斥"
+    },
+    "BUCK_FB": {
+      "kind": "analog"
+    },
+    "BUCK_BOOT": {
+      "kind": "analog"
+    },
+    "BUCK_SW": {
+      "note": "开关节点"
+    },
+    "MCU_EN": {
+      "kind": "analog",
+      "note": "RC 复位节点 10ms"
+    },
+    "BUCK_EN": {
+      "kind": "logic",
+      "note": "buck EN 5V 域合法（宽输入）"
+    },
+    "USB_DP_NC": {
+      "kind": "nc"
+    },
+    "USB_DN_NC": {
+      "kind": "nc"
+    },
+    "KEY_NC": {
+      "kind": "nc"
+    },
+    "SPARE_GPIO": {
+      "kind": "nc"
+    },
+    "P_LED_BUF_EN": {
+      "kind": "nc",
+      "note": "预留，V1 不用"
+    },
+    "I2C_SDA": {
+      "kind": "nc"
+    },
+    "I2C_SCL": {
+      "kind": "nc"
+    },
+    "STAR_ALT": {
+      "kind": "nc"
+    },
+    "LED_CHAIN_END": {
+      "kind": "nc",
+      "note": "末级 DOUT 悬空（树灯未装时盲盖）"
+    },
+    "JTAG_TP1": {
+      "kind": "tp"
+    },
+    "JTAG_TP2": {
+      "kind": "tp"
+    },
+    "JTAG_TP3": {
+      "kind": "tp"
+    },
+    "JTAG_TP4": {
+      "kind": "tp"
+    },
+    "JTAG_TP5": {
+      "kind": "tp"
+    },
+    "JTAG_TP6": {
+      "kind": "tp"
+    },
+    "LED_DIN": {
+      "kind": "led_chain",
+      "stage": 0,
+      "note": "U6.B → 左眼 DIN"
+    },
+    "LED_CHAIN1": {
+      "kind": "led_chain",
+      "stage": 1,
+      "note": "左眼 DOUT → 右眼 DIN"
+    },
+    "LED_CHAIN2": {
+      "kind": "led_chain",
+      "stage": 2,
+      "note": "右眼 DOUT → 星灯 DIN"
+    },
+    "LED_CHAIN3": {
+      "kind": "led_chain",
+      "stage": 3,
+      "note": "星灯 DOUT → 树灯 DIN"
+    }
+  },
+  "erc": {
+    "errors": [],
+    "warnings": []
+  }
+}

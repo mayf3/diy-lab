@@ -1,0 +1,701 @@
+{
+  "schema": "cbu-hold-part-candidates/1.2",
+  "date": "2026-12-02",
+  "source": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+  "note": "仅候选检索，未采购未下单；采用前需核封装/机械/参数与官方库覆盖。",
+  "verdicts": {
+    "L1": "候选 C207840（4.7µH/Isat 9A/Irms 5.5A/38mΩ，库存 15175）→ 可进入官方封装核验",
+    "F1": "候选 SL1206300（3A hold/6A trip/6V，库存 3052）→ 进入封装/降额核验",
+    "F2": "已转正 C135363 ASMD1812-160（1.6A/8V/1812，库存 3392；官方库封装+3D+导入回读）",
+    "F3": "候选 nSMD075（750mA/6V/1206，库存 9702）→ 进入封装核验",
+    "SW": "已转正 C318884 TS-1187A-B-A-B（库存 558579，5.1×5.1；装配维仍 HOLD 待按键帽/行程复核）",
+    "J9": "候选 C53055320（SH1.0-4P，库存 20911）→ 进入封装核验",
+    "J10": "候选 C722765（PH2.0-6P，库存 840）→ 进入封装核验",
+    "U5_alt": "ICS-43434 C5656610 库存 8960 → 替代候选可用（引脚兼容性已有 datasheet 记录）",
+    "U1": "Raspberry Pi Zero 2 W 非 LCSC 器件：官方/授权代理渠道，保持 HOLD 至采购授权"
+  },
+  "groups": {
+    "L1": {
+      "query": "4.7uH 0630",
+      "count": 8,
+      "candidates": [
+        {
+          "c_number": "C207840",
+          "model": "SLO0630H4R7MTT",
+          "stock": 16175,
+          "type": "Power Inductors",
+          "describe": "38mΩ 4.7uH 5.5A 9A Magnetic Shielded Inductor ±20% SMD,7.1x6.6mm Power Inductors ROHS",
+          "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Sunltech-Tech-SLO0630H4R7MTT_C207840.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/power-inductors_sunltech-tech-slo0630h4r7mtt_C207840.html",
+          "attributes": {
+            "Inductance": "4.7uH",
+            "Current - Saturation(Isat)": "9A",
+            "Current Rating": "5.5A",
+            "Tolerance": "±20%",
+            "Application Grade": "Consumer grade",
+            "DC Resistance(DCR)": "38mΩ"
+          }
+        },
+        {
+          "c_number": "C280924",
+          "model": "MAPM0630F-4R7M-LF",
+          "stock": 4235,
+          "type": "Power Inductors",
+          "describe": "10A 4.7uH 40mΩ 5A ±20% SMD,7.8x7mm Power Inductors ROHS",
+          "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_microgate-MAPM0630F-4R7M-LF_C280924.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/power-inductors_microgate-mapm0630f-4r7m-lf_C280924.html",
+          "attributes": {
+            "Current - Saturation(Isat)": "10A",
+            "Inductance": "4.7uH",
+            "Tolerance": "±20%",
+            "Current Rating": "5A",
+            "Application Grade": "Consumer grade",
+            "DC Resistance(DCR)": "40mΩ"
+          }
+        },
+        {
+          "c_number": "C2827352",
+          "model": "SRYH0630YF4R7M",
+          "stock": 863,
+          "type": "Power Inductors",
+          "describe": "35mΩ 4.7uH 5.5A 6.6A ±20% SMD,7.6x6.6mm Power Inductors ROHS",
+          "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2105281638_SOREDE-SRYH0630YF4R7M_C2827352.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/power-inductors_sorede-sryh0630yf4r7m_C2827352.html",
+          "attributes": {
+            "Current - Saturation(Isat)": "6.6A",
+            "Inductance": "4.7uH",
+            "Tolerance": "±20%",
+            "Current Rating": "5.5A",
+            "Application Grade": "Consumer grade",
+            "DC Resistance(DCR)": "35mΩ"
+          }
+        },
+        {
+          "c_number": "C2998759",
+          "model": "CY0630AT125DS-4R7MC",
+          "stock": 6,
+          "type": "Power Inductors",
+          "describe": "33.3mΩ 4.7uH 4.8A 6.5A ±20% SMD,7x6.6mm Power Inductors ROHS",
+          "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206231830_Sumida-CY0630AT125DS-4R7MC_C2998759.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/power-inductors_sumida-cy0630at125ds-4r7mc_C2998759.html",
+          "attributes": {
+            "Current - Saturation(Isat)": "6.5A",
+            "Inductance": "4.7uH",
+            "Tolerance": "±20%",
+            "Current Rating": "4.8A",
+            "Application Grade": "Automotive grade",
+            "DC Resistance(DCR)": "33.3mΩ"
+          }
+        },
+        {
+          "c_number": "C5201681",
+          "model": "AMRU000606304R7MA1",
+          "stock": 2,
+          "type": "Power Inductors",
+          "describe": "4.7uH 40mΩ 5.5A 8A ±20% SMD,7.3x6.8mm Power Inductors ROHS",
+          "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2211081730_Chilisin-Elec-AMRU000606304R7MA1_C5201681.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/power-inductors_chilisin-elec-amru000606304r7ma1_C5201681.html",
+          "attributes": {
+            "Current - Saturation(Isat)": "8A",
+            "Inductance": "4.7uH",
+            "Type": "-",
+            "Tolerance": "±20%",
+            "Current Rating": "5.5A",
+            "Application Grade": "Automotive Grade",
+            "DC Resistance(DCR)": "40mΩ"
+          }
+        }
+      ]
+    },
+    "F1": {
+      "query": "SL1206300",
+      "count": 1,
+      "candidates": [
+        {
+          "c_number": "C70170",
+          "model": "SL1206300",
+          "stock": 3052,
+          "type": "Resettable Fuses",
+          "describe": "1.2W 1.3mm 1.85mm 20mΩ 3.5mm 3A 3mΩ 50A 5s 6A 6V 1206 Resettable Fuses ROHS",
+          "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_TECHFUSE-SL1206300_C70170.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/resettable-fuses_techfuse-sl1206300_C70170.html",
+          "attributes": {
+            "Power Dissipation": "1.2W",
+            "Voltage - Max": "6V",
+            "Time to Trip(Max)": "5s",
+            "Length": "3.5mm",
+            "Resistance - Initial (Ri) (Min)": "3mΩ",
+            "Trip Current": "6A",
+            "Pitch": "-",
+            "Hold Current": "3A",
+            "Height": "1.3mm",
+            "Current - Max": "50A",
+            "Width": "1.85mm",
+            "Resistance - Post Trip (R1) (Max)": "20mΩ"
+          }
+        }
+      ]
+    },
+    "F2": {
+      "query": "ASMD1812-160",
+      "count": 6,
+      "candidates": [
+        {
+          "c_number": "C135363",
+          "model": "ASMD1812-160",
+          "stock": 3392,
+          "type": "Resettable Fuses",
+          "describe": "-40℃~+85℃ 1.2mm 1.6A 100A 130mΩ 1s 2.8A 3.41mm 30mΩ 4.73mm 800mW 8V 1812 Resettable Fuses ROHS",
+          "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2305151204_Shenzhen-JDT-Fuse-ASMD1812-160_C135363.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/resettable-fuses_shenzhen-jdt-fuse-asmd1812-160_C135363.html",
+          "attributes": {
+            "Power Dissipation": "800mW",
+            "Voltage - Max": "8V",
+            "Operating Temperature": "-40℃~+85℃",
+            "Time to Trip(Max)": "1s",
+            "Length": "4.73mm",
+            "Resistance - Initial (Ri) (Min)": "30mΩ",
+            "Trip Current": "2.8A",
+            "Pitch": "-",
+            "Hold Current": "1.6A",
+            "Height": "1.2mm",
+            "Current - Max": "100A",
+            "Width": "3.41mm",
+            "Resistance - Post Trip (R1) (Max)": "130mΩ"
+          }
+        },
+        {
+          "c_number": "C42964336",
+          "model": "ASMD1812-160-16V",
+          "stock": 1481,
+          "type": "Resettable Fuses",
+          "describe": "1812 Resettable Fuses ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {
+            "Operating Temperature": "-40℃~+85℃",
+            "Power Dissipation": "800mW",
+            "Voltage - Max": "16V",
+            "Time to Trip(Max)": "500ms",
+            "Length": "4.73mm",
+            "Resistance - Initial (Ri) (Min)": "30mΩ",
+            "Trip Current": "3.2A",
+            "Hold Current": "1.6A",
+            "Height": "1.35mm",
+            "Current - Max": "40A",
+            "Width": "3.41mm",
+            "Resistance - Post Trip (R1) (Max)": "130mΩ"
+          }
+        },
+        {
+          "c_number": "C43763383",
+          "model": "ASMD1812-160-12V",
+          "stock": 1200,
+          "type": "Resettable Fuses",
+          "describe": "1812 Resettable Fuses ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {
+            "Operating Temperature": "-40℃~+85℃",
+            "Power Dissipation": "800mW",
+            "Voltage - Max": "12V",
+            "Time to Trip(Max)": "500ms",
+            "Length": "4.73mm",
+            "Resistance - Initial (Ri) (Min)": "30mΩ",
+            "Trip Current": "3.2A",
+            "Hold Current": "1.6A",
+            "Height": "1.35mm",
+            "Current - Max": "40A",
+            "Width": "3.41mm",
+            "Resistance - Post Trip (R1) (Max)": "130mΩ"
+          }
+        },
+        {
+          "c_number": "C55014581",
+          "model": "ASMD1812-160-24V",
+          "stock": 1475,
+          "type": "Resettable Fuses",
+          "describe": "1812 Resettable Fuses ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {
+            "Operating Temperature": "-40℃~+85℃",
+            "Power Dissipation": "800mW",
+            "Voltage - Max": "24V",
+            "Time to Trip(Max)": "500ms",
+            "Length": "4.73mm",
+            "Resistance - Initial (Ri) (Min)": "30mΩ",
+            "Trip Current": "3.2A",
+            "Hold Current": "1.6A",
+            "Height": "1.35mm",
+            "Current - Max": "40A",
+            "Width": "3.41mm",
+            "Resistance - Post Trip (R1) (Max)": "130mΩ"
+          }
+        },
+        {
+          "c_number": "C55014582",
+          "model": "ASMD1812-160-30V",
+          "stock": 1500,
+          "type": "Resettable Fuses",
+          "describe": "1812 Resettable Fuses ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {
+            "Operating Temperature": "-40℃~+85℃",
+            "Power Dissipation": "800mW",
+            "Voltage - Max": "30V",
+            "Time to Trip(Max)": "500ms",
+            "Length": "4.73mm",
+            "Resistance - Initial (Ri) (Min)": "30mΩ",
+            "Trip Current": "3.2A",
+            "Hold Current": "1.6A",
+            "Height": "1.35mm",
+            "Current - Max": "40A",
+            "Width": "3.41mm",
+            "Resistance - Post Trip (R1) (Max)": "130mΩ"
+          }
+        }
+      ]
+    },
+    "F3": {
+      "query": "nSMD075",
+      "count": 8,
+      "candidates": [
+        {
+          "c_number": "C70078",
+          "model": "nSMD075",
+          "stock": 9382,
+          "type": "Resettable Fuses",
+          "describe": "-40℃~+85℃ 1.5A 100A 200ms 500mΩ 600mW 6V 750mA 90mΩ 1206 Resettable Fuses ROHS",
+          "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_TECHFUSE-nSMD075_C70078.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/resettable-fuses_techfuse-nsmd075_C70078.html",
+          "attributes": {
+            "Operating Temperature": "-40℃~+85℃",
+            "Power Dissipation": "600mW",
+            "Voltage - Max": "6V",
+            "Time to Trip(Max)": "200ms",
+            "Length": "-",
+            "Resistance - Initial (Ri) (Min)": "90mΩ",
+            "Trip Current": "1.5A",
+            "Pitch": "-",
+            "Hold Current": "750mA",
+            "Height": "-",
+            "Current - Max": "100A",
+            "Width": "-",
+            "Resistance - Post Trip (R1) (Max)": "500mΩ"
+          }
+        },
+        {
+          "c_number": "C9900002579",
+          "model": "nSMD075",
+          "stock": 0,
+          "type": "SMT",
+          "describe": "1206 SMT ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {}
+        },
+        {
+          "c_number": "C52195112",
+          "model": "NSMD075/16",
+          "stock": 3498,
+          "type": "Resettable Fuses",
+          "describe": "-40℃~+85℃ 1.5A 16V 200ms 35A 500mΩ 600mW 750mA 90mΩ 1206 Resettable Fuses ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {
+            "Operating Temperature": "-40℃~+85℃",
+            "Power Dissipation": "600mW",
+            "Voltage - Max": "16V",
+            "Time to Trip(Max)": "200ms",
+            "Length": "-",
+            "Trip Current": "1.5A",
+            "Resistance - Initial (Ri) (Min)": "90mΩ",
+            "Pitch": "-",
+            "Hold Current": "750mA",
+            "Height": "-",
+            "Current - Max": "35A",
+            "Width": "-",
+            "Resistance - Post Trip (R1) (Max)": "500mΩ"
+          }
+        },
+        {
+          "c_number": "C692900",
+          "model": "JK-NSMD075",
+          "stock": 0,
+          "type": "Resettable Fuses",
+          "describe": "-40℃~+85℃ 0.85mm 1.5A 1.8mm 100A 200ms 3.5mm 500mΩ 6V 750mA 90mΩ 1206 Resettable Fuses ROHS",
+          "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Jinrui-Electronic-Materials-Co--JK-NSMD075_C692900.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/resettable-fuses_jinrui-electronic-materials-co-jk-nsmd075_C692900.html",
+          "attributes": {
+            "Operating Temperature": "-40℃~+85℃",
+            "Voltage - Max": "6V",
+            "Power Dissipation": "-",
+            "Time to Trip(Max)": "200ms",
+            "Length": "3.5mm",
+            "Resistance - Initial (Ri) (Min)": "90mΩ",
+            "Trip Current": "1.5A",
+            "Pitch": "-",
+            "Hold Current": "750mA",
+            "Height": "0.85mm",
+            "Current - Max": "100A",
+            "Width": "1.8mm",
+            "Resistance - Post Trip (R1) (Max)": "500mΩ"
+          }
+        },
+        {
+          "c_number": "C70080",
+          "model": "nSMD075-16V",
+          "stock": 1604,
+          "type": "Resettable Fuses",
+          "describe": "-40℃~+85℃ 1.5A 100A 16V 500mΩ 600mW 750mA 90mΩ 1206 Resettable Fuses ROHS",
+          "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304041600_TECHFUSE-nSMD075-16V_C70080.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/resettable-fuses_techfuse-nsmd075-16v_C70080.html",
+          "attributes": {
+            "Operating Temperature": "-40℃~+85℃",
+            "Power Dissipation": "600mW",
+            "Voltage - Max": "16V",
+            "Time to Trip(Max)": "200ms",
+            "Length": "-",
+            "Resistance - Initial (Ri) (Min)": "90mΩ",
+            "Trip Current": "1.5A",
+            "Pitch": "-",
+            "Hold Current": "750mA",
+            "Height": "-",
+            "Current - Max": "100A",
+            "Width": "-",
+            "Resistance - Post Trip (R1) (Max)": "500mΩ"
+          }
+        }
+      ]
+    },
+    "SW": {
+      "query": "TS-1187A-B-A-B",
+      "count": 3,
+      "candidates": [
+        {
+          "c_number": "C318884",
+          "model": "TS-1187A-B-A-B",
+          "stock": 557649,
+          "type": "Tactile Switches",
+          "describe": "-30℃~+85℃ 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS",
+          "datasheet": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/tactile-switches_xkb-connection-ts-1187a-b-a-b_C318884.html",
+          "attributes": {
+            "Operating Temperature": "-30℃~+85℃",
+            "Contact Current": "50mA",
+            "Voltage Rating": "12V",
+            "Actuator Style": "Round Button",
+            "with Bracket": "Without Bracket",
+            "Switch Height": "1.5mm",
+            "Circuit": "SPST",
+            "Mounting Type": "Surface Mount,Vertical",
+            "Actuator/Cap Color": "Gold",
+            "Operating Force": "1.6N",
+            "Length": "5.1mm",
+            "Life": "100,000 cycles",
+            "With Lamp": "No",
+            "Width": "5.1mm"
+          }
+        },
+        {
+          "c_number": "C9900133338",
+          "model": "TS-1187A-B-A-B",
+          "stock": 0,
+          "type": "New Arrivals",
+          "describe": "SMD-4P New Arrivals ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {}
+        },
+        {
+          "c_number": "C9900251063",
+          "model": "TS-1187A-B-A-B",
+          "stock": 0,
+          "type": "SMT",
+          "describe": "SMD-4P,5.1x5.1mm SMT ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {}
+        }
+      ]
+    },
+    "J9": {
+      "query": "SH1.0 4P",
+      "count": 8,
+      "candidates": [
+        {
+          "c_number": "C53055320",
+          "model": "SH1.0mm-4P-WT",
+          "stock": 20911,
+          "type": "Wire To Board Connector",
+          "describe": "-25℃~+85℃ 1 1A 1mm 1x4P 4 4P 50V LCP Phosphor Bronze SH Surface Mount, Right Angle Tin SMD,P=1mm,卧贴 Wire To Board Connector ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {
+            "Operating Temperature": "-25℃~+85℃",
+            "Number of Rows": "1",
+            "Voltage Rating": "50V",
+            "Reference Series": "SH",
+            "Contact Plating": "Tin",
+            "Number of Pins": "4P",
+            "Current Rating": "1A",
+            "Pitch": "1mm",
+            "Contact Material": "Phosphor Bronze",
+            "Pins Structure": "1x4P",
+            "Mounting Type": "Surface Mount, Right Angle",
+            "Plastic Material": "LCP",
+            "Number of PINs Per Row": "4"
+          }
+        },
+        {
+          "c_number": "C53055329",
+          "model": "SH1.0mm-4P-LT",
+          "stock": 3328,
+          "type": "Wire To Board Connector",
+          "describe": "1mm 1x4P 4P SH Surface Mount,Vertical SMD,P=1mm Wire To Board Connector ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {
+            "Operating Temperature": "-25℃~+85℃",
+            "Number of Rows": "1",
+            "Voltage Rating": "50V",
+            "Reference Series": "SH",
+            "Contact Plating": "Tin",
+            "Number of Pins": "4P",
+            "Current Rating": "1A",
+            "Pitch": "1mm",
+            "Contact Material": "Phosphor Bronze",
+            "Pins Structure": "1x4P",
+            "Mounting Type": "Surface Mount,Vertical",
+            "Plastic Material": "LCP",
+            "Number of PINs Per Row": "4"
+          }
+        },
+        {
+          "c_number": "C54308409",
+          "model": "SH1.00--4P-100-30A",
+          "stock": 195,
+          "type": "Dupont wire / terminal block wire / electronic wire",
+          "describe": "- Dupont wire / terminal block wire / electronic wire",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {}
+        },
+        {
+          "c_number": "C54529089",
+          "model": "SH1.0-4P-1-100(3)-28A-UL1571",
+          "stock": 50,
+          "type": "Dupont wire / terminal block wire / electronic wire",
+          "describe": "P=1mm Dupont wire / terminal block wire / electronic wire ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {}
+        },
+        {
+          "c_number": "C56314533",
+          "model": "CY-SH1.0-4P-SMT-46816",
+          "stock": 1820,
+          "type": "Wire To Board Connector",
+          "describe": "1 1mm 1x4P 4 4P SH Surface Mount, Right Angle SMD,P=1mm,Surface Mount，Right Angle Wire To Board Connector ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {
+            "Number of Rows": "1",
+            "Voltage Rating": "50V",
+            "Reference Series": "SH",
+            "Color": "White",
+            "Number of Pins": "4P",
+            "Pitch": "1mm",
+            "Pins Structure": "1x4P",
+            "Mounting Type": "Surface Mount, Right Angle",
+            "Plastic Material": "LCP",
+            "Number of PINs Per Row": "4"
+          }
+        }
+      ]
+    },
+    "J10": {
+      "query": "PH2.0 6P",
+      "count": 8,
+      "candidates": [
+        {
+          "c_number": "C722765",
+          "model": "PH2.0-6P-LT",
+          "stock": 840,
+          "type": "Wire To Board Connector",
+          "describe": "1 16mm 1x6P 2mm 5.4mm 6 6.5mm 6P Beige Brass LCP Surface Mount,Vertical Tin UL94V-0 SMD,P=2mm Wire To Board Connector ROHS",
+          "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_CAX-PH2-0-6P-LT_C722765.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/wire-to-board-connector_cax-ph2-0-6p-lt_C722765.html",
+          "attributes": {
+            "Operating Temperature": "-",
+            "Number of Rows": "1",
+            "Color": "Beige",
+            "Current Rating": "-",
+            "Pins Structure": "1x6P",
+            "Row Spacing": "-",
+            "Mounting Type": "Surface Mount,Vertical",
+            "Flame Retardant Rating": "UL94V-0",
+            "Y-Width of Bottom Edge on Board": "5.4mm",
+            "X-Length of Bottom Edge on Board (Spacing Line)": "16mm",
+            "Reference Series": "-",
+            "Contact Plating": "Tin",
+            "Number of Pins": "6P",
+            "Contact Material": "Brass",
+            "Pitch": "2mm",
+            "Z-Height of the Board": "6.5mm",
+            "Plastic Material": "LCP",
+            "Number of PINs Per Row": "6"
+          }
+        },
+        {
+          "c_number": "C53055410",
+          "model": "PH2.0mm-6P-LT",
+          "stock": 1343,
+          "type": "Wire To Board Connector",
+          "describe": "1x6P 2mm 6P PH Surface Mount,Vertical SMD,P=2mm Wire To Board Connector ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {
+            "Operating Temperature": "-25℃~+85℃",
+            "Number of Rows": "1",
+            "Voltage Rating": "250V",
+            "Reference Series": "PH",
+            "Contact Plating": "Tin",
+            "Number of Pins": "6P",
+            "Contact Material": "Brass",
+            "Current Rating": "2A",
+            "Pitch": "2mm",
+            "Pins Structure": "1x6P",
+            "Mounting Type": "Surface Mount,Vertical",
+            "Plastic Material": "LCP",
+            "Number of PINs Per Row": "6"
+          }
+        },
+        {
+          "c_number": "C53055422",
+          "model": "PH2.0mm-6P-WT",
+          "stock": 57,
+          "type": "Wire To Board Connector",
+          "describe": "1x6P 2mm 6P PH Surface Mount, Right Angle SMD,P=2mm,卧贴 Wire To Board Connector ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {
+            "Operating Temperature": "-25℃~+85℃",
+            "Number of Rows": "1",
+            "Voltage Rating": "250V",
+            "Reference Series": "PH",
+            "Contact Plating": "Tin",
+            "Number of Pins": "6P",
+            "Contact Material": "Brass",
+            "Current Rating": "2A",
+            "Pitch": "2mm",
+            "Pins Structure": "1x6P",
+            "Mounting Type": "Surface Mount, Right Angle",
+            "Plastic Material": "LCP",
+            "Number of PINs Per Row": "6"
+          }
+        },
+        {
+          "c_number": "C53183543",
+          "model": "PH2.0-6P-1-300(3)-26A-UL1007",
+          "stock": 147,
+          "type": "Dupont wire / terminal block wire / electronic wire",
+          "describe": "P=2mm Dupont wire / terminal block wire / electronic wire ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {}
+        },
+        {
+          "c_number": "C53261228",
+          "model": "SH-PH2.0-6P",
+          "stock": 2261,
+          "type": "Wire To Board Connector",
+          "describe": "-25℃~+85℃ 1 100V 14mm 1x6P 2A 2mm 4.84mm 6 6.15mm 6P Brass PA66 Through Hole Tin UL94V-0 White Plugin,P=2mm Wire To Board Connector ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {
+            "Operating Temperature": "-25℃~+85℃",
+            "Number of Rows": "1",
+            "Voltage Rating": "100V",
+            "Color": "White",
+            "Current Rating": "2A",
+            "Pins Structure": "1x6P",
+            "Mounting Type": "Through Hole",
+            "Flame Retardant Rating": "UL94V-0",
+            "Y-Width of Bottom Edge on Board": "4.84mm",
+            "X-Length of Bottom Edge on Board (Spacing Line)": "14mm",
+            "Contact Plating": "Tin",
+            "Number of Pins": "6P",
+            "Contact Material": "Brass",
+            "Pitch": "2mm",
+            "Z-Height of the Board": "6.15mm",
+            "Plastic Material": "PA66",
+            "Number of PINs Per Row": "6"
+          }
+        }
+      ]
+    },
+    "U5_alt": {
+      "query": "ICS-43434",
+      "count": 4,
+      "candidates": [
+        {
+          "c_number": "C5656610",
+          "model": "ICS-43434",
+          "stock": 8288,
+          "type": "MEMS Microphones",
+          "describe": "-26dB -40℃~+85℃ 0.98mm 1.65V~3.63V 2.65mm 3.5mm 550uA 64dB I2S Omnidirectional Omnidirectional pickup LGA-6(3.5x2.7) MEMS Microphones ROHS",
+          "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312010321_TDK-InvenSense-ICS-43434_C5656610.pdf",
+          "lcsc": "https://www.lcsc.com/product-detail/mems-microphones_tdk-invensense-ics-43434_C5656610.html",
+          "attributes": {
+            "Frequency Range": "60Hz~20kHz",
+            "Operating Temperature": "-40℃~+85℃",
+            "Sensitivity": "-26dB",
+            "S/N Ratio": "64dB",
+            "Length": "3.5mm",
+            "Output Type": "I2S",
+            "Voltage - Supply": "1.65V~3.63V",
+            "Features": "Omnidirectional pickup",
+            "Height": "0.98mm",
+            "Impedance": "-",
+            "Width": "2.65mm",
+            "Direction": "Omnidirectional",
+            "Current Consumption": "550uA"
+          }
+        },
+        {
+          "c_number": "C9900000518",
+          "model": "ICS-43434",
+          "stock": 0,
+          "type": "SMT",
+          "describe": "SMD_2.65X3.5 SMT ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {}
+        },
+        {
+          "c_number": "C9900033618",
+          "model": "ICS-43434",
+          "stock": 0,
+          "type": "New Arrivals",
+          "describe": "SMD-6 New Arrivals ROHS",
+          "datasheet": null,
+          "lcsc": null,
+          "attributes": {}
+        },
+        {
+          "c_number": "C9900295363",
+          "model": "ICS-43434 generic module",
+          "stock": 0,
+          "type": "SMT",
+          "describe": "THT through-hole, size 16×12mm, RoHS",
+          "datasheet": "",
+          "lcsc": null,
+          "attributes": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schema": "lean-verification/1.0",
   "product": "christmas-buddy-v1",
-  "date": "2026-11-29",
+  "date": "2026-12-02",
   "toolchain": "leanprover/lean4:v4.19.0",
   "steps": [
     {
@@ -15,7 +15,7 @@
       "rc": 0
     }
   ],
-  "inputs_sha256": "f4aa9c5c1a324cb4713faad170eb180faef0eb8956da57b12c3372ac8d502e6d",
+  "inputs_sha256": "61d7403fa3daa770bef8300a5adba264e62a4ad0726da3975921adb8e97bdff4",
   "theorems": {
     "ChristmasBuddy.thm_sleep_priority": [],
     "ChristmasBuddy.thm_goodnight_silent": [],

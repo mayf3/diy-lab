@@ -1,7 +1,7 @@
 {
   "schema": "cbu-netlist/0.3",
   "product": "christmas-buddy-v1",
-  "date": "2026-11-29",
+  "date": "2026-12-02",
   "architecture": "A（Pi Zero 2 W + ESP32-S3 协处理器；方案 B 变化点以 flag 标注）",
   "datasheet_facts": {
     "esp32_en": "ESP32-S3 WROOM-1 Datasheet §Pin Definitions: EN High=on/Low=off，不得悬空；§DC Characteristics: VIH=0.75×VDD1，绝对上限 VDD1+0.3V；§Strapping: tSU=0ms/tH=3ms",

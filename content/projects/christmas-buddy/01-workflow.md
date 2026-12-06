@@ -152,4 +152,43 @@ Review Findings/三项设计决策（待你签字）。只绑定 127.0.0.1，动
 - **PCB R0**：真实 58×66mm 板框 + 4×Ø2.7mm NPTH；官方 `pcb_Drc.checkDetailed` 返回 `state=passed, totalCount=0`；STEP 36107 bytes；正反面预览由真实 BOARD/PAD 记录派生。元件导入/布局/布线被封装阻塞：61/61 footprint_geom HOLD，清单见 `eda/pcb-r0/BLOCKERS.md`（采购 HOLD 13、被动件 33、IC/分立 8、模块/连接器 7）。
 - **选型门禁**：BOM 混组拆分（HOLD 成员独立行，不隐藏）+ ref 级 C/MPN/封装映射比较；8 项负向测试全部拒绝非法变异；动态器件数（不再硬编码 38/150）。
 - **事故留档**：B4 HTTP 测试误写真实决策库（3 条 B4-e2e）→ 备份、按前缀清理为 0、`serve.py` 增加 `--decisions-file`；新增隔离回归测试，真实库 SHA256/条数前后不变。8135 未切换。
+- **PCB R1 打通**：官方库器件直接进原理图（网络旗标）→ 关闭图页 + `importChanges(schUuid,true)` → 46 器件/188 焊盘/47 网络导入真实 PCB（含 IC/模块/连接器），逐引脚 0 错配；58×66 板框+4×NPTH 持久化；间距 DRC 0 违例（137 条 no-connection 属部分装配）；STEP 135647B + 回读预览 + 46 条 footprint registry（U2/J1 多焊盘映射按官方符号补齐）。
+- **布线尝试**：官方 `autoRouting` 在 CLI headless 返回 0/46（`notLoaded`）已留档；改用手工布线试点——120mil 间距 + 网络感知聚类布局后，按 MST 边 + L/Z 路径 + 逐焊盘避让布通 **6 网络/21 段**（5V_MAIN/5V_LED/5V_LED_EXT/AMP_FORCE_GATE/MCU_EN/LED_DIN），DRC 间距 0，no-connection 137→128；2 段边界违例已选择性删除，其余逐条记录跳过原因，不宣称完整布线。GND 铺铜边框可建但 API 填充重建返回空，已回滚留档。
+- **v0.5 候选 PCB**：同一官方导入链路用 v0.5 网表重生成——46 器件/188 焊盘/47 网络、0 错配，R_G pad2=3V3_MCU（默认静音落地）；v0.4 工程保留。
+- **HOLD 转正 6 件**：L1 C207840、F1 C70170、F3 C70078、J9 C53055320、J10 C722765、U5→ICS-43434 C5656610（JLC 库存+官方封装/3D+导入回读；verified 52/hold 7，B12 自动拆 B12H）。
+- **按键转正 5 件**：SW1-4/SW6 → C318884 TS-1187A-B-A-B（5.1×5.1；datasheet 引脚对 + 焊盘 1-2/3-4 核实；装配维 HOLD 待按键帽机械复核）。
+- R1 最新：**57 器件/237 焊盘/48 网络**、0 错配；布线 11 网络/23 段、间距 0（no-connection 183）；v0.5 同步重建。F2/U1 仍 HOLD，不采购。
 - 真实候选保持 UNAPPROVED；未采购、未下单、未通电、未合并。
+
+## Phase 5 B6（第一段）：Review 修复 + 官方封装试点 + 静音/功率收敛（2026-11-30）
+
+- **三条 Review**：DRC 严格解析（8/8 自测，R0 重跑 PASS，旧回执归档）；非网表 BOM 项逐字段比较（11/11 测试）；决策隔离 scope 锚定仓库根 + 失效回归（16/16）。
+- **官方封装试点（PARTIAL）**：官方 API 取 Device/Footprint/Symbol/3D，隔离工程放置 R_MODE(C137952) → 保存重开一致 → STEP 36238 bytes；**网表绑定阻塞**（10 组实验，组件焊盘网络需原理图导入链路），证据与替代方案见 `eda/footprints/NET-BINDING-BLOCKER.md`。
+- **静音 v1.1**：修正高阻计算（无 3.3V 源 → 内部 RPD → 0V 静音）；单故障合同 + A/B/C 方案比较，推荐默认静音（R_G 上拉）；v0.5 候选网表 61/54、ERC 0-0，v0.4 基线归档。
+- **功率统一**：`power-authority.json` 唯一权威 + 机检；LED 22（+10 树灯）/60mA/软帽强制（bulk 118.7µs vs 80µs）；纹波修正 4.0mV；USB 硬件最坏 2.64A 需固件禁止组合。
+- **PCB R1 打通**：官方库器件直接进原理图（网络旗标）→ 关闭图页 + `importChanges(schUuid,true)` → 46 器件/188 焊盘/47 网络导入真实 PCB（含 IC/模块/连接器），逐引脚 0 错配；58×66 板框+4×NPTH 持久化；间距 DRC 0 违例（137 条 no-connection 属部分装配）；STEP 135647B + 回读预览 + 46 条 footprint registry（U2/J1 多焊盘映射按官方符号补齐）。
+- **布线尝试**：官方 `autoRouting` 在 CLI headless 返回 0/46（`notLoaded`）已留档；改用手工布线试点——120mil 间距 + 网络感知聚类布局后，按 MST 边 + L/Z 路径 + 逐焊盘避让布通 **6 网络/21 段**（5V_MAIN/5V_LED/5V_LED_EXT/AMP_FORCE_GATE/MCU_EN/LED_DIN），DRC 间距 0，no-connection 137→128；2 段边界违例已选择性删除，其余逐条记录跳过原因，不宣称完整布线。GND 铺铜边框可建但 API 填充重建返回空，已回滚留档。
+- **v0.5 候选 PCB**：同一官方导入链路用 v0.5 网表重生成——46 器件/188 焊盘/47 网络、0 错配，R_G pad2=3V3_MCU（默认静音落地）；v0.4 工程保留。
+- **HOLD 转正 6 件**：L1 C207840、F1 C70170、F3 C70078、J9 C53055320、J10 C722765、U5→ICS-43434 C5656610（JLC 库存+官方封装/3D+导入回读；verified 52/hold 7，B12 自动拆 B12H）。
+- **按键转正 5 件**：SW1-4/SW6 → C318884 TS-1187A-B-A-B（5.1×5.1；datasheet 引脚对 + 焊盘 1-2/3-4 核实；装配维 HOLD 待按键帽机械复核）。
+- R1 最新：**57 器件/237 焊盘/48 网络**、0 错配；布线 11 网络/23 段、间距 0（no-connection 183）；v0.5 同步重建。F2/U1 仍 HOLD，不采购。
+- 真实候选保持 UNAPPROVED；未采购、未下单、未通电、未合并。
+
+
+## Phase 5 B6（第二段）：F2 转正 + R1/v0.5 重建（2026-12-02）
+
+- **F2 转正为 C135363 ASMD1812-160**：JLC 官方检索库存 3392；1.6A hold / 8V / 1812 / 30mΩ / 800mW；官方库 Device/Symbol/Footprint/3D 全覆盖；R1 回读 pad1=5V_MAIN、pad2=5V_LED，0 错配。备选 C207072（12V/1263）同封装。
+- 矩阵 **verified 58 / hold 1（U1）/ NA 2**，footprint_geom 12；pad_map 55 verified / 6 hold。B12 合并 F1+F2+F3，B12H 消失；`gen_selection_views.py` 修复陈旧 `<组>H` 行清理。
+- **R1**：58 器件/239 焊盘/48 网络、0 错配；DRC 间距 0；no-connection 192→185；手工布线 15 边/10 网络名/27 段，顶层 GND 铺铜成功、底层失败。
+- **布线回归如实记录**：F2 布局位移后 `AMP_FORCE_GATE`、`BUCK_FB` 未布（blocked/span），不得宣称完整布线；下一轮先恢复静音门控。
+- **v0.5**：58/239/48、0 错配，R_G pad2=3V3_MCU，未布线。
+- **官方 autoRouting**：GUI 会话 20×`notLoaded`，未调用、未伪造；回执 `eda/pcb-r1/gui-autorouting-probe.json`。
+- 未采购/下单/通电/合并；真实候选 UNAPPROVED；仅 U1 与 SW 装配维 HOLD。
+
+## Phase 5 B6（第三段）：布局溢出修复 + 关键网络布线收敛（2026-12-02）
+
+- **发现并纠正**：58 器件版沿用 120mil 货架间距、排版不检查板高，回读 **28 个器件焊盘在 58×66mm 板外**（最远 y≈3247），4 个安装孔也未避让；旧 `PASS` 未把出板/孔碰撞纳入成功条件。PCB 只含 58 个 VERIFIED SMT 器件，**U1（HOLD）与 S1/S2（焊桥，NA）不在板**，I2S/USB/5V 的 U1 侧缺失，R1 不是电气完整板。
+- **排版修复**：40mil 间距、簇内按高度排序、安装孔 120mil 禁布区、溢出 fail-fast；成功条件要求 `pad_out_of_board={}`、`mounting_hole_hits={}`、`preview_out_of_board=0`；结果改为 `PLACEMENT_PASS` + `manufacturable=false` + scope 明示。R1/v0.5 均 **58/239/48、0 错配、间距 0、no-connection 192、出板 0、孔碰撞 0**。
+- **布线**：Kruskal + 同网络焊盘/走线可接触 + 5mil A* 兜底 + API 真实焊盘尺寸；**34 边/14 网络名/178 段，间距 0，no-connection 192→157**；`AMP_FORCE_GATE`（U3.10→R_G.1）与 `BUCK_FB` 下臂（U4.4→R_FBL.1）已布通。`BUCK_FB` 上臂、`BUCK_EN`、`BUCK_BOOT`、Q1 侧长跨距仍 blocked/span；GND 铺铜两层重建均失败并回滚。
+- 178 段为局部 A* 走线（含长绕行），未做电气/EMC/热/可制造性验证；不采购/下单/通电/合并。
+- 验收：`run_check christmas-buddy all` **19/19 PASS**；`scripts/check.py` / `scripts/build.py` PASS。

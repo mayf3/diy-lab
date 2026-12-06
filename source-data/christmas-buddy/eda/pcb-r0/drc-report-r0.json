@@ -1,9 +1,11 @@
 {
-  "schema": "cbu-pcb-drc/1.0",
-  "time": "2026-11-29T06:37:31+00:00",
+  "schema": "cbu-pcb-drc/1.1",
+  "time": "2026-11-30T04:47:15+00:00",
   "input": "eda/pcb-r0/project-snapshot-r0.zip",
   "editor": "嘉立创EDA(专业版) V4.1.105 / pro-api 0.3.78",
-  "scope": "板框+4×NPTH；无器件/无铜/无布线",
+  "scope": "裸板 DRC：板框+4×NPTH；无器件/无铜/无布线。完整布局布线 DRC 属另一验收范围，须重跑新回执。",
+  "criteria": "state=='passed' 且 failedItems==0 且 violations==[] 且字段齐全且 totalCount==len(violations)；任一不满足即 FAIL。",
+  "superseded": "history/drc-report-r0-lenient-20261129.json（旧宽松口径回执，保留）",
   "result": "PASS",
   "pcb_document": {
     "uuid": "61acb9d6510a243c",
@@ -13,19 +15,44 @@
     "ok": true,
     "value": "opened",
     "logs": [],
-    "durationMs": 1251
+    "durationMs": 1315
   },
   "board": {
     "zoom": {
       "ok": true,
       "value": "zoom-ok",
       "logs": [],
-      "durationMs": 1
+      "durationMs": 0
     },
     "pads": 4
   },
-  "drc": {
-    "checkDetailed_raw": "{\"state\":\"passed\",\"totalCount\":0,\"failedItems\":0,\"violations\":[],\"checkedAt\":1795934262785}",
-    "check_and_result_raw": "{\"check\":[],\"result\":{\"state\":\"passed\",\"totalCount\":0,\"failedItems\":0,\"violations\":[],\"checkedAt\":1795934263241}}"
+  "raw": {
+    "checkDetailed": "{\"state\":\"passed\",\"totalCount\":0,\"failedItems\":0,\"violations\":[],\"checkedAt\":1796014046924}",
+    "check_and_result": "{\"check\":[],\"result\":{\"state\":\"passed\",\"totalCount\":0,\"failedItems\":0,\"violations\":[],\"checkedAt\":1796014047373}}"
+  },
+  "evaluation": {
+    "checkDetailed": {
+      "pass": true,
+      "state": "passed",
+      "total_count": 0,
+      "failed_items": 0,
+      "violations": [],
+      "checked_at": 1796014046924,
+      "reasons": []
+    },
+    "check_and_result": {
+      "pass": true,
+      "reasons": [],
+      "result": {
+        "pass": true,
+        "state": "passed",
+        "total_count": 0,
+        "failed_items": 0,
+        "violations": [],
+        "checked_at": 1796014047373,
+        "reasons": []
+      },
+      "check": []
+    }
   }
 }

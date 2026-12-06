@@ -1,0 +1,121 @@
+{
+  "schema": "cbu-power-authority/1.0",
+  "date": "2026-11-30",
+  "purpose": "电源/热/电流相关模型的唯一权威参数；budget.json、design-calcs.json、netlist.json、selection-matrix.json 的数值必须由本文件派生或显式引用。",
+  "led": {
+    "onboard_count": 22,
+    "tree_reserved_count": 10,
+    "max_count": 32,
+    "onboard_breakdown": "左眼 3×3=9 + 右眼 3×3=9 + 胸前星 4 = 22",
+    "tree_extension": "J8 + F3 预留，上限 10 颗，V1 默认 DNP",
+    "per_led_full_white_max_ma": 60,
+    "per_led_soft_cap_ma": 36.0,
+    "soft_cap_ratio": 0.6,
+    "rail_capacity_ma": 1600,
+    "ptc": "1206 1.5A hold（选型轮锁定，需按 25°C 降额≥80% 复核）",
+    "worst": {
+      "onboard_full_white_ma": 1320,
+      "onboard_soft_capped_ma": 792.0,
+      "tree_full_white_ma": 1920,
+      "tree_soft_capped_ma": 1152.0,
+      "tree_required_cap_constraint": "32 颗全白 1920mA > PTC 1.5A → 接树灯时必须把软件帽降到 ≤0.5（≤960mA）"
+    },
+    "bulk": {
+      "c_uf": 470,
+      "allowed_dv_v": 0.2,
+      "dq_uc": 94.0,
+      "coverage_us_at_soft_cap": 118.7,
+      "coverage_us_at_full_white": 71.2,
+      "refresh_requirement_us": 80,
+      "verdict": "软帽下 119µs > 80µs 复位窗口；全白 71µs < 80µs → 全白长亮不被允许（软件限制为强制项，不只是省电策略）"
+    }
+  },
+  "amp": {
+    "part": "MAX98357A",
+    "speaker": "4Ω 3W",
+    "hardware_max_note": "class-D 5V/4Ω 3.2W 峰值 → 约 800mA 峰值（datasheet 上限，仅作硬件最坏）",
+    "operating_cap": {
+      "avg_ma": 290,
+      "peak_ma": 400,
+      "basis": "玩具音量 ≤1W 输出，η≈0.7；固件与家长音量共同限制"
+    },
+    "sd_off_ua": 2
+  },
+  "rails": {
+    "5V_MAIN": {
+      "capacity_ma": 3000,
+      "source": "认证 5V/3A USB-C 适配器（无 PD 协商；CC Rd=5.1k×2 仅声明 sink）",
+      "continuous_target_ma": 2500,
+      "note": "未知充电器不得假设 3A；固件按最坏可降低 LED 帽"
+    },
+    "5V_LED": {
+      "capacity_ma": 1600,
+      "ptc": "1.5A hold"
+    },
+    "3V3_MCU": {
+      "capacity_ma": 500,
+      "load_max_ma": 351.4,
+      "load_breakdown": "ESP32-S3 TX 345 + 麦克风 1.4 + 上拉/杂项 5"
+    }
+  },
+  "buck": {
+    "vin_min": 4.75,
+    "vout": 3.3,
+    "fsw": 580000,
+    "l_uh": 4.7,
+    "design_iout_a": 1.5,
+    "actual_iout_max_a": 0.3514,
+    "delta_il_a": 0.412,
+    "peak_design_a": 1.71,
+    "peak_actual_a": 0.558,
+    "isat_required_a": 2.5,
+    "isat_margin_design": 1.46,
+    "c_out_uf_effective": 22,
+    "vout_ripple_mv_effective": 4.0,
+    "c_in_rms_a_design": 0.71,
+    "c_in_rms_a_actual": 0.167,
+    "deratings": {
+      "c_out": "2×22µF/10V X5R @3.3V 取 50% → 22µF 有效",
+      "c_in": "10µF/25V X7R @5V 取 ≥60% → ≥6µF；另 0.1µF 高频",
+      "led_bulk": "470µF/6.3V 固态 @5V 留 ≥40% 余量，按 470µF 计（保守）"
+    }
+  },
+  "usb": {
+    "connector": "USB-C 16P SMT（C165948）",
+    "cc": "Rd 5.1k×2（sink）",
+    "protection": "SMAJ5.0A TVS（C10758）+ 10µF/16V + 0.1µF",
+    "inrush": "Pi 1A@≤150ms + 输入电容；主轨无 PTC，靠适配器限流与 TVS；LED 轨 PTC 1.5A"
+  },
+  "checks": [
+    {
+      "id": "led_soft_cap_mandatory",
+      "result": "PASS",
+      "detail": "22 颗软帽 792mA ≤ PTC 1.5A；全白 1320mA 时 bulk 仅 71µs < 80µs → 固件必须限制全白"
+    },
+    {
+      "id": "tree_extension_constraint",
+      "result": "PASS（带约束）",
+      "detail": "接 10 颗树灯时软件帽 ≤0.5，否则 1920mA 超 PTC"
+    },
+    {
+      "id": "usb_regular_worst",
+      "result": "PASS",
+      "detail": "常规最坏：Pi 520 + amp 400 + LED 792 + 3V3 折 5V ≈ 1126mA（budget.json 口径）≤ 2500mA 目标"
+    },
+    {
+      "id": "usb_design_worst",
+      "result": "CONDITIONAL",
+      "detail": "硬件最坏：Pi 520 + amp 800 + LED 1320 ≈ 2.64A < 3A 但 > 2.5A 目标；仅在全白+满音量同时发生，固件禁止该组合"
+    },
+    {
+      "id": "3v3_headroom",
+      "result": "PASS",
+      "detail": "351.4mA ≤ 500mA（30% 余量）"
+    },
+    {
+      "id": "buck_actual",
+      "result": "PASS",
+      "detail": "实际峰值 0.558A vs Isat 2.5A（4.5×）；设计包线 1.71A vs 2.5A（1.46×）"
+    }
+  ]
+}
