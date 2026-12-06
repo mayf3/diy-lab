@@ -1,15 +1,19 @@
 {
-  "schema": "cbu-voice-demo/1.0",
-  "time": "2026-11-29T08:58:54",
-  "mode": "selftest（系统 TTS 合成输入 → 本地 ASR 回读）",
+  "schema": "cbu-voice-demo/1.1",
+  "time": "2026-11-29T10:15:36",
+  "mode": "selftest（系统 TTS 合成输入 → 本地 ASR 回读；成年人测试数据）",
   "asr_model": "mlx-community/whisper-large-v3-turbo",
   "tts_voice": "Tingting",
   "question_text": "小精灵，今天可以给我讲一个星星的故事吗？",
   "asr_transcript": "小精灵,今天可以给我讲一个星形的故事吗?",
   "security_action": null,
   "reply_text": "我听到你说「小精灵,今天可以给我讲一个星形的故事吗?」。我是圣诞小精灵，要不要一起数星星？按住按钮再和我说话吧！",
-  "reply_audio": "demo-output/reply-20261129-085843.m4a",
-  "privacy": "本次保留输入音频（自检）",
-  "question_audio": "demo-output/question-20261129-085843.m4a",
-  "note": "音频已压缩为 m4a（AAC 64k）作为回执；原始 WAV 未入库（可随时重跑 --selftest --keep-audio 再生成）"
+  "volume_factor_applied": 0.6,
+  "bedtime_window": "21:00–07:00",
+  "bedtime_limited": false,
+  "privacy": "输入音频在 TemporaryDirectory 中，处理完成即清理（保留音频副本仅用于回执）",
+  "note": "声压级需人工验证；内容过滤/云端隐私控制/硬件静音尚未实现（明确标注）",
+  "question_audio": "demo-output/question-20261129-101231.m4a",
+  "reply_audio": "demo-output/reply-20261129-101231.m4a",
+  "raw_audio_note": "原始 WAV 与压缩 m4a 均保留（原始自检音频未丢弃）"
 }

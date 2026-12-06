@@ -2,7 +2,7 @@
   "schema": "m5-release-manifest/3.0",
   "product": "christmas-buddy-v1",
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T00:26:19Z",
+  "generated_at": "2026-11-29T02:20:53Z",
   "release_candidate": {
     "product": "christmas-buddy-v1",
     "tuple": {
@@ -13,8 +13,8 @@
     },
     "tuple_state": "preresearch（版本由 release-spec.json 控制；冻结须 GATE 门禁人工批准）",
     "source_commit": "626981a34cc8d6bc9d8d61081eb5254e129daaa8",
-    "release_hash": "c3e8cc6774c244eea3d173b7664b9e0be75c0c7c3b1b34fd7e44c526e2f68bfb",
-    "manifest_hash": "04b4d65790e7e18255a339a168c7c645d6601be1c804e10da86babe64c7d8833",
+    "release_hash": "ee9bd6bbc0d90f31781fc1ea902194b0753dcdbf2ecc617065ef81b52b8ecc34",
+    "manifest_hash": "ba11956b5c01397c13f1b61b8161238335dab2817c9ed570e13161513281516c",
     "approval_state": "UNAPPROVED",
     "approver": null,
     "approval_records": [],
@@ -187,8 +187,8 @@
       "path": "mech/outputs/print-coupon/",
       "logical_name": "试打印测件输出（C1-C3）",
       "kind": "directory",
-      "sha256": "2e593a7c79017fe772c5b4421b1766ea5b155cce70ca30b28edc1a2634c393ae",
-      "bytes": 190208,
+      "sha256": "04f9fb47b09364abf3ddaaa2cb8383dd162d8110c04c780050366c991d49ae63",
+      "bytes": 191857,
       "files": [
         {
           "path": "mech/outputs/print-coupon/C1-pcb-slot.step",
@@ -229,6 +229,11 @@
           "path": "mech/outputs/print-coupon/measurement-record.csv",
           "bytes": 467,
           "sha256": "fbb5558096974bf60453fc9b10dee8b806d9f72592f7a1ca485cee9fea8f5c9b"
+        },
+        {
+          "path": "mech/outputs/print-coupon/slicing-settings.md",
+          "bytes": 1649,
+          "sha256": "4698265f685c71020d96efd0b36d3bc25a4ff394d7d32546f29f76c5f09d75db"
         }
       ],
       "skipped_symlinks": [],
@@ -241,13 +246,13 @@
       "path": "mech/outputs/scheme_a/",
       "logical_name": "A 方案 CAD 输出（STEP/STL）",
       "kind": "directory",
-      "sha256": "99347b5ea69a3375002958ee288c472cf0e045988c9d97318155731dcb34f1c6",
+      "sha256": "02e669bf84e127822c8d8520b3d847f18a4445221a8ca3aff5f16f15486b160e",
       "bytes": 1036736,
       "files": [
         {
           "path": "mech/outputs/scheme_a/base.step",
           "bytes": 5660,
-          "sha256": "4eeb84c80a14a5589db9040fde27df016edc104e5dbbaf71b47105f7bbf7ff7b"
+          "sha256": "8d1c226d8fe9281ec1801a13e7e736665d5d5cc2486ce367462aa44f9df0b164"
         },
         {
           "path": "mech/outputs/scheme_a/base.stl",
@@ -257,7 +262,7 @@
         {
           "path": "mech/outputs/scheme_a/body_front.step",
           "bytes": 470317,
-          "sha256": "dac8e0f295895dc72878af82d584c88f076da385ee24443ee60ea8d34574f583"
+          "sha256": "6f82c5fd0d96b689a75aafb902d4a86dc35f47e30ae4dc1c96a58019210dd9ce"
         },
         {
           "path": "mech/outputs/scheme_a/body_front.stl",
@@ -267,7 +272,7 @@
         {
           "path": "mech/outputs/scheme_a/body_rear.step",
           "bytes": 62414,
-          "sha256": "64d67c1694a9967308b9bcc87cbc9a762e2d3926b19c9dfb11eaf0a21f01ff26"
+          "sha256": "da12f1d6964889d6178fcb6bb3c8cc99681bc125d411059b7f0956885f29c54b"
         },
         {
           "path": "mech/outputs/scheme_a/body_rear.stl",
@@ -277,7 +282,7 @@
         {
           "path": "mech/outputs/scheme_a/brim.step",
           "bytes": 5676,
-          "sha256": "ec0df8d124932194cbbc2db45a43a7081da57cc8959d85ba3169a9d49672137c"
+          "sha256": "f0c66a68c3a0d62eccaae8a72fe1d5a065c36592d94aa0001e64d4ab63686d7c"
         },
         {
           "path": "mech/outputs/scheme_a/brim.stl",
@@ -287,7 +292,7 @@
         {
           "path": "mech/outputs/scheme_a/core/btn_00.step",
           "bytes": 15499,
-          "sha256": "1ebe48a7fcf2920eabf7f0702e0e3a2109d27dadc13b6ced6f780fa84550bfa1"
+          "sha256": "5c00a22978f2940a0602d23f4df995ac2fb392c5a7b1e1abeee11798cb231f60"
         },
         {
           "path": "mech/outputs/scheme_a/core/btn_00.stl",
@@ -297,7 +302,7 @@
         {
           "path": "mech/outputs/scheme_a/core/btn_01.step",
           "bytes": 15499,
-          "sha256": "9df7063fc086534e1243d5f0f361232cdcfe27372d451f2140710d674d97c244"
+          "sha256": "02ce44595a91162c6f88a0554976a761a064d9dba104b398ba5abdc6d0489b3c"
         },
         {
           "path": "mech/outputs/scheme_a/core/btn_01.stl",
@@ -307,7 +312,7 @@
         {
           "path": "mech/outputs/scheme_a/core/btn_10.step",
           "bytes": 15473,
-          "sha256": "dd3e9dfe16ece43642fac5e4ef49b798784d92083137ae1600f9c4ac1c791f83"
+          "sha256": "6dca740cd4939ca2f4c8800d7bb1977b03579ddace51c0798e4eaf832468290c"
         },
         {
           "path": "mech/outputs/scheme_a/core/btn_10.stl",
@@ -317,7 +322,7 @@
         {
           "path": "mech/outputs/scheme_a/core/btn_11.step",
           "bytes": 15473,
-          "sha256": "f7bc49ff619ba132a3e144332c7ad187a67d1a8019890b8c9dbff9a20a284ee2"
+          "sha256": "2727134eeae2cd6c06080f3e933227d78a8dcc935beea71bd6bdde0e640d77b7"
         },
         {
           "path": "mech/outputs/scheme_a/core/btn_11.stl",
@@ -327,7 +332,7 @@
         {
           "path": "mech/outputs/scheme_a/core/button_board.step",
           "bytes": 15498,
-          "sha256": "971bef637d1e1004d3c95c3cafcab247a0c17f589458b4e3893e03edfef819a3"
+          "sha256": "759aecb8bd19c6ecc9e8aab724f13c63bc4d40ffa21411ddc48248a4247715ef"
         },
         {
           "path": "mech/outputs/scheme_a/core/button_board.stl",
@@ -337,7 +342,7 @@
         {
           "path": "mech/outputs/scheme_a/core/esp32.step",
           "bytes": 15494,
-          "sha256": "d6f3932b23fb86d0dfe337ba3ca0263476be721e8e118e66b46d0922a3846905"
+          "sha256": "843dbc923bd6e26d2b011e58fef9782531de6661c4b505fbd81d1d3625b72139"
         },
         {
           "path": "mech/outputs/scheme_a/core/esp32.stl",
@@ -347,7 +352,7 @@
         {
           "path": "mech/outputs/scheme_a/core/mic.step",
           "bytes": 15460,
-          "sha256": "47b3502751b954a073cd409eada74a9ce475c362cf56d5f7da2db0e59c6ae2c7"
+          "sha256": "aa701dec74cea29e57601aeec681579f3d3d86ce1a70acfa155caff6d9041cb8"
         },
         {
           "path": "mech/outputs/scheme_a/core/mic.stl",
@@ -357,7 +362,7 @@
         {
           "path": "mech/outputs/scheme_a/core/pcb.step",
           "bytes": 15487,
-          "sha256": "9664406a9ecf4a3b99fd2bd6eb1fcdc7e630acbd9bf9cce4e2864d4c1dd00ebe"
+          "sha256": "c0e2cf7249dbb65b56c509544c6fcf4c78755bd7a84ad7afcc2303a02c5d4ac8"
         },
         {
           "path": "mech/outputs/scheme_a/core/pcb.stl",
@@ -367,7 +372,7 @@
         {
           "path": "mech/outputs/scheme_a/core/pi.step",
           "bytes": 15535,
-          "sha256": "c665864ff30caca788c998b163815c79127a64ac275893c4e46d436923d1c68c"
+          "sha256": "2ba3aed263e88537b3861a3d0e3168d046292b57caa0a080ccd6792b89983ee5"
         },
         {
           "path": "mech/outputs/scheme_a/core/pi.stl",
@@ -377,7 +382,7 @@
         {
           "path": "mech/outputs/scheme_a/core/speaker.step",
           "bytes": 5679,
-          "sha256": "f34954b28907d5c8ad1ef283ae89f773b643c8d52c8bd3e8365ceb64f352fc92"
+          "sha256": "dac29b15d47d887c905f05f618954be557b01185baf4f0501767c4d1914a15e4"
         },
         {
           "path": "mech/outputs/scheme_a/core/speaker.stl",
@@ -387,7 +392,7 @@
         {
           "path": "mech/outputs/scheme_a/core/star_module.step",
           "bytes": 15472,
-          "sha256": "cf2b4bc35ebd3b28eabc395bf75d199839d122c1ba44cd1abd99fd9092ea5cc2"
+          "sha256": "975d0e64405f5eb56078f9d1b1a0b1a3089aced9bb811d283908d43d0e6fe347"
         },
         {
           "path": "mech/outputs/scheme_a/core/star_module.stl",
@@ -397,7 +402,7 @@
         {
           "path": "mech/outputs/scheme_a/hat.step",
           "bytes": 23832,
-          "sha256": "05cde33a56e62470774a2ef1328d6f170594678cbcb164448f7f33edead34874"
+          "sha256": "bfb356696a09ace97f5470ea8e5842580ba2bf91eb15c008fb56f0b1761c23b8"
         },
         {
           "path": "mech/outputs/scheme_a/hat.stl",
@@ -407,7 +412,7 @@
         {
           "path": "mech/outputs/scheme_a/head.step",
           "bytes": 4487,
-          "sha256": "37990eea59e51b19a0ceaf8512d8fa6198a29adda6dd7ddd0ebb9f34105177e1"
+          "sha256": "937395cf716700247b071aac7531a45a18013aadc620260bf3c9a79b6673adae"
         },
         {
           "path": "mech/outputs/scheme_a/head.stl",
@@ -417,7 +422,7 @@
         {
           "path": "mech/outputs/scheme_a/scarf.step",
           "bytes": 9369,
-          "sha256": "657d59257007cacc92d577370aee44bcd759388f22cb4cd46c662bc6c838e6bd"
+          "sha256": "9a7a9d16b6645aff4a37297f899cb2cdddda29471f0088028f38624a6d20e2a3"
         },
         {
           "path": "mech/outputs/scheme_a/scarf.stl",
@@ -435,13 +440,13 @@
       "path": "mech/outputs/scheme_b/",
       "logical_name": "B 方案 CAD 输出（STEP/STL）",
       "kind": "directory",
-      "sha256": "ea83dcb26820315585baea7b4a1a6357b834dbc5e6c9afaf8285fe907573718f",
+      "sha256": "3988e7ae3d9150b8d8fd58d1706f1347e8dd3a99a801e04ae0f97f5c24fa302f",
       "bytes": 817088,
       "files": [
         {
           "path": "mech/outputs/scheme_b/base.step",
           "bytes": 5666,
-          "sha256": "360f6c4d66ac0376529703996da0c731b3c654e2ba81bd6cf3fafbae9e3bb715"
+          "sha256": "bd27d336773aded506228a9539042a929474728b4b629e6df18d7cdaf53c618a"
         },
         {
           "path": "mech/outputs/scheme_b/base.stl",
@@ -451,7 +456,7 @@
         {
           "path": "mech/outputs/scheme_b/body_front.step",
           "bytes": 349069,
-          "sha256": "e4e084233dd6304512cde3a0af9284e60fe9d0d832450e2ccaeb2f3f1ccd81bf"
+          "sha256": "edc1175c546e1d58e49457d542f2641e1abb2ecbba54a4a4e51d78eb9a827d29"
         },
         {
           "path": "mech/outputs/scheme_b/body_front.stl",
@@ -461,7 +466,7 @@
         {
           "path": "mech/outputs/scheme_b/body_rear.step",
           "bytes": 39598,
-          "sha256": "45f6909b7b5eea7635c2ac7d9c1fe23bcb985efff613e32f93c253165f80589c"
+          "sha256": "34c54425555f89063781f1161b9081cdf12c1790e323b8c32595869c7a800384"
         },
         {
           "path": "mech/outputs/scheme_b/body_rear.stl",
@@ -471,7 +476,7 @@
         {
           "path": "mech/outputs/scheme_b/core/btn_00.step",
           "bytes": 15499,
-          "sha256": "31b10136defa290cdfe5eb412b3cc69b7d48e0fec9c28db16d0a5879256cd187"
+          "sha256": "fba2a5ae72a27078be1cc1fcd8d8993a857c6c68a195439339fa328ee374a403"
         },
         {
           "path": "mech/outputs/scheme_b/core/btn_00.stl",
@@ -481,7 +486,7 @@
         {
           "path": "mech/outputs/scheme_b/core/btn_01.step",
           "bytes": 15499,
-          "sha256": "99a9551374ea94cc955235774c4ecd9b3cb976a06297fded0feff26a18ba5158"
+          "sha256": "d15db350c0438db9c456434d44dfdb7110d0ce586a2641077a5ed6e4b500f027"
         },
         {
           "path": "mech/outputs/scheme_b/core/btn_01.stl",
@@ -491,7 +496,7 @@
         {
           "path": "mech/outputs/scheme_b/core/btn_10.step",
           "bytes": 15473,
-          "sha256": "2e7418eb3a4b53aa366af71bbd3daa514446f52a2bdcc857b0557e21925f1c49"
+          "sha256": "99b28b192eb501724f7b2a971479412a922a84edce1de388683d8cfa899817a3"
         },
         {
           "path": "mech/outputs/scheme_b/core/btn_10.stl",
@@ -501,7 +506,7 @@
         {
           "path": "mech/outputs/scheme_b/core/btn_11.step",
           "bytes": 15473,
-          "sha256": "77f71d93b2eb758d637d60201701cb5a16fd4611e5a2ec77583c696048e778b2"
+          "sha256": "201ffa28f469930b4bbdbbda1ca3013f9b77d81c85dd89a1c348cf00f316566a"
         },
         {
           "path": "mech/outputs/scheme_b/core/btn_11.stl",
@@ -511,7 +516,7 @@
         {
           "path": "mech/outputs/scheme_b/core/button_board.step",
           "bytes": 15498,
-          "sha256": "04132838ccf390b3529a2c593659724035e52d665765df56e6188fc0c1600dbd"
+          "sha256": "9ee1a4664fa2f5e91b150a8381a70e871e6853ba23ac62988deb81cab4b70a3e"
         },
         {
           "path": "mech/outputs/scheme_b/core/button_board.stl",
@@ -521,7 +526,7 @@
         {
           "path": "mech/outputs/scheme_b/core/esp32.step",
           "bytes": 15494,
-          "sha256": "adcf9ef629ab0e5a018d57ae98ba71e1d61362fec40a6638f3710959b9750faa"
+          "sha256": "3d2c88b75cd27919383cae5bb42757bf61e610e2b2d913bbed068f3c80bfff18"
         },
         {
           "path": "mech/outputs/scheme_b/core/esp32.stl",
@@ -531,7 +536,7 @@
         {
           "path": "mech/outputs/scheme_b/core/mic.step",
           "bytes": 15460,
-          "sha256": "a182c99f03212be2409475e51f73a883795c8aa4cbf4ea8b8ee92a1e89fdcf9d"
+          "sha256": "91f07a103c774d34d3244a92e8e2520b88289c5770e02eb826d42521caeb89dc"
         },
         {
           "path": "mech/outputs/scheme_b/core/mic.stl",
@@ -541,7 +546,7 @@
         {
           "path": "mech/outputs/scheme_b/core/pcb.step",
           "bytes": 15489,
-          "sha256": "b29f5e4b26ed7f6034a481e884145c2f5ce51747bd3306e4aed5e3b60b4ebd39"
+          "sha256": "7612d53cd3ef5b7f0b072bd419350e09bfba413178707bfd15161c67973b89cc"
         },
         {
           "path": "mech/outputs/scheme_b/core/pcb.stl",
@@ -551,7 +556,7 @@
         {
           "path": "mech/outputs/scheme_b/core/pi.step",
           "bytes": 15537,
-          "sha256": "0706978e7c1eff811414590afcf33717e1c6dd5f835ba03a9e4fcb6a6a55b6d1"
+          "sha256": "b88f8e76c5d4a76ded309df508e243363ab41d62761dd2e49cb057bd743556e0"
         },
         {
           "path": "mech/outputs/scheme_b/core/pi.stl",
@@ -561,7 +566,7 @@
         {
           "path": "mech/outputs/scheme_b/core/speaker.step",
           "bytes": 5679,
-          "sha256": "69be7a9e5958d43822235af61a185ff9a049c69126ade2c2691f30819ab2e5eb"
+          "sha256": "a627b4698e9d76c07254464a03d0c4479b1255d8ffc618f4092311db2139f5a1"
         },
         {
           "path": "mech/outputs/scheme_b/core/speaker.stl",
@@ -571,7 +576,7 @@
         {
           "path": "mech/outputs/scheme_b/core/star_module.step",
           "bytes": 15472,
-          "sha256": "3226dc379266f1939a6412497e54b195ba86cd4e44f7fb28bd334ac63ca17da4"
+          "sha256": "2cccfbcb75618801cd2db4fb999821e196dbae3ff63f776441be637a9783b634"
         },
         {
           "path": "mech/outputs/scheme_b/core/star_module.stl",
@@ -581,7 +586,7 @@
         {
           "path": "mech/outputs/scheme_b/face_plate.step",
           "bytes": 16674,
-          "sha256": "57dd90b157e604a9175a6066f874ed4d659487e4968056a4af8dc8cb87abd3e4"
+          "sha256": "a1f0917c80c7491f128ca3b9303e5230e6838d7a9055a3ec7b0209f5572da818"
         },
         {
           "path": "mech/outputs/scheme_b/face_plate.stl",
@@ -591,7 +596,7 @@
         {
           "path": "mech/outputs/scheme_b/hat.step",
           "bytes": 36232,
-          "sha256": "9445885afdd247ee01d5be35de7c52748414f8492d71c4da964356b8d13ff4e9"
+          "sha256": "a832d7ea953f9826113a10ecbe987252848609cb61b1d420f34fb18f8c76d5ef"
         },
         {
           "path": "mech/outputs/scheme_b/hat.stl",
@@ -601,7 +606,7 @@
         {
           "path": "mech/outputs/scheme_b/head.step",
           "bytes": 4494,
-          "sha256": "21e1c79501037be4727c3da0f09cd958d844db29df9e95a862e48e1a6f30d50b"
+          "sha256": "109b8415bdb1a4c6a28de1f6859497c66cc031ef1e642cc9b83d308fe71eb8bf"
         },
         {
           "path": "mech/outputs/scheme_b/head.stl",
@@ -611,7 +616,7 @@
         {
           "path": "mech/outputs/scheme_b/neck_ring.step",
           "bytes": 5670,
-          "sha256": "2fd74d82b9fb165888966f80d24a9c7a7a8fc81f2091a04351dea9d42ce29c28"
+          "sha256": "12e2fe2bb5b60edb9575f70fe190c8297cd8c82287475d53ba0e30c0ef9bfd8a"
         },
         {
           "path": "mech/outputs/scheme_b/neck_ring.stl",
