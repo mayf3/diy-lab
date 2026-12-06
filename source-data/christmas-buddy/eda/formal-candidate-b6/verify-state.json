@@ -1,7 +1,7 @@
 {
   "schema": "cbu-formal-verify/1.0",
   "generated_at": "2026-12-02T02:29:41+08:00",
-  "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "candidate": "~/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
   "model_devices": 61,
   "exported_refs": 61,
   "pin_mismatches": [],

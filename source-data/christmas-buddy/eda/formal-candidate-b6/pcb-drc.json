@@ -1,7 +1,7 @@
 {
   "schema": "cbu-pcb-drc/1.1",
   "generated_at": "2026-12-02T05:29:45+08:00",
-  "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "candidate": "~/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
   "method": "pcb_Drc.check(true,false,true) via LCEDA-Pro CLI session",
   "state": "failed",
   "totalCount": 236,

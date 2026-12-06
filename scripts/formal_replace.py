@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EDA = ROOT / "source-data/christmas-buddy/eda"
 OUT = EDA / "formal-candidate"
 CANDIDATE = Path.home() / "Documents/LCEDA-Pro/projects/CB-Formal-Candidate"
-CLI = "/Users/yanfenma/.local/bin/lceda-pro"
+CLI = str(Path.home() / '.local/bin/lceda-pro')
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(EDA))
 

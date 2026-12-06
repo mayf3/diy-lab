@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 
 from workbench.kernel import eda_lease  # noqa: E402
 
-CLI = "/Users/yanfenma/.local/bin/lceda-pro"
+CLI = str(Path.home() / '.local/bin/lceda-pro')
 BASE = ROOT / "source-data/christmas-buddy"
 
 

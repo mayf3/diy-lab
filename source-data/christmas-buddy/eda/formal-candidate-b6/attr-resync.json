@@ -1,7 +1,7 @@
 {
   "schema": "cbu-attr-resync/1.0",
   "generated_at": "2026-11-29T09:05:00+00:00",
-  "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "candidate": "~/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
   "root_cause": "ATTRMATCHCODE=工程内器件与云库当前元数据不一致（C49210445 的 Datasheet 属性 PDF→HTML；工程内 Symbol/Footprint UUID 与云库当前 UUID 不同——库版本漂移）",
   "attempted": [
     "按 add 路径删除→同位号重放→逐焊盘重连线（scripts/formal_resync_attrs.py）",

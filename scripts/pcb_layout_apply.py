@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "source-data/christmas-buddy"
 EDA = BASE / "eda"
 OUT = EDA / "formal-candidate-b6"
-CLI = "/Users/yanfenma/.local/bin/lceda-pro"
+CLI = str(Path.home() / '.local/bin/lceda-pro')
 MM_PER_MIL = 0.0254
 
 BOARD_MM = (58.0, 66.0)

@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "source-data/christmas-buddy"
 BOM = BASE / "bom.csv"
 OUT = BASE / "eda/component-selection.json"
-CLI = "/Users/yanfenma/.local/bin/lceda-pro"
+CLI = str(Path.home() / '.local/bin/lceda-pro')
 
 # BOM id → 云库检索关键词（同一行可多关键词，例如连接器多种座子）
 KEYWORDS: dict[str, list[str]] = {

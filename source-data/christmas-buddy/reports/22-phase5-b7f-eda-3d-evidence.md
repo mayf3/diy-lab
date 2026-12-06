@@ -18,7 +18,7 @@
 
 | 项 | 值 |
 |---|---|
-| 候选工程 | `/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233` |
+| 候选工程 | `~/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233` |
 | 会话 | `3e995b90-463f-4f40-a5c9-f4dad9952f93`（headless，只读导出） |
 | PCB 文档 | `PCB1` / `2397a69efa01f6e9` |
 | 原始图 | `eda/formal-candidate-b6/render/pcb-top-full.png`，1474×804，sha256 `55c29aac…` |

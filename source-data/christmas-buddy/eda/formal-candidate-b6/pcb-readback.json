@@ -1,7 +1,7 @@
 {
   "schema": "cbu-pcb-readback/2.0",
   "generated_at": "2026-12-02T05:29:45+08:00",
-  "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "candidate": "~/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
   "files": [
     "PCB1.epcb2"
   ],

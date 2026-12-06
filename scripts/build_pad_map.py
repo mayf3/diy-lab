@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EDA = ROOT / "source-data/christmas-buddy/eda"
-CLI = "/Users/yanfenma/.local/bin/lceda-pro"
+CLI = str(Path.home() / '.local/bin/lceda-pro')
 
 INVOKE = r"""
 const queries = __CLI__.args.cids;

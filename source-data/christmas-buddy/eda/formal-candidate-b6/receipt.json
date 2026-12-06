@@ -1,7 +1,7 @@
 {
   "schema": "cbu-formal-b6/1.0",
   "generated_at": "2026-11-29T08:32:33+00:00",
-  "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "candidate": "~/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
   "lease": "7f4bab59b2752d432bfa4c05db0139d7",
   "method": "add + wire(net) per physical pad; no replace",
   "devices": 61,

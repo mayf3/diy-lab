@@ -35,7 +35,7 @@ BASE = ROOT / "source-data/christmas-buddy"
 CAND_RECEIPT = BASE / "eda/formal-candidate-b6/receipt.json"
 OUT = BASE / "eda/formal-candidate-b6/render"
 CLI = (os.environ.get("LCEDA_CLI") or shutil.which("lceda-pro")
-       or "/Users/yanfenma/.local/bin/lceda-pro")
+       or str(Path.home() / '.local/bin/lceda-pro'))
 
 
 def run(cmd: list[str], timeout: float = 120) -> subprocess.CompletedProcess:

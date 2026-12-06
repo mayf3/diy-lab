@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EDA_DIR = ROOT / "source-data/christmas-buddy/eda"
 OUT = EDA_DIR / "formal-candidate-b6"
-CLI = "/Users/yanfenma/.local/bin/lceda-pro"
+CLI = str(Path.home() / '.local/bin/lceda-pro')
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(EDA_DIR))
 

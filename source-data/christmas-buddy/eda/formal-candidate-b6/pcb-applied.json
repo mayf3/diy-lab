@@ -1,7 +1,7 @@
 {
   "schema": "cbu-pcb-applied/2.0",
   "generated_at": "2026-12-02T05:29:45+08:00",
-  "candidate": "/Users/yanfenma/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
+  "candidate": "~/Documents/LCEDA-Pro/projects/CB-Formal-B6-20261129-083233",
   "method": {
     "import": "not run in this replay",
     "place": "pcb_PrimitiveComponent.modify per designator (x/y/rotation/layer)",
