@@ -13,7 +13,7 @@
  "note": "EDA 会话读回身份 v4（隔离轮：两脚开关换件+属性隔离读回）",
  "digest_note": "pcb 对象摘要=uuid 本身（对象尚未导出文件，导出后改用文件 SHA256）",
  "local_reopen_instance_uuid": "4a7cbe805de29ce4d5cfb6358445cb4cb5e28fd1d92edfb453c18245a8d1483b",
- "local_folder": "/Users/yanfenma/Documents/LCEDA-Pro/projects/Space Buddy Deck R1/Space Buddy Deck R1.eprj3",
+ "local_folder": "~/Documents/LCEDA-Pro/projects/Space Buddy Deck R1/Space Buddy Deck R1.eprj3",
  "designator_readback": {
   "K1": "K1",
   "K2": "K2",
