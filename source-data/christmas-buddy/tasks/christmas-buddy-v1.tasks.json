@@ -2,7 +2,7 @@
   "schema": "tasks-book/1.0",
   "product": "christmas-buddy",
   "rev": "v1",
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "goal": "独立摆放在儿童床边的圣诞主题 AI 互动机器人；借本项目建立 DIY Lab 第一套 AI 硬件研发样板流程。",
   "non_goals": [
     "不集成锂电池（第一版外置 5V/3A）",
