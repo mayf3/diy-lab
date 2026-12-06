@@ -2183,10 +2183,864 @@
         "5",
         "6"
       ]
+    },
+    {
+      "ref": "C_BOOT",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394（0.1µF 套件）",
+      "kind": "passive",
+      "note": "TPS563201 VBST–SW 自举（datasheet 要求 0.1µF）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "BUCK_BOOT",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "BUCK_SW",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_IN1",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "C6119932",
+      "kind": "passive",
+      "note": "buck 输入储能：I_rms≈Iout√(D(1−D))=1.5×0.474=0.71A → 10µF/25V 降额后 ≥6µF@5V",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_IN2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "buck 输入高频旁路",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_OUT1",
+      "part": "22µF 0805 X5R 10V",
+      "mpn": "C109314",
+      "kind": "passive",
+      "note": "输出纹波 ΔV=ΔI/(8fC)=0.41A/(8×580k×44µF)=2.0mV≪33mV 预算",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_OUT2",
+      "part": "22µF 0805 X5R 10V",
+      "mpn": "C109314",
+      "kind": "passive",
+      "note": "输出第二颗（并联保证直流偏压降额后 ≥20µF）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_A1",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "C6119932",
+      "kind": "passive",
+      "note": "MAX98357A 本地储能（瞬态 1W 音频）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_A2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "MAX98357A 高频旁路",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_M1",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "INMP441 高频旁路",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_M2",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "C6119932",
+      "kind": "passive",
+      "note": "INMP441 电源储能",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_B1",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "SN74LVC1T45 VCCA 去耦",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_B2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "SN74LVC1T45 VCCB 去耦（缓冲后的 LED 数据域）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_U1",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "C6119932",
+      "kind": "passive",
+      "note": "ESP32-S3 本地储能",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_U2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "ESP32-S3 旁路 1",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_U3",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "ESP32-S3 旁路 2（天线/射频侧）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "3V3_MCU",
+          "dir": "PAS",
+          "vdom": "3V3",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_VBUS1",
+      "part": "10µF 0805 X7R 16V",
+      "mpn": "C6119932",
+      "kind": "passive",
+      "note": "USB-C 热插浪涌储能（配 D1 TVS）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_IN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_VBUS2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "USB-C 高频旁路",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_IN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_L1",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "J5 眼模组链级去耦",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_L2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "J6 眼模组链级去耦",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_L3",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "J7 星灯链级去耦",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_L4",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "J8 树灯扩展链级去耦（DNP 时仍贴，保护座）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED_EXT",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_LBULK",
+      "part": "470µF 6.3V 固态",
+      "mpn": "C970704",
+      "kind": "passive",
+      "note": "LED 链储能：32×12mA=384mA 峰值，SK6812 刷新瞬态由 bulk 供（配 C_L1..4 高频）",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_LED",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_P1",
+      "part": "10µF 0805 X7R 25V",
+      "mpn": "C6119932",
+      "kind": "passive",
+      "note": "Pi Zero 2W 5V 入口储能",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "ref": "C_P2",
+      "part": "0.1µF 0402 X7R 25V",
+      "mpn": "C131394",
+      "kind": "passive",
+      "note": "Pi Zero 2W 入口旁路",
+      "attrs": {},
+      "pins": {
+        "1": {
+          "pin": "1",
+          "net": "5V_MAIN",
+          "dir": "PAS",
+          "vdom": "5V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        },
+        "2": {
+          "pin": "2",
+          "net": "GND",
+          "dir": "PAS",
+          "vdom": "0V",
+          "tol5v": false,
+          "pull": null,
+          "note": "",
+          "flag": null
+        }
+      },
+      "pin_list": [
+        "1",
+        "2"
+      ]
     }
   ],
   "nets": {
     "3V3_MCU": [
+      {
+        "ref": "C_B1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_M1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_M2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_OUT1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_OUT2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U3",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "3V3",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
       {
         "ref": "J9",
         "pin": "1",
@@ -2293,6 +3147,24 @@
     ],
     "5V_IN": [
       {
+        "ref": "C_VBUS1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_VBUS2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
         "ref": "D1",
         "pin": "K",
         "dir": "PWR",
@@ -2321,6 +3193,51 @@
       }
     ],
     "5V_LED": [
+      {
+        "ref": "C_B2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L3",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_LBULK",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
       {
         "ref": "F2",
         "pin": "2",
@@ -2378,6 +3295,15 @@
     ],
     "5V_LED_EXT": [
       {
+        "ref": "C_L4",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
         "ref": "F3",
         "pin": "2",
         "dir": "PWR",
@@ -2397,6 +3323,60 @@
       }
     ],
     "5V_MAIN": [
+      {
+        "ref": "C_A1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_A2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_IN1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_IN2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_P1",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_P2",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
       {
         "ref": "F2",
         "pin": "1",
@@ -2713,6 +3693,15 @@
     ],
     "BUCK_BOOT": [
       {
+        "ref": "C_BOOT",
+        "pin": "1",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
         "ref": "U4",
         "pin": "BOOT",
         "dir": "IN",
@@ -2772,6 +3761,15 @@
       }
     ],
     "BUCK_SW": [
+      {
+        "ref": "C_BOOT",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "5V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
       {
         "ref": "L1",
         "pin": "1",
@@ -2882,9 +3880,207 @@
     ],
     "GND": [
       {
+        "ref": "C_A1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_A2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_B1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_B2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
         "ref": "C_EN",
         "pin": "2",
         "dir": "PWR",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_IN1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_IN2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L3",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_L4",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_LBULK",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_M1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_M2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_OUT1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_OUT2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_P1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_P2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U2",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_U3",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_VBUS1",
+        "pin": "2",
+        "dir": "PAS",
+        "vdom": "0V",
+        "tol5v": false,
+        "pull": null,
+        "flag": null
+      },
+      {
+        "ref": "C_VBUS2",
+        "pin": "2",
+        "dir": "PAS",
         "vdom": "0V",
         "tol5v": false,
         "pull": null,

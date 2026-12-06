@@ -305,6 +305,41 @@
       "id": "cb-decision-e2e",
       "path": "source-data/christmas-buddy/phase5/decision-e2e-receipt.json",
       "name": "决策 STALE 全链 HTTP 验收（7/7，隔离 store）"
+    },
+    {
+      "id": "cb-design-calcs",
+      "path": "source-data/christmas-buddy/eda/design-calcs.json",
+      "name": "Buck/FB/LED/USB 计算依据（v0.4）"
+    },
+    {
+      "id": "cb-fault-matrix",
+      "path": "source-data/christmas-buddy/eda/fault-matrix.json",
+      "name": "静音故障矩阵（含非静音诚实结论）"
+    },
+    {
+      "id": "cb-v04-build",
+      "path": "source-data/christmas-buddy/eda/v04-build-receipt.json",
+      "name": "v0.4 原理图生成与导出回执"
+    },
+    {
+      "id": "cb-pcb-r0-receipt",
+      "path": "source-data/christmas-buddy/eda/pcb-r0/README-receipt.json",
+      "name": "PCB R0 真实工程回执"
+    },
+    {
+      "id": "cb-pcb-r0-drc",
+      "path": "source-data/christmas-buddy/eda/pcb-r0/drc-report-r0.json",
+      "name": "PCB R0 官方 DRC 报告"
+    },
+    {
+      "id": "cb-pcb-r0-blockers",
+      "path": "source-data/christmas-buddy/eda/pcb-r0/BLOCKERS.md",
+      "name": "PCB 元件/布局阻塞清单"
+    },
+    {
+      "id": "cb-pcb-r0-preview",
+      "path": "source-data/christmas-buddy/eda/pcb-r0/preview-meta.json",
+      "name": "PCB R0 正反面预览（真实记录派生）"
     }
   ],
   "resources": [

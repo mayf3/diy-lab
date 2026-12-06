@@ -1,0 +1,76 @@
+{
+  "schema": "cbu-fault-matrix/1.0",
+  "date": "2026-11-29",
+  "system": "Pi(音频源/云) + MAX98357A(SD 阻值编码) + Q1(ESP32 强制静音) + R_MODE 620k + 内部 RPD 92–108kΩ",
+  "voltage_model": {
+    "v_sd_high_z": "3.3×100k/(620k+100k)=0.458V ∈ (0.16,0.77) → (L+R)/2 模式使能",
+    "v_sd_pulled": "Q1 导通 → ≈0V < 0.16V → shutdown",
+    "v_sd_pi_low": "Pi 低电平直接灌 0V → shutdown"
+  },
+  "cases": [
+    {
+      "case": "Pi 死机（BCM25 输出保持低）",
+      "amp": "shutdown（0V）",
+      "audible": "无",
+      "verdict": "静音 ✓",
+      "basis": "直接电平",
+      "confidence": "HIGH"
+    },
+    {
+      "case": "Pi 死机（BCM25 高阻/未初始化）",
+      "amp": "(L+R)/2 使能（0.458V）",
+      "audible": "无：无 BCLK/LRCK 且无 DIN 数据 → Class-D 无开关",
+      "verdict": "静音（依赖无时钟无输出）",
+      "basis": "MAX98357A datasheet 功能（数据/时钟缺失时无输出）",
+      "confidence": "MEDIUM（需实物验证）"
+    },
+    {
+      "case": "Pi GPIO 卡高电平",
+      "amp": "使能（0.458V）",
+      "audible": "无数据时无；若 Pi 仍在放音则正常放音",
+      "verdict": "非静音失效：卡高不禁音（设计语义）",
+      "basis": "阻值编码",
+      "confidence": "HIGH"
+    },
+    {
+      "case": "ESP32 重启（IO17 高阻）",
+      "amp": "维持 (L+R)/2 使能（Q1 关断）",
+      "audible": "音频随 Pi 继续",
+      "verdict": "非静音：短暂失去 K4 强制静音能力——如实记录，不推广为'总是安全静音'",
+      "basis": "Q1 栅极需 ESP32 驱动",
+      "confidence": "HIGH"
+    },
+    {
+      "case": "ESP32 IO17=HIGH（K4 断言）",
+      "amp": "Q1 导通 → shutdown",
+      "audible": "无",
+      "verdict": "静音 ✓（与 Pi 高电平仅争用 3.3/620k≈5.3µA）",
+      "basis": "kVL 分压+Q1 Vgs>Vth",
+      "confidence": "HIGH"
+    },
+    {
+      "case": "5V 主轨跌落/断电",
+      "amp": "VDD 失电 → 无输出；SD 内部下拉",
+      "audible": "无",
+      "verdict": "静音 ✓",
+      "basis": "供电缺失",
+      "confidence": "HIGH"
+    },
+    {
+      "case": "USB-C 拔出（电池无，纯适配器）",
+      "amp": "整机断电",
+      "audible": "无",
+      "verdict": "静音 ✓",
+      "confidence": "HIGH"
+    },
+    {
+      "case": "I2S 数据线短路到 GND",
+      "amp": "使能但数据恒 0",
+      "audible": "无（0 值样本=静音）",
+      "verdict": "静音 ✓（数据域）",
+      "basis": "PCM 0 码",
+      "confidence": "MEDIUM"
+    }
+  ],
+  "conclusion": "默认静音覆盖 Pi 死机与 ESP32 主动静音；'Pi GPIO 卡高'与'ESP32 重启'不保证静音（设计语义如此）——不得把任一失效假设推广为全部故障；实物阶段须逐项验证（尤其 MEDIUM 项）。"
+}

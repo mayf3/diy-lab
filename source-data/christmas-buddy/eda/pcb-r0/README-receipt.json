@@ -1,0 +1,31 @@
+{
+  "schema": "cbu-pcb-r0/1.1",
+  "date": "2026-11-29",
+  "method": "官方格式 schema（安装包内 format-types.schema.json + easyeda-format.md）→ 隔离副本直写 BOARD/PAD 记录 → 编辑器打开/缩放板框/保存/重开读回",
+  "records": {
+    "BOARD": "path=[['R',0,0,22834.6,25984.3,0,0]]（0.1mil 编码 → 58×66mm 候选板框）",
+    "PADS": "4× NPTH 安装孔：layerId=12(Multi)、hole ROUND 直径 1063(0.1mil)=2.7mm、plated=false、角位距边 5.5mm"
+  },
+  "verification": {
+    "open_pcb_doc": "ok",
+    "zoomToBoardOutline": "ok（板框被识别）",
+    "pads_readback": 4,
+    "editor_save": "ok",
+    "reopen": "zoom ok / pads=4",
+    "board_row_survived": true,
+    "step_export": "get3DFile beta 返回可读 File → PCB1-r0.step 36107 bytes",
+    "drc": "官方 pcb_Drc.checkDetailed：state=passed, totalCount=0, violations=[]（仅板框+孔）",
+    "previews": "preview-front.png / preview-back.png 由真实 epcb2 BOARD/PAD 记录派生（Pillow）"
+  },
+  "artifacts": {
+    "pcb_source": "eda/pcb-r0/PCB1-r0.epcb2",
+    "step": "eda/pcb-r0/PCB1-r0.step",
+    "snapshot": "eda/pcb-r0/project-snapshot-r0.zip",
+    "drc_report": "eda/pcb-r0/drc-report-r0.json",
+    "preview_front": "eda/pcb-r0/preview-front.png",
+    "preview_back": "eda/pcb-r0/preview-back.png",
+    "preview_meta": "eda/pcb-r0/preview-meta.json",
+    "blockers": "eda/pcb-r0/BLOCKERS.md"
+  },
+  "boundary": "板框+安装孔+STEP+DRC 为真实工程结果；器件未导入/未布局/未布线（61/61 footprint_geom HOLD，无未核验封装来源）；正反面预览仅反映当前真实几何，不是布局示意。"
+}

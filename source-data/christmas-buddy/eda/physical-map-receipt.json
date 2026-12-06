@@ -7,13 +7,9 @@
     "pad_map": "eda/pad-map.json"
   },
   "physical_netlist": {
-    "U4": {
-      "3": "5V_MAIN",
-      "5": "BUCK_EN",
-      "1": "GND",
-      "2": "BUCK_SW",
-      "4": "BUCK_FB",
-      "6": "BUCK_BOOT"
+    "U7": {
+      "1": "GAIN_STRAP",
+      "2": "GND"
     },
     "U6": {
       "1": "3V3_MCU",
@@ -23,9 +19,13 @@
       "6": "5V_LED",
       "4": "LED_DIN"
     },
-    "U7": {
-      "1": "GAIN_STRAP",
-      "2": "GND"
+    "U4": {
+      "3": "5V_MAIN",
+      "5": "BUCK_EN",
+      "1": "GND",
+      "2": "BUCK_SW",
+      "4": "BUCK_FB",
+      "6": "BUCK_BOOT"
     },
     "D1": {
       "1": "5V_IN",
@@ -99,6 +99,94 @@
       "2": "GND",
       "3": "LED_CHAIN3",
       "4": "LED_CHAIN_END"
+    },
+    "C_BOOT": {
+      "1": "BUCK_BOOT",
+      "2": "BUCK_SW"
+    },
+    "C_IN1": {
+      "1": "5V_MAIN",
+      "2": "GND"
+    },
+    "C_IN2": {
+      "1": "5V_MAIN",
+      "2": "GND"
+    },
+    "C_OUT1": {
+      "1": "3V3_MCU",
+      "2": "GND"
+    },
+    "C_OUT2": {
+      "1": "3V3_MCU",
+      "2": "GND"
+    },
+    "C_A1": {
+      "1": "5V_MAIN",
+      "2": "GND"
+    },
+    "C_A2": {
+      "1": "5V_MAIN",
+      "2": "GND"
+    },
+    "C_M1": {
+      "1": "3V3_MCU",
+      "2": "GND"
+    },
+    "C_M2": {
+      "1": "3V3_MCU",
+      "2": "GND"
+    },
+    "C_B1": {
+      "1": "3V3_MCU",
+      "2": "GND"
+    },
+    "C_B2": {
+      "1": "5V_LED",
+      "2": "GND"
+    },
+    "C_U1": {
+      "1": "3V3_MCU",
+      "2": "GND"
+    },
+    "C_U2": {
+      "1": "3V3_MCU",
+      "2": "GND"
+    },
+    "C_U3": {
+      "1": "3V3_MCU",
+      "2": "GND"
+    },
+    "C_VBUS1": {
+      "1": "5V_IN",
+      "2": "GND"
+    },
+    "C_VBUS2": {
+      "1": "5V_IN",
+      "2": "GND"
+    },
+    "C_L1": {
+      "1": "5V_LED",
+      "2": "GND"
+    },
+    "C_L2": {
+      "1": "5V_LED",
+      "2": "GND"
+    },
+    "C_L3": {
+      "1": "5V_LED",
+      "2": "GND"
+    },
+    "C_L4": {
+      "1": "5V_LED_EXT",
+      "2": "GND"
+    },
+    "C_P1": {
+      "1": "5V_MAIN",
+      "2": "GND"
+    },
+    "C_P2": {
+      "1": "5V_MAIN",
+      "2": "GND"
     }
   },
   "unmapped": {
@@ -136,6 +224,14 @@
       "OUTP",
       "OUTN"
     ],
+    "U5": [
+      "VDD",
+      "GND",
+      "SCK",
+      "WS",
+      "SD",
+      "LRSL"
+    ],
     "U3": [
       "3V3",
       "EN",
@@ -156,14 +252,6 @@
       "IO12",
       "IO13",
       "IO14"
-    ],
-    "U5": [
-      "VDD",
-      "GND",
-      "SCK",
-      "WS",
-      "SD",
-      "LRSL"
     ],
     "L1": [
       "1",
@@ -234,15 +322,19 @@
       "4",
       "5",
       "6"
+    ],
+    "C_LBULK": [
+      "1",
+      "2"
     ]
   },
   "defects": [],
   "boundary": "只验证逻辑名→焊盘号闭合与无冲突；不证明 footprint 几何/焊盘尺寸正确（无库封装）。",
   "summary": {
-    "devices_total": 38,
-    "devices_with_pad_map": 19,
-    "pins_mapped": 55,
-    "pins_unmapped": 95,
+    "devices_total": 61,
+    "devices_with_pad_map": 41,
+    "pins_mapped": 99,
+    "pins_unmapped": 97,
     "defects": 0
   }
 }
