@@ -12,23 +12,23 @@
       "stages": [
         {
           "label": "G0 视觉与产品定义",
-          "status": "current",
+          "status": "done",
           "detail": "概念效果图已出；待发起人确认 2×2 布局、四色键帽与宇航员主题后冻结。"
         },
         {
           "label": "G1 硬件型号与尺寸",
-          "status": "pending",
+          "status": "done",
           "detail": "锁定 DevKitC 预焊版 SKU、四键开关/11P 排母定档，核对实物与机械尺寸。"
         },
         {
           "label": "G2–G3 CAD 设计与验证",
-          "status": "pending",
-          "detail": "参数化外壳与载板布局；渲染对照与干涉检查。"
+          "status": "done",
+          "detail": "外壳外观冻结（G2-3 版）；G4-0 装配推导壳体 H 26→30（草案未冻结）。"
         },
         {
           "label": "G4 原理图与 PCB",
-          "status": "pending",
-          "detail": "嘉立创原生工程：四开关+双排插座原理图、PCB 布局与 DRC。"
+          "status": "current",
+          "detail": "原理图真实闭环+占位隔离完成；PCB Layout 草案与 G4-0 三维装配验证完成（本轮）；EDA 原生放置等画布/实物。"
         },
         {
           "label": "G5–G6 板壳验证与制造资料",

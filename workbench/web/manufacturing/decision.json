@@ -1,0 +1,161 @@
+{
+ "project": "Space Buddy R1 · 首件制造决策",
+ "generated_at": "2026-11-29",
+ "appearance": {
+  "viewer": "/g4-assembly-viewer.html",
+  "case_viewer": "/case-r1-viewer.html",
+  "note": "宇航员浮雕/四色键帽/奶油白+薰衣草紫外壳保持 G2-3；未重设计外观"
+ },
+ "delivery_forms": [
+  {
+   "id": "A",
+   "name": "整机成品",
+   "content": "PCB+母排+轴+外壳+键帽+嵌件+DevKitC，工厂烧录/四键测试/整机试装",
+   "status": "优先争取；嘉立创是否承接整机装配 UNKNOWN，需 EMS/装配商"
+  },
+  {
+   "id": "B",
+   "name": "免焊套件",
+   "content": "工厂完成 PCB/焊接/打印/嵌件；用户仅插 DevKitC、压键帽、拧 4 螺丝",
+   "status": "保底；用户零焊接"
+  }
+ ],
+ "cost_rows": [
+  {
+   "item": "PCB 制板（2 层 FR4 1.6mm，≤10×10cm）",
+   "known": "¥0（免费打样）",
+   "note": "官方每月 2 张免费额度 ×5 片/次，≤10×10cm，1–4 层板；需嘉立创下单助手；免费券 30 天有效"
+  },
+  {
+   "item": "PCB 制板（超免费额度）",
+   "known": "≈¥29/5 片（10×10cm 参考价）",
+   "note": "超出免费额度后按尺寸/数量计价；72×72 在免费尺寸内"
+  },
+  {
+   "item": "手焊（母排 44 脚 + 轴 8 脚 = 52 焊点）",
+   "known": "¥20 工程 + 52×¥0.2 = ¥30.4",
+   "note": "官方手焊服务；双面插件顺序需工艺确认"
+  },
+  {
+   "item": "SMT 贴片（如走标准型）",
+   "known": "¥50 工程 + ¥0.01/焊点 + 钢网免费",
+   "note": "经济型 50 元起贴；本板无 SMD 件，可能不走 SMT"
+  },
+  {
+   "item": "3D 打印（壳+底座+键帽×4+支撑板）",
+   "known": "实时计价（估 ¥50–150）",
+   "note": "SLA ±0.2mm/0.3%，48h 标准；上传模型后即时出价"
+  },
+  {
+   "item": "M3 嵌件 ×4",
+   "known": "¥20（¥5/件，≤10 件档）",
+   "note": "官方价目；孔 3.6×7、壁≥3.0、平区 14×14"
+  },
+  {
+   "item": "M3×30 螺丝 ×4",
+   "known": "≈¥1",
+   "note": "标准件代采"
+  },
+  {
+   "item": "母排 C18078140 ×2",
+   "known": null,
+   "note": "LCSC 现货/代采；按实际成交价"
+  },
+  {
+   "item": "静音轴 ×6（4 用 2 备）",
+   "known": "Boba U4 $6.50/10 颗；Lichicx $6.84/18 颗",
+   "note": "2026-11-29 搜索摘要；到手价待结算"
+  },
+  {
+   "item": "DevKitC-1 N8R8 ×1",
+   "known": "≈$13–17",
+   "note": "AliExpress 页面价"
+  },
+  {
+   "item": "烧录（DevKitC 模块 USB）",
+   "known": "≈$8 工程 + $8/小时",
+   "note": "JLC PCBA 仅支持板上芯片；模块烧录需装配商"
+  },
+  {
+   "item": "功能测试 FCT",
+   "known": "≈$16 工程 + $8/小时",
+   "note": "标准 PCBA；需测试步骤/治具"
+  },
+  {
+   "item": "拼板费",
+   "known": "¥30/款（如需嘉立创代拼）",
+   "note": "常规矩形板 V-cut；自制工艺边可免"
+  }
+ ],
+ "scope_rows": [
+  {
+   "party": "嘉立创 PCB/SMT",
+   "can": "2 层 1.6mm、双面 SMT、插件、代采、AOI/SPI/波峰；**免费打样**（每月 2 次×5 片 ≤10×10cm）",
+   "unknown": "底面母排+顶面轴双面插件顺序/夹具；62×72 需工艺边；模块代购/整机装配"
+  },
+  {
+   "party": "嘉立创 3D 打印",
+   "can": "SLA ±0.2mm/0.3%、48h、M3 嵌件、分色（待报价）",
+   "unknown": "具体树脂/颜色/公差书面值"
+  },
+  {
+   "party": "嘉立创 烧录/测试",
+   "can": "PCBA 板上芯片 HEX/BIN、FCT（客户方案）",
+   "unknown": "DevKitC 完整模块不支持板上烧录"
+  },
+  {
+   "party": "盈创力 EMS（候选）",
+   "can": "1 片起、代购、SMT/THT、组装、烧录、FCT；无外壳",
+   "unknown": "1 台报价/MOQ/交期；外壳需另配"
+  },
+  {
+   "party": "Wellspcba（候选）",
+   "can": "广告称 1–5 台、代购、SMT/DIP、机械/外壳组装、烧录测试",
+   "unknown": "官网宣传未验证；报价/资质需书面"
+  },
+  {
+   "party": "Chinapcbone",
+   "can": "—",
+   "unknown": "证书过期，页面不可达；本轮不采用"
+  }
+ ],
+ "blockers": [
+  {
+   "id": "cap_stem",
+   "item": "键帽十字孔与轴配合",
+   "evidence": "Cherry MX 公称十字 4.1×1.1；键帽孔 4.5×1.3；最坏过盈 −0.1（G4 公差）",
+   "status": "UNKNOWN 待 C1 小样/厂家实测"
+  },
+  {
+   "id": "usb",
+   "item": "USB 对中/插拔空间",
+   "evidence": "官方 8.00mm 突出、板宽 25.4；USB 中心距 12.5 为图纸估读",
+   "status": "UNKNOWN 待 DevKitC 实物/厂家"
+  },
+  {
+   "id": "insert",
+   "item": "M3 嵌件最小壁厚",
+   "evidence": "官方壁≥3.0、平区 14×14、孔 3.6×7；设计壁 3.2/平区 14×14/孔 7.7",
+   "status": "纸面合规，待打印+压装试样"
+  },
+  {
+   "id": "tail",
+   "item": "机械轴焊脚有效长度",
+   "evidence": "MX 针长未在公开 datasheet 给数值；支撑板 1.5 + PCB 1.6",
+   "status": "UNKNOWN 待样轴/工厂测量"
+  }
+ ],
+ "needs_user": [
+  "确认外观（G2-3 宇航员浮雕/四色键帽）",
+  "选择轴体：Boba U4 或 Lichicx Orange Silent（影响 BOM/代购）",
+  "批准 5mm 工艺边/72×72 拼板方案",
+  "授权向嘉立创/EMS 发送非公开工程资料（Gerber/STEP/BOM）",
+  "审核报价后付款；在此之前不下单/不付款/不外发"
+ ],
+ "authorization": {
+  "order": false,
+  "payment": false,
+  "external_share": false,
+  "production_release": false
+ }
+}

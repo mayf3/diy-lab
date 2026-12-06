@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +43,64 @@ def build() -> dict:
             **presentation,
         })
     checks = environment_checks(env)
+    nine = {}
+    try:
+        prj_full = json.loads((ROOT / 'hardware/space-buddy-r1/project.json').read_text())
+        nine = dict(prj_full.get('workbench_nine', {}))
+        nine.setdefault('appearance_progress',
+                        prj_full.get('appearance', {}).get('g2_3_refinements', '见项目记录'))
+    except Exception:
+        nine = {}
+    # G4-1 装配验证区：数据全部来自真实文件（检查器/步骤/契约/制造包清单）
+    assembly = None
+    try:
+        asm_out = ROOT / 'source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4'
+        asm_checks = json.loads((asm_out / 'checks.json').read_text())
+        asm_steps = json.loads((asm_out / 'steps.json').read_text())
+        asm_draft = json.loads((asm_out / 'assembly-draft.json').read_text())
+        contract_proc = subprocess.run(
+            [sys.executable, 'hardware/check_assembly_contract.py'],
+            capture_output=True, text=True, timeout=30, cwd=str(ROOT))
+        contract = json.loads(contract_proc.stdout) if contract_proc.stdout.strip() else {}
+        manifest_path = ROOT / 'source-data/agent-button-deck/pcba-v1/manufacturing/package/manifest.json'
+        manifest = json.loads(manifest_path.read_text()) if manifest_path.is_file() else {}
+        assembly = {
+            'ok': asm_checks.get('ok'),
+            'state': contract.get('facts', {}).get('contract_state'),
+            'steps': [{'id': s['id'], 'name': s['name'], 'status': s['status'],
+                        'max_interference': s.get('max_interference', 0)} for s in asm_steps['steps']],
+            'clearances': asm_checks.get('measured', {}).get('min_clearance_mm', {}),
+            'tolerance': asm_checks.get('measured', {}).get('tolerance_tables', {}),
+            'monte_carlo': asm_checks.get('measured', {}).get('monte_carlo', {}),
+            'dfa': asm_checks.get('measured', {}).get('dfa', {}),
+            'mount_comparison': asm_checks.get('measured', {}).get('mount_option_comparison', {}),
+            'reverse_insert': asm_checks.get('measured', {}).get('reverse_insert_note', ''),
+            'viewer': '/g4-assembly-viewer.html',
+            'package': {'file_count': manifest.get('file_count'), 'bytes': manifest.get('total_bytes'),
+                         'missing': '正式 Gerber/CPL（询价候选已导出；PCB 未冻结）'} if manifest else None,
+            'manufacturing_blockers': contract.get('facts', {}).get('manufacturing_blockers', []),
+        }
+    except Exception as exc:
+        assembly = {'ok': False, 'error': str(exc)[:300]}
+    # Hardware Studio（PR-A）：统一项目模型校验器作为唯一真源（子进程，失败如实呈现）
+    hardware = None
+    try:
+        proc = subprocess.run(
+            [sys.executable, 'hardware/check_project.py',
+             '--project', 'hardware/space-buddy-r1/project.json'],
+            capture_output=True, text=True, timeout=30, cwd=str(ROOT))
+        # 校验器失败（exit 2）时同样输出结构化 JSON——必须保留 facts（stale 状态可见），
+        # 只有解析失败/超时才退化为错误文本
+        if proc.stdout.strip():
+            try:
+                hardware = json.loads(proc.stdout)
+                hardware['exit_code'] = proc.returncode
+            except json.JSONDecodeError:
+                hardware = {'ok': False, 'error': '校验器输出不可解析：' + proc.stdout[:200]}
+        else:
+            hardware = {'ok': False, 'error': (proc.stderr or '校验器无输出')[:400]}
+    except Exception as exc:  # 校验器故障必须可见，不得静默吞掉
+        hardware = {'ok': False, 'error': str(exc)[:400]}
     return {
         'schema_version': 1,
         'title': '硬件工作台',
@@ -55,6 +115,9 @@ def build() -> dict:
             'ready': all(check['status'] == 'passed' for check in checks),
         },
         'projects': projects,
+        'hardware': hardware,
+        'assembly': assembly,
+        'hardware_next': nine,
         'documents': catalog['documents'],
         'resources': catalog['resources'],
     }

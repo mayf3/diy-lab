@@ -1,0 +1,7 @@
+﻿Designator,X_mm,Y_mm,Rotation_deg,Side,Type,Net/note
+J1,11.43,-1.97,270.0,B,1×22P 母排,底面插件；pin1 在后侧，塑体高 8.5
+J3,-11.43,-1.97,270.0,B,1×22P 母排,底面插件；pin1 在后侧
+K1,-21.11,-14.5,0.0,T,MX 5-pin,左前；pin1→GPIO4，pin2→GND
+K2,21.11,-14.5,180.0,T,MX 5-pin,右前；pin1→GPIO5，pin2→GND
+K3,-21.11,14.5,0.0,T,MX 5-pin,左后；pin1→GPIO6，pin2→GND
+K4,21.11,14.5,180.0,T,MX 5-pin,右后；pin1→GPIO7，pin2→GND

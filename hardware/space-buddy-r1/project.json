@@ -1,0 +1,499 @@
+{
+ "schema_version": 1,
+ "product": "Space Buddy Deck R1",
+ "version_contract": {
+  "format": "R1.<pcb>.<cad>.<fw>.<bom>",
+  "revisions": {
+   "pcb": null,
+   "cad": 3,
+   "fw": "compiled-untested-1",
+   "bom": "batch1-v3"
+  },
+  "rule": "任一影响接口或尺寸的变更：递增对应段与整体版本，并按 dependency_graph 将下游证据标记 stale（需重新验证）。禁止只声明部分段的版本。"
+ },
+ "domains": {
+  "cad": {
+   "status": "原型完成（外观冻结 G2-3 版）",
+   "entry": "source-data/agent-button-deck/pcba-v1/cad/g2-case-r1.py",
+   "checker": "source-data/agent-button-deck/pcba-v1/cad/check_case.py",
+   "outputs": [
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/case-r1-body.step",
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/case-r1-base.step",
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/case-r1-cap-a.step",
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/case-r1-cap-b.step",
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/case-r1-cap-c.step",
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/case-r1-cap-d.step",
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/dims.json",
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/checks.json",
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/views/view-front.png",
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/views/view-iso45.png",
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/views/view-side.png",
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/views/view-back.png",
+    "source-data/agent-button-deck/pcba-v1/cad/renders/case-r1/views/view-exploded.png"
+   ],
+   "evidence": "checks.json ok=true 且负向自检通过（check_case.py 每次建模后必跑）"
+  },
+  "eda": {
+   "status": "进行中（原理图真实闭环+占位语义隔离：K1–K4 已换两电气脚通用开关符号（YD-3410 承载，pin1/2），C9900017374 整份网表零出现；Add into BOM=no + Convert to PCB=no（BOM 真实导出仅 J1,J3 一行）；J1/J3 连接器断言入列；网表语义断言已接入校验器；45→52 项断言全过；ERC 0 error/2 组排母预期浮动）",
+   "editor_note": "EDA 环境已激活且读写往返验收（2026-11-26，MakerLab-EDA-Check-20261126.eprj3）——环境可用 ≠ 产品 PCB 存在",
+   "project": {
+    "kind": "cloud-workspace + 本地会话",
+    "project_uuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
+    "schematic_uuid": "7415725566084bd0",
+    "local_session_path": "~/Documents/LCEDA-Pro/projects/Space Buddy Deck R1/Space Buddy Deck R1.eprj3（本地实例 uuid 4a7cbe80…，Schematic/P1 uuid 不变）",
+    "readback_file": "hardware/space-buddy-r1/eda-readback.json",
+    "session": "9b2df7cb（可见会话，保存→关闭→重开后读回）",
+    "created_at": "2026-11-28"
+   },
+   "expected_outputs": [
+    "原理图",
+    "PCB",
+    "DRC 报告",
+    "BOM",
+    "CPL",
+    "Gerber",
+    "PCB STEP"
+   ],
+   "outputs_present": [
+    {
+     "name": "原理图 Schematic1/P1（6 元件 22 导线 + 12 网络标签 + 1 GND 符号；K1–K4/J1/J3）",
+     "type": "schematic",
+     "uuid": "7415725566084bd0",
+     "evidence": "hardware/space-buddy-r1/eda-readback.json"
+    },
+    {
+     "name": "PCB1 对象（空板）",
+     "type": "pcb",
+     "uuid": "9c301e7941e42cc1",
+     "evidence": "hardware/space-buddy-r1/eda-readback.json"
+    },
+    {
+     "name": "网表导出（PROTEL，重开会话稳定导出 d3f46041…；含语义断言）",
+     "type": "netlist",
+     "uuid": "7415725566084bd0",
+     "evidence": "hardware/space-buddy-r1/netlist-evidence.json",
+     "path": "hardware/space-buddy-r1/netlist-evidence.net",
+     "digest": "d3f46041f40113632179f7cd62b1f6383d0e01591703b33399d015f5681dba50",
+     "assert_script": "hardware/space-buddy-r1/eda-assert-netlist.py"
+    },
+    {
+     "name": "BOM 真实导出（CSV，仅 J1/J3 一行；含语义断言）",
+     "type": "bom",
+     "path": "hardware/space-buddy-r1/bom-evidence.csv",
+     "digest": "327f8e17fe71774ff33bb14ac8248049fca116a382c1af96f38e4e5fdf6ced7f",
+     "evidence": "hardware/space-buddy-r1/netlist-evidence.json",
+     "assert_script": "hardware/space-buddy-r1/eda-assert-netlist.py"
+    }
+   ],
+   "schematic_progress": {
+    "components_placed": true,
+    "component_designators": {
+     "header_left": "J1",
+     "header_right": "J3",
+     "switch_1": "K1",
+     "switch_2": "K2",
+     "switch_3": "K3",
+     "switch_4": "K4"
+    },
+    "designator_method": "sch_SourcePrimitiveComponent.update({designator})——2026-11-28 修改后 get 读回一致（此前误用 updateAttribute：仅属性显示/位置，不改值）",
+    "connector": "J1/J3 = BX-PM2.54-1-22PY（C18078140，1×22P 2.54mm 母排）；间距/插入深度/塑高待实物验证（G4）",
+    "switch_symbol": "两电气脚常开符号（YD-3410 器件承载，仅 pin1/pin2；隔离工程演练后应用）。MX 机械轴=2 金属触点+3 塑料定位脚，塑料脚不属于电气引脚、不入网表",
+    "official_pinout_basis": "Espressif ESP32-S3-DevKitC-1 v1.1 用户指南 Header Block J1/J3 表（2026-11-28 查证）：J1.4=GPIO4、J1.5=GPIO5、J1.6=GPIO6、J1.7=GPIO7；GND=J1.22/J3.1/J3.21/J3.22；USB_D±=J3.19/J3.20 载板不引入",
+    "nets": {
+     "GPIO4": [
+      "J1-4",
+      "K1-1"
+     ],
+     "GPIO5": [
+      "J1-5",
+      "K2-1"
+     ],
+     "GPIO6": [
+      "J1-6",
+      "K3-1"
+     ],
+     "GPIO7": [
+      "J1-7",
+      "K4-1"
+     ],
+     "GND": [
+      "J1-22",
+      "J3-1",
+      "J3-21",
+      "J3-22",
+      "K1-2",
+      "K2-2",
+      "K3-2",
+      "K4-2"
+     ]
+    },
+    "wiring": "J1.4–J1.7 竖直导线+GPIO 标签；J1.22/J3.1/J3.21/J3.22 竖直导线+公共 GND 导轨+GROUND 网络符号；网表断言证明排母引脚真实入网",
+    "erc": {
+     "error": 0,
+     "warning": 2,
+     "detail": "CHECKFLOATPIN×2 组（36 引脚，全部=排母预期未使用引脚）：J1 未用 17 脚（3V3×2/RST/GPIO15-18/8/3/46/9-14/5V）；J3 未用 19 脚（TX/RX/GPIO1/2/42-35/0/45/48/47/21 及 USB_D±/GPIO19-20，USB 属开发板自身通道，载板不引入）。开关第 3 脚浮动警告已随两脚符号更换消失。SHOWDANDLING=0。逐条分类见 eda-readback.json"
+    },
+    "netlist_assertions": {
+     "script": "hardware/space-buddy-r1/eda-assert-netlist.py",
+     "ok": true,
+     "failed": [],
+     "coverage": "GPIO 精确映射×4 / GND 精确集合 / 无互短 / 无电源短路 / 开关引脚完整 / 排母真实入网 / C9900017374 隔离"
+    },
+    "persistence": {
+     "cycle": "换件+属性隔离→异步落盘→会话关闭→工程重开→导出→再导出",
+     "result": "重开导出两次逐字节一致（d3f46041…）",
+     "caveat": "关闭前导出捕获属性异步落盘中间态（fbaa5030…）——以重开稳定导出为唯一源"
+    },
+    "netlist_exported": true,
+    "netlist_sha256_note": "哈希一律以 netlist-evidence.json 的 sha256 字段为准（自动生成，不手抄）",
+    "switch_footprint": "TBD（样轴确认后绑定 Boba U4 或实际 SKU 准确封装）。EDA 占位绑定 SW-SMD_L3.9-W2.9-LS4.8-EH-A 被 Convert to PCB=no 语义隔离（无法进入 PCB）+ Add into BOM=no（无法进入 BOM）",
+    "isolation": {
+     "method": "临时工程 SB-R1-Lab-Isolation 验证后应用：properties 支持 Add into BOM/Convert to PCB；replace 因引脚号集合不一致被拒（3脚→2脚），改为 remove+re-add+重接线",
+     "add_into_bom": "no",
+     "convert_to_pcb": "no",
+     "c9900017374_in_netlist": false,
+     "c9900017374_in_bom_export": false,
+     "bom_export_rows": [
+      {
+       "designator": "J1,J3",
+       "part": "BX-PM2.54-1-22PY",
+       "supplier_part": "C18078140"
+      }
+     ],
+     "negative_tests": "GPIO 篡改/公排针回退/BOM 翻转/pin3 回归/Supplier Part 回退 全部被断言拒绝"
+    },
+    "connector_assertions": "J1/J3 Supplier Part=C18078140、器件名=BX-PM2.54-1-22PY（1×22P/2.54mm/PM 母排）；KH-2.54PH90 公排针整网表禁入（负向测试覆盖）"
+   }
+  },
+  "firmware": {
+   "status": "已真实编译（esp32:esp32 4.0.0 锁定；未烧录、未实测）",
+   "entry": "source-data/agent-button-deck/pcba-v1/firmware-hid/AgentButtonDeckHID.ino",
+   "evidence": "source-data/agent-button-deck/pcba-v1/firmware-hid/build-evidence.json",
+   "log": "source-data/agent-button-deck/pcba-v1/firmware-hid/compile-2026-11-28.log",
+   "toolchain": {
+    "arduino_cli": "1.6.0",
+    "core": "esp32:esp32@4.0.0",
+    "index": "https://espressif.github.io/arduino-esp32/package_esp32_index.json"
+   },
+   "fqbn": "esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=default,FlashSize=8M,PSRAM=opi",
+   "result": {
+    "program": "371961/1310720 (28%)",
+    "global": "56108/327680 (17%)",
+    "app_bin_sha256": "66c55a3996f5b9f5393a2380e683d3febe027953460b7c3253c32af2b8f40ee5"
+   },
+   "boundary": "只编译：不烧录；USB 枚举/按键行为待到货实测验收（§固件/主机与整机验收）"
+  },
+  "bom": {
+   "status": "batch1 采购清单（UNKNOWN 项待用户核对）",
+   "entry": "source-data/agent-button-deck/pcba-v1/bom-batch1-user.md",
+   "electrical_bom_evidence": {
+    "file": "hardware/space-buddy-r1/bom-evidence.csv",
+    "sha256": "327f8e17fe71774f…（完整值见 netlist-evidence.json bom_export.sha256）",
+    "note": "真实导出（getBomFile CSV）：仅 J1,J3 一行（C18078140×2）；K1–K4/TBD-MECH-AXIS 零出现；语义断言强制",
+    "raw_rows_source": "netlist-evidence.json bom_export.rows（真实 CSV 机器解析，非构造）"
+   }
+  },
+  "manufacturing": {
+   "status": "未授权（未冻结不下单）",
+   "package_required": [
+    "EDA 原生工程",
+    "Gerber",
+    "BOM（LCSC 编号）",
+    "CPL",
+    "PCB STEP",
+    "外壳 STEP",
+    "分件 STL",
+    "外壳 3MF",
+    "装配说明",
+    "零件清单",
+    "版本清单"
+   ],
+   "package_present": [],
+   "dfm": {
+    "usb_switch_wave": "待厂家确认（塑料轴体过波峰/手插后焊）",
+    "template": "source-data/agent-button-deck/pcba-v1/jlc-dfm-checklist.md",
+    "status": "待厂家确认（话术已备，等轴体 SKU 定档；通用插件声明不构成轴体 DFM 通过）"
+   },
+   "order_authorized": false
+  },
+  "acceptance": {
+   "status": "未开始",
+   "criteria": "factory-delivery-plan §6 七条（免焊接为否决项）",
+   "evidence": null
+  },
+  "pcb": {
+   "status": "G5+ 机械轴真实封装已绑定：4×MX 5-pin（库封装 SW-TH_MX1A-11NW，datasheet 依据）；GPIO4–7/GND 布线完成；物理 DRC 0（仅 1 条原理图 Footprint 字段同步提示，headless API 限制）；保存→关闭→重开读回一致；报价/DFM 候选 Gerber/CPL/BOM/STEP 已导出。未冻结、未下单。",
+   "draft_entry": "source-data/agent-button-deck/pcba-v1/pcb/g3-pcb-draft-r1.py",
+   "draft_outputs": [
+    "source-data/agent-button-deck/pcba-v1/pcb/draft/pcb-draft-r1.json",
+    "source-data/agent-button-deck/pcba-v1/pcb/draft/pcb-draft-r1.svg"
+   ],
+   "official_basis": "PCB_ESP32-S3-DevKitC-1_V1.1_20220429.pdf 第1页标注（SHA256 3f6716…，2026-11-29 重下载核验一致）：排距 22.86=25.40−2×1.27、间距 2.54、板框 25.40×62.74、USB 区 8.00",
+   "draft_contents": [
+    "J1/J3 44 针母排焊盘（官方 DXF 7.96mm 起点；pin1 在后）",
+    "K1–K4 MX 5-pin 真实库封装（2 电气脚 + 3 定位槽；左列 0°/右列 180°）",
+    "GPIO4–7 与 GND 布线（物理 DRC 0）",
+    "4×Ø3.6 非金属化安装孔、GND 左干线/右侧底层母线",
+    "丝印 USB 前侧/pin1/轴区与防反插标记"
+   ],
+   "joint_conflict_exposed": "已解除（G5）：键位外移 ±21.1 后，轴体/键帽与母排塑体（x±12.68）净距 0.62mm；以嘉立创原生 STEP 与 G4-2 装配模型实算复核。",
+   "eda_canvas_blocker": "已解除（2026-11-29）：pcb_Document.importChanges(schUuid,true) 非交互导入 + openDocument 返回 tabId + DMT_EditorControl.getDocumentReadyState(tabId)=ready 后布局；PCB1 9c301e7941e42cc1 已可保存/重开。",
+   "preconditions_before_pcb_convert": [
+    "PCB 转换前重新检查 K1–K4 Convert to PCB=no（eda-assert-netlist.py 强制）",
+    "样轴定档后绑定真实 MX 封装与轴区焊盘/网络",
+    "DevKitC 实物到货实测排距/板厚/USB 中心距（当前用官方 DXF）",
+    "整机试装/DFM 书面回复后冻结"
+   ],
+   "not_frozen": [
+    "载板 62×72（1mil 取整）",
+    "母排起点（官方 DXF 7.96，待实物）",
+    "GND 布线",
+    "四轴区占位（无焊盘）",
+    "USB 中心距/排距实测终判",
+    "轴体封装与焊盘"
+   ],
+   "assembly_g4": {
+    "status": "G4-2 真实配合验证通过并已按官方 DXF/原生 STEP 修正（DRAFT-UNFROZEN）：29 零件 / 405 对静态干涉=0 / 13 步装配+拆卸全过 / 键帽全区间+偏心 0 穿模；母排 44 针距 USB 端 7.96mm、塑体 2.5×55.89×8.5 取自原生 STEP；装配契约 geom-validated。",
+    "entry": "source-data/agent-button-deck/pcba-v1/assembly/g4-assembly-r4.py",
+    "checker": "source-data/agent-button-deck/pcba-v1/assembly/check_assembly.py",
+    "outputs": [
+     "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/assembly-draft.json",
+     "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/checks.json",
+     "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/receipt.json",
+     "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/assembly-g4-r4.FCStd",
+     "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g5/joint-model.FCStd（真实 PCB 替换载板/母排占位）",
+     "workbench/web/g4-assembly-viewer.html（可旋转查看页）"
+    ],
+    "stack_chain_draft": "地板间隙3.0→DevKitC底面3.2→板1.6→引脚0.5→母排8.5→载板1.6→轴11.6→键帽stub4（入轴2.0）→裙1.2→帽6",
+    "answers": {
+     "q1_stacking": "成立：键区与插座区 XY 分离（轴体中心 ±21.1，母排塑体 x±12.68，净距 0.62mm），Z 链 19.2/20.8；壳体 H=30（草案）+USB 开孔 6.9+裙壁避让缺口 11.0",
+     "q2_interference": "STEP 实算：29 零件 405 对静态=0（除设计接合/配合）；13 步装配/拆卸路径全过；关键最小间隙：DevKitC→地板 2.9、键帽→壳体 1.217、载板→内壁 0.6、插头→壳体 0.25、母排→支撑板 0.7",
+     "q3_manufacturing": "一块载板+标准母排+轴体手插厂焊+DevKitC 免焊插接结构成立；待确认=母排底面插件焊/针脚 1.6mm 与 1.5mm 支撑板顺序（factory-inquiry）。"
+    },
+    "negative_self_checks": "人为平移轴体压入载板 → 检出 389mm³ 干涉；DevKitC 下坠穿地板 → 检出",
+    "changes_vs_g2": [
+     "壳体 H 26→30（草案）",
+     "USB 开孔 z 8.0→6.9（草案）",
+     "底座裙壁加 USB 避让缺口 13.6×2（两缺口间 1.1 中柱）",
+     "支承柱 4×Ø6 至 z=19.2（=载板底）",
+     "载板 62×73.0×1.6 草案板框"
+    ],
+    "model": "g4-assembly-r3.py（真实配合 v3：44 针/焊脚/板孔/十字轴/支撑板/浮雕/FCStd）",
+    "steps_result": "S1–S6 + USB 连接步骤全部 pass（0.5mm 保守采样）",
+    "findings_this_round": [
+     "底座内腔 0 间隙→每侧 +0.5（打印公差下原设计不可装配）",
+     "M2.5 镶件不可用（嘉立创仅 M3/M4/M5）→ 柱 Ø6→Ø10 + 14×14 平台 + M3×4×5 镶件；M3×20 螺丝、沉孔 Ø6.0",
+     "16×16 镶件平台与母排干涉 33mm³→柱移至 (±24,±28) 并取 14×14 平台",
+     "键帽裙边 25.2→24.0、内部空腔 16.8² ×8（4mm 行程不撞轴）",
+     "轴体模型拆为 15.6 座（3.5 高）+10.2 上盖（8.1 高）——行程检查驱动的模型修正",
+     "USB 对中公差和 1.12mm > 名义裕量 0.25mm → 开孔需加大或竖向可调（登记为待处理风险）",
+     "螺丝位置误差 0.25mm > 径向 0.2mm → 载板过孔建议 Ø3.6",
+     "反插：几何可插入（无机械键位）→ 丝印+装配图+出厂电测缓解"
+    ],
+    "contract": "hardware/assembly-contract.json + check_assembly_contract.py（状态机/步骤 DAG/无遗漏/占位门禁/免焊/授权）",
+    "manufacturing_package": "source-data/agent-button-deck/pcba-v1/manufacturing/package/（57 文件 1.0MB；manifest 全哈希；缺 Gerber 等——见 missing-items）",
+    "route_comparison": "source-data/agent-button-deck/pcba-v1/switch-route-comparison.md（A 直焊 vs B 热插拔座；倾向 B 不冻结）",
+    "receipt": "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g4/receipt.json",
+    "findings_g42": [
+     "母排 51.4→55.0（22 针跨度 53.34 缺陷修复）；44 针+焊脚+锡包络+插座孔建模",
+     "裙壁缺口 13.6×2(重叠)→11.0×2 留 1.5 中柱、仅前壁（缺陷修复）",
+     "底座内腔 +0.5/R10.5 → 主体零重叠；浮雕裁剪至裙壁顶以上",
+     "键位 ±16.5→(21.1,14.5)：MX 针脚避开母排插座体与镶件平台；右列 180°",
+     "键帽 stub→MX 十字轴+十字孔+轴芯滑槽（4mm 全压进上盖 4.2，余 0.8）",
+     "新增 1.5mm 轴支撑/定位板：母排顶面焊脚(≤1.5)从轴底冲突中隔离",
+     "反插：翻转 180° 后 44 针与座孔最小错位 1.02mm → 几何上插不进（针距不对称 1.4/7.96）",
+     "键帽漂移/浮高：裙底距壳顶 0.4（按下）~4.4（静止）→ H=30 保持，外观项登记"
+    ]
+   },
+   "eda_native_blocker": {
+    "status": "已解除",
+    "finding": "importChanges(schematicUuid, force=true) 位置参数非交互模式生效：J1/J3 载板焊盘进入 PCB（PCB1.epcb2 301B→112KB）；开关 Convert to PCB=no 正确排除",
+    "evidence": [
+     "openDocument(PCB uuid) 返回 tabId 句柄 → getDocumentReadyState(tabId)=ready",
+     "importChanges(schUuid, true) = true → pcb_PrimitiveComponent.getAllPrimitiveId() = 2（HDR-TH_22P-P2.54-V-F）",
+     "pcb_Net.getAllNets() = NET-A, NET-B, $1N1（实验工程三网络完整）",
+     "PCB1.epcb2 从 301B 增长到 112,773B（真实元件数据落盘）",
+     "pcb_Document.save() = true（磁盘持久化确认）"
+    ],
+    "api_notes": [
+     "importChanges(uuid?, force?) — force=true 为非交互模式（跳过确认弹窗，等完再返回）",
+     "createBoard(schUuid, pcbUuid) 关联原理图与 PCB；传原理图实体 UUID",
+     "openDocument 返回 tabId 句柄；getDocumentReadyState/waiForDocumentReady 用 tabId 而非裸 UUID",
+     "pcb_Document.save() 必须显式调用（不同于 sch 的自动异步落盘）"
+    ],
+    "blockers_resolved": "importChanges 确认对话框阻断 → force=true 位置参数跳过；PCB 画布 notLoaded → tabId 探测证实已加载",
+    "next": "PCB Layout 正式开始（板框/元件定位/布线/安装孔/丝印/DRC）→ PCB STEP 导出 → FreeCAD 联合验证"
+   },
+   "eda_layout": {
+    "status": "draft-quote（原生画布，未冻结）",
+    "build_evidence": "source-data/agent-button-deck/pcba-v1/pcb/build_pcb_evidence.py",
+    "joint_check": "source-data/agent-button-deck/pcba-v1/pcb/check_pcb_cad.py",
+    "native_files": [
+     "source-data/agent-button-deck/pcba-v1/pcb/native/space-buddy-carrier-r1.epcb2",
+     "source-data/agent-button-deck/pcba-v1/pcb/native/space-buddy-carrier-r1.step",
+     "source-data/agent-button-deck/pcba-v1/pcb/native/pcb-layout-top.png",
+     "source-data/agent-button-deck/pcba-v1/pcb/native/pcb-readback.json",
+     "source-data/agent-button-deck/pcba-v1/pcb/native/persist-test.json",
+     "source-data/agent-button-deck/pcba-v1/pcb/pinmap-r1.json",
+     "source-data/agent-button-deck/pcba-v1/pcb/netlist-consistency.json",
+     "source-data/agent-button-deck/pcba-v1/pcb/joint/pcb-cad-joint.json",
+     "source-data/agent-button-deck/pcba-v1/assembly/renders/assembly-g5/joint-model.FCStd",
+     "source-data/agent-button-deck/pcba-v1/pcb/quote-only/space-buddy-r1-quote-gerber.zip",
+     "source-data/agent-button-deck/pcba-v1/pcb/quote-only/space-buddy-r1-quote-cpl.csv",
+     "source-data/agent-button-deck/pcba-v1/pcb/quote-only/space-buddy-r1-quote-bom-eda.csv"
+    ],
+    "states": {
+     "object_verified": true,
+     "layout_started": true,
+     "design_verified": false,
+     "frozen": false
+    },
+    "drc": "pcb_Drc.check(true,false,true) → []（0 error）",
+    "pinmap_checks": "34/34（含 4 轴 8 焊盘与 36 条走线）",
+    "joint_checks": "11/11（真实 STEP 含 4 个 MX 3D 体，键位 ±21.1/±14.5）",
+    "not_done": [
+     "工厂书面工艺回复（双面插件焊/顺序/夹具/整机装配/模块烧录）",
+     "静音轴 SKU 定档与实物针长/十字测量",
+     "四项首件阻断实测",
+     "正式生产放行"
+    ]
+   }
+  }
+ },
+ "dependency_graph": {
+  "dims.usb_ports": {
+   "downstream": [
+    "cad.case",
+    "cad.checks",
+    "joint-checks",
+    "pcb.usb-footprint",
+    "manufacturing.package"
+   ]
+  },
+  "dims.keys": {
+   "downstream": [
+    "cad.case",
+    "cad.caps",
+    "cad.checks",
+    "joint-checks",
+    "pcb.switch-footprint",
+    "manufacturing.package"
+   ]
+  },
+  "dims.boss": {
+   "downstream": [
+    "cad.base",
+    "cad.checks",
+    "joint-checks",
+    "pcb.mount-holes",
+    "manufacturing.package"
+   ]
+  },
+  "dims.skirt": {
+   "downstream": [
+    "cad.base",
+    "cad.checks",
+    "joint-checks",
+    "manufacturing.package"
+   ]
+  },
+  "pcb.rev": {
+   "downstream": [
+    "joint-checks",
+    "eda.gerber",
+    "eda.cpl",
+    "bom",
+    "manufacturing.package"
+   ]
+  },
+  "cad.rev": {
+   "downstream": [
+    "shell-step",
+    "shell-stl",
+    "shell-3mf",
+    "joint-checks",
+    "manufacturing.package"
+   ]
+  },
+  "firmware.rev": {
+   "downstream": [
+    "acceptance.flash-test"
+   ]
+  }
+ },
+ "joint_check": {
+  "status": "PCB↔CAD 联合检查 11/11（2026-11-29；真实 STEP 含 4 个 MX 3D 体）",
+  "evidence": "source-data/agent-button-deck/pcba-v1/pcb/joint/pcb-cad-joint.json",
+  "contract": "板框/厚度/44 插件孔/4 安装孔/母排/4 个 15.6mm MX 体位置；EDA y=装配 y",
+  "scope": "几何配合；不含轴体焊脚长度/键帽配合/电气性能（另列首件阻断）",
+  "not_verified": [
+   "键帽-轴配合",
+   "USB 对中",
+   "M3 嵌件压装",
+   "轴焊脚长度"
+  ]
+ },
+ "workbench_nine": {
+  "looks_like": "/g4-assembly-viewer.html",
+  "cad_done": "G4-2 装配检查 29 零件/405 对/13 步全绿；G5 真实 PCB STEP 联合检查 10/10",
+  "factory_can": "待厂家书面答复（询问单 10 条已备：底面插件焊/镶件 M3/热插拔座/试装测试/报价）",
+  "blockers": [
+   "静音轴 SKU 定档 + 实物针长/十字/五脚测量",
+   "厂家书面确认双面插件焊顺序/夹具/整机装配/模块烧录",
+   "四项首件阻断小样实测",
+   "首批采购/打样付款授权"
+  ],
+  "next_owner": [
+   {
+    "who": "负责人",
+    "what": "确认采购单并付款（清单含真实 SKU/包装/链接）+ PR #31 复核"
+   },
+   {
+    "who": "Agent",
+    "what": "补充厂商书面咨询材料、到货实测回填、轴封装绑定与轴区布线（等 SKU）"
+   }
+  ],
+  "needs_user": [
+   "四键用途与 F13–F16 绑定",
+   "键帽四色打印路线（G2 前）",
+   "第一批付款授权"
+  ],
+  "copy": {
+   "factory_can": "已备可直接提交的嘉立创咨询材料（底面插件焊/支撑板顺序/热插拔/镶件/分色打印/整机试装）",
+   "package_incomplete_note": "缺件报告见 PR-C",
+   "product_not_ready_note": "未就绪——PCB 原生布局草案完成但轴体未定档、杆件未实测、制造未授权"
+  },
+  "decision_page": "/manufacturing-decision.html",
+  "first_article": {
+   "status": "quote-preparation（未下单/未付款/未外发）",
+   "routes": {
+    "A": "嘉立创包料制板+PCBA+3D打印+专项整机装配（优先争取，待书面）",
+    "B": "嘉立创电子/机械零件+专业装配商采购协调/试装/烧录/测试（盈创力等候选）",
+    "C": "一站式 EMS 首件（候选，需报价/资质）"
+   },
+   "panel": "成品 62×72 不变；左右各 5mm 可去除工艺边 → 72×72，满足标准型 70×70 下限；4×Mark/4×定位孔",
+   "blockers": [
+    "键帽十字孔配合（C1 小样）",
+    "USB 对中/插拔（DevKitC 实测）",
+    "M3 嵌件壁厚/压装（试样）",
+    "轴焊脚有效长度（样轴+1.5 板+1.6 PCB）"
+   ],
+   "authorization": {
+    "order": false,
+    "payment": false,
+    "external_share": false,
+    "production_release": false
+   }
+  }
+ },
+ "guard": {
+  "product_ready": false,
+  "product_ready_note": "EDA 环境可用、CAD 原型完成 ≠ 产品就绪：PCB 未开始、实物未适配、制造未授权"
+ },
+ "appearance": {
+  "g0_baseline_frozen": true,
+  "g0_evidence": "2026-11-27 发起人确认（concept-r1 视觉基准）",
+  "g2_3_refinements": "本轮外观原型完成（头盔双环/椭圆面罩/圆肩双臂/舷窗十字框/五角星节奏），几何检查全绿；未单独升级为用户确认冻结",
+  "iteration_paused": "2026-11-28 发起人指示：暂时冻结当前外观，停止无必要造型迭代"
+ }
+}
