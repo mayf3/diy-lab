@@ -43,6 +43,16 @@ v6.2 变更（Batch4.3.3：CAD 制造工件覆盖完整性）：
   - REQUIRED_MANUFACTURING_PENDING 分类一致性：PCB 制造文件不存在 ⇔ 必须 NOT_YET
     （不得误标 BOUND）；已存在 ⇔ 必须升级 BOUND。
 
+v6.3 变更（Batch4.3.4：待办双向闭合 + Gerber 包完整性）：
+  - P0-1 REQUIRED_MANUFACTURING_PENDING **严格双向分类**：build 端校验待办每一项都在
+    ARTIFACT_TABLE 有登记（禁止重复登记）；check 端实际文件状态与 Manifest 分类严格一致——
+    文件不存在 → 必须 NOT_YET；存在 → 必须 BOUND（目录类须 kind=directory）；
+    缺失登记 / 错误分类 / 重复登记 → FAIL（旧实现「两处同时消失仍 PASS」缺口已闭合）。
+  - P0-2 GERBER_PACKAGE_INCOMPLETE：Gerber 制造包验证器（角色按嘉立创 EDA 层标识词
+    判定，不假设固定文件名）：Top/Bottom Copper、Top/Bottom Solder Mask、Board Outline、
+    Drill 六必需角色；空目录不得 BOUND；包不完整 → build 拒绝候选 / check FAIL。
+    真实仓无 Gerber → NOT_YET（不伪造制造包、不以夹具冒充生产文件）。
+
 v3-v5 既有的（保留）：
   - bom.csv 纳入 BOUND；BOM↔网表一致性；目录确定性哈希 directory_manifest()
     （符号链接按完整相对路径排序——PR#36 Review #4727196824）。
@@ -206,10 +216,12 @@ REQUIRED_MANUFACTURING_PENDING = (
 
 def required_artifact_coverage(artifacts: list, not_yet: list, base: Path,
                                from_table: bool = False) -> list[str]:
-    """覆盖完整性规则（Batch4.3.3；独立函数便于故障注入自检）。
-    from_table=True：校验 ARTIFACT_TABLE 本身包含必需交付物登记（build 端；
-    从表删除 → build 拒绝，重建也不放过）。
-    from_table=False：校验生成 Manifest 的 artifacts/not_yet 覆盖与分类（check 端）。"""
+    """覆盖完整性规则（Batch4.3.3 双端 + Batch4.3.4 P0-1 待办双向闭合；独立函数便于故障注入）。
+    from_table=True：build 端——ARTIFACT_TABLE 必须登记全部必需交付物与全部
+    REQUIRED_MANUFACTURING_PENDING（从表删除 → build 拒绝，重建也不放过）；禁止重复登记。
+    from_table=False：check 端——实际文件状态与 Manifest 分类**严格一致**：
+      文件不存在 → 必须 NOT_YET；文件存在 → 必须 BOUND（目录类须 kind=directory）；
+      缺失登记 / 错误分类 / 重复登记 → FAIL。"""
     errs: list[str] = []
     paths = {a["path"]: a for a in artifacts}
     if from_table:
@@ -219,6 +231,12 @@ def required_artifact_coverage(artifacts: list, not_yet: list, base: Path,
                 errs.append(f"必需 CAD 交付物未登记: {rel}")
             elif a.get("version_slot") != "cad":
                 errs.append(f"必需 CAD 交付物 {rel} version_slot={a.get('version_slot')!r} ≠ 'cad'")
+        for rel in REQUIRED_MANUFACTURING_PENDING:
+            hits = [row[0] for row in ARTIFACT_TABLE if row[0] == rel]
+            if not hits:
+                errs.append(f"PCB 制造工件未在 ARTIFACT_TABLE 登记: {rel}")
+            elif len(hits) > 1:
+                errs.append(f"PCB 制造工件重复登记于 ARTIFACT_TABLE: {rel}")
         return errs
     for rel in REQUIRED_PRODUCT_ARTIFACTS:
         a = paths.get(rel)
@@ -234,10 +252,66 @@ def required_artifact_coverage(artifacts: list, not_yet: list, base: Path,
     ny_paths = {e.get("path") for e in not_yet}
     for rel in REQUIRED_MANUFACTURING_PENDING:
         exists = (base / rel).exists()
-        if not exists and rel in paths:
-            errs.append(f"PCB 制造工件 {rel} 文件不存在却标记 BOUND（不得误标）")
-        elif exists and rel not in paths and rel not in ny_paths:
-            errs.append(f"PCB 制造工件 {rel} 文件已存在却未登记")
+        in_bound = rel in paths
+        in_ny = rel in ny_paths
+        if in_bound and in_ny:
+            errs.append(f"PCB 制造工件 {rel} 同时登记于 BOUND 与 NOT_YET（重复登记）")
+            continue
+        if not in_bound and not in_ny:
+            errs.append(f"PCB 制造工件 {rel} 缺失登记（BOUND/not_yet 均无）")
+            continue
+        if not exists:
+            if in_bound:
+                errs.append(f"PCB 制造工件 {rel} 文件不存在却标记 BOUND（不得误标）")
+            # 不存在 + NOT_YET = 正确分类
+        else:
+            if in_ny:
+                errs.append(f"PCB 制造工件 {rel} 文件已存在却分类 NOT_YET（须升级 BOUND）")
+            elif rel.endswith("/") and paths[rel].get("kind") != "directory":
+                errs.append(f"PCB 制造工件 {rel} 已存在但未按目录工件登记")
+            # 存在 + BOUND = 正确分类（内容一致性由逐工件/目录哈希与清单比较承担）
+    return errs
+
+# Gerber 制造包角色映射（Batch4.3.4 P0-2）。
+# 命名依据（不假设固定文件名——项目名前缀可变，角色由文件名中的**层标识词**判定，
+# 大小写不敏感、连字符/下划线/空格等价）：
+#   实测观察：本地官方客户端资源含 Drill_PTH_Through.DRL / Drill_NPTH_Through.DRL /
+#     Drill_PTH_Through_Via.DRL（钻孔为 .DRL，角色词 Drill/PTH/NPTH/Through）。
+#   官方资料：docs.lceda.cn / prodocs.lceda.cn「制造输出 → Gerber」导出层命名
+#     Copper_Top/Bottom、SolderMask_Top/Bottom、SilkScreen_Top/Bottom、Outline
+#     （2026-11-29 检索；真实导出后按 OB-1 义务以实际文件复核）。
+# V1 为双层板——内层铜（Copper_Inner*）不在必需角色内，出现时作为附加文件放行。
+GERBER_PACKAGE_ROLES = (
+    ("TOP_COPPER", ("copper", "top")),
+    ("BOTTOM_COPPER", ("copper", "bottom")),
+    ("TOP_SOLDERMASK", ("soldermask", "top")),
+    ("BOTTOM_SOLDERMASK", ("soldermask", "bottom")),
+    ("BOARD_OUTLINE", ("outline",)),
+    ("DRILL", ("drill",)),
+)
+
+def _gerber_role_words(name: str) -> set:
+    stem = name.rsplit("/", 1)[-1]
+    if "." in stem:
+        stem = stem.rsplit(".", 1)[0]  # 剥离扩展名（.gbr/.drl 等不参与角色词匹配）
+    n = stem.lower().replace("-", "_").replace(" ", "_").replace("solder_mask", "soldermask")
+    return {w for w in n.split("_") if w}
+
+def gerber_package_issues(gerber_files: list | None) -> list[str]:
+    """Gerber 制造包完整性验证器（Batch4.3.4 P0-2；独立函数便于故障注入）。
+    参数为目录内文件相对路径列表（directory_manifest 的 files）。目录不存在时
+    不调用（NOT_YET 由 REQUIRED_MANUFACTURING_PENDING 分类规则承担）。
+    六个必需角色：Top/Bottom Copper、Top/Bottom Solder Mask、Board Outline、Drill；
+    丝印/助焊等附加文件放行；空目录明确 FAIL（不得 BOUND）。"""
+    names = [f.rsplit("/", 1)[-1] for f in (gerber_files or [])]
+    errs: list[str] = []
+    if not names:
+        errs.append("空目录不得 BOUND（未包含任何 Gerber/钻孔文件）")
+        return errs
+    word_sets = [(n, _gerber_role_words(n)) for n in names]
+    for role, words in GERBER_PACKAGE_ROLES:
+        if not any(w.issuperset(words) for _, w in word_sets):
+            errs.append(f"缺少 {role}")
     return errs
 
 # 字段权威性划分（明确，关键制造字段不得处于未定义状态）：
@@ -433,6 +507,13 @@ def build(base: Path = BASE) -> dict:
         raise ValueError("ARTIFACT_TABLE 覆盖完整性拒绝（Batch4.3.3）: " + "; ".join(table_errs)
                          + "——从表删除必需交付物后，重建也不放过")
     artifacts, not_yet = scan_artifacts(base)
+    # Gerber 制造包完整性（Batch4.3.4 P0-2）：目录存在但包不完整 → 拒绝生成候选
+    gerber = next((a for a in artifacts if a["path"] == "manufacturing/gerber/"), None)
+    if gerber is not None:
+        g_errs = gerber_package_issues([f["path"] for f in gerber.get("files", [])])
+        if g_errs:
+            raise ValueError("GERBER_PACKAGE_INCOMPLETE: " + "; ".join(g_errs)
+                             + "——制造包不完整，拒绝生成候选（完成导出，或删除目录保持 NOT_YET）")
     # —— 双层哈希（先内容后封套，无自引用）；source_commit 由 spec 受控固定 ——
     staged = {"artifacts": artifacts, "not_yet": not_yet,
               "release_candidate": {"product": spec["product"], "tuple": spec["tuple"],
@@ -804,6 +885,12 @@ def check(base: Path = BASE, manifest_path: Path | None = None) -> None:
         head = "; ".join(cov[:4])
         more = f"（共 {len(cov)} 项）" if len(cov) > 4 else ""
         bad.append(f"工件覆盖完整性 FAIL: {head}{more}")
+    # Gerber 制造包完整性（Batch4.3.4 P0-2）：目录存在即验证（按实时扫描的实际文件）
+    gerber_live = next((a for a in live_arts if a["path"] == "manufacturing/gerber/"), None)
+    if gerber_live is not None:
+        g_errs = gerber_package_issues([f["path"] for f in gerber_live.get("files", [])])
+        if g_errs:
+            bad.append("GERBER_PACKAGE_INCOMPLETE: " + "; ".join(g_errs))
     live_staged = {"artifacts": live_arts, "not_yet": live_ny,
                    "release_candidate": {"product": rc.get("product"),
                                          "tuple": rc.get("tuple"),
