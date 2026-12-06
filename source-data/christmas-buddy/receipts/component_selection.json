@@ -1,0 +1,28 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "component_selection",
+  "description": "BOM 元件身份（C 编号/来源/HOLD）结构校验",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/check_component_selection.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-11-29T03:32:47+00:00",
+  "duration_s": 0.06,
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "total": 1
+  },
+  "tree_digest": "ef3b1a87b281bf98bcd5f8712a577457eeb93c911ca26e5567636b04725ced47",
+  "tree_files": 2,
+  "scope": [
+    "bom.csv",
+    "../scripts/check_component_selection.py"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "ecf6db639b10af73614e19b94fd336f5f94d3baf572854de608d83e8bf4bc52b",
+  "output_tail": "[PASS] 元件选型：verified=11 hold=17 missing=0\n结果: ALL PASS"
+}

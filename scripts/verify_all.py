@@ -20,6 +20,7 @@ STEPS = [
     ("网表 ERC", [sys.executable, str(B/"eda/netlist.py")]),
     ("网表负向", [sys.executable, str(B/"eda/netlist_tests.py")]),
     ("视觉约束", [sys.executable, str(B/"visual/visual_specs.py")]),
+    ("软件原型（Lean↔实现）", [sys.executable, str(B/"firmware/smoke.py")]),
     ("任务书", [sys.executable, str(ROOT/"scripts/gen_eng_tasks.py"), SLUG, "v1"]),
     ("Lean+公理审计", [sys.executable, str(B/"proof/verify_proof.py")]),
     ("M5 重建候选1", [sys.executable, str(B/"m5_manifest.py"), "build"]),
@@ -29,6 +30,7 @@ STEPS = [
     ("M5 对抗矩阵", [sys.executable, str(B/"manifest_adversarial_tests.py")]),
     ("M5→Lean 生成+批准治理", [sys.executable, str(B/"manifest_lean_gen_tests.py")]),
     ("M5 Git 提交生命周期", [sys.executable, str(B/"manifest_git_lifecycle_tests.py")]),
+    ("追溯 MAP 一致性", [sys.executable, str(ROOT/"workbench/kernel/conformance.py"), "--check", "--negative"]),
     ("站点 check.py", [sys.executable, str(ROOT/"scripts/check.py")]),
 ]
 rc = 0

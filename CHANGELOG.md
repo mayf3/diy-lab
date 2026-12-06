@@ -1,5 +1,20 @@
 # 版本记录
 
+## 硬件工作台 V2 + Christmas Buddy 真实采用（2026-11-29）
+
+- **单一权威来源**：新增 `workbench/kernel`（sources / receipts / derive / dag / verify / gates / envprobe / ops / conformance）。`web/workbench.json` 降级为可重建派生视图，`test_consistency` 逐字段重建比对，手工编辑即失败；`catalog.json` 只剩身份/文案/文档白名单，状态字段回归测试禁止。
+- **删除手写数字**：任务书不再写“Lean 23 定理”，改为由 `proof/verification.json` 回执给出（当前 52）；`workbench-register.json` 从 19 条命令副本缩为指向 `kernel/checks.py` 的登记，不再保存“39 案”等手写计数。
+- **任务 DAG**：`gen_eng_tasks.py` 从串行 14 阶段升级为 21 任务 / 8 通道 DAG；电子、机械、软件、视觉、模型在需求冻结后并行，门禁任务强制人工；状态只由回执/工件推导（当前前沿 5 项可并行）。
+- **门禁与回执**：决策收件箱 + 结构化回执（仓库外），绑定候选 `release_hash`；普通选择永不构成制造授权，制造授权需双确认且候选不完整时保持开启；首次通电必须已过制造门禁。
+- **验证中心**：`proof/traceability.json` 15 条七层追溯（Spec→Model→Proof→Impl→Artifact→Runtime→Human），`conformance.py --negative` 六类注入必须被抓住；模拟证据不得记成实物。
+- **环境合同**：`workbench/env-contract.json` + 实时探针；实测 `python3` 已漂移到 3.15（无 cadquery），全链固定 3.14；Lean 4.19.0 / Lake 5.0.0 / 嘉立创 EDA 4.1.105 / FreeCAD 1.1.4 / Blender 5.2.0。
+- **真实 EDA（只读）**：`scripts/eda_probe.py` 打开本地 `ChristmasBuddy-V1.eprj3`，实测 **38 器件 / 150 导线 / 导出网表 0 网**；`eda_schematic` 检查如实 FAIL（器件未连接），证据含工程文件哈希与网表摘要。板框写入尝试因 API 参数语义未知失败，工程未被修改（`getAll()` 复核）。
+- **软件原型**：`firmware/state_machine.py` 与 Lean `step` 逐分支镜像；`smoke.py` 解析 Lean 规则并穷举 84 个转移比对（23 项全 PASS），覆盖晚安优先、静音、音频互斥、离线端到端与“云端未配置必须失败”。
+- **CAD 确定性修复**：OCCT 导出的 STEP `FILE_NAME` 时间戳导致每次重建产生“新工件”；`build_mech.py` 归一化时间戳，连续两次构建目录哈希完全一致（`9d7d072e…`），Manifest 不再无意义漂移。
+- **工件漂移实证**：`mech_params.json` 与生成器 `params.py` 不一致（USB 插头包络 10×4.6 vs 13.4×7.4、喇叭栅格 polar 布局），重跑模型后 CAD 输出真实变化——M5 check 捕获并重建候选（release_hash `086d4775…`，UNAPPROVED）。
+- **Space Buddy 第二采用**：工作台复用同一内核展示四元组、CAD 证据状态与制造缺件；`check_project.py` 仍为该项目唯一校验器，证明共性可复用、差异留在领域适配器。
+- 8135 服务（LaunchAgent）已指向集成工作树；旧 plist 备份为 `.bak-v1-20261129`。桌面/手机布局与四个页面已用真实浏览器验收。
+
 ## 亲子教学随身记录器合并前收尾 v4.1（2026-11-19）
 
 - GO 3S 最近对焦 0.5m 来源升级为官方硬件规格表（onlinemanual.insta360.com/go3s/en-us/specs/hardware 直列 Minimum Focusing Distance 0.5m，查看 2026-11-19），替代此前第三方转述证据链。

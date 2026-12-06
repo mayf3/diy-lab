@@ -1,6 +1,6 @@
 {
-  "schema": "cbu-voice-demo/1.1",
-  "time": "2026-11-29T10:15:36",
+  "schema": "cbu-voice-demo/1.2",
+  "time": "2026-11-29T11:30:53",
   "mode": "selftest（系统 TTS 合成输入 → 本地 ASR 回读；成年人测试数据）",
   "asr_model": "mlx-community/whisper-large-v3-turbo",
   "tts_voice": "Tingting",
@@ -13,7 +13,7 @@
   "bedtime_limited": false,
   "privacy": "输入音频在 TemporaryDirectory 中，处理完成即清理（保留音频副本仅用于回执）",
   "note": "声压级需人工验证；内容过滤/云端隐私控制/硬件静音尚未实现（明确标注）",
-  "question_audio": "demo-output/question-20261129-101231.m4a",
-  "reply_audio": "demo-output/reply-20261129-101231.m4a",
-  "raw_audio_note": "原始 WAV 与压缩 m4a 均保留（原始自检音频未丢弃）"
+  "question_audio": "demo-output/question-20261129-113034.m4a",
+  "reply_audio": "demo-output/reply-20261129-113034.m4a",
+  "version_note": "v0.3 状态机驱动（VoiceSession/双预检/真停止）"
 }

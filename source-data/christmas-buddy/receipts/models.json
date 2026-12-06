@@ -1,0 +1,30 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "models",
+  "description": "电源/接口/架构/机械参数模型检查",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "scripts/check_models.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-11-29T03:31:23+00:00",
+  "duration_s": 0.33,
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4
+  },
+  "tree_digest": "4abeaa6446b19f8ffdb7e176a8a487f87b464b945164fbfc6c1691c3f87b5bd0",
+  "tree_files": 10,
+  "scope": [
+    "power/",
+    "interfaces/",
+    "architecture/",
+    "mech/params.py"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "1ceba9ef613004369655e567d7b84916559b53f3961cd797f0ab4b87b23770fd",
+  "output_tail": "[PASS] 电源预算: power_budget: 6/6 PASS\n[PASS] 接口定义: interfaces: 9 connectors, 12 test points, 80 pins\n[PASS] 架构比较: architecture: A=4.15 B=3.43, recommended=A\n[PASS] 机械参数: mech_params.json written\n结果: ALL PASS"
+}

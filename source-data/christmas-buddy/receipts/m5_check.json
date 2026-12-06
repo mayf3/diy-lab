@@ -1,0 +1,24 @@
+{
+  "schema": "check-receipt/1.0",
+  "project": "christmas-buddy",
+  "check": "m5_check",
+  "description": "M5 双层哈希与真实文件绑定",
+  "cmd": [
+    "/opt/homebrew/bin/python3.14",
+    "source-data/christmas-buddy/m5_manifest.py",
+    "check"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-11-29T03:33:03+00:00",
+  "duration_s": 0.14,
+  "counts": null,
+  "tree_digest": "e4c4375dc55222095093d8ab79cabf3524395d7989fa96349087daa5090c3416",
+  "tree_files": 183,
+  "scope": [
+    "*"
+  ],
+  "python": "/opt/homebrew/bin/python3.14",
+  "output_sha256": "f71728364598eaaf6c1f2bd77d2cbca5b26be2bee469e5bb39731e077b103f64",
+  "output_tail": "m5_manifest check: PASS — 26 BOUND / 10 NOT_YET，release_hash=390d74a31f7d… manifest_hash=b35ee37e7f78… UNAPPROVED"
+}

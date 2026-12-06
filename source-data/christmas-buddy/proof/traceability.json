@@ -1,0 +1,431 @@
+{
+  "schema": "traceability/1.0",
+  "product": "christmas-buddy-v1",
+  "updated": "2026-11-29",
+  "principle": "Spec → Model → Proof → Implementation → Artifact → Runtime → Human。任一层缺失必须登记，不得用上层证据替代下层：Lean 通过 ≠ 文件绑定通过 ≠ 实物通过。",
+  "runtime_enum": [
+    "NOT_YET",
+    "TESTED",
+    "RUNTIME",
+    "HUMAN"
+  ],
+  "entries": [
+    {
+      "id": "TR-001",
+      "reqs": [
+        "REQ-005"
+      ],
+      "claim": "晚安键在任何状态都有最高优先；晚安态静音",
+      "model": {
+        "module": "ChristmasBuddy.StateMachine",
+        "theorems": [
+          "thm_sleep_priority",
+          "thm_goodnight_silent",
+          "thm_goodnight_terminal"
+        ]
+      },
+      "implementation": [
+        "source-data/christmas-buddy/proof/src/ChristmasBuddy/StateMachine.lean",
+        "source-data/christmas-buddy/firmware/state_machine.py"
+      ],
+      "artifact": [
+        "proof/verification.json"
+      ],
+      "runtime": {
+        "status": "TESTED",
+        "kind": "script",
+        "receipt": "firmware_smoke",
+        "note": "实现层穷举 84 转移与 Lean 一致；音频后端为离线模拟"
+      },
+      "human": null
+    },
+    {
+      "id": "TR-002",
+      "reqs": [
+        "REQ-005",
+        "REQ-012"
+      ],
+      "claim": "致命错误不被晚安键掩盖、错误可恢复；唤醒回到 Idle 安全态",
+      "model": {
+        "module": "ChristmasBuddy.StateMachine",
+        "theorems": [
+          "thm_fatal_not_goodnight",
+          "thm_error_recoverable",
+          "thm_wake_returns_idle_safe"
+        ]
+      },
+      "implementation": [
+        "source-data/christmas-buddy/proof/src/ChristmasBuddy/StateMachine.lean",
+        "source-data/christmas-buddy/firmware/state_machine.py"
+      ],
+      "artifact": [
+        "proof/verification.json"
+      ],
+      "runtime": {
+        "status": "TESTED",
+        "kind": "script",
+        "receipt": "firmware_smoke",
+        "note": "实现层不变量测试；未做真机轨迹回放"
+      },
+      "human": null
+    },
+    {
+      "id": "TR-003",
+      "reqs": [
+        "REQ-009"
+      ],
+      "claim": "电源预算在适配器能力内：魔法灯全亮与最坏并发均不超 5V/3A",
+      "model": {
+        "module": "ChristmasBuddy.Power",
+        "theorems": [
+          "thm_magic_within_adapter",
+          "thm_worst_within_adapter",
+          "thm_3v3_rail",
+          "thm_rail_sum_bound"
+        ]
+      },
+      "implementation": [
+        "source-data/christmas-buddy/power/power_budget.py",
+        "source-data/christmas-buddy/proof/src/ChristmasBuddy/Power.lean"
+      ],
+      "artifact": [
+        "power/budget.json",
+        "proof/verification.json"
+      ],
+      "runtime": {
+        "status": "NOT_YET",
+        "reason": "未实测电流（需实物与限流电源）"
+      },
+      "human": null
+    },
+    {
+      "id": "TR-004",
+      "reqs": [
+        "REQ-009"
+      ],
+      "claim": "LED 轨有上限且覆盖未截断需求",
+      "model": {
+        "module": "ChristmasBuddy.Power",
+        "theorems": [
+          "thm_led_capped_rail",
+          "thm_led_rail_covers_uncapped"
+        ]
+      },
+      "implementation": [
+        "source-data/christmas-buddy/power/power_budget.py"
+      ],
+      "artifact": [
+        "power/budget.json"
+      ],
+      "runtime": {
+        "status": "TESTED",
+        "kind": "simulation",
+        "receipt": "mech_assembly",
+        "note": "数值模型执行，不等于实测"
+      },
+      "human": null
+    },
+    {
+      "id": "TR-005",
+      "reqs": [
+        "REQ-014"
+      ],
+      "claim": "未批准/未冻结/未登记的候选一律不可制造；旧批准不随内容变化生效",
+      "model": {
+        "module": "ChristmasBuddy.Version",
+        "theorems": [
+          "thm_unapproved_not_manufacturable",
+          "thm_incomplete_never_manufacturable",
+          "thm_version_change_invalidates_old_approval",
+          "thm_unregistered_record_not_manufacturable"
+        ]
+      },
+      "implementation": [
+        "source-data/christmas-buddy/m5_manifest.py",
+        "source-data/christmas-buddy/release-spec.json"
+      ],
+      "artifact": [
+        "m5_manifest.py",
+        "proof/verification.json"
+      ],
+      "runtime": {
+        "status": "TESTED",
+        "kind": "script",
+        "receipt": "m5_check",
+        "note": "Python 层真实文件绑定"
+      },
+      "human": {
+        "gate": "fabrication",
+        "note": "现实授权真实性由工作台 GATE 负责，Lean/脚本不证人的身份"
+      }
+    },
+    {
+      "id": "TR-006",
+      "reqs": [
+        "REQ-014"
+      ],
+      "claim": "release_hash 绑定内容身份，批准记录精确匹配；manifest_hash 只做封套完整性",
+      "model": {
+        "module": "ChristmasBuddy.Version",
+        "theorems": [
+          "thm_release_hash_mismatch_not_manufacturable",
+          "thm_approval_release_mismatch_not_manufacturable",
+          "thm_approver_identity_mismatch_not_manufacturable"
+        ]
+      },
+      "implementation": [
+        "source-data/christmas-buddy/m5_manifest.py",
+        "source-data/christmas-buddy/proof/MAP.md"
+      ],
+      "artifact": [
+        "m5_manifest.py",
+        "proof/verification.json"
+      ],
+      "runtime": {
+        "status": "TESTED",
+        "kind": "script",
+        "receipt": "adversarial"
+      },
+      "human": null
+    },
+    {
+      "id": "TR-007",
+      "reqs": [
+        "REQ-014"
+      ],
+      "claim": "目录工件哈希确定、与枚举顺序无关、临时文件不入哈希",
+      "model": {
+        "module": "ChristmasBuddy.Version",
+        "theorems": [
+          "thm_dir_manifest_pure"
+        ]
+      },
+      "implementation": [
+        "source-data/christmas-buddy/m5_manifest.py",
+        "workbench/kernel/util.py"
+      ],
+      "artifact": [
+        "m5_manifest.py"
+      ],
+      "runtime": {
+        "status": "TESTED",
+        "kind": "script",
+        "receipt": "adversarial"
+      },
+      "human": null
+    },
+    {
+      "id": "TR-008",
+      "reqs": [
+        "REQ-007"
+      ],
+      "claim": "网表 ERC 0 error（模型层），且与 BOM 关键器件一致",
+      "model": {
+        "module": null,
+        "theorems": []
+      },
+      "implementation": [
+        "source-data/christmas-buddy/eda/netlist.py"
+      ],
+      "artifact": [
+        "eda/netlist.json",
+        "eda/erc_report.md",
+        "bom.csv"
+      ],
+      "runtime": {
+        "status": "TESTED",
+        "kind": "script",
+        "receipt": "netlist_erc",
+        "note": "模型层 ERC；不等于 EDA 客户端 DRC"
+      },
+      "human": null
+    },
+    {
+      "id": "TR-009",
+      "reqs": [
+        "REQ-001",
+        "REQ-003",
+        "REQ-008"
+      ],
+      "claim": "机械装配门禁与 STEP 几何复核通过，总高在 120–160mm",
+      "model": {
+        "module": null,
+        "theorems": []
+      },
+      "implementation": [
+        "source-data/christmas-buddy/mech/build_mech.py",
+        "source-data/christmas-buddy/mech/openings.py"
+      ],
+      "artifact": [
+        "mech/outputs/scheme_a/",
+        "mech/outputs/scheme_b/",
+        "mech/assembly_check.json"
+      ],
+      "runtime": {
+        "status": "TESTED",
+        "kind": "simulation",
+        "receipt": "mech_assembly",
+        "note": "CAD/STEP 层，不是实物"
+      },
+      "human": {
+        "gate": "print_measure",
+        "note": "试打印公差必须人工实测"
+      }
+    },
+    {
+      "id": "TR-010",
+      "reqs": [
+        "REQ-008"
+      ],
+      "claim": "试打印测件覆盖槽位/贯穿/封闭孔三类风险",
+      "model": {
+        "module": null,
+        "theorems": []
+      },
+      "implementation": [
+        "source-data/christmas-buddy/mech/gen_print_coupons.py",
+        "source-data/christmas-buddy/mech/coupon_verify.py"
+      ],
+      "artifact": [
+        "mech/outputs/print-coupon/"
+      ],
+      "runtime": {
+        "status": "NOT_YET",
+        "reason": "未打印、未测量；measurement-record.csv 为空模板"
+      },
+      "human": {
+        "gate": "print_measure"
+      }
+    },
+    {
+      "id": "TR-011",
+      "reqs": [
+        "REQ-004",
+        "REQ-013"
+      ],
+      "claim": "视觉约束四色锁定，渲染来源登记且标注数字模拟",
+      "model": {
+        "module": null,
+        "theorems": []
+      },
+      "implementation": [
+        "source-data/christmas-buddy/visual/visual_specs.py",
+        "source-data/christmas-buddy/visual/render_blender.py"
+      ],
+      "artifact": [
+        "visual/visual-specs.json",
+        "visual/render-provenance.json"
+      ],
+      "runtime": {
+        "status": "NOT_YET",
+        "reason": "渲染未在本轮重跑；盲评未执行"
+      },
+      "human": {
+        "gate": "visual_blind"
+      }
+    },
+    {
+      "id": "TR-012",
+      "reqs": [
+        "REQ-002",
+        "REQ-011"
+      ],
+      "claim": "LED 眼与树灯扩展在网表/BOM 中定义，树灯 V1 不装配",
+      "model": {
+        "module": null,
+        "theorems": []
+      },
+      "implementation": [
+        "source-data/christmas-buddy/eda/netlist.py",
+        "source-data/christmas-buddy/bom.csv"
+      ],
+      "artifact": [
+        "eda/netlist.json",
+        "bom.csv"
+      ],
+      "runtime": {
+        "status": "NOT_YET",
+        "reason": "硬件未制造"
+      },
+      "human": null
+    },
+    {
+      "id": "TR-013",
+      "reqs": [
+        "REQ-006",
+        "REQ-010"
+      ],
+      "claim": "音频链路（I2S 麦/Class-D/声学通道）已建模，时延与音质待实测",
+      "model": {
+        "module": null,
+        "theorems": []
+      },
+      "implementation": [
+        "source-data/christmas-buddy/interfaces/interfaces.py",
+        "source-data/christmas-buddy/mech/build_mech.py",
+        "source-data/christmas-buddy/firmware/pipeline.py"
+      ],
+      "artifact": [
+        "interfaces/interfaces.json",
+        "mech/assembly_check.json"
+      ],
+      "runtime": {
+        "status": "NOT_YET",
+        "reason": "音频链路为离线模拟；真机录音/时延未实测"
+      },
+      "human": null
+    },
+    {
+      "id": "TR-014",
+      "reqs": [
+        "REQ-007",
+        "REQ-014"
+      ],
+      "claim": "任务 DAG、状态与验证视图由工作台从工件推导，不手工维护计数",
+      "model": {
+        "module": null,
+        "theorems": []
+      },
+      "implementation": [
+        "scripts/gen_eng_tasks.py",
+        "workbench/kernel/derive.py",
+        "workbench/kernel/dag.py",
+        "workbench/kernel/conformance.py"
+      ],
+      "artifact": [
+        "tasks/christmas-buddy-v1.tasks.json",
+        "proof/verification.json"
+      ],
+      "runtime": {
+        "status": "TESTED",
+        "kind": "script",
+        "receipt": "task_book",
+        "note": "任务 DAG 生成一致性；工作台派生视图另由单测逐字段重建比对"
+      },
+      "human": null
+    },
+    {
+      "id": "TR-015",
+      "reqs": [
+        "REQ-007"
+      ],
+      "claim": "真实嘉立创 EDA 工程存在，网表/DRC 可被机器探针采集",
+      "model": {
+        "module": null,
+        "theorems": []
+      },
+      "implementation": [
+        "scripts/eda_probe.py"
+      ],
+      "artifact": [
+        "eda/eda-project.json",
+        "eda/netlist.json"
+      ],
+      "runtime": {
+        "status": "NOT_YET",
+        "reason": "探针实测：38 器件、150 导线、导出网表 0 网；原理图未连接，DRC 未确认"
+      },
+      "human": null
+    }
+  ]
+}

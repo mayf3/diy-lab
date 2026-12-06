@@ -1,0 +1,63 @@
+{
+  "schema": "env-contract/1.0",
+  "updated": "2026-11-29",
+  "note": "工作台与 Christmas Buddy 全链的版本合同。默认 python3 已漂移到 3.15（无 cadquery），全链必须用 3.14；工作台不依赖未经检查的系统默认解释器。",
+  "components": [
+    {
+      "id": "python-cad",
+      "label": "Python（CAD/站点全链）",
+      "required": "3.14",
+      "purpose": "cadquery 2.8 + mistune；机械/检查器/站点生成",
+      "probe": "python3.14 -c 'import cadquery, mistune'"
+    },
+    {
+      "id": "python-default",
+      "label": "系统默认 python3",
+      "required": null,
+      "purpose": "只用于工作台标准库服务；3.15 无 cadquery/mistune，不得用于 CAD 全链",
+      "probe": "python3 -V"
+    },
+    {
+      "id": "lean",
+      "label": "Lean 4",
+      "required": "4.19.0",
+      "purpose": "M1/M2/M5 合同证明与公理审计",
+      "probe": "lean --version"
+    },
+    {
+      "id": "lake",
+      "label": "Lake",
+      "required": "5.",
+      "purpose": "proof 工程构建",
+      "probe": "lake --version"
+    },
+    {
+      "id": "jlc-eda-cli",
+      "label": "嘉立创 EDA 专业版 CLI",
+      "required": "4.1.105",
+      "purpose": "真实 EDA 工程打开/检查/导出",
+      "probe": "lceda-pro doctor"
+    },
+    {
+      "id": "freecad",
+      "label": "FreeCAD",
+      "required": "1.",
+      "purpose": "STEP 几何复核与联合装配",
+      "probe": "FreeCAD bundled python"
+    },
+    {
+      "id": "blender",
+      "label": "Blender",
+      "required": "5.",
+      "purpose": "视觉渲染（数字模拟，不冒充实物）",
+      "probe": "Blender --version"
+    },
+    {
+      "id": "node",
+      "label": "Node.js",
+      "required": "2",
+      "purpose": "Remotion 作者端视频（读者不需要）",
+      "probe": "node --version"
+    }
+  ]
+}
