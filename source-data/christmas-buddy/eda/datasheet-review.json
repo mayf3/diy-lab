@@ -1,0 +1,182 @@
+{
+  "schema": "cbu-datasheet-review/1.0",
+  "date": "2026-11-29",
+  "purpose": "以最终器件数据手册复核参考电路/必要外围/电气额定/失效安全；不把'网表自洽'当作电路正确。",
+  "checks": [
+    {
+      "ref": "U4",
+      "part": "TPS563201DDCR",
+      "datasheet": "TI TPS563201",
+      "items": [
+        {
+          "item": "VBST–SW 自举电容 0.1µF",
+          "status": "GAP",
+          "evidence": "BUCK_BOOT 成员 = ['U4.BOOT']（仅 U4.BOOT，无电容）",
+          "action": "网表修订 +1 器件（C_BOOT 0.1µF 0402，跨 BUCK_BOOT↔BUCK_SW）"
+        },
+        {
+          "item": "3V3 输出电容（22µF×2）",
+          "status": "GAP",
+          "evidence": "3V3_MCU 成员 = ['U5.VDD', 'U3.3V3', 'U6.VCCA', 'U6.DIR', 'L1.2', 'R_EN.1', 'R_FBH.1', 'J9.1']（无电容）",
+          "action": "网表修订 +2 器件（22µF 0805）"
+        },
+        {
+          "item": "VIN 输入电容（10µF）",
+          "status": "GAP",
+          "evidence": "5V_MAIN 成员 7 项，无电容",
+          "action": "网表修订 +1（10µF 0805）+ 0.1µF 高频"
+        },
+        {
+          "item": "FB 分压（0.768V 基准 → 3.3V）",
+          "status": "CALC",
+          "evidence": "BUCK_FB = ['U4.FB', 'R_FBH.2', 'R_FBL.1']；R_FBH/R_FBL 值标记 CALC",
+          "action": "按 Vout=0.768×(1+R_FBH/R_FBL) 定稿：R_FBL=10k → R_FBH≈33k（1%）"
+        },
+        {
+          "item": "电感 4.7µH ≥2A（datasheet 推荐范围）",
+          "status": "HOLD",
+          "evidence": "L1 选型 HOLD（库存/值待核）",
+          "action": "重新检索 4.7µH/2A/0630"
+        },
+        {
+          "item": "EN 上电默认启动",
+          "status": "PASS",
+          "evidence": "BUCK_EN = ['U4.EN', 'R_EN2.2']（R_EN2 上拉 5V）"
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "part": "MAX98357AETE+T",
+      "datasheet": "ADI MAX98357A",
+      "items": [
+        {
+          "item": "SD_MODE 偏置（(L+R)/2 单声道）",
+          "status": "PASS",
+          "evidence": "AMP_SD = ['U2.SD_MODE', 'R_MODE.2', 'Q1.D']（R_MODE 620k + Q1 强制拉低）"
+        },
+        {
+          "item": "GAIN 档位 strap",
+          "status": "PASS",
+          "evidence": "GAIN_STRAP = ['U2.GAIN', 'U7.1']（U7 0Ω→GND，12dB）"
+        },
+        {
+          "item": "电源去耦 10µF+0.1µF + 输出磁珠/滤波",
+          "status": "GAP",
+          "evidence": "5V_MAIN 无本地去耦；扬声器回流未串磁珠",
+          "action": "网表修订 +2 电容 +1 磁珠（可选）"
+        },
+        {
+          "item": "失效安全：Pi 死 → SD 内部下拉 → 静音",
+          "status": "PASS",
+          "evidence": "MAX98357A SD 内部 RPD 92–108kΩ（datasheet）；无外部上拉",
+          "note": "上电默认静音成立（数据手册级）"
+        }
+      ]
+    },
+    {
+      "ref": "U5",
+      "part": "INMP441/ICS-43434",
+      "datasheet": "TDK InvenSense",
+      "items": [
+        {
+          "item": "电源去耦 0.1µF+10µF",
+          "status": "GAP",
+          "evidence": "3V3_MCU 无电容",
+          "action": "网表修订 +2"
+        },
+        {
+          "item": "L/R 声道选择",
+          "status": "HOLD",
+          "evidence": "U5 引脚 = ['VDD', 'GND', 'SCK', 'WS', 'SD', 'LRSL']",
+          "action": "INMP441 L/R 接 GND=左声道；替代 ICS-43434 需按其手册接法复核"
+        }
+      ]
+    },
+    {
+      "ref": "U6",
+      "part": "SN74LVC1T45DBVR",
+      "datasheet": "TI SN74LVC1T45",
+      "items": [
+        {
+          "item": "双电源去耦 0.1µF×2",
+          "status": "GAP",
+          "evidence": "VCCA/VCCB 均无电容",
+          "action": "网表修订 +2"
+        },
+        {
+          "item": "DIR 方向 A→B 且参考 VCCA",
+          "status": "PASS",
+          "evidence": "U6.DIR = 3V3_MCU（VCCA=3.3V → DIR=H → A→B）"
+        }
+      ]
+    },
+    {
+      "ref": "U3",
+      "part": "ESP32-S3-WROOM-1-N8R2",
+      "datasheet": "Espressif",
+      "items": [
+        {
+          "item": "EN RC 上电复位（10k+1µF）",
+          "status": "PASS",
+          "evidence": "MCU_EN = ['U3.EN', 'R_EN.2', 'C_EN.1']"
+        },
+        {
+          "item": "3V3 去耦 0.1µF×2+10µF",
+          "status": "GAP",
+          "evidence": "3V3_MCU 无电容",
+          "action": "网表修订 +3"
+        },
+        {
+          "item": "天线净空（模块天线端禁铜/禁器件）",
+          "status": "DESIGN-RULE",
+          "evidence": "datasheet layout 要求",
+          "action": "T13 布局执行；当前网表阶段无法验证"
+        }
+      ]
+    },
+    {
+      "ref": "J1",
+      "part": "TYPE-C-31-M-12",
+      "datasheet": "16P USB-C",
+      "items": [
+        {
+          "item": "CC1/CC2 Rd=5.1k",
+          "status": "PASS",
+          "evidence": "CC1_RD=['R_CC1.1', 'J1.CC1'], CC2_RD=['R_CC2.1', 'J1.CC2']"
+        },
+        {
+          "item": "VBUS 输入电容 + ESD",
+          "status": "GAP",
+          "evidence": "D1 TVS 在位；VBUS 无 10µF 电容",
+          "action": "网表修订 +1"
+        }
+      ]
+    },
+    {
+      "ref": "LED",
+      "part": "SK6812 链",
+      "datasheet": "SK6812MINI-E",
+      "items": [
+        {
+          "item": "每模组 0.1µF 去耦 + 首端 470µF 储能",
+          "status": "GAP",
+          "evidence": "5V_LED 链无电容",
+          "action": "网表修订 +5（4×0.1µF + 1×470µF 已在 B21 备料）"
+        },
+        {
+          "item": "数据链 5V 电平（SN74LVC1T45 缓冲）",
+          "status": "PASS",
+          "evidence": "BUF_A/LED_CHAIN 经 U6"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "gaps": 9,
+    "calc": 1,
+    "holds": 2,
+    "passes": 8,
+    "conclusion": "netlist v0.3 为功能骨架：150/150 逻辑一致性成立，但按数据手册缺 ~15 个外围无源件；必须完成网表修订（38→约 53 器件）后再声称'按数据手册正确'。当前不阻塞可逆布局规划，阻塞制造/ERC 最终结论。"
+  }
+}

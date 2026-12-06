@@ -1,0 +1,20 @@
+{
+  "schema": "cbu-pcb-outline-attempt/1.0",
+  "date": "2026-11-29",
+  "mode": "隔离副本（/tmp 恢复快照，未触碰真实工程）",
+  "findings": [
+    "pcb_PrimitiveLine.create 为**位置参数**：create(net, layer, startX, startY, endX, endY, lineWidth)；实测 create(11, 1, 0,0,58,0,0.15) 成功创建于 layer=1（返回 primitiveId）",
+    "layer 数值 1–23 中部分可写（15–23 亦接受），但**板框层 id 无法离线确认**；字符串层名（BoardOutLine/Outline）不接受",
+    "pcb_Document 板框相关方法（getBoardOutline/setBoardOutline 等）在离线 API 文档未暴露，调用均为 undefined",
+    "未调用保存：隔离副本已丢弃；真实工程零写入"
+  ],
+  "decision": "按任务要求『参数不明确时优先 GUI 官方操作、不盲写现有工程』，本轮不生成板框；不去用 layer=1 的铜层线冒充板框。",
+  "next": [
+    "在 GUI 中查看 Board Outline 层的 layer id（客户端层管理器）或在线 API 文档确认 BoardOutLine 枚举",
+    "随后用已实测的 create 签名绘制 58×66 轮廓 + 4 个 M2.5 安装孔（NPTH），再求解 DRC/3D"
+  ],
+  "blocker_for_layout": [
+    "38 器件 footprint 库替换未完成（C 任务）→ 无法 importChanges 放置器件",
+    "TPS563201 自举/输出/输入电容等 9 项数据手册缺口 → 网表修订后方可布线"
+  ]
+}
