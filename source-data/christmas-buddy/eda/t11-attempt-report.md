@@ -41,7 +41,7 @@
 
 | 项 | 实测 | 证据 |
 |---|---|---|
-| 本地工程 | `/Users/yanfenma/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3` 存在，4 个文件 | `eda/eda-project.json → project.files`（逐文件 SHA256） |
+| 本地工程 | `~/Documents/LCEDA-Pro/projects/ChristmasBuddy-V1/ChristmasBuddy-V1.eprj3` 存在，4 个文件 | `eda/eda-project.json → project.files`（逐文件 SHA256） |
 | 原理图图页 | 1 页（P1） | `schematic.pages` |
 | 器件 | **38 个**（U1 Pi Zero 2 W、U2 MAX98357A、U3 ESP32-S3-WROOM-1、U4 TPS563201、U5 INMP441、U6 SN74LVC1T45、J1 USB-C、SW1–SW4、J4–J10 等） | `schematic.designators` |
 | 导线图元 | 150 | `schematic.wires` |
