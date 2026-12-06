@@ -170,7 +170,7 @@ class ProductReadyEvidenceTests(unittest.TestCase):
             eda["project"] = {
                 "kind": "cloud", "project_uuid": "4ab9e52666a4fc7fe9b1d0c7c4c4263444d972eb139973d04478d976200a78b8",
                 "schematic_uuid": "7415725566084bd0",
-                "local_session_path": "/Users/yanfenma/Documents/LCEDA-Pro/projects/SpaceBuddy-R1",
+                "local_session_path": "/Users/example/Documents/LCEDA-Pro/projects/SpaceBuddy-R1",
                 "readback_file": "hardware/space-buddy-r1/eda-readback.json"}
             eda["outputs_present"] = [
                 {"name": "原理图", "uuid": "deadbeef", "evidence": "hardware/space-buddy-r1/eda-readback.json"},

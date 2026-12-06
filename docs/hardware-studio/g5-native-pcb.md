@@ -25,7 +25,7 @@ python3 assembly/g4-assembly-r4.py                # 若改尺寸
 PYTHONPATH=/Applications/FreeCAD.app/Contents/Resources/lib \
   /Applications/FreeCAD.app/Contents/Resources/bin/python assembly/check_assembly.py
 python3 manufacturing/build_package.py
-cd /Users/yanfenma/Documents/DIY/diy-lab-pcba && python3 workbench/build_assembly_viewer.py && python3 workbench/build_data.py
+cd ~/Documents/DIY/diy-lab-pcba && python3 workbench/build_assembly_viewer.py && python3 workbench/build_data.py
 ```
 
 ## 2. 两个必须记录的发现
