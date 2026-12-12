@@ -29,3 +29,5 @@
 ## 从过去的 DIY 里保留哪些真实经验？
 
 [2026 万圣节服装](/projects/halloween-costume/)记录已完成的亲子作品和 V8 数字模型基线；[万圣节门饰](/projects/halloween-door/)沉淀 A4 打印与可移除固定；[圣诞互动帐篷](/projects/christmas-magic-tent/)保留“先模拟、零采购”方案。这些历史资料与 HachimoDock 的正式新手关卡共享同一套证据标准。
+
+[Digit Breeze（风扇与显示屏）](https://github.com/mayf3/arduino_for_baby/blob/ecfdbb2ba6c2ef0fb2035959f6062ec75c4c07a4/digit_breeze/README.md) 是一个历史 Arduino 示例。复刻与实物运行情况未知。（资料查阅于 2026-12-12）
