@@ -61,3 +61,7 @@ G0 示例用 source-data/christmas-magic-tent/video/g0-storyboard.json + scripts
 ## Remotion 视频输出（作者端）
 
 有 Remotion 工作时：读取 `content/guide/remotion.md` 和 `video/remotion/README.md`，维护唯一真实分镜 `source-data/*/video/*.json`，用 `python3 scripts/prepare_remotion.py` 校验来源、复制授权媒体并生成 props，`npm ci` 后可运行 Studio / render。外部 DIY 读者不需要安装 Node。严禁将用 SVG/Blender 做的步骤示意伪称实物测量、购买、装配已成功。视频以 Release 等非 Git 历史方式发布，真实软件/实物操作需实录并标注来源。仓库已有其他会话 worktree 时不要修改其未提交文件。
+
+## 工作台资料与证据
+
+先核对当前分支是否包含目标工作台、同类修复和项目版本锁。阅读 [工作台约定](workbench/README.md#资料版本与追溯)，沿项目 ID、来源、版本、回执和页面回读检查同一件事。不要手改派生快照。资料换版、跨项目、缺回执和恢复都要有对照，运行 `python3 -m unittest discover -s tests -p test_workbench_evidence.py`。公开记录只保留项目内相对路径、可公开依据和合成输入。
