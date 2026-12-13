@@ -126,14 +126,29 @@
   },
   {
     "slug": "christmas-magic-tent",
-    "title": "Project Christmas Magic Tent",
-    "subtitle": "可发光、感应、发声的儿童节日小屋",
+    "title": "AI 圣诞魔法小屋｜KURA 通用空间版",
+    "subtitle": "床具空间适配与纸样小试，电子灯效按安全安装位置逐步验证",
     "status": "preparing",
     "category": "布艺 / 电子互动 / 3D 打印",
-    "description": "G0/G1a/G1b/G2 数字与电路模拟已通过；帐篷 SKU 已冻结（天猫 165cm 实木杆款 ¥210，未下单）；HelloKitty ¥299.52 候选已作废；实际支出 ¥0，到货验收未开始。",
-    "date": "2026-11-12",
-    "budget": "已确认支出 ¥0 ｜ 已清单化预计 ¥279–342（帐篷+电子+电源封装，参考价；装饰/可选/运费未全含，完整方案 B ≈¥390–430，以购物车结算为准） ｜ 上限 ¥500",
-    "steps": []
+    "description": "KURA 空间适配示例：先试做可撤除的纸样，床外独立灯具须核对安放和线缆条件。旧展示板与切片作为数字参考；未实际安装或通电。",
+    "date": "2026-11-17",
+    "budget": "不新增结构/电子采购；不织布约¥27仅购物车记录未核实付款；旧大帐篷退货状态待核",
+    "steps": [
+      {
+        "id": "real-room",
+        "file": "real-room-v1.md",
+        "title": "通用检查清单｜通道、床外布艺与独立灯效",
+        "minutes": "5–10分钟",
+        "phase": "最新有效"
+      },
+      {
+        "id": "kura-v1",
+        "file": "kura-cottage.md",
+        "title": "旧 KURA 数字设计（历史参考，非当前施工）",
+        "minutes": "按需",
+        "phase": "历史"
+      }
+    ]
   },
   {
     "slug": "robot-lab-draw-tree",

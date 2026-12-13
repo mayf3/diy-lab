@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-11-17",
+  "source": {
+    "type": "generic reader checklist",
+    "stored_in_repo": false,
+    "scope": "No site-specific observations or images."
+  },
+  "bed": {
+    "model": "IKEA KURA 502.665.06",
+    "mode": "low",
+    "roof": false,
+    "open_rectangular_frame": true,
+    "reference_dimensions_mm": [
+      2090,
+      990,
+      1160
+    ],
+    "measured_dimensions": false
+  },
+  "observed": {
+    "mosquito_net_installed": null,
+    "net_top_and_mesh_occupied": null,
+    "behind_bed": null,
+    "in_front_of_bed": null,
+    "wall_display_space": null,
+    "available_extra_floor_area": null,
+    "safe_projector_surface": null
+  },
+  "stop_current_install": [
+    "roof/tent fabric, roof frame, overhead decorations",
+    "mount or wire on mosquito net or in sleeping area",
+    "60x90cm wall display board, added display table, freestanding large tree",
+    "assume window/glass/curtain supports adhesive or furniture"
+  ],
+  "implementation": {
+    "v1": "festive bedding; supervised paper/felt test outside bed, removed before sleep",
+    "v2": "standalone adult-controlled ambient/projected light only after stable placement and cable/glare check",
+    "v3": "enclosed adult-positioned button/PIR, optional and not installed",
+    "v4": "existing phone/computer push-to-talk story playback"
+  },
+  "evidence_status": {
+    "real_photo_seen": false,
+    "photo_stored": false,
+    "net_attachments_verified": false,
+    "external_light_location_verified": false,
+    "printed_or_installed": false
+  },
+  "purchasing": {
+    "new_electronics": "HOLD"
+  }
+}
