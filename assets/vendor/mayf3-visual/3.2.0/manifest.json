@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "mayf3-visual-release-v1",
+  "repository": "mayf3-visual-system",
+  "version": "3.2.0",
+  "theme": "sky-air",
+  "reference": "mayf3-visual-system/src/v3/foundation.css + src/v3/tokens.json (codex/visual-studio-v3-2)",
+  "files": {
+    "sky-air.css": {
+      "sha256": "55003c6eb0cdce6fb6c657478e4848e46a1da90f7596eea2750199d87bb05eaa",
+      "bytes": 29125
+    },
+    "tokens.json": {
+      "sha256": "997c3b20b301c92217c870ad780255bac84a43ab0f374c4583d837d1129dd2d2",
+      "bytes": 4222
+    }
+  }
+}
