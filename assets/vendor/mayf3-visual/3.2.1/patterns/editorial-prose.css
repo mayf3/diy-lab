@@ -1,0 +1,264 @@
+/* Mayf3 V3 Pattern: Editorial Prose, Responsive Tables, Task Lists, Anchor CTA Guard & Progressive Disclosure
+   Prevents 4 recurring layout defects on shareable editorial/tutorial pages:
+   1. Flex-crushed inline task items (forces block flow + inline badge)
+   2. .mf3 a link color overriding inverse primary/secondary anchor buttons
+   3. Wide tables overflowing desktop cards or squishing into single-char columns on 390px
+   4. Information overload on reader-facing landing pages (standardized <details class="mf3-disclosure">)
+   Requires .mf3 foundation tokens (--mf-*). Zero raw hex/rgba values. */
+
+/* ---------- Editorial prose flow & containment ---------- */
+
+.mf3 .mf3-prose {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--mf-text-secondary);
+  font-size: var(--mf-text-body-lg);
+  line-height: var(--mf-leading-relaxed);
+  overflow-wrap: break-word;
+}
+
+.mf3 .mf3-prose > * + * {
+  margin-top: var(--mf-space-4);
+}
+
+.mf3 .mf3-prose h2 {
+  margin-top: var(--mf-space-8);
+  margin-bottom: var(--mf-space-3);
+  font-size: var(--mf-text-h2);
+  font-weight: var(--mf-weight-strong);
+  line-height: var(--mf-leading-tight);
+  color: var(--mf-text-primary);
+}
+
+.mf3 .mf3-prose h3 {
+  margin-top: var(--mf-space-6);
+  margin-bottom: var(--mf-space-2);
+  font-size: var(--mf-text-h3);
+  font-weight: var(--mf-weight-strong);
+  line-height: var(--mf-leading-tight);
+  color: var(--mf-text-primary);
+}
+
+.mf3 .mf3-prose p {
+  color: var(--mf-text-secondary);
+}
+
+.mf3 .mf3-prose ul,
+.mf3 .mf3-prose ol {
+  padding-inline-start: var(--mf-space-5);
+  display: grid;
+  gap: var(--mf-space-2);
+}
+
+.mf3 .mf3-prose ul {
+  list-style: disc;
+}
+
+.mf3 .mf3-prose ol {
+  list-style: decimal;
+}
+
+.mf3 .mf3-prose code {
+  font-family: var(--mf-font-mono);
+  font-size: var(--mf-text-meta);
+  padding: var(--mf-space-0-5) var(--mf-space-1-5);
+  border-radius: var(--mf-radius-control);
+  background: var(--mf-surface-sunken);
+  color: var(--mf-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 1. Task-list block-flow guard (never display: flex) ---------- */
+
+.mf3 .mf3-prose .task-list,
+.mf3 .mf3-task-list {
+  list-style: none;
+  padding-inline-start: 0;
+  display: grid;
+  gap: var(--mf-space-2);
+}
+
+.mf3 .mf3-prose .task-list-item,
+.mf3 .mf3-task-item {
+  display: block;
+  padding: var(--mf-space-3) var(--mf-space-4);
+  border: var(--mf-stroke) solid var(--mf-line);
+  border-radius: var(--mf-radius-control);
+  background: var(--mf-surface-default);
+  color: var(--mf-text-secondary);
+  line-height: var(--mf-leading-relaxed);
+}
+
+.mf3 .mf3-prose .task-list-item > strong,
+.mf3 .mf3-task-item > strong {
+  color: var(--mf-text-primary);
+  font-weight: var(--mf-weight-strong);
+}
+
+.mf3 .mf3-task-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-end: var(--mf-space-2);
+  padding: var(--mf-space-0-5) var(--mf-space-2);
+  border-radius: var(--mf-radius-pill);
+  border: var(--mf-stroke) solid var(--mf-control-border);
+  background: var(--mf-surface-subtle);
+  color: var(--mf-text-muted);
+  font-size: var(--mf-text-label);
+  font-weight: var(--mf-weight-medium);
+  line-height: var(--mf-leading-tight);
+}
+
+/* ---------- 2. Anchor CTA specificity guard (beats .mf3 a) ---------- */
+
+.mf3 a.mf3-btn,
+.mf3 a.mf3-btn:visited {
+  text-decoration: none;
+}
+
+.mf3 a.mf3-btn-primary,
+.mf3 a.mf3-btn-primary:visited,
+.mf3 a.mf3-btn-primary:hover,
+.mf3 a.mf3-btn-primary:focus-visible {
+  background: var(--mf-accent);
+  border-color: var(--mf-accent);
+  color: var(--mf-text-inverse);
+  text-decoration: none;
+}
+
+.mf3 a.mf3-btn-primary:hover {
+  background: var(--mf-accent-strong);
+  border-color: var(--mf-accent-strong);
+}
+
+.mf3 a.mf3-btn-secondary,
+.mf3 a.mf3-btn-secondary:visited,
+.mf3 a.mf3-btn-secondary:hover,
+.mf3 a.mf3-btn-secondary:focus-visible {
+  background: var(--mf-surface-default);
+  border-color: var(--mf-control-border);
+  color: var(--mf-text-primary);
+  text-decoration: none;
+}
+
+.mf3 a.mf3-btn-secondary:hover {
+  background: var(--mf-surface-hover);
+}
+
+/* ---------- 3. Responsive table anti-overflow & anti-squish ---------- */
+
+.mf3 .mf3-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mf3 .mf3-prose table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  font-size: var(--mf-text-body);
+  line-height: var(--mf-leading-normal);
+  background: var(--mf-surface-default);
+}
+
+.mf3 .mf3-prose th,
+.mf3 .mf3-prose td {
+  text-align: left;
+  padding: var(--mf-space-2) var(--mf-space-3);
+  border-bottom: var(--mf-stroke) solid var(--mf-line);
+  vertical-align: top;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.mf3 .mf3-prose th {
+  font-size: var(--mf-text-label);
+  font-weight: var(--mf-weight-strong);
+  color: var(--mf-text-muted);
+  border-bottom-color: var(--mf-line-strong);
+}
+
+.mf3 .mf3-prose td {
+  color: var(--mf-text-secondary);
+}
+
+.mf3 .mf3-prose td:first-child {
+  font-weight: var(--mf-weight-medium);
+  color: var(--mf-text-primary);
+  white-space: normal;
+}
+
+/* ---------- 4. Progressive disclosure (<details class="mf3-disclosure">) ---------- */
+
+.mf3 .mf3-disclosure {
+  border: var(--mf-stroke) solid var(--mf-line);
+  border-radius: var(--mf-radius-panel);
+  background: var(--mf-surface-subtle);
+  padding: var(--mf-space-3) var(--mf-space-4);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mf3 .mf3-disclosure > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mf-space-3);
+  font-size: var(--mf-text-body);
+  font-weight: var(--mf-weight-strong);
+  color: var(--mf-text-primary);
+  min-block-size: var(--mf-control-md);
+}
+
+.mf3 .mf3-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mf3 .mf3-disclosure > summary::after {
+  content: "";
+  flex: none;
+  width: var(--mf-space-2);
+  height: var(--mf-space-2);
+  border-right: var(--mf-focus-width) solid var(--mf-text-muted);
+  border-bottom: var(--mf-focus-width) solid var(--mf-text-muted);
+  transform: rotate(45deg);
+  transition: transform var(--mf-duration-fast) var(--mf-ease);
+}
+
+.mf3 .mf3-disclosure[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.mf3 .mf3-disclosure-body {
+  margin-top: var(--mf-space-3);
+  padding-top: var(--mf-space-3);
+  border-top: var(--mf-stroke) solid var(--mf-line);
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ---------- Mobile guard (<= 760px, incl. 390px viewports) ---------- */
+
+@media (max-width: 760px) {
+  .mf3 .mf3-prose table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mf3 .mf3-prose th,
+  .mf3 .mf3-prose td {
+    min-width: 96px;
+    padding: var(--mf-space-2);
+  }
+
+  /* Keyboard-reachable scroll region (WCAG 2.1.1); tabindex set by editorial-prose.js */
+  .mf3 .mf3-prose table:focus-visible {
+    outline: 2px solid var(--mf-accent);
+    outline-offset: -2px;
+  }
+}

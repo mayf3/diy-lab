@@ -1,17 +1,25 @@
 {
   "schemaVersion": "mayf3-visual-release-v1",
   "repository": "mayf3-visual-system",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "theme": "sky-air",
   "reference": "mayf3-visual-system/src/v3/foundation.css + src/v3/tokens.json (codex/visual-studio-v3-2)",
   "files": {
     "sky-air.css": {
-      "sha256": "55003c6eb0cdce6fb6c657478e4848e46a1da90f7596eea2750199d87bb05eaa",
+      "sha256": "3074ef118928a541e1a32ac3a19bd6558b4b38e312ce2aa2c628d8fa33f183ae",
       "bytes": 29125
     },
     "tokens.json": {
       "sha256": "997c3b20b301c92217c870ad780255bac84a43ab0f374c4583d837d1129dd2d2",
       "bytes": 4222
+    },
+    "patterns/editorial-prose.css": {
+      "sha256": "16a34338cbe43a5d4afb44b8934440d28f79f6ca88de9ae8825a656b9608c09c",
+      "bytes": 6878
+    },
+    "patterns/editorial-prose.js": {
+      "sha256": "7ea59bc9ea3c3370162d183610e24260e4b6f1a5673073ef6e678c3bdf372308",
+      "bytes": 987
     }
   }
 }

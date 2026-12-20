@@ -440,7 +440,9 @@ def render_one(source: Path) -> tuple[str, dict]:
     else:
         root_prefix += "/"
     stylesheet = q(url_for(slug,"/assets/style.css"))
-    visual_css = q(url_for(slug,"/assets/vendor/mayf3-visual/3.2.0/sky-air.css"))
+    visual_css = q(url_for(slug,"/assets/vendor/mayf3-visual/3.2.1/sky-air.css"))
+    prose_css = q(url_for(slug,"/assets/vendor/mayf3-visual/3.2.1/patterns/editorial-prose.css"))
+    prose_js = q(url_for(slug,"/assets/vendor/mayf3-visual/3.2.1/patterns/editorial-prose.js"))
     bv = build_version()
     js = q(url_for(slug,"/assets/main.js") + f"?v={bv}")
     search = q(url_for(slug,"/assets/search-index.js") + f"?v={bv}")
@@ -450,16 +452,16 @@ def render_one(source: Path) -> tuple[str, dict]:
     cls = "home-page" if is_home else ("project-root" if is_project_root else "content-page")
     html_page = f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{q(summary(body))}"><meta name="color-scheme" content="light">
-<title>{q(title)} · Maker Lab</title><link rel="stylesheet" href="{visual_css}"><link rel="stylesheet" href="{stylesheet}"><link rel="icon" href="{q(url_for(slug,"/assets/favicon.svg"))}" type="image/svg+xml"></head>
+<title>{q(title)} · Maker Lab</title><link rel="stylesheet" href="{visual_css}"><link rel="stylesheet" href="{prose_css}"><link rel="stylesheet" href="{stylesheet}"><link rel="icon" href="{q(url_for(slug,"/assets/favicon.svg"))}" type="image/svg+xml"></head>
 <body class="mf3 {cls}" data-root="{q(root_prefix)}" data-project="{q(project["slug"] if project else "")}">
 <header class="topbar"><div class="topbar-inner"><button class="menu-toggle" id="menuToggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="打开导航">☰</button>
 <a class="brand" href="{home}"><span class="brand-symbol">M<span>·</span></span><span class="brand-name">MAKER <b>LAB</b></span><small>AI DIY JOURNAL</small></a>
 <nav class="top-nav" aria-label="顶部导航"><a href="{home}">首页</a><a href="{projects}">所有项目</a><a href="{q(link_for(slug,"videos"))}">视频工坊</a><a href="{guide}">新手指南</a></nav>
 <button class="search-button" id="searchOpen" type="button" aria-label="搜索教程"><span class="search-lens">⌕</span><span>搜索教程</span><kbd>/</kbd></button></div></header>
 <div class="site-layout">{sidebar_html}<main id="mainContent" class="main-content" tabindex="-1">{'' if is_home else breadcrumb(slug,project)}
-<article class="doc-content">{article}</article><footer class="footer"><div class="family-nav">Mayf3 三站：<a href="https://learn.mayf3.com/">Learning Lab · 学习</a> · <a href="https://map.mayf3.com/">Podcast Map · 探索</a> · <strong>Maker Lab · 创造（本站）</strong></div><br>Maker Lab · 用真实动手验证每一步。本站为独立学习记录，与上游项目无官方合作关系。<br>始建 2026-11-06 · 最近更新 {BUILD_DATE} · <a href="{q(link_for(slug,"guide/legal"))}">许可与来源</a> · <a href="{q(link_for(slug,"guide/new-project"))}">新增项目</a></footer></main>{rail}</div>
+<article class="doc-content mf3-prose">{article}</article><footer class="footer"><div class="family-nav">Mayf3 三站：<a href="https://learn.mayf3.com/">Learning Lab · 学习</a> · <a href="https://map.mayf3.com/">Podcast Map · 探索</a> · <strong>Maker Lab · 创造（本站）</strong></div><br>Maker Lab · 用真实动手验证每一步。本站为独立学习记录，与上游项目无官方合作关系。<br>始建 2026-11-06 · 最近更新 {BUILD_DATE} · <a href="{q(link_for(slug,"guide/legal"))}">许可与来源</a> · <a href="{q(link_for(slug,"guide/new-project"))}">新增项目</a></footer></main>{rail}</div>
 <div id="mobileOverlay" class="mobile-overlay" hidden></div><div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="搜索教程" hidden><div class="search-panel"><div class="search-top"><input id="searchInput" placeholder="搜索项目、材料、步骤或问题…" aria-label="搜索关键词" autocomplete="off"><button type="button" id="searchClose" aria-label="关闭搜索">✕</button></div><div id="searchResults" class="search-results"><p>输入关键词，搜索全站教程。</p></div><div class="search-help">按 Esc 关闭 · 离线也可以搜索</div></div></div>
-<script defer src="{search}"></script><script defer src="{js}"></script></body></html>'''
+<script defer src="{prose_js}"></script><script defer src="{search}"></script><script defer src="{js}"></script></body></html>'''
     metadata = {"title":title,"summary":summary(body),"path": str(output_path(slug).relative_to(DIST)).replace("\\","/"),"slug":slug}
     return html_page,metadata
 
