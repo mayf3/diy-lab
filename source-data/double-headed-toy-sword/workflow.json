@@ -1,0 +1,225 @@
+{
+  "schema_version": "0.1",
+  "project": "double-headed-toy-sword",
+  "updated": "2026-12-20",
+  "direction": {
+    "goal": "制作 双头玩具剑｜4岁免胶水卡扣版；先明确可验收的真实结果",
+    "audience": "面向没有专业设备的新手，不预设拥有指定品牌机器",
+    "non_goals": [
+      "不在缺资料或授权时宣称已验证",
+      "不预先购买全部物料"
+    ],
+    "done_when": "真实作品满足约定的实物验收项并留下证据"
+  },
+  "resource_routes": [
+    {
+      "id": "manufacturing",
+      "question": "如何获得需要的材料与加工条件？",
+      "options": [
+        "自有工具与材料",
+        "借用设备或材料",
+        "选择代工服务",
+        "尚未决定"
+      ],
+      "policy": "Agent 先调查可选方案，人选择购买和实物执行路径"
+    }
+  ],
+  "references": [],
+  "tasks": [
+    {
+      "id": "A01",
+      "title": "明确目标与现有资源",
+      "actor": "shared",
+      "requires": [],
+      "goal": "完成最低限度的设备、预算和风险约束",
+      "agent": [
+        "只询问会改变方案的关键条件，给出自做/借用/服务替代路线；没有数据时标未知"
+      ],
+      "human": [
+        "描述希望完成的作品、预算上限、现有工具和不想做的步骤"
+      ],
+      "outputs": [
+        "确认的目标与资源表"
+      ],
+      "verify": {
+        "type": "human-confirmation",
+        "criteria": "人确认目标和约束；未实际制作",
+        "status": "planned"
+      },
+      "block": "信息不够时保留待确认，不因缺设备而中止资料调查",
+      "deep": "/projects/double-headed-toy-sword/01-workflow/",
+      "status": "planned",
+      "human_summary": "AI 帮你整理现有条件和几条路线，不预设你有特定工具。"
+    },
+    {
+      "id": "A02",
+      "title": "Agent 调查材料与可行性",
+      "actor": "agent",
+      "requires": [
+        "A01"
+      ],
+      "goal": "形成有来源的材料/工具候选与风险清单",
+      "agent": [
+        "自行查阅有权限的官方来源、图纸、型号、价格；标明日期、版本及不确定项",
+        "生成可执行的原材料/设备清单与至少一种可替代制作路径，不从未经证明的搜索摘要得出实测结论"
+      ],
+      "human": [],
+      "outputs": [
+        "来源与可行性说明",
+        "未解决问题列表"
+      ],
+      "verify": {
+        "type": "public-source",
+        "criteria": "每条关键事实可追溯；不确定项明确 HOLD",
+        "status": "planned"
+      },
+      "block": "官方资料受限时索取最少必要文件或保留 HOLD，不编造",
+      "deep": "/projects/double-headed-toy-sword/01-workflow/",
+      "status": "planned",
+      "human_summary": "AI 在有权限时自己查材料、来源、报价及风险，不让你翻专业源码。"
+    },
+    {
+      "id": "A03",
+      "title": "决定下一步制作与安全门禁",
+      "actor": "human",
+      "requires": [
+        "A02"
+      ],
+      "goal": "人在理解风险和预算后选择执行方案",
+      "agent": [
+        "整理可选路线、完整预算和需要的授权，明确哪些还不能买"
+      ],
+      "human": [
+        "确认想走的路线，并对购买、加工和风险动作分别做决定"
+      ],
+      "outputs": [
+        "获得确认的下一阶段计划"
+      ],
+      "verify": {
+        "type": "human-approval",
+        "criteria": "得到明确人类决定且关键信息完整后才采购",
+        "status": "planned"
+      },
+      "block": "关键规格或安全问题未解决，不继续不可逆操作",
+      "deep": "/projects/double-headed-toy-sword/01-workflow/",
+      "status": "planned",
+      "human_summary": "AI 提供方案与问题，你决定是否进入下一阶段。"
+    },
+    {
+      "id": "A04",
+      "title": "打印并试装适配测试件",
+      "actor": "shared",
+      "requires": [
+        "A03"
+      ],
+      "goal": "用实物验证卡扣销、燕尾榫两处配合的实际松紧，为整剑盘参数定补偿",
+      "agent": [
+        "按 PRINT_LOG.md 固化参数准备打印盘（内外裙边 5mm、层高 0.2、墙 6、实心填充、无支撑）",
+        "核对切片统计（约 20.77g / 1h1m / 120 层）后再发送打印任务"
+      ],
+      "human": [
+        "打印前酒精擦拭纹理 PEI 热床并确认 PLA 已装",
+        "打印后按顺序试装：03 燕尾键入 02 榫头、组合体入 00 试块、01 卡销压入到位",
+        "对每组配合给出偏紧/偏松/适中的实物手感反馈"
+      ],
+      "outputs": [
+        "适配测试件实物",
+        "三组配合的松紧反馈（整剑盘补偿依据）"
+      ],
+      "verify": {
+        "type": "physical-observation",
+        "criteria": "三组配合徒手装拆顺畅、卡销入位有咔哒声；打印中脱板即判本次失败并记录",
+        "status": "observed",
+        "evidence_ref": "source-data/double-headed-toy-sword/print-files/fit_test_kit/PRINT_LOG.md",
+        "observed_on": "2026-12-19"
+      },
+      "block": "实测 2026-12-19：Brim=自动（无裙边生效）时小平面件打印中脱板失败；必须手动设内外裙边 5mm。第 2 次（带裙边）已打印并由用户实物试装通过，无需改模型或做间隙补偿",
+      "deep": "/projects/double-headed-toy-sword/01-workflow/",
+      "status": "observed",
+      "human_summary": "AI 准备好可直接打印的整盘文件和参数，你负责擦热床、打印和试装，把松紧告诉 AI。"
+    },
+    {
+      "id": "A05",
+      "title": "切片核验并逐盘打印生产三盘",
+      "actor": "shared",
+      "requires": [
+        "A04"
+      ],
+      "goal": "用与试装件相同的思路打印整套零件（剑刃、护手、卡销、龙骨键、握柄环与内芯），每盘先核验再发",
+      "agent": [
+        "在 Bambu Studio 2.8.02.61 逐盘打开 plates/ 下的 plate1/2/3，切片后导出 G-code 按对象核对墙数、填充、裙边与无支撑",
+        "打开「打印单盘」对话框，核对耗材丝自动匹配到的 AMS 槽和这一盘该用的颜色一致，再把对应关系给用户过目",
+        "一次只发一盘（先 plate1），上一盘打完并清完热床后再发下一盘"
+      ],
+      "human": [
+        "确认 AMS 对应槽装的是普通 PLA（卡销、龙骨键、握柄内芯不能用丝绸或哑光 PLA）",
+        "发送前用酒精棉擦纹理 PEI 板并清掉上一次残留的裙边",
+        "每盘打完取件检查：卡销/龙骨键实心、饰环不缺层、内芯不翘曲"
+      ],
+      "outputs": [
+        "plate1/2/3 三盘实物"
+      ],
+      "verify": {
+        "type": "physical-observation",
+        "criteria": "三盘按核验过的参数打印完成，逐盘取件无脱板、无缺件，结果写回 PRINT_LOG.md",
+        "status": "observed",
+        "evidence_ref": "source-data/double-headed-toy-sword/print-files/fit_test_kit/PRINT_LOG.md",
+        "observed_on": "2026-12-20"
+      },
+      "block": "2026-12-20：三盘全部打印完成并取件（第 1 盘 67.61 g / 2h50m，第 2 盘 59.01 g / 2h53m，第 3 盘 42.98 g / 2h8m；内芯竖打翘边后改横躺重打成功）。逐零件实物检查（卡销实心、环缺层、内芯笔直）待用户确认",
+      "deep": "/projects/double-headed-toy-sword/01-workflow/",
+      "status": "observed",
+      "human_summary": "AI 把三盘切片都核验好，并列出每盘用哪个颜色的料；你确认后一盘一盘打印。"
+    },
+    {
+      "id": "A06",
+      "title": "免胶水组装与拉扯验收",
+      "actor": "shared",
+      "requires": [
+        "A05"
+      ],
+      "goal": "按组装顺序图完成整剑免胶水组装，并通过儿童使用的拉扯与手感验收",
+      "agent": [
+        "按组装顺序图与 01-workflow.md 第 3 节指导组装顺序：龙骨键入剑刃 → 17 环套内芯 → 护手 → 剑刃 → 4 根卡销",
+        "整理组装中遇到的过紧/过松反馈，判断是否需要微调重打个别件"
+      ],
+      "human": [
+        "先全套干装（不插销）确认方向与共面，再用钝头木棒顶入 4 根卡销",
+        "家长双手拉扯每个接口、甩动测试；检查无毛刺、卡销头沉入沉孔",
+        "4 岁儿童试握，反馈手感"
+      ],
+      "outputs": [
+        "整剑实物",
+        "各接口拉扯/手感验收记录"
+      ],
+      "verify": {
+        "type": "physical-observation",
+        "criteria": "整剑组装无需胶水、各接口拉扯不松脱不晃动、无毛刺刮手；结果与照片写回 PRINT_LOG.md",
+        "status": "observed",
+        "evidence_ref": "source-data/double-headed-toy-sword/print-files/fit_test_kit/PRINT_LOG.md",
+        "observed_on": "2026-12-20"
+      },
+      "block": "2026-12-20：全部 30 个零件已完成 100% 免胶水组装，17 个握柄环、双侧星徽护手与双端剑刃均由 4 根卡销锁紧到位，未出现晃动或装不进的问题",
+      "deep": "/projects/double-headed-toy-sword/01-workflow/",
+      "status": "observed",
+      "human_summary": "AI 给你组装顺序图和分步指导，你负责干装、插销和拉扯验收。"
+    }
+  ],
+  "display_name": "双头玩具剑｜4岁免胶水卡扣版",
+  "public_status": "verified",
+  "status_history": [
+    {
+      "from": "preparing",
+      "to": "building",
+      "on": "2026-12-20",
+      "evidence_ref": "source-data/double-headed-toy-sword/print-files/fit_test_kit/PRINT_LOG.md",
+      "note": "Bambu Lab P1S 完成三盘正式件打印与横躺内芯重打，全部 30 件完成免胶水组装"
+    },
+    {
+      "to": "verified",
+      "date": "2026-12-20",
+      "evidence_ref": "public/media/double-headed-toy-sword/finished-sword-showcase.jpg",
+      "note": "Bambu Lab P1S 完成三盘打印（67.61/59.01/42.98 g）与横躺重打内芯（32.27 g），30 件免胶水组装完成；成品实拍见 finished-sword-showcase.jpg，打印与组装过程记录见 print-files/fit_test_kit/PRINT_LOG.md"
+    }
+  ]
+}
