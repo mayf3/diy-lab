@@ -239,6 +239,30 @@ def validate():
                     error('Published simulation video missing an owned cover image')
                 if not v.get('caption_url','').startswith('https://'):
                     error('Published simulation video needs downloadable captions')
+    # Readability & layout-crowding guardrails (lessons from double-headed-toy-sword)
+    style_css = ROOT / 'assets/style.css'
+    if style_css.is_file():
+        css_text = style_css.read_text(encoding='utf-8')
+        for block in re.finditer(r'([^{}]+)\{([^{}]+)\}', css_text):
+            selector, body = block.group(1), block.group(2)
+            if '.task-list-item' in selector and re.search(r'display\s*:\s*flex\b', body):
+                error('assets/style.css: .task-list-item must not use display: flex (crushes inline text/strong/code runs)')
+        if '.primary-cta' in css_text and not re.search(r'\.mf3\s+a\.primary-cta\b', css_text):
+            error('assets/style.css: missing .mf3 a.primary-cta specificity guard to prevent .mf3 a overriding inverse CTA text')
+    for project in PROJECTS:
+        slug = project.get('slug', '')
+        budget = str(project.get('budget', ''))
+        if len(budget) > 60:
+            warnings.append(f'{slug}: sidebar budget metadata is {len(budget)} chars (>60); keep rail metadata concise')
+        index = CONTENT / 'projects' / slug / 'index.md'
+        if index.is_file():
+            visible_md = re.sub(r'<details\b[^>]*>.*?</details>', '', index.read_text(encoding='utf-8'), flags=re.S | re.I)
+            if 'source-data/' in visible_md:
+                warnings.append(f'{index.relative_to(ROOT)}: raw source-data/ path exposed outside <details>; consider folding engineering provenance')
+            for sep_line in re.finditer(r'^\|(?:\s*:?-{3,}:?\s*\|)+\s*$', visible_md, re.M):
+                col_count = sep_line.group(0).strip().strip('|').count('|') + 1
+                if col_count > 4:
+                    warnings.append(f'{index.relative_to(ROOT)}: {col_count}-column table outside <details>; keep landing specs <=4 cols or fold into <details>')
     for media in (ROOT / 'public/media').rglob('*'):
         if media.is_file() and media.suffix.lower() in {'.mp4', '.mov', '.mkv'}:
             error(f'{media.relative_to(ROOT)}: original videos should be hosted outside Git')
