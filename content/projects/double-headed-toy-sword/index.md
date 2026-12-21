@@ -28,6 +28,8 @@
 - [x] **公差测试包通过（2026-12-19）**：改为手动 5 mm 内外裙边后一次成功，燕尾顺滑、卡销锁紧不晃。
 - [x] **三盘打印完成（2026-12-20）**：粉红刃 67.6 g + 橙黄件 59.0 g + 蓝握柄件 43.0 g；蓝内芯改横躺 + 树状支撑一次成功。
 - [x] **30 件全免胶组装完成（2026-12-20）**：整剑锁紧无松动，可供日常玩耍观察。
+- [x] **模型发布到 MakerWorld（2026-12-20）**：以 CC BY-NC 上线三盘打印配置 + 内芯横躺重打盘 + 10 个分件 STL（30 件数量标注），平台审核中，通过后自动上线并补录链接。
+- 完整组装实拍：![整剑成品（床铺实拍）](/media/double-headed-toy-sword/finished-sword-assembled.jpg)
 
 **更多版本与仓库路径**：[人类制作版路线](/projects/double-headed-toy-sword/human-track/) · [Agent 执行版路线](/projects/double-headed-toy-sword/agent-track/)
 
