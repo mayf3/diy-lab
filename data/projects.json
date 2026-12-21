@@ -108,7 +108,7 @@
     "subtitle": "儿童服装、配件、3D 打印与纸样",
     "status": "completed-unwritten",
     "category": "布艺 / 3D 打印 / 2D 打印",
-    "description": "2026 万圣节实物已完成，现记录 V8 六盘数字设计、布料纸样与装配方案；最终实测照片与真实成本仍需补录。",
+    "description": "2026 万圣节实物已完成（目前仅双头玩具剑与本项目已实物完成），现记录 V8 六盘数字设计、布料纸样与装配方案；成品照片、实际成本与细节可持续补充。",
     "date": "2026-10-31",
     "budget": "待从实际购买记录补齐",
     "steps": []
@@ -117,9 +117,9 @@
     "slug": "halloween-door",
     "title": "马丘比丘之家｜万圣节门饰",
     "subtitle": "A4 海报 + 3D 打印装饰 + 可拆除固定",
-    "status": "completed-unwritten",
+    "status": "planning",
     "category": "平面设计 / 3D 打印",
-    "description": "2026 万圣节实物已完成，A4 海报、3D 印件与可移除固定的经验整理中；最终材料和照片待核。",
+    "description": "A4 海报 + 3D 打印装饰 + 可拆除固定的万圣节门饰方案草案；尚未实物完成。",
     "date": "2026-10-31",
     "budget": "待整理实际成本",
     "steps": []
