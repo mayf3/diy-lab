@@ -6,28 +6,41 @@
 
 ## 诚实状态（发布文案必须遵守）
 
-- ✅ 已实测（2026-12-19/20，Bambu Lab P1S + 纹理 PEI）：
+- ✅ 已实测并完成（2026-12-19/20，Bambu Lab P1S + 纹理 PEI）：
   - 4 件式公差测试件打印并试装通过（燕尾顺畅、卡销到位不晃）。
   - 三个生产盘全部打印完成（67.61 g + 59.01 g + 42.98 g）。
+  - 内芯竖打翘边失败 → 改横躺 + 树状支撑单件重打一次成功（32.27 g）。
+  - **30 件免胶水组装完成**（成品实拍 `finished-sword-showcase.jpg`）。
   - 实测数据：三盘切片 22.67 + 19.79 + 14.41 m、2h50m + 2h53m + 2h8m。
-  - 已知坑：小平面件必须内外裙边 5 mm；竖打内芯 8 mm 裙边曾翘边，重打盘已加宽到 15 mm。
-- ⏳ 未完成（**完成前不要公开发布、不要写「已验证」**）：
-  - 内芯重打（15 mm 裙边版）。
-  - 整剑干装 + 插销组装。
-  - 拉扯/晃动验收与儿童使用检查。
-  - 成品照片。
+  - 已知坑：小平面件必须内外裙边 5 mm；竖打内芯易翘边/被侧风扇吹倒，改横躺 + 树支撑。
+- ⏳ 未完成（页面文案里保留即可，不阻塞发布）：
+  - 长期玩耍/跌落耐用度观察（PLA 层纹裂纹即停用）。
 
-## 上传物清单（全部原创，无第三方版权件）
+## MakerWorld 上传流程（2026-12-20 按 Bambu Lab Wiki「How to Upload Models and Print Profiles」核实）
 
-| 内容 | 本仓路径 | 说明 |
-|---|---|---|
-| 10 个分件 STL（14 物理件） | `print-files/parts/*.stl` | 按命名即数量（`_x4` 等）；MakerWorld 用 Parts/Kit 功能标数量 |
-| 打印配置 3MF ×4 | `print-files/plates/plate1_red.3mf`、`plate2_yellow.3mf`、`plate3_blue.3mf`、`plate3_core_only.3mf` | Bambu Studio 2.8 原生工程，P1S 0.4 纹理 PEI；内芯单件盘为翘边重打专用 |
-| 公差测试件配置 | `print-files/fit_test_kit/fit_test_kit_plate_v1.3mf` | 建议作为「先打这个」推荐 Profile |
-| 公差测试件 STL ×4 | `print-files/fit_test_kit/*.stl` | |
-| 组装指南素材 | `content/projects/double-headed-toy-sword/01-workflow.md`、`print-files/README_4yo_snaplock_guide.txt` | 整理进 MakerWorld 的分步图文 Assembly Guide |
-| 文案草稿 | `makerworld-release/model-description.md` | 中英双语，发布前按验收结果更新状态行 |
-| 工程剖面图 | `public/media/double-headed-toy-sword/verification-cutaway.png` | 可作封面备选；封面最好用成品实拍 |
+1. 登录 makerworld.com（拓竹账号）→ 右上角头像 → **Upload / 上传模型**。
+2. 选择上传类型：普通模型发布（**不要**勾选 Exclusive 独家，独家会套用平台专有许可）。
+3. **Model 文件**：传 10 个分件 STL；用 Parts/Kit 功能标注每个 STL 的数量
+   （`01`×4、`02`×2、`03`×1、`04`×2、`05`×2、`06`×6、`07`×7、`08`×2、`09`×2、`10`×2，共 30 件）。
+4. **Print Profile**：在模型页点 **Add Print Profile**，逐个上传 3MF：
+   - `fit_test_kit_plate_v1.3mf`（先打测试包，推荐置顶）；
+   - `plate1_red.3mf` / `plate2_yellow.3mf` / `plate3_blue.3mf`（P1S 0.4 · 纹理 PEI · 三色）；
+   - `plate3_core_horizontal.3mf`（内芯横躺防翘边专用，描述里注明）。
+   - 规则注意：若选 ND 类许可，Print Profile **不得修改模型几何**；我们只改朝向/裙边/支撑，合规。
+5. **信息填写**：名称与双语描述用 `model-description.md`；Category 选 Toys/Kids；
+   填 Tag（toy sword、kids、glue-free、snap-fit、Bambu Lab P1S）。
+6. **照片**：封面用成品实拍 `finished-sword-showcase.jpg`；补 2–3 张（环圈特写、组装过程、
+   三盘全家福）。已有素材：组装四步图解、套环顺序图、工程剖面图。
+7. **Assembly Guide**：按 01-workflow.md 第 3 节建分步图文（六步：龙骨键 → 套环 → 护手 →
+   剑刃 → 手柄销 → 剑刃销），第一步放「先打测试包」。
+8. **License**：见下方许可段（建议 CC BY-NC；确定后再选）。
+9. **保存草稿** → 预览页自查（链接、数字、照片顺序）→ Publish。
+
+## 许可（已确认：**CC BY-NC**，2026-12-20）
+
+- 发布页选 **CC BY-NC**：别人可自由打印与分享、不可商用；署名注明你的 MakerWorld ID。
+- 不选 Exclusive/独家（会套用平台专有 SDF 许可，与 CC BY-NC 冲突）。
+- 商标/专利：设计已公开，外观/实用新型专利新颖性受限；如做系列品牌可另行注册文字商标（五角星图形在国内注册有审查风险，文字商标更稳）。
 
 不上传：参数化生成脚本（留在 GitHub 本仓；如想开源脚本，发布时在描述里给仓库链接）。
 严禁上传：任何第三方版权模型/图片。

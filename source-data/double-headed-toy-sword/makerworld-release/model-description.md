@@ -57,8 +57,7 @@ Hard-won tips: small flat parts need a manual Inner+Outer 5 mm brim (Auto = none
 
 Safety: ages 3+; stop using if any crack appears along layer lines.
 
-## 许可（待用户确认）
+## 许可（已确认，2026-12-20）
 
-- 建议 **CC BY-NC 4.0**（署名-非商业）：可自由打印分享，不可拿去卖。
-- 若希望允许商用打印服务，改选 CC BY 4.0。
-- 以 MakerWorld 发布页当前提供的许可选项为准。
+- **CC BY-NC 4.0**（署名-非商业）：可自由打印分享，不可商用；发布页选 CC BY-NC。
+- 保留权利：产品系列名称与后续商用另议（原作者保留商标与商业开发权利）。
