@@ -65,3 +65,11 @@ G0 示例用 source-data/christmas-magic-tent/video/g0-storyboard.json + scripts
 ## 工作台资料与证据
 
 先核对当前分支是否包含目标工作台、同类修复和项目版本锁。阅读 [工作台约定](workbench/README.md#资料版本与追溯)，沿项目 ID、来源、版本、回执和页面回读检查同一件事。不要手改派生快照。资料换版、跨项目、缺回执和恢复都要有对照，运行 `python3 -m unittest discover -s tests -p test_workbench_evidence.py`。公开记录只保留项目内相对路径、可公开依据和合成输入。
+
+## Development Governance (2.0.0-rc.12)
+
+This repository adopts `agent-development-governance` (`2.0.0-rc.12`, commit `83844d1`).
+
+- Vendored governance assets live under `.agents/` (locked in `.agents/governance.lock.json`).
+- Follow `.agents/protocol/SPEC_GOVERNANCE_V1.md`, `.agents/protocol/MODEL_CODE_CONFORMANCE_V1.md`, and `.agents/protocol/REPOSITORY_QUALITY_V1.md` for task execution, verification, and PR hygiene.
+- Verify governance integrity after updates with `python3 .agents/tools/verify_governance.py --target .`.
